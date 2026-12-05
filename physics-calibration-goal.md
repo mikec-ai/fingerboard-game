@@ -3,7 +3,7 @@ type: Project Plan
 title: Match real fingerboard motion and recognize the landing
 generated:
   by: openai/codex
-  at: '2026-12-05T05:26:22.612Z'
+  at: '2026-12-05T05:33:38.705Z'
 superbee_updated_by: openai/codex
 ---
 ## Goal
@@ -80,3 +80,14 @@ Build 176dc15 publishes bench-12 as the default and bench-10 as a comparison lin
 Saved inputs now show which stage of a simulated pop succeeds or fails, even when no airborne attempt is created. The inboard, weak tip and stronger tip cases distinguish insufficient leverage, a stalled pivot, and a measured strike followed by separation. The two saved browser 360 replays still match. Use this output to compare strike and release on calibrated footage and to interpret weak pops from physical-phone exports.
 
 [Pop diagnostics and fixtures](tasks/pop-ground-contact.md)
+
+## Calibration paused for physical evidence
+
+Bench-12 is published in build `cb60c68`. CI passed all 41 tests and deployed the build. Synthetic mobile-emulated touch runs have landed and exactly replayed a quarter-speed 360 flip. The deterministic tick checks pass across distinct frame cadences and quarter, half and full speed. The latest scorer can compare pivot, deck strike, takeoff, and fingertip position, including grounded misses.
+
+The public clips examined so far lack verified acquisition timing or scale. No qualifying held-out physical corpus or physical-phone export has arrived. Record those dependencies as the blocker on the thread goal. The archived synthetic cases remain available for regression checks.
+
+Resume with an original 120 or 240 fps side clip with a ruler in the deck's plane and several clean and missed ollies. Collect separate sessions and calibrated views for the full ollie, nollie and kickflip score. For physical-phone feel, retain the intended trick, the phone and browser, and an exported game run from a pop or catch that felt especially good or off.
+
+[Live game](https://mikec-ai.github.io/fingerboard-game/)
+[Verified deployment](https://github.com/mikec-ai/fingerboard-game/actions/runs/47484063387)
