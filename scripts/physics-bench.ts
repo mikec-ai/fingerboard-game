@@ -8,6 +8,7 @@ interface Probe {
   pop: Partial<BoardInput>;
   guide?: BoardInput['guide'];
   catchTick?: number;
+  catchContact?: BoardInput['catchContact'];
   switch?: boolean;
 }
 
@@ -20,6 +21,8 @@ const probes: readonly Probe[] = [
   { name: 'nose-pop', pop: { pop: 0.8, popEnd: 'nose', contact: { x: 0.041, z: 0 } } },
   { name: 'switch-tail', pop: { pop: 0.8, contact: { x: -0.043, z: 0 } }, switch: true },
   { name: 'caught-flip', pop: { pop: 0.8, flick: 0.83 }, catchTick: 21 },
+  { name: 'grip-caught-flip', pop: { pop: 0.8, flick: 0.83 }, catchTick: 27, catchContact: { x: 0, z: 0 } },
+  { name: 'underside-tap', pop: { pop: 0.8, flick: 0.83 }, catchTick: 19, catchContact: { x: 0, z: 0 } },
   { name: 'nose-flick', pop: { pop: 0.8, flick: 0.83, flickContact: { x: 0.040, z: 0 } }, catchTick: 21 },
   { name: 'inboard-flick', pop: { pop: 0.8, flick: 0.83, flickContact: { x: 0.018, z: 0 } }, catchTick: 21 },
   { name: 'uncaught-flip', pop: { pop: 0.8, flick: 0.83 } },
@@ -37,6 +40,7 @@ function measure(probe: Probe) {
     ...(tick === 0 ? probe.pop : {}),
     ...(probe.guide && tick >= 5 && tick < 14 ? { guide: probe.guide } : {}),
     catch: tick === probe.catchTick,
+    ...(tick === probe.catchTick && probe.catchContact ? { catchContact: probe.catchContact } : {}),
   }));
   const { attempts, events, strikes } = measureAttempts(board, inputs);
   const attempt = attempts[0];
@@ -48,6 +52,7 @@ function measure(probe: Probe) {
     strikeToTakeoffMs: attempt?.strikeToTakeoffMs,
     guide: attempt?.guide,
     flick: attempt?.flick,
+    catch: attempt?.catch,
     apexMm: attempt?.apex.heightMm,
     airMs: attempt?.airtimeMs,
     peakPitchDeg: attempt?.peaks.pitchDegrees,

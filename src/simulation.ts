@@ -4,8 +4,8 @@ import { AXLE_OFFSET, CONTACT_TOLERANCE, flatgroundSupport, flatgroundTouchdown,
 import { advanceSnap, clearsPopSupport, fingerLever, PITCH_INERTIA_PER_MASS, pivotHeight, snapRate } from './pop-contact.ts';
 import { recognizeLanding } from './trick-recognition.ts';
 
-export const TUNE_ID = 'bench-10';
-export const TUNE_VERSIONS = ['bench-06', 'bench-07', 'bench-08', 'bench-09', TUNE_ID] as const;
+export const TUNE_ID = 'bench-11';
+export const TUNE_VERSIONS = ['bench-06', 'bench-07', 'bench-08', 'bench-09', 'bench-10', TUNE_ID] as const;
 export type TuneId = typeof TUNE_VERSIONS[number];
 const TWO_PI = Math.PI * 2;
 const GRAVITY = 9.8;
@@ -16,6 +16,7 @@ const GUIDE_ACCELERATION = 7;
 const ROLL_INERTIA_PER_MASS = 0.00014;
 const MASS_CENTER_DEPTH = 0.006;
 const REFERENCE_FLICK_ARM = MASS_CENTER_DEPTH + starterGripHeight({ x: 0.040, z: 0 });
+const GRIP_RESISTANCE = 4.5;
 
 // Axle positions are enough to sample floor and curb clearance for this
 // prototype. The deck corners are checked separately during landing.
@@ -95,6 +96,7 @@ export class BoardSimulation {
   private readonly fingerGuide: boolean;
   private readonly contactLanding: boolean;
   private readonly fingerFlick: boolean;
+  private readonly contactCatch: boolean;
 
   constructor(
     position: Readonly<ResetPosition> = SPAWN,
@@ -107,7 +109,8 @@ export class BoardSimulation {
     this.contactPop = setup.surface === 'flatground' && version !== 'bench-06';
     this.fingerGuide = this.contactPop && version !== 'bench-07';
     this.contactLanding = this.fingerGuide && version !== 'bench-08';
-    this.fingerFlick = this.contactLanding && version === TUNE_ID;
+    this.fingerFlick = this.contactLanding && version !== 'bench-09';
+    this.contactCatch = this.fingerFlick && version === TUNE_ID;
     this.reset(position);
   }
 
@@ -317,13 +320,37 @@ export class BoardSimulation {
     this.events.push({ type: 'guide', tick: board.tick, contact: { x: input.x, z: input.z }, impulsePerMass });
   }
 
+  private catchAt(contact: Readonly<DeckContact>) {
+    const board = this.state;
+    if (this.caught || Math.cos(board.pitch) * Math.cos(board.roll) <= 0.45) return;
+
+    // Approximate the friction of a fingertip contact patch. The moment arm
+    // about each axis changes how much spin the same press can take out.
+    const depth = MASS_CENTER_DEPTH + starterGripHeight(contact);
+    const rollArm = Math.hypot(contact.z, depth) / 0.017;
+    const pitchArm = Math.hypot(contact.x, depth) / 0.0485;
+    const yawArm = Math.hypot(contact.x, contact.z) / 0.0485;
+    const remaining = (arm: number) => 1 / (1 + GRIP_RESISTANCE * (1 + arm ** 2));
+    const rollRateDelta = this.rollRate * (remaining(rollArm) - 1);
+    const pitchRateDelta = this.pitchRate * (remaining(pitchArm) - 1);
+    const yawRateDelta = this.yawRate * (remaining(yawArm) - 1);
+    this.rollRate += rollRateDelta;
+    this.pitchRate += pitchRateDelta;
+    this.yawRate += yawRateDelta;
+    this.caught = true;
+    this.events.push({ type: 'catch', tick: board.tick, contact, rollRateDelta, pitchRateDelta, yawRateDelta });
+  }
+
   private fly(input: Readonly<BoardInput>) {
     const board = this.state;
     const previous = this.contactLanding ? { ...board } : undefined;
     const oldY = board.y;
     this.flightTime += STEP;
     if (!this.caught && this.flipDirection === 0 && this.flightTime <= 0.10) this.flick(input.flick, input.flickContact);
-    if (input.catch) this.catchTime = 0.17;
+    if (input.catch) {
+      if (this.contactCatch && input.catchContact) this.catchAt(input.catchContact);
+      else this.catchTime = 0.17;
+    }
     const beforeYaw = board.yaw;
     board.yaw = wrap(beforeYaw + (input.steer * 0.45 + this.yawRate) * STEP);
     const yawTurn = wrap(board.yaw - beforeYaw);

@@ -21,7 +21,7 @@ test('following the nose guides the board and a sideways exit uses the last deck
   let airborne = false;
   const input = createDirectInput({
     surface: surface as unknown as HTMLElement,
-    targets: () => ({ tail: { x: 100, y: 100 }, nose: { x: 300, y: 100 }, radius: 40 }),
+    targets: () => ({ tail: { x: 100, y: 100 }, nose: { x: 300, y: 100 } }),
     locate: (x) => x < 310 ? { x: x === 262 ? 0.025 : 0.032, z: 0.001 } : undefined,
     isAirborne: () => airborne,
     isEnabled: () => true,
@@ -52,4 +52,19 @@ test('following the nose guides the board and a sideways exit uses the last deck
   assert.deepEqual(released.flickContact, { x: 0.032, z: 0.001 });
   assert.equal(released.guide, undefined);
   assert.equal(input.sample().flickContact, undefined);
+
+  pointer('pointerup', 312, 132);
+  pointer('pointerdown', 312, 100);
+  assert.equal(input.sample().catch, false);
+
+  pointer('pointerdown', 282, 66);
+  pointer('pointercancel', 282, 66);
+  assert.equal(input.sample().catch, false);
+
+  pointer('pointerdown', 282, 66);
+  pointer('pointerup', 282, 66);
+  const catchTap = input.sample();
+  assert.equal(catchTap.catch, true);
+  assert.deepEqual(catchTap.catchContact, { x: 0.032, z: 0.001 });
+  assert.equal(input.sample().catch, false);
 });

@@ -36,7 +36,7 @@ export function createSkateCamera(canvas: HTMLCanvasElement) {
   function boardTargets(board: Object3D) {
     const tail = toClient(board.localToWorld(tailProjection.set(-0.040, 0.004, 0)).project(camera));
     const nose = toClient(board.localToWorld(noseProjection.set(0.040, 0.004, 0)).project(camera));
-    return { tail, nose, radius: Math.max(21, Math.min(46, Math.hypot(nose.x - tail.x, nose.y - tail.y) * 0.29)) };
+    return { tail, nose };
   }
 
   function deckContact(x: number, y: number, board: Object3D, deck: Object3D[]) {

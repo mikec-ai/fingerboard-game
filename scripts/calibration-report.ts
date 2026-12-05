@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { TICK_RATE } from '../src/contracts.ts';
-import type { Stance, Trick, Wheel } from '../src/contracts.ts';
+import type { DeckContact, Stance, Trick, Wheel } from '../src/contracts.ts';
 import { TUNE_ID } from '../src/simulation.ts';
 import { landingTick } from './attempt-measurements.ts';
 import { parseTrace, simulateTrace } from './replay-trace.ts';
@@ -24,6 +24,7 @@ type RequiredLandmark = typeof LANDMARKS[number];
 type Landmark = RequiredLandmark | 'guide' | 'flick';
 type Angle = typeof ANGLES[number];
 type FrameLabel = Interval | 'absent' | 'occluded';
+type ContactBounds = { x: Interval; z: Interval };
 
 interface Reference {
   id: string;
@@ -41,7 +42,8 @@ interface Reference {
   recognized: Trick | null;
   frames: Record<RequiredLandmark, FrameLabel> & { guide?: FrameLabel; flick?: FrameLabel };
   apexPx?: Interval;
-  flickMm?: { x: Interval; z: Interval };
+  flickMm?: ContactBounds;
+  catchMm?: ContactBounds;
   orientation: { at: Landmark; axis: Angle; degrees: Interval }[];
   wheels?: Wheel[];
   deckContact?: boolean;
@@ -109,8 +111,10 @@ function parseCorpus(source: string): Corpus {
     }
     assert(row.apexPx === undefined || (interval(row.apexPx) && row.apexPx[0] > 0 && interval(row.frames.apex)),
       `${row.id}: invalid apex height or missing apex frame.`);
-    assert(row.flickMm === undefined || (row.flickMm && interval(row.flickMm.x)
-      && interval(row.flickMm.z) && interval(flick)), `${row.id}: invalid flick position or missing flick frame.`);
+    for (const [event, position] of [['flick', row.flickMm], ['catch', row.catchMm]] as const) {
+      assert(position === undefined || (position && interval(position.x)
+        && interval(position.z) && interval(row.frames[event])), `${row.id}: invalid ${event} position or missing frame.`);
+    }
     assert(row.recognized === null || (interval(row.frames.takeoff) && interval(row.frames.landing)
       && row.frames.landing[0] > row.frames.takeoff[1] && row.apexPx !== undefined),
     `${row.id}: recognized landings need measured takeoff, apex height, and landing.`);
@@ -137,6 +141,14 @@ function measurement(reference: Interval, simulation: number | undefined, relati
     simulation: simulation ?? null,
     error: simulation === undefined ? null
       : Math.abs(simulation - expected) * (relative ? 100 / expected : 1),
+  };
+}
+
+function contactMeasurement(reference?: ContactBounds, point?: DeckContact) {
+  if (!reference) return null;
+  return {
+    x: measurement(reference.x, point && point.x * 1000),
+    z: measurement(reference.z, point && point.z * 1000),
   };
 }
 
@@ -184,7 +196,6 @@ function compare(row: Reference, directory: string) {
     return { at, axis, ...measurement(degrees, poseAt(at)?.[axis]) };
   });
   const actualWheels = finish?.ground?.wheels ?? (finish?.type === 'land' ? finish.wheels ?? [] : []);
-  const flickPoint = attempt?.flick?.result.contact;
   const wheelAgreement = row.wheels
     ? actualWheels.length === row.wheels.length && row.wheels.every(wheel => actualWheels.includes(wheel))
     : null;
@@ -194,10 +205,8 @@ function compare(row: Reference, directory: string) {
     matches: state !== 'incomplete' && result === row.recognized,
     namedMiss: row.recognized === null && result !== null,
     airtime, apex, timing, orientation,
-    flickContact: row.flickMm ? {
-      x: measurement(row.flickMm.x, flickPoint && flickPoint.x * 1000),
-      z: measurement(row.flickMm.z, flickPoint && flickPoint.z * 1000),
-    } : null,
+    flickContact: contactMeasurement(row.flickMm, attempt?.flick?.result.contact),
+    catchContact: contactMeasurement(row.catchMm, attempt?.catch?.result.contact),
     firstWheels: row.wheels ? { reference: row.wheels, simulation: actualWheels, match: wheelAgreement } : null,
     deckContact: row.deckContact === undefined ? null : {
       reference: row.deckContact,

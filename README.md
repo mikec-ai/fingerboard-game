@@ -9,7 +9,7 @@ npm test
 npm run build
 ```
 
-In landscape, tap either end of the board to pop. Pull and release the tail for a stronger pop. To level a tail pop, keep the front finger on the deck and slide it toward the nose after takeoff. To scoop, pull back along the tail, then sweep sideways before releasing. Flick the nose to add roll and touch the board in the air to catch. Change practice speed from ¼× to 1× and choose regular, goofy, or switch. On desktop, Space pops or catches, Q/E adds a flick, and R resets.
+In landscape, tap either end of the board to pop. Pull and release the tail for a stronger pop. To level a tail pop, keep the front finger on the deck and slide it toward the nose after takeoff. To scoop, pull back along the tail, then sweep sideways before releasing. Flick the nose to add roll and tap the grip as it comes around to catch the board. Change practice speed from ¼× to 1× and choose regular, goofy, or switch. On desktop, Space pops or catches, Q/E adds a flick, and R resets.
 
 The model and studio lighting are editable in `art/teak-34.blend`. The runtime model and studio image live in `public/boards/teak-34/`. The published width and component specifications come from the 34 mm Teak Tuning PROlific Gen2 Out of the Woods complete. The unlisted dimensions are estimates from the product references. [Teak Tuning reference](https://www.teaktuning.com/collections/all/products/34mm-prolific-gen2-fingerboard-complete-out-of-the-woods)
 
@@ -46,5 +46,7 @@ Use `kind: "real"` for independently labeled original captures. Record the filmi
 Assign entire filming sessions to the fitting or held-out split. Freeze the paired replay inputs before scoring. Each relative trace path points to one attempt, with a matching flatground stance and switch setting. The scorer replays those inputs with the current tune. It reports the input and corpus digests so the same evidence can be used with a different tune.
 
 If the flick point is visible, add `flickMm` with the lower and upper coordinates in millimeters from the deck center. Use positive `x` toward the nose and positive `z` toward the right wheels.
+
+Use the same coordinate bounds in `catchMm` when the catch point can be seen. Touch catches are applied in the tick that samples the tap and replay records the point and change in angular velocity. The grip friction and stabilization used during a catch are provisional.
 
 The report compares each simulated value with the midpoint of the measured interval. For successful held-out ollies, nollies, and kickflips, the initial targets are at most 10% median airtime and apex error and at most 15 degrees median orientation error. Orientation is aggregated per attempt before calculating the median across attempts. Missing measurements leave the corresponding target unverified. Failed attempts are scored for false trick names. Synthetic corpora can exercise these calculations without contributing to the real calibration targets.

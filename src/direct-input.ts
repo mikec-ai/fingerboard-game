@@ -10,13 +10,12 @@ interface Point {
 interface BoardTargets {
   tail: Point;
   nose: Point;
-  radius: number;
 }
 
 interface DirectInputOptions {
   surface: HTMLElement;
-  targets: () => BoardTargets & { recent?: readonly BoardTargets[] };
-  locate?: (x: number, y: number) => DeckContact | undefined;
+  targets: () => BoardTargets;
+  locate: (x: number, y: number) => DeckContact | undefined;
   onInteract: () => void;
   isAirborne: () => boolean;
   isEnabled: () => boolean;
@@ -26,7 +25,7 @@ interface BoardContact extends Point {
   id: number;
   startedAt: number;
   catchOnly: boolean;
-  deckContact?: DeckContact;
+  deckContact: DeckContact;
 }
 
 interface TailContact extends BoardContact {
@@ -41,7 +40,7 @@ interface NoseContact extends BoardContact {
   across: Point;
   position: Point;
   guideOrigin: Point;
-  lastDeckContact?: DeckContact;
+  lastDeckContact: DeckContact;
   offset: number;
   flickOrigin: number;
   flicked: boolean;
@@ -49,22 +48,13 @@ interface NoseContact extends BoardContact {
 }
 
 type DirectIntent = Omit<BoardInput, 'push'>;
-type FlickIntent = { strength: number; contact?: DeckContact };
+type FlickIntent = { strength: number; contact: DeckContact };
 
 const LOAD_THRESHOLD = 0.13;
 const unit = (value: number) => Math.min(1, Math.max(0, value));
 
 function displacement(event: PointerEvent, origin: Point): Point {
   return { x: event.clientX - origin.x, y: event.clientY - origin.y };
-}
-
-function distanceToDeck(event: PointerEvent, deck: BoardTargets) {
-  const axis = { x: deck.nose.x - deck.tail.x, y: deck.nose.y - deck.tail.y };
-  const length = Math.hypot(axis.x, axis.y);
-  const fromTail = displacement(event, deck.tail);
-  if (length < 1) return Math.hypot(fromTail.x, fromTail.y);
-  const along = unit((fromTail.x * axis.x + fromTail.y * axis.y) / (length * length));
-  return Math.hypot(fromTail.x - along * axis.x, fromTail.y - along * axis.y);
 }
 
 export function createDirectInput({ surface, targets, locate, onInteract, isAirborne, isEnabled }: DirectInputOptions) {
@@ -77,7 +67,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
   let scoop = 0;
   let flick: FlickIntent | undefined;
   let stagedFlick: FlickIntent | undefined;
-  let catchBoard = false;
+  let catchTouch: { id: number; point: DeckContact } | undefined;
 
   function release(id: number | undefined) {
     if (id !== undefined && surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
@@ -95,7 +85,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     scoop = 0;
     flick = undefined;
     stagedFlick = undefined;
-    catchBoard = false;
+    catchTouch = undefined;
     release(tailId);
     release(noseId);
   }
@@ -127,7 +117,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     contact.offset = delta.x * contact.across.x + delta.y * contact.across.y;
     contact.position = { x: event.clientX, y: event.clientY };
     const airborne = isAirborne();
-    const point = locate?.(event.clientX, event.clientY);
+    const point = locate(event.clientX, event.clientY);
     if (point) contact.lastDeckContact = point;
     if (!airborne) contact.guideOrigin = contact.position;
     if (!airborne && pop === 0 && load < LOAD_THRESHOLD) {
@@ -139,7 +129,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     if (contact.flicked) return;
     // Follow the same strip of grip when the rising nose moves under the
     // finger. Its screen displacement alone can look like a sideways flick.
-    if (airborne && point && contact.deckContact && Math.abs(point.z - contact.deckContact.z) < 0.006) return;
+    if (airborne && point && Math.abs(point.z - contact.deckContact.z) < 0.006) return;
 
     const across = contact.offset - contact.flickOrigin;
     if (Math.abs(across) < 14) return;
@@ -157,26 +147,19 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
   surface.addEventListener('pointerdown', (event) => {
     if (!isEnabled() || event.button !== 0) return;
 
+    const deckContact = locate(event.clientX, event.clientY);
+    if (!deckContact) return;
+
+    const airborne = isAirborne();
+    const onTail = deckContact.x <= 0;
+    const takeTail = !tail && (onTail || (airborne && nose !== null));
+    const takeNose = !nose && (!onTail || (airborne && tail !== null));
+    if (!takeTail && !takeNose) return;
+
     const current = targets();
-    if (current.radius <= 0) return;
     const axis = { x: current.nose.x - current.tail.x, y: current.nose.y - current.tail.y };
     const length = Math.hypot(axis.x, axis.y);
     const along = length >= 1 ? { x: axis.x / length, y: axis.y / length } : { x: 1, y: 0 };
-    const fromTail = displacement(event, current.tail);
-    const fromNose = displacement(event, current.nose);
-    const tailDistance = Math.hypot(fromTail.x, fromTail.y);
-    const noseDistance = Math.hypot(fromNose.x, fromNose.y);
-    const airborne = isAirborne();
-    const deckContact = locate?.(event.clientX, event.clientY);
-    // Test recently rendered poses too, since a flip can move the deck
-    // substantially between the frame a player sees and touch delivery.
-    const onAirborneDeck = airborne && (Boolean(deckContact) || [current, ...(current.recent ?? [])]
-      .some(deck => distanceToDeck(event, deck) <= deck.radius + 10));
-    const tailSide = locate ? deckContact !== undefined && deckContact.x <= 0 : tailDistance <= current.radius;
-    const noseSide = locate ? deckContact !== undefined && deckContact.x >= 0 : noseDistance <= current.radius;
-    const canTakeTail = !tail && (tailSide || onAirborneDeck);
-    const canTakeNose = !nose && (noseSide || onAirborneDeck);
-    if (!canTakeTail && !canTakeNose) return;
 
     const contact = {
       id: event.pointerId,
@@ -186,7 +169,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
       catchOnly: airborne,
       deckContact,
     };
-    if (canTakeTail && (!canTakeNose || tailDistance <= noseDistance)) {
+    if (takeTail) {
       tail = { ...contact, along, deepestPull: 0, maxTravel: 0, scoop: 0 };
     } else {
       const across = { x: -along.y, y: along.x };
@@ -195,7 +178,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
         offset: 0, flickOrigin: 0, flicked: false, maxTravel: 0,
       };
     }
-    if (airborne) catchBoard = true;
+    if (airborne) catchTouch = { id: event.pointerId, point: deckContact };
 
     surface.setPointerCapture(event.pointerId);
     event.preventDefault();
@@ -208,6 +191,8 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
   });
 
   function endContact(event: PointerEvent, cancelled: boolean) {
+    if (cancelled && catchTouch?.id === event.pointerId
+      && (tail?.id === event.pointerId || nose?.id === event.pointerId)) catchTouch = undefined;
     if (tail?.id === event.pointerId) {
       if (!cancelled && !tail.catchOnly && !isAirborne()) {
         updateTail(event, tail);
@@ -247,10 +232,10 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
   document.addEventListener('visibilitychange', clear);
 
   function sampleGuide(contact: NoseContact) {
-    if (contact.catchOnly || contact.flicked || !contact.deckContact) return undefined;
+    if (contact.catchOnly || contact.flicked) return undefined;
     const { position, guideOrigin } = contact;
     if (Math.hypot(position.x - guideOrigin.x, position.y - guideOrigin.y) < 3) return undefined;
-    const point = locate?.(position.x, position.y);
+    const point = locate(position.x, position.y);
     if (!point) return undefined;
     const strength = unit((point.x - contact.deckContact.x - 0.002) / 0.012);
     if (strength > 0) return { ...point, strength };
@@ -265,19 +250,20 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     const guide = nose && airborne ? sampleGuide(nose) : undefined;
     const steer = Math.sign(lean) * unit((Math.abs(lean) - 5) / 26);
     const input = {
-      steer, load, pop, flick: flick?.strength ?? 0, catch: catchBoard,
+      steer, load, pop, flick: flick?.strength ?? 0, catch: catchTouch !== undefined,
       ...(popEnd ? { popEnd } : {}),
       ...(popContact || tail?.deckContact ? { contact: popContact ?? tail?.deckContact } : {}),
       ...(scoop ? { scoop } : {}),
       ...(guide ? { guide } : {}),
       ...(flick?.contact ? { flickContact: flick.contact } : {}),
+      ...(catchTouch ? { catchContact: catchTouch.point } : {}),
     };
     pop = 0;
     popEnd = undefined;
     popContact = undefined;
     scoop = 0;
     flick = undefined;
-    catchBoard = false;
+    catchTouch = undefined;
     return input;
   }
 

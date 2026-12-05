@@ -5,6 +5,7 @@ import type { BoardSimulation } from '../src/simulation.ts';
 type Landing = Extract<BoardEvent, { type: 'land' | 'bail' }>;
 type Strike = Landmark & { result: Extract<BoardEvent, { type: 'deck-strike' }> };
 type Flick = Landmark & { result: Extract<BoardEvent, { type: 'flick' }> };
+type Catch = Landmark & { result: Extract<BoardEvent, { type: 'catch' }> };
 
 interface Landmark {
   tick: number;
@@ -19,7 +20,7 @@ interface Attempt {
   takeoff: Landmark;
   apex: Landmark;
   peaks: Pick<Landmark, 'pitchDegrees' | 'rollDegrees' | 'yawDegrees'>;
-  catch?: Landmark;
+  catch?: Catch;
   flick?: Flick;
   guide?: { first: Landmark; last: Landmark; ticks: number; impulsePerMass: number };
   landing?: Landmark & { result: Landing };
@@ -71,6 +72,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
     }
     const pop = tickEvents.find(event => event.type === 'pop');
     const flick = tickEvents.find(event => event.type === 'flick');
+    const caught = tickEvents.find(event => event.type === 'catch');
     if (pop) {
       startingY = pop.fromStrike ? RIDE_HEIGHT : previous.y;
       accumulatedRoll = 0;
@@ -85,6 +87,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
       };
       attempts.push(attempt);
     } else if (attempt) {
+      const incomingCatchPose = caught?.contact ? mark(previous) : undefined;
       accumulatedRoll += angleDelta(previous.roll, current.roll);
       accumulatedYaw += angleDelta(previous.yaw, current.yaw);
       const landmark = mark(current);
@@ -93,7 +96,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
       attempt.peaks.pitchDegrees = signedPeak(attempt.peaks.pitchDegrees, landmark.pitchDegrees);
       attempt.peaks.rollDegrees = signedPeak(attempt.peaks.rollDegrees, landmark.rollDegrees);
       attempt.peaks.yawDegrees = signedPeak(attempt.peaks.yawDegrees, landmark.yawDegrees);
-      if (tickEvents.some(event => event.type === 'catch')) attempt.catch = landmark;
+      if (caught) attempt.catch = { ...(incomingCatchPose ?? landmark), tick: caught.tick, result: caught };
       const guide = tickEvents.find(event => event.type === 'guide');
       if (guide) {
         attempt.guide ??= { first: landmark, last: landmark, ticks: 0, impulsePerMass: 0 };

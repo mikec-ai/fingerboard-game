@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { NEUTRAL_INPUT } from '../src/contracts.ts';
 import type { BoardEvent, BoardInput } from '../src/contracts.ts';
 import { FixedStepClock } from '../src/fixed-step-clock.ts';
 import { BoardSimulation, DEFAULT_BOARD_SETUP } from '../src/simulation.ts';
 import { measureAttempts } from '../scripts/attempt-measurements.ts';
+import { parseTrace, simulateTrace } from '../scripts/replay-trace.ts';
 
 const flatground = { ...DEFAULT_BOARD_SETUP, surface: 'flatground' } as const;
 
@@ -138,6 +140,52 @@ test('the flick at the raised nose has more leverage than the same swipe inboard
   assert.equal(nose.landing?.result.type === 'land' && nose.landing.result.trick, 'Kickflip');
   assert.equal(heel.landing?.result.type === 'land' && heel.landing.result.trick, 'Heelflip');
   assert.ok(nose.peaks.rollDegrees > inboard.peaks.rollDegrees);
+});
+
+test('a touch catch takes effect at the tapped point and never queues an underside tap', () => {
+  function attempt(tapTick: number, z = 0) {
+    const board = new BoardSimulation(undefined, undefined, flatground);
+    const inputs = Array.from({ length: 90 }, (_, tick) => ({
+      ...NEUTRAL_INPUT,
+      ...(tick === 0 ? { pop: 0.8, flick: 0.83 } : {}),
+      ...(tick === tapTick ? { catch: true, catchContact: { x: 0, z } } : {}),
+    }));
+    return measureAttempts(board, inputs).attempts[0];
+  }
+  const underneath = attempt(19);
+  assert.equal(underneath.catch, undefined);
+  assert.equal(underneath.landing?.result.type, 'bail');
+
+  const early = attempt(4);
+  assert.equal(early.catch?.tick, 5);
+  assert.equal(early.landing?.result.type === 'land' && early.landing.result.trick, 'Ollie');
+
+  const center = attempt(27);
+  const rail = attempt(27, 0.014);
+  assert.equal(center.catch?.tick, 28);
+  assert.equal(rail.catch?.tick, 28);
+  assert.equal(rail.catch?.result.contact?.z, 0.014);
+  assert.ok(center.catch?.result.rollRateDelta && rail.catch?.result.rollRateDelta);
+  assert.ok(rail.catch.result.rollRateDelta < center.catch.result.rollRateDelta);
+  assert.equal(center.landing?.result.type === 'land' && center.landing.result.trick, 'Kickflip');
+});
+
+test('moving a recorded 360 catch earlier leaves the yaw incomplete', () => {
+  const trace = parseTrace(readFileSync(new URL('./fixtures/catch-contact-quarter.json', import.meta.url), 'utf8'));
+  const catchIndex = trace.inputs.findIndex(input => input.catchContact !== undefined);
+  const catchContact = trace.inputs[catchIndex].catchContact;
+  const inputs = trace.inputs.map((input, index) => {
+    if (index === catchIndex - 2) return { ...input, catch: true, catchContact };
+    if (index === catchIndex) return { ...input, catch: false, catchContact: undefined };
+    return input;
+  });
+  const [early] = simulateTrace({ ...trace, inputs }).attempts;
+  const [late] = simulateTrace(trace).attempts;
+  assert.ok(early.landing?.result.type === 'land' && late.landing?.result.type === 'land');
+  assert.equal(early.catch?.tick, catchIndex - 1);
+  assert.equal(early.landing.result.trick, undefined);
+  assert.equal(late.landing.result.trick, '360 Flip');
+  assert.ok(Math.abs(early.landing.yawDegrees) < Math.abs(late.landing.yawDegrees));
 });
 
 test('identical tick inputs retain the same poses and outcomes across frame times and speed settings', () => {

@@ -11,3 +11,5 @@ This is a synthetic input demonstration from the application. The trace measures
 `wheel-touchdown-quarter.json` repeats the synthetic 360 flip on `bench-09`. The trace records which part of the board hits first and the estimated contact position within the landing tick.
 
 `flick-contact-quarter.json` records the synthetic 360 flip on `bench-10` with the front finger's last observed deck contact and the roll-rate change from that flick.
+
+`catch-contact-quarter.json` records a synthetic 360 flip on `bench-11` with the catch's deck-local point and change in pitch, roll, and yaw rates.

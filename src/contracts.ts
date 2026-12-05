@@ -23,6 +23,7 @@ export interface BoardInput {
   flick: number;
   flickContact?: DeckContact;
   catch: boolean;
+  catchContact?: DeckContact;
 }
 
 export interface DeckContact { x: number; z: number }
@@ -62,6 +63,7 @@ export type BoardEvent =
   | { type: 'pop'; tick: number; fromStrike?: true }
   | { type: 'guide'; tick: number; contact: DeckContact; impulsePerMass: number }
   | { type: 'flick'; tick: number; contact?: DeckContact; rollRateDelta: number }
-  | { type: 'catch' | 'grind'; tick: number }
+  | { type: 'catch'; tick: number; contact?: DeckContact; rollRateDelta?: number; yawRateDelta?: number; pitchRateDelta?: number }
+  | { type: 'grind'; tick: number }
   | { type: 'land'; tick: number; impact: number; wheels?: Wheel[]; trick?: Trick; ground?: GroundContact }
   | { type: 'bail'; tick: number; reason: 'edge' | 'curb' | 'angle'; ground?: GroundContact };

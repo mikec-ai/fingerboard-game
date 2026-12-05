@@ -81,7 +81,6 @@ function startGame() {
   let noticeUntil = 0;
   const clock = new FixedStepClock();
   let lastFrame = performance.now();
-  let recentTargets: Array<ReturnType<typeof scene.boardTargets> & { at: number }> = [];
 
   const keyboard = createInput({
     onInteract: audio.unlock,
@@ -90,7 +89,7 @@ function startGame() {
   });
   const fingers = createDirectInput({
     surface: canvas,
-    targets: () => ({ ...scene.boardTargets(), recent: recentTargets }),
+    targets: scene.boardTargets,
     locate: scene.deckContact,
     onInteract() {
       audio.unlock();
@@ -111,7 +110,6 @@ function startGame() {
     keyboard.clear();
     fingers.clear();
     clock.reset();
-    recentTargets = [];
     startRequested = false;
     message('Touch the tail or nose to pop');
   }
@@ -179,8 +177,6 @@ function startGame() {
     const interpolation = clock.advance(elapsed, speed, tick);
     scene.render(interpolate(session.previous, session.current, interpolation));
     const targets = scene.boardTargets();
-    recentTargets = recentTargets.filter(target => now - target.at < 180).slice(-7);
-    recentTargets.push({ ...targets, at: now });
     const held = fingers.contact();
     for (const [element, point, active] of [
       [tailTarget, targets.tail, held.tail], [noseTarget, targets.nose, held.nose],

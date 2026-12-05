@@ -31,6 +31,9 @@ test('calibration compares independent frame intervals, pose, and wheel contact 
   const contact = attempt.flickContact;
   assert.ok(contact && contact.x.error !== null && contact.x.error < 0.5);
   assert.ok(contact.z.error !== null && contact.z.error < 0.5);
+  const caught = attempt.catchContact;
+  assert.ok(caught && caught.x.error !== null && caught.x.error < 0.5);
+  assert.ok(caught.z.error !== null && caught.z.error < 0.5);
   assert.equal(report.byTrick['360 Flip'].correct, 1);
   assert.equal(report.passesPhysicsTargets, false);
   assert.equal(report.passesMissCheck, false);
@@ -62,6 +65,7 @@ test('calibration can compare the start of a front-finger guide', () => {
     recognized: 'Ollie',
     frames: { ...reference.frames, flick: 'absent', guide: [104, 104], catch: 'absent' },
     flickMm: undefined,
+    catchMm: undefined,
     orientation: [{ at: 'guide', axis: 'pitchDegrees', degrees: [59.5, 60.5] }],
     trace: 'guide-touch-quarter.json',
   }]).attempts;
