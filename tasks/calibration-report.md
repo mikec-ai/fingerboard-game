@@ -4,7 +4,7 @@ title: Score candidate physics against held-out runs
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T04:34:49.270Z'
+  at: '2026-12-05T04:41:40.367Z'
 superbee_updated_by: openai/codex
 ---
 Build a repeatable comparison of peak height, airtime, orientation landmarks, wheel contact and per-trick classification against the held-out references. Keep synthetic probes and measured reference outcomes separately labeled. Run frozen tick inputs across quarter, half and full speed and across distinct render cadences. Use the provisional targets in the calibration goal and record any adjustment before evaluating a candidate.
@@ -21,3 +21,7 @@ All 28 tests passed. The bench-06 and bench-07 synthetic browser traces still re
 
 [Scoring revision](https://github.com/mikec-ai/fingerboard-game/commit/e03b22d)
 [Synthetic corpus example](https://github.com/mikec-ai/fingerboard-game/blob/e03b22d/test/fixtures/calibration-synthetic.json)
+
+Bench-08 adds an optional guide-onset frame interval. The calibration report now compares that event's timing and orientation alongside strike, apex, catch and landing. The input and its simulated impulses are independently recorded in replay.
+
+[Guide scoring and replay revision](https://github.com/mikec-ai/fingerboard-game/commit/6d74620)

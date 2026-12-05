@@ -4,7 +4,7 @@ title: Model fingerboard pop from wheel pivot and deck strike
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T04:30:41.151Z'
+  at: '2026-12-05T04:41:39.987Z'
 superbee_updated_by: openai/codex
 ---
 ## Model
@@ -35,3 +35,12 @@ The synthetic tail-tip probe reaches a 154 mm apex, with 45 degrees of pitch at 
 
 [Physics revision](https://github.com/mikec-ai/fingerboard-game/commit/11045fd)
 [Browser touch trace](https://github.com/mikec-ai/fingerboard-game/blob/11045fd/test/fixtures/deck-strike-scoop-quarter.json)
+
+## Bench-08 front-finger guide
+
+A held front finger can slide along the grip after a tail pop. Each tick that the finger remains on the deck applies an estimated downward impulse at the point under the touch. Its lever arm changes pitch and roll while its downward component changes height. The input distinguishes longitudinal contact from a sideways flick by checking the local deck coordinates as the nose rises. The current air model still has a passive pitch assist, and felt pressure is uncalibrated.
+
+In the quarter-speed Chromium trace, seven guide contacts produced an ollie landing. Removing only those contacts from the replay kept the same takeoff and changed the apex from 84 to 117 mm and its pitch from 41.6 to 50.2 degrees. These are synthetic measurements. The full suite passed 31 tests, all three browser fixtures replay exactly, and the current browser build still supports the two-finger 360 flip, ollie, nollie and switch ollie. The next comparison needs original calibrated side footage showing when and where the front finger makes contact, followed by physical-phone feedback. The touch slide currently guides from the front finger after a tail pop.
+
+[Front-finger implementation](https://github.com/mikec-ai/fingerboard-game/commit/6d74620)
+[Chromium guide trace](https://github.com/mikec-ai/fingerboard-game/blob/6d74620/test/fixtures/guide-touch-quarter.json)
