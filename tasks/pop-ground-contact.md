@@ -4,7 +4,7 @@ title: Model fingerboard pop from wheel pivot and deck strike
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T05:27:04.850Z'
+  at: '2026-12-05T15:56:45.206Z'
 superbee_updated_by: openai/codex
 ---
 ## Model
@@ -55,3 +55,19 @@ GitHub Actions passed the build and deployed revision `8e60d18`. Mobile-emulated
 
 [Diagnostic implementation](https://github.com/mikec-ai/fingerboard-game/commit/8e60d18)
 [GitHub Pages CI](https://github.com/mikec-ai/fingerboard-game/actions/runs/47483803903)
+
+## Bench-13 response to playtest feedback
+
+The user reported that high pops rose above the camera and that the release gesture was hard to discover. Reproduced a strong pop near the tip that clears the old camera height. The new overhead camera follows the interpolated board height and uses that same view for touch positioning. A 0.1 mm position sweep reproduced an abrupt change in approach speed when the old impact crossed a simulation tick. Bench-13 integrates decay during the approach and evaluates the pitch rate at the actual strike angle. This removes the discontinuity. The exact pop height still needs physical calibration.
+
+The on-board control uses a quick tip tap and lift for the basic snap. A straight outward tail pull loads it, lights a ring, and applies a progressively stronger impulse when released. Placement is measured on the model. Pull distance scales with the rendered deck, and duration distinguishes a quick tap from a resting finger. A sideways drag alone no longer loads a snap. The original scoop, flick, guide and catch still compose with pop.
+
+The W3C spec defines a constant `0.5` active pressure for hardware without pressure sensing. Raw capacitive research finds that touch size alone varies with finger pose and size. An ollie simulation for full-size skateboards supports measuring the pivot, release, and rebound separately. Use controllable touch movement as the input proxy and keep the actual bench strike in the solver. Duration and movement thresholds are provisional entries for a physical-phone comparison.
+
+All 44 tests passed. A synthetic near-tip pull at the observed point reached 491 mm above rest on bench-12 and 390 mm on bench-13 with the same tick inputs. The new camera kept both end markers in the playable area for the entire browser flight. The scripted quarter-speed 360 flip landed on bench-13 and replayed exactly. Bench-12 traces still replay on their original tune.
+
+[W3C Pointer Events Level 3](https://www.w3.org/TR/pointerevents3/#dom-pointerevent-pressure)
+[Yu et al., IUI 2025 touch-force study](https://ivg.au.tsinghua.edu.cn/~jfeng/pubs/Yu_IUI25_TouchForce.pdf)
+[Full-size ollie simulation](https://doi.org/10.1299/mej.21-00230)
+[Bench-13 implementation](https://github.com/mikec-ai/fingerboard-game/commit/3288b7a)
+[Verified deployment](https://github.com/mikec-ai/fingerboard-game/actions/runs/47538984661)

@@ -3,7 +3,7 @@ type: Project Plan
 title: Match real fingerboard motion and recognize the landing
 generated:
   by: openai/codex
-  at: '2026-12-05T05:33:38.705Z'
+  at: '2026-12-05T15:56:45.895Z'
 superbee_updated_by: openai/codex
 ---
 ## Goal
@@ -91,3 +91,11 @@ Resume with an original 120 or 240 fps side clip with a ruler in the deck's plan
 
 [Live game](https://mikec-ai.github.io/fingerboard-game/)
 [Verified deployment](https://github.com/mikec-ai/fingerboard-game/actions/runs/47484063387)
+
+## Bench-13 follow-up from user playtesting
+
+The user described camera clipping on high pops and difficulty recognizing what triggers the snap. The new published candidate follows the board vertically, marks the release gesture in the interface, scales tail pull with the board on screen, and fixes an abrupt change in strike speed at a simulation tick boundary. The improvement was exercised in mobile-emulated Chromium and CI. The next physical-phone comparison should check if a quick tap and an armed pull are easy to distinguish by feel, whether the board stays visible during a strong pop, and whether the release timing is easy to predict. Calibrated fingerboard footage and a physical-phone replay export are still needed for the calibration objective.
+
+[Pop research and implementation](tasks/pop-ground-contact.md)
+[Current Bench-13 physics](https://mikec-ai.github.io/fingerboard-game/?tune=bench-13)
+[Previous Bench-12 physics with the same controls and camera](https://mikec-ai.github.io/fingerboard-game/?tune=bench-12)
