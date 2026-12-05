@@ -36,6 +36,8 @@ export function parseTrace(source: string) {
         || (input.popEnd !== undefined && input.popEnd !== 'nose' && input.popEnd !== 'tail')
         || (input.contact !== undefined && (!input.contact
           || ![input.contact.x, input.contact.z].every(Number.isFinite)))
+        || (input.flickContact !== undefined && (!input.flickContact
+          || ![input.flickContact.x, input.flickContact.z].every(Number.isFinite)))
         || (input.guide !== undefined && (!input.guide
           || ![input.guide.x, input.guide.z, input.guide.strength].every(Number.isFinite)
           || input.guide.strength < 0 || input.guide.strength > 1))) {

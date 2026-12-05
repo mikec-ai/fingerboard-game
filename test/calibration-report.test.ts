@@ -20,11 +20,17 @@ test('calibration compares independent frame intervals, pose, and wheel contact 
   assert.equal(attempt.result, '360 Flip');
   assert.ok(attempt.airtime && attempt.airtime.simulation !== null);
   assert.ok(attempt.airtime.reference[0] < attempt.airtime.simulation && attempt.airtime.reference[1] > attempt.airtime.simulation);
-  assert.equal(attempt.airtime.error, Math.abs(attempt.airtime.simulation - 325) * 100 / 325);
+  assert.ok(attempt.airtime.error !== null);
+  assert.ok(Math.abs(attempt.airtime.error - Math.abs(attempt.airtime.simulation - 325) * 100 / 325) < 1e-10);
   assert.ok(attempt.apex && attempt.apex.error !== null && attempt.apex.error < 0.1);
   assert.ok(attempt.orientation[0].error !== null && attempt.orientation[0].error < 0.01);
   assert.equal(attempt.firstWheels?.match, true);
   assert.deepEqual(attempt.deckContact, { reference: false, simulation: false, match: true });
+  const flick = attempt.timing.find(item => item.at === 'flick');
+  assert.ok(flick && flick.simulation === 0 && flick.error === 0);
+  const contact = attempt.flickContact;
+  assert.ok(contact && contact.x.error !== null && contact.x.error < 0.5);
+  assert.ok(contact.z.error !== null && contact.z.error < 0.5);
   assert.equal(report.byTrick['360 Flip'].correct, 1);
   assert.equal(report.passesPhysicsTargets, false);
   assert.equal(report.passesMissCheck, false);
@@ -54,7 +60,8 @@ test('calibration can compare the start of a front-finger guide', () => {
     id: 'synthetic-guide',
     intended: 'Ollie',
     recognized: 'Ollie',
-    frames: { ...reference.frames, guide: [104, 104], catch: 'absent' },
+    frames: { ...reference.frames, flick: 'absent', guide: [104, 104], catch: 'absent' },
+    flickMm: undefined,
     orientation: [{ at: 'guide', axis: 'pitchDegrees', degrees: [59.5, 60.5] }],
     trace: 'guide-touch-quarter.json',
   }]).attempts;

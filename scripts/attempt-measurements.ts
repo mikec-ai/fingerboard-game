@@ -4,6 +4,7 @@ import type { BoardSimulation } from '../src/simulation.ts';
 
 type Landing = Extract<BoardEvent, { type: 'land' | 'bail' }>;
 type Strike = Landmark & { result: Extract<BoardEvent, { type: 'deck-strike' }> };
+type Flick = Landmark & { result: Extract<BoardEvent, { type: 'flick' }> };
 
 interface Landmark {
   tick: number;
@@ -19,6 +20,7 @@ interface Attempt {
   apex: Landmark;
   peaks: Pick<Landmark, 'pitchDegrees' | 'rollDegrees' | 'yawDegrees'>;
   catch?: Landmark;
+  flick?: Flick;
   guide?: { first: Landmark; last: Landmark; ticks: number; impulsePerMass: number };
   landing?: Landmark & { result: Landing };
 }
@@ -68,6 +70,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
       strikes.push(lastStrike);
     }
     const pop = tickEvents.find(event => event.type === 'pop');
+    const flick = tickEvents.find(event => event.type === 'flick');
     if (pop) {
       startingY = pop.fromStrike ? RIDE_HEIGHT : previous.y;
       accumulatedRoll = 0;
@@ -76,6 +79,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
       attempt = {
         ...(pop.fromStrike && lastStrike ? { strike: lastStrike } : {}),
         takeoff,
+        ...(flick ? { flick: { ...takeoff, result: flick } } : {}),
         apex: takeoff,
         peaks: { pitchDegrees: takeoff.pitchDegrees, rollDegrees: 0, yawDegrees: 0 },
       };
@@ -84,6 +88,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
       accumulatedRoll += angleDelta(previous.roll, current.roll);
       accumulatedYaw += angleDelta(previous.yaw, current.yaw);
       const landmark = mark(current);
+      if (flick) attempt.flick = { ...landmark, result: flick };
       if (landmark.heightMm > attempt.apex.heightMm) attempt.apex = landmark;
       attempt.peaks.pitchDegrees = signedPeak(attempt.peaks.pitchDegrees, landmark.pitchDegrees);
       attempt.peaks.rollDegrees = signedPeak(attempt.peaks.rollDegrees, landmark.rollDegrees);

@@ -1,4 +1,4 @@
-import type { BoardPose, Wheel } from './contracts.ts';
+import type { BoardPose, DeckContact, Wheel } from './contracts.ts';
 
 export const AXLE_OFFSET = 0.028;
 export const WHEEL_RADIUS = 0.0042;
@@ -6,6 +6,8 @@ export const WHEEL_NAMES = ['tail-left', 'tail-right', 'nose-left', 'nose-right'
 export const CONTACT_TOLERANCE = 0.00025;
 const AXLE_HEIGHT = -0.0098;
 const WHEEL_LATERAL_OFFSET = 0.0143;
+const DECK_HALF_LENGTH = 0.0485;
+const GRIP_TOP = 0.001685;
 
 const AXLES = [
   [-AXLE_OFFSET, -WHEEL_LATERAL_OFFSET], [-AXLE_OFFSET, WHEEL_LATERAL_OFFSET],
@@ -20,30 +22,38 @@ const TYRE = [
   [0.00176, 0.00394], [0.00202, 0.00361], [0.00219, 0.00325], [0.00223, 0.00272],
 ] as const;
 
+function deckCrossSection(x: number) {
+  const start = x > 0 ? 0.0289 : 0.0305;
+  const kick = Math.min(1, Math.max(0, (Math.abs(x) - start) / (DECK_HALF_LENGTH - start)));
+  return {
+    height: (x > 0 ? 0.0067 : 0.006) * kick ** 1.53,
+    concavity: 0.00122 / 0.017 ** 2 * (1 - 0.31 * kick),
+  };
+}
+
+export function starterGripHeight(contact: Readonly<DeckContact>) {
+  const { height, concavity } = deckCrossSection(contact.x);
+  return GRIP_TOP + height + concavity * Math.min(Math.abs(contact.z), 0.017) ** 2;
+}
+
 function deckSections(halfLength: number, halfWidth: number, heightOffset: number) {
   const sections = [];
   // Sample more closely at both kicks, where the rounded deck changes fastest.
   for (let section = 0; section <= 62; section++) {
     const x = -Math.cos(Math.PI * section / 62) * halfLength;
-    const nose = x > 0;
-    const kickStart = nose ? 0.0289 : 0.0305;
-    const kick = Math.max(0, (Math.abs(x) - kickStart) / (0.0485 - kickStart));
-    const radius = nose ? 0.0158 : 0.0152;
+    const { height, concavity } = deckCrossSection(x);
+    const radius = x > 0 ? 0.0158 : 0.0152;
     const outline = Math.max(0, (Math.abs(x) - (halfLength - radius)) / radius);
     const width = halfWidth * Math.sqrt(Math.max(0.00028, 1 - outline ** 2));
-    sections.push({
-      x, width,
-      height: heightOffset + (nose ? 0.0067 : 0.006) * kick ** 1.53,
-      concavity: 0.00122 / 0.017 ** 2 * (1 - 0.31 * kick),
-    });
+    sections.push({ x, width, height: heightOffset + height, concavity });
   }
   return sections;
 }
 
-const UNDERSIDE = deckSections(0.0485, 0.017, -0.001125);
+const UNDERSIDE = deckSections(DECK_HALF_LENGTH, 0.017, -0.001125);
 const TOPSIDE = [
-  ...deckSections(0.0485, 0.017, 0.001125),
-  ...deckSections(0.04784, 0.01638, 0.001685),
+  ...deckSections(DECK_HALF_LENGTH, 0.017, 0.001125),
+  ...deckSections(0.04784, 0.01638, GRIP_TOP),
 ];
 
 function localUp(pitch: number, roll: number) {

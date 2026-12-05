@@ -118,6 +118,28 @@ test('a deck-first flip miss reports the impact without a trick name', () => {
   assert.ok(!('trick' in impact));
 });
 
+test('the flick at the raised nose has more leverage than the same swipe inboard', () => {
+  function attempt(x: number, direction = 1) {
+    const board = new BoardSimulation(undefined, undefined, flatground);
+    const inputs = Array.from({ length: 90 }, (_, tick) => ({
+      ...NEUTRAL_INPUT,
+      ...(tick === 0 ? { pop: 0.8, flick: direction * 0.83, flickContact: { x, z: 0 } } : {}),
+      catch: tick === 21,
+    }));
+    return measureAttempts(board, inputs).attempts[0];
+  }
+  const nose = attempt(0.040);
+  const inboard = attempt(0.018);
+  const heel = attempt(0.040, -1);
+  assert.ok(nose.flick && inboard.flick && heel.flick);
+  assert.equal(nose.flick.tick, nose.takeoff.tick);
+  assert.ok(nose.flick.result.rollRateDelta > inboard.flick.result.rollRateDelta);
+  assert.equal(nose.flick.result.rollRateDelta, -heel.flick.result.rollRateDelta);
+  assert.equal(nose.landing?.result.type === 'land' && nose.landing.result.trick, 'Kickflip');
+  assert.equal(heel.landing?.result.type === 'land' && heel.landing.result.trick, 'Heelflip');
+  assert.ok(nose.peaks.rollDegrees > inboard.peaks.rollDegrees);
+});
+
 test('identical tick inputs retain the same poses and outcomes across frame times and speed settings', () => {
   const inputs = recordedInputs();
   const baselineBoard = new BoardSimulation(undefined, undefined, flatground);

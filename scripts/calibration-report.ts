@@ -14,13 +14,14 @@ const FLATGROUND_TRICKS: readonly Trick[] = [
   'Switch Kickflip', 'Switch Heelflip', 'Switch 360 Flip',
 ];
 const LANDMARKS = ['strike', 'takeoff', 'apex', 'catch', 'landing'] as const;
-const TIMED_CONTACTS = ['strike', 'guide', 'apex', 'catch', 'landing'] as const;
+const TIMED_CONTACTS = ['strike', 'flick', 'guide', 'apex', 'catch', 'landing'] as const;
+const ORIENTATION_LANDMARKS = new Set(['takeoff', ...TIMED_CONTACTS]);
 const ANGLES = ['pitchDegrees', 'rollDegrees', 'yawDegrees'] as const;
 const WHEELS: readonly Wheel[] = ['tail-left', 'tail-right', 'nose-left', 'nose-right'];
 
 type Interval = readonly [number, number];
 type RequiredLandmark = typeof LANDMARKS[number];
-type Landmark = RequiredLandmark | 'guide';
+type Landmark = RequiredLandmark | 'guide' | 'flick';
 type Angle = typeof ANGLES[number];
 type FrameLabel = Interval | 'absent' | 'occluded';
 
@@ -38,8 +39,9 @@ interface Reference {
   popEnd: 'nose' | 'tail' | 'absent' | 'occluded';
   intended: Trick;
   recognized: Trick | null;
-  frames: Record<RequiredLandmark, FrameLabel> & { guide?: FrameLabel };
+  frames: Record<RequiredLandmark, FrameLabel> & { guide?: FrameLabel; flick?: FrameLabel };
   apexPx?: Interval;
+  flickMm?: { x: Interval; z: Interval };
   orientation: { at: Landmark; axis: Angle; degrees: Interval }[];
   wheels?: Wheel[];
   deckContact?: boolean;
@@ -93,23 +95,29 @@ function parseCorpus(source: string): Corpus {
       assert(interval(label) && label.every(Number.isSafeInteger) && label[0] >= 0,
         `${row.id}: invalid ${event} frame bounds.`);
     }
-    const { strike, takeoff, guide, apex, catch: caught, landing } = row.frames;
-    assert(guide === undefined || guide === 'absent' || guide === 'occluded'
-      || (interval(guide) && guide.every(Number.isSafeInteger) && guide[0] >= 0), `${row.id}: invalid guide frame bounds.`);
+    const { strike, takeoff, guide, flick, apex, catch: caught, landing } = row.frames;
+    for (const [event, label] of [['guide', guide], ['flick', flick]] as const) {
+      assert(label === undefined || label === 'absent' || label === 'occluded'
+        || (interval(label) && label.every(Number.isSafeInteger) && label[0] >= 0), `${row.id}: invalid ${event} frame bounds.`);
+    }
     // A front finger can catch the board on either side of the apex.
     for (const [before, after] of [
       [strike, takeoff], [takeoff, guide], [takeoff, apex], [takeoff, caught],
-      [apex, landing], [caught, landing], [guide, landing],
+      [apex, landing], [caught, landing], [guide, landing], [flick, landing],
     ]) {
       assert(!interval(before) || !interval(after) || before[0] <= after[1], `${row.id}: out-of-order landmarks.`);
     }
     assert(row.apexPx === undefined || (interval(row.apexPx) && row.apexPx[0] > 0 && interval(row.frames.apex)),
       `${row.id}: invalid apex height or missing apex frame.`);
+    assert(row.flickMm === undefined || (row.flickMm && interval(row.flickMm.x)
+      && interval(row.flickMm.z) && interval(flick)), `${row.id}: invalid flick position or missing flick frame.`);
     assert(row.recognized === null || (interval(row.frames.takeoff) && interval(row.frames.landing)
       && row.frames.landing[0] > row.frames.takeoff[1] && row.apexPx !== undefined),
     `${row.id}: recognized landings need measured takeoff, apex height, and landing.`);
     assert(Array.isArray(row.orientation)
-      && row.orientation.every(label => label && (label.at === 'guide' || LANDMARKS.includes(label.at)) && ANGLES.includes(label.axis)
+      && row.orientation.every(label => label
+        && ORIENTATION_LANDMARKS.has(label.at)
+        && ANGLES.includes(label.axis)
         && interval(label.degrees) && interval(row.frames[label.at]))
       && new Set(row.orientation.map(({ at, axis }) => `${at}/${axis}`)).size === row.orientation.length,
     `${row.id}: invalid, missing, or duplicate orientation landmark.`);
@@ -176,6 +184,7 @@ function compare(row: Reference, directory: string) {
     return { at, axis, ...measurement(degrees, poseAt(at)?.[axis]) };
   });
   const actualWheels = finish?.ground?.wheels ?? (finish?.type === 'land' ? finish.wheels ?? [] : []);
+  const flickPoint = attempt?.flick?.result.contact;
   const wheelAgreement = row.wheels
     ? actualWheels.length === row.wheels.length && row.wheels.every(wheel => actualWheels.includes(wheel))
     : null;
@@ -185,6 +194,10 @@ function compare(row: Reference, directory: string) {
     matches: state !== 'incomplete' && result === row.recognized,
     namedMiss: row.recognized === null && result !== null,
     airtime, apex, timing, orientation,
+    flickContact: row.flickMm ? {
+      x: measurement(row.flickMm.x, flickPoint && flickPoint.x * 1000),
+      z: measurement(row.flickMm.z, flickPoint && flickPoint.z * 1000),
+    } : null,
     firstWheels: row.wheels ? { reference: row.wheels, simulation: actualWheels, match: wheelAgreement } : null,
     deckContact: row.deckContact === undefined ? null : {
       reference: row.deckContact,

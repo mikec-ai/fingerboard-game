@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { createDirectInput } from '../src/direct-input.ts';
 
-test('following the rising nose reuses the deck contact without staging a flick', (context) => {
+test('following the nose guides the board and a sideways exit uses the last deck contact', (context) => {
   const surface = Object.assign(new EventTarget(), {
     setPointerCapture() {},
     hasPointerCapture() { return false; },
@@ -41,4 +41,15 @@ test('following the rising nose reuses the deck contact without staging a flick'
 
   pointer('pointerup', 282, 66);
   assert.equal(input.sample().guide, undefined);
+
+  airborne = false;
+  pointer('pointerdown', 262, 100);
+  airborne = true;
+  pointer('pointermove', 282, 66);
+  pointer('pointermove', 312, 132);
+  const released = input.sample();
+  assert.ok(released.flick > 0);
+  assert.deepEqual(released.flickContact, { x: 0.032, z: 0.001 });
+  assert.equal(released.guide, undefined);
+  assert.equal(input.sample().flickContact, undefined);
 });

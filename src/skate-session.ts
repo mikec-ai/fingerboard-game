@@ -206,6 +206,7 @@ export class SkateSession {
       ...(fingers.scoop ? { scoop: fingers.scoop } : {}),
       ...(fingers.guide ? { guide: fingers.guide } : {}),
       flick: fingers.flick || keyboard.flick,
+      ...(fingers.flickContact ? { flickContact: fingers.flickContact } : {}),
       catch: fingers.catch || keyboard.catch,
     };
   }

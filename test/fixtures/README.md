@@ -9,3 +9,5 @@ This is a synthetic input demonstration from the application. The trace measures
 `guide-touch-quarter.json` records a quarter-speed Chromium tail pop where the front finger remains on the deck and moves toward the nose after takeoff. The trace records each guide contact and the eventual ollie landing. It is synthetic browser input and simulator output.
 
 `wheel-touchdown-quarter.json` repeats the synthetic 360 flip on `bench-09`. The trace records which part of the board hits first and the estimated contact position within the landing tick.
+
+`flick-contact-quarter.json` records the synthetic 360 flip on `bench-10` with the front finger's last observed deck contact and the roll-rate change from that flick.

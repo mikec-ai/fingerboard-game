@@ -41,6 +41,7 @@ interface NoseContact extends BoardContact {
   across: Point;
   position: Point;
   guideOrigin: Point;
+  lastDeckContact?: DeckContact;
   offset: number;
   flickOrigin: number;
   flicked: boolean;
@@ -48,6 +49,7 @@ interface NoseContact extends BoardContact {
 }
 
 type DirectIntent = Omit<BoardInput, 'push'>;
+type FlickIntent = { strength: number; contact?: DeckContact };
 
 const LOAD_THRESHOLD = 0.13;
 const unit = (value: number) => Math.min(1, Math.max(0, value));
@@ -73,8 +75,8 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
   let popEnd: BoardInput['popEnd'];
   let popContact: DeckContact | undefined;
   let scoop = 0;
-  let flick = 0;
-  let stagedFlick = 0;
+  let flick: FlickIntent | undefined;
+  let stagedFlick: FlickIntent | undefined;
   let catchBoard = false;
 
   function release(id: number | undefined) {
@@ -91,8 +93,8 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     popEnd = undefined;
     popContact = undefined;
     scoop = 0;
-    flick = 0;
-    stagedFlick = 0;
+    flick = undefined;
+    stagedFlick = undefined;
     catchBoard = false;
     release(tailId);
     release(noseId);
@@ -125,6 +127,8 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     contact.offset = delta.x * contact.across.x + delta.y * contact.across.y;
     contact.position = { x: event.clientX, y: event.clientY };
     const airborne = isAirborne();
+    const point = locate?.(event.clientX, event.clientY);
+    if (point) contact.lastDeckContact = point;
     if (!airborne) contact.guideOrigin = contact.position;
     if (!airborne && pop === 0 && load < LOAD_THRESHOLD) {
       // Measuring the next flick from the current lean keeps steering from
@@ -135,17 +139,17 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     if (contact.flicked) return;
     // Follow the same strip of grip when the rising nose moves under the
     // finger. Its screen displacement alone can look like a sideways flick.
-    const point = airborne ? locate?.(event.clientX, event.clientY) : undefined;
-    if (point && contact.deckContact && Math.abs(point.z - contact.deckContact.z) < 0.006) return;
+    if (airborne && point && contact.deckContact && Math.abs(point.z - contact.deckContact.z) < 0.006) return;
 
     const across = contact.offset - contact.flickOrigin;
     if (Math.abs(across) < 14) return;
 
     const strength = Math.sign(across) * (0.72 + 0.28 * unit((Math.abs(across) - 14) / 19));
+    const impulse = { strength, contact: contact.lastDeckContact };
     if (airborne || pop > 0) {
-      flick = strength;
+      flick = impulse;
     } else {
-      stagedFlick = strength;
+      stagedFlick = impulse;
     }
     contact.flicked = true;
   }
@@ -187,7 +191,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     } else {
       const across = { x: -along.y, y: along.x };
       nose = {
-        ...contact, across, position: contact, guideOrigin: contact,
+        ...contact, across, position: contact, guideOrigin: contact, lastDeckContact: deckContact,
         offset: 0, flickOrigin: 0, flicked: false, maxTravel: 0,
       };
     }
@@ -218,10 +222,10 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
       }
       tail = null;
       load = 0;
-      stagedFlick = 0;
+      stagedFlick = undefined;
     } else if (nose?.id === event.pointerId) {
       if (cancelled) {
-        if (nose.flicked) stagedFlick = 0;
+        if (nose.flicked) stagedFlick = undefined;
       } else {
         updateNose(event, nose);
         if (!nose.catchOnly && !isAirborne() && !tail && pop === 0
@@ -261,17 +265,18 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     const guide = nose && airborne ? sampleGuide(nose) : undefined;
     const steer = Math.sign(lean) * unit((Math.abs(lean) - 5) / 26);
     const input = {
-      steer, load, pop, flick, catch: catchBoard,
+      steer, load, pop, flick: flick?.strength ?? 0, catch: catchBoard,
       ...(popEnd ? { popEnd } : {}),
       ...(popContact || tail?.deckContact ? { contact: popContact ?? tail?.deckContact } : {}),
       ...(scoop ? { scoop } : {}),
       ...(guide ? { guide } : {}),
+      ...(flick?.contact ? { flickContact: flick.contact } : {}),
     };
     pop = 0;
     popEnd = undefined;
     popContact = undefined;
     scoop = 0;
-    flick = 0;
+    flick = undefined;
     catchBoard = false;
     return input;
   }

@@ -1,11 +1,11 @@
 import { BENCH, CURB, RAIL, RIDE_HEIGHT, STEP, WHEEL_SPIN_RADIUS } from './contracts.ts';
-import type { BoardEvent, BoardInput, BoardSnapshot, DeckGuide, GroundContact, Stance, Wheel } from './contracts.ts';
-import { AXLE_OFFSET, CONTACT_TOLERANCE, flatgroundSupport, flatgroundTouchdown, flatgroundWheelSupport, WHEEL_NAMES } from './flatground-contact.ts';
+import type { BoardEvent, BoardInput, BoardSnapshot, DeckContact, DeckGuide, GroundContact, Stance, Wheel } from './contracts.ts';
+import { AXLE_OFFSET, CONTACT_TOLERANCE, flatgroundSupport, flatgroundTouchdown, flatgroundWheelSupport, starterGripHeight, WHEEL_NAMES } from './flatground-contact.ts';
 import { advanceSnap, clearsPopSupport, fingerLever, PITCH_INERTIA_PER_MASS, pivotHeight, snapRate } from './pop-contact.ts';
 import { recognizeLanding } from './trick-recognition.ts';
 
-export const TUNE_ID = 'bench-09';
-export const TUNE_VERSIONS = ['bench-06', 'bench-07', 'bench-08', TUNE_ID] as const;
+export const TUNE_ID = 'bench-10';
+export const TUNE_VERSIONS = ['bench-06', 'bench-07', 'bench-08', 'bench-09', TUNE_ID] as const;
 export type TuneId = typeof TUNE_VERSIONS[number];
 const TWO_PI = Math.PI * 2;
 const GRAVITY = 9.8;
@@ -14,6 +14,8 @@ const WHEEL_Z = 0.0137;
 const MAX_SPEED = 0.74;
 const GUIDE_ACCELERATION = 7;
 const ROLL_INERTIA_PER_MASS = 0.00014;
+const MASS_CENTER_DEPTH = 0.006;
+const REFERENCE_FLICK_ARM = MASS_CENTER_DEPTH + starterGripHeight({ x: 0.040, z: 0 });
 
 // Axle positions are enough to sample floor and curb clearance for this
 // prototype. The deck corners are checked separately during landing.
@@ -92,6 +94,7 @@ export class BoardSimulation {
   private readonly contactPop: boolean;
   private readonly fingerGuide: boolean;
   private readonly contactLanding: boolean;
+  private readonly fingerFlick: boolean;
 
   constructor(
     position: Readonly<ResetPosition> = SPAWN,
@@ -103,7 +106,8 @@ export class BoardSimulation {
     this.setup = setup;
     this.contactPop = setup.surface === 'flatground' && version !== 'bench-06';
     this.fingerGuide = this.contactPop && version !== 'bench-07';
-    this.contactLanding = this.fingerGuide && version === TUNE_ID;
+    this.contactLanding = this.fingerGuide && version !== 'bench-08';
+    this.fingerFlick = this.contactLanding && version === TUNE_ID;
     this.reset(position);
   }
 
@@ -188,7 +192,7 @@ export class BoardSimulation {
         if (rate > 1) this.snap = { input, end, rate };
       }
       if (this.snap) {
-        this.advancePop(this.snap, input.flick);
+        this.advancePop(this.snap, input);
         return;
       }
     }
@@ -222,10 +226,10 @@ export class BoardSimulation {
     board.y = contactPop ? floor : board.y + (floor - board.y) * 0.25;
   }
 
-  private advancePop(snap: PendingSnap, flick: number) {
+  private advancePop(snap: PendingSnap, input: Readonly<BoardInput>) {
     const board = this.state;
     const sign = snap.end === 'tail' ? 1 : -1;
-    if (flick) snap.input = { ...snap.input, flick };
+    if (input.flick) snap.input = { ...snap.input, flick: input.flick, flickContact: input.flickContact };
     if (snap.strikeSpeed !== undefined) {
       // Check for separation on the following tick, after the contact solver
       // has changed both the center velocity and pitch rate.
@@ -276,18 +280,24 @@ export class BoardSimulation {
     this.rotation = 0;
     this.airYaw = 0;
     this.flightTime = 0;
-    this.flick(input.flick);
+    this.events.push({ type: 'pop', tick: board.tick, ...(strike ? { fromStrike: true } : {}) });
+    this.flick(input.flick, input.flickContact);
     if (input.contact) this.rollRate -= clamp(input.contact.z / 0.017, -1, 1) * lift * 2.2;
     this.catchTime = 0;
     this.caught = false;
-    this.events.push({ type: 'pop', tick: board.tick, ...(strike ? { fromStrike: true } : {}) });
   }
 
-  private flick(direction: number) {
-    const strength = Math.abs(direction);
-    if (strength < 0.18) return;
+  private flick(direction: number, contact?: DeckContact) {
+    if (Math.abs(direction) < 0.18) return;
     this.flipDirection = Math.sign(direction);
-    this.rollRate += direction * (37 + this.flightTime * 35);
+    // A sideways push above the board's mass center produces roll. The
+    // raised kick and concave rail give the same swipe a longer moment arm.
+    const leverage = this.fingerFlick && contact ? (MASS_CENTER_DEPTH + starterGripHeight(contact)) / REFERENCE_FLICK_ARM : 1;
+    const rollRateDelta = direction * (37 + this.flightTime * 35) * leverage;
+    this.rollRate += rollRateDelta;
+    if (this.fingerFlick) {
+      this.events.push({ type: 'flick', tick: this.state.tick, rollRateDelta, ...(contact ? { contact } : {}) });
+    }
   }
 
   private guide(input: Readonly<DeckGuide>) {
@@ -312,7 +322,7 @@ export class BoardSimulation {
     const previous = this.contactLanding ? { ...board } : undefined;
     const oldY = board.y;
     this.flightTime += STEP;
-    if (!this.caught && this.flipDirection === 0 && this.flightTime <= 0.10) this.flick(input.flick);
+    if (!this.caught && this.flipDirection === 0 && this.flightTime <= 0.10) this.flick(input.flick, input.flickContact);
     if (input.catch) this.catchTime = 0.17;
     const beforeYaw = board.yaw;
     board.yaw = wrap(beforeYaw + (input.steer * 0.45 + this.yawRate) * STEP);
