@@ -4,7 +4,7 @@ title: Model fingerboard pop from wheel pivot and deck strike
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T05:26:22.107Z'
+  at: '2026-12-05T05:27:04.850Z'
 superbee_updated_by: openai/codex
 ---
 ## Model
@@ -50,6 +50,8 @@ In the quarter-speed Chromium trace, seven guide contacts produced an ollie land
 Bench-12 replays now record the longitudinal lever from the supporting axle to the point used for the fingertip impulse, the initial pitch rate, and whether the pivot started. If the deck strikes, the report includes the projected strike moment arm, approach speed, impulse per unit mass, and rebound velocity. It then records the board's clearance at the next tick's separation check. These are simulator quantities. The pivot still uses a longitudinal cross section, and pressure is inferred from touch motion and timing.
 
 The synthetic inboard probe had no effective lever and never pivoted. The weak tip probe had a 15 mm lever, pivoted, and stalled before strike. The stronger tip probe used the same lever, hit the deck support, and cleared the support surface on the next tick. All 40 tests passed locally and the saved bench-10 and bench-12 mobile-emulated 360 exports replayed exactly. The real comparison needs the snap, strike and first clear frame from calibrated side footage, including weak and missed attempts. Physical-phone feedback is pending.
+
+GitHub Actions passed the build and deployed revision `8e60d18`. Mobile-emulated Chromium loaded that revision from Pages, landed a quarter-speed 360 flip, and exported an exact replay with a pivot input at tick 5, deck strike at tick 6 and first separation at tick 7.
 
 [Diagnostic implementation](https://github.com/mikec-ai/fingerboard-game/commit/8e60d18)
 [GitHub Pages CI](https://github.com/mikec-ai/fingerboard-game/actions/runs/47483803903)
