@@ -14,6 +14,7 @@ okf_version: '0.3'
 
 # Project Plan
 
+* [Architecture and first playable build](architecture-and-first-build.md)
 * [Playtest feedback and web publishing](playtest-and-publishing.md)
 
 # Roadmap

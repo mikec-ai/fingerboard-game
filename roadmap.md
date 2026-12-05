@@ -3,7 +3,7 @@ type: Roadmap
 title: Fingerboarding game roadmap
 generated:
   by: openai/codex
-  at: '2026-12-05T02:56:01.504Z'
+  at: '2026-12-05T03:12:55.920Z'
 superbee_updated_by: openai/codex
 ---
 See the [design brief](project-brief.md) for the intended experience and acceptance criteria. Develop the physics and controls first, then test one complete session before expanding the game.
@@ -15,3 +15,5 @@ See the [design brief](project-brief.md) for the intended experience and accepta
 [contains](roadmap-items/progression.md)
 
 [gameplay design](gameplay-design.md)
+
+[architecture plan](architecture-and-first-build.md)
