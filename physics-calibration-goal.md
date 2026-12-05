@@ -3,7 +3,7 @@ type: Project Plan
 title: Match real fingerboard motion and recognize the landing
 generated:
   by: openai/codex
-  at: '2026-12-05T04:24:06.317Z'
+  at: '2026-12-05T04:30:41.618Z'
 superbee_updated_by: openai/codex
 ---
 ## Goal
@@ -52,3 +52,10 @@ The bench-06 synthetic Chromium touch trace yields a 360 flip with a supported l
 [Prototype replay fixture](https://github.com/mikec-ai/fingerboard-game/blob/c06d797/test/fixtures/README.md)
 [Tech Deck fundamentals](https://www.youtube.com/watch?v=Wh0R7kxIG3E)
 [Fingerboarding ollie technique](https://fingerboarding.com/tricks/how-to-ollie/)
+
+## Contact prototype update
+
+Bench-07 calculates a grounded wheel pivot and normal deck-contact impulse for flatground. The replay reports strike, departure, catch, and first wheel contact. The newest synthetic Chromium 360 flip yields a 142 mm apex and 325 ms between recorded takeoff and landing. These values describe a simulator run. The next comparison needs unretimed high-speed side footage with a measured scale, especially at the strike, after release, and near apex. The real-reference task records a candidate 240 fps source and requirements for recording and labeling. Physical phone validation and publication are pending.
+
+[Contact prototype and remaining work](tasks/pop-ground-contact.md)
+[Bench-07 browser trace and verification](https://github.com/mikec-ai/fingerboard-game/blob/11045fd/test/fixtures/README.md)

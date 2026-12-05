@@ -4,7 +4,7 @@ title: Model fingerboard pop from wheel pivot and deck strike
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T04:24:04.016Z'
+  at: '2026-12-05T04:30:41.151Z'
 superbee_updated_by: openai/codex
 ---
 ## Model
@@ -24,3 +24,14 @@ Measure timing, pose, and repeatability from calibrated high-speed side and over
 The bench-06 prototype corrects the sign of tail preload. It still applies lift from input strength on release, so tail strike and flight do not yet emerge as separate contact events.
 
 [Prototype revision](https://github.com/mikec-ai/fingerboard-game/commit/c06d797)
+
+## Bench-07 prototype
+
+Flatground now models a wheel-supported pitch rotation, queries the starter deck's underside profile, and applies the resulting normal contact impulse at the strike point. The takeoff event is emitted on the next simulator tick if the board clears both wheel and deck support. The resulting one-tick strike-to-takeoff interval is a measurement limit of the prototype. The pop sound follows the deck strike. The geometry is a side profile and the fingertip impulse and restitution are provisional. The original airborne pitch guide still acts after takeoff.
+
+A loaded tail without a snap stays grounded. A snap inside the wheelbase does not generate a tail strike. Nose and tail profiles both strike before liftoff in the test suite. Browser-emulated taps produce recognized ollie, nollie, and switch ollie landings. The recorded two-finger 360 flip at quarter speed replays exactly on bench-07, and the bench-06 trace can still replay with its original tune. All 24 tests and the production build passed locally.
+
+The synthetic tail-tip probe reaches a 154 mm apex, with 45 degrees of pitch at strike and a 73-degree peak. Measure those values and pitch near apex in side footage, then determine how the front finger changes the rotation. Pressure, yaw and roll during strike, and richer front-finger contact remain open calibration work.
+
+[Physics revision](https://github.com/mikec-ai/fingerboard-game/commit/11045fd)
+[Browser touch trace](https://github.com/mikec-ai/fingerboard-game/blob/11045fd/test/fixtures/deck-strike-scoop-quarter.json)
