@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "kind": "synthetic",
+  "attempts": [
+    {
+      "id": "synthetic-360",
+      "split": "held-out",
+      "session": "synthetic",
+      "source": "Illustrative labels for the Chromium simulator replay",
+      "permission": "Repository fixture",
+      "frameRate": 240,
+      "mmPerPixel": [0.995, 1.005],
+      "stance": "regular",
+      "switch": false,
+      "travel": "right",
+      "popEnd": "tail",
+      "intended": "360 Flip",
+      "recognized": "360 Flip",
+      "frames": { "strike": [98, 98], "takeoff": [99, 101], "apex": [135, 137], "catch": [150, 150], "landing": [177, 179] },
+      "apexPx": [140, 144],
+      "orientation": [{ "at": "strike", "axis": "pitchDegrees", "degrees": [44.5, 45.9] }],
+      "wheels": ["nose-right"],
+      "trace": "deck-strike-scoop-quarter.json"
+    }
+  ]
+}

@@ -9,7 +9,8 @@
     "test": "node --experimental-strip-types --test test/*.test.ts",
     "preview": "vite preview --host 0.0.0.0",
     "replay": "node --experimental-strip-types scripts/replay.ts",
-    "physics:bench": "node --experimental-strip-types scripts/physics-bench.ts"
+    "physics:bench": "node --experimental-strip-types scripts/physics-bench.ts",
+    "physics:score": "node --experimental-strip-types scripts/score-calibration.ts"
   },
   "dependencies": {
     "three": "0.187.0"

@@ -32,3 +32,17 @@ npm run --silent physics:bench
 The physics bench reports deck strike, airtime, apex, peak pitch, roll and yaw, estimated first-wheel contact, and recognized outcome from synthetic inputs. Replay reports strike, takeoff, apex, catch, and landing measurements. The flatground pop model uses the starter board's side profile to resolve kick contact. The impulse and restitution are provisional. Replay can reproduce the previous tune's saved traces as well.
 
 The [Superbee board](https://github.com/mikec-ai/fingerboard-game/tree/board) tracks the design, implementation, and phone playtests.
+
+### Calibration from footage
+
+Run the scorer with a corpus of labeled attempts and a frozen replay paired to each attempt. The example contains synthetic labels and exercises the report format.
+
+```sh
+npm run --silent physics:score -- test/fixtures/calibration-synthetic.json
+```
+
+Use `kind: "real"` for independently labeled original captures. Record the filming session, source, permission, original frame rate, and a calibrated scale as lower and upper millimeters per pixel. For each event, use frame bounds in the original recording. Use `"absent"` for an event that did not occur and `"occluded"` when it could not be observed. Measure apex height in pixels above the deck center at rest. Record signed pitch, unwrapped roll, and unwrapped yaw using the simulation's axes. Measure roll and yaw from takeoff. Include first-wheel labels when visible. Use `recognized: null` for a failed trick.
+
+Assign entire filming sessions to the fitting or held-out split. Freeze the paired replay inputs before scoring. Each relative trace path points to one attempt, with a matching flatground stance and switch setting. The scorer replays those inputs with the current tune. It reports the input and corpus digests so the same evidence can be used with a different tune.
+
+The report compares each simulated value with the midpoint of the measured interval. For successful held-out ollies, nollies, and kickflips, the initial targets are at most 10% median airtime and apex error and at most 15 degrees median orientation error. Orientation is aggregated per attempt before calculating the median across attempts. Missing measurements leave the corresponding target unverified. Failed attempts are scored for false trick names. Synthetic corpora can exercise these calculations without contributing to the real calibration targets.

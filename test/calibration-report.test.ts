@@ -1,0 +1,47 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { test } from 'node:test';
+import { reportCalibration } from '../scripts/calibration-report.ts';
+
+const directory = fileURLToPath(new URL('./fixtures/', import.meta.url));
+
+const corpus = JSON.parse(readFileSync(new URL('./fixtures/calibration-synthetic.json', import.meta.url), 'utf8'));
+const [reference] = corpus.attempts;
+
+function score(attempts: unknown[]) {
+  return reportCalibration(JSON.stringify({ ...corpus, attempts }), directory);
+}
+
+test('calibration compares independent frame intervals, pose, and wheel contact from a replay', () => {
+  const report = score([reference]);
+  const [attempt] = report.attempts;
+  assert.equal(attempt.state, 'land');
+  assert.equal(attempt.result, '360 Flip');
+  assert.equal(attempt.airtime?.error, 0);
+  assert.ok(attempt.airtime && attempt.airtime.reference[0] < 325 && attempt.airtime.reference[1] > 325);
+  assert.ok(attempt.apex && attempt.apex.error !== null && attempt.apex.error < 0.1);
+  assert.ok(attempt.orientation[0].error !== null && attempt.orientation[0].error < 0.01);
+  assert.equal(attempt.firstWheels?.match, true);
+  assert.equal(report.byTrick['360 Flip'].correct, 1);
+  assert.equal(report.passesPhysicsTargets, false);
+  assert.equal(report.passesMissCheck, false);
+});
+
+test('a trick named on a labeled miss counts as a false positive', () => {
+  const report = score([{ ...reference, recognized: null }]);
+  assert.equal(report.namedMisses, 1);
+  assert.equal(report.byTrick['360 Flip'].correct, 0);
+  assert.equal(report.passesMissCheck, false);
+});
+
+test('calibration rejects sessions and frozen inputs that cross the held-out split', () => {
+  const fit = { ...reference, id: 'fit', split: 'fit' };
+  assert.throws(() => score([fit, reference]), /session .* is in both splits/);
+  assert.throws(() => score([{ ...fit, session: 'separate-session' }, reference]), /input is used in both splits/);
+});
+
+test('frame validation permits a catch before apex and rejects a catch before takeoff', () => {
+  assert.doesNotThrow(() => score([{ ...reference, frames: { ...reference.frames, catch: [130, 130] } }]));
+  assert.throws(() => score([{ ...reference, frames: { ...reference.frames, catch: [96, 97] } }]), /out-of-order/);
+});
