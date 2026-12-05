@@ -4,7 +4,7 @@ title: Collect and label real fingerboard reference runs
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T04:29:56.665Z'
+  at: '2026-12-05T05:11:49.460Z'
 superbee_updated_by: openai/codex
 ---
 Find or capture footage with known timebase and scale. Label multiple successful and failed flatground ollies, nollies, kickflips and heelflips. Use side views for height and pitch and overhead views for rotation. Save source, stance, direction, pop end, labeled contact events, measurement uncertainty, and permission status. Hold out a group of runs before fitting. Evaluate the first 360-flip samples separately as a combined-motion reference.
@@ -20,3 +20,30 @@ Save frame indices or source timestamps for load onset, wheel pivot, deck strike
 Mike Schneider describes filming *Focusing* at 240 fps. This makes it a candidate for reviewing the order of contacts and finding potentially useful clips. An edited upload can change cadence and lacks a verified calibration scale, so no attempt from it has entered the measured corpus. The original footage and setup dimensions would need verification before using it for time or height scores.
 
 [Original creator's description](https://www.youtube.com/watch?v=3lVcufCb-5M)
+
+## Real tabletop footage reviewed
+
+The Wikimedia Commons original upload *8 last clip....핑거보드* by 뷁구 is licensed CC BY-SA 4.0. The downloaded original matches the publisher's SHA-1 `d2cca586df300c9e1a9bf6276ea4b0b15807f209`. The video stream is VP8 at 640 × 480 with 30 fps presentation and a 1 ms timestamp timebase. The annotated sequences each have 33 or 34 ms between decoded frames. The edited upload has no documented acquisition rate, timing conversion, measured scale, or reliable board identification. Keep these contact observations out of the quantitative calibration split. All four examples are from a single published video and the same view of the tabletop.
+
+Frames are zero-based in the original uploaded WebM. A pair brackets the last frame before or bordering the event and the first visible confirmation. Wider bands reflect motion blur, finger occlusion, or uncertainty about the deck center at apex. The time in the air column is an interval in the published video timeline. Convert the decoded PTS for takeoff and first ground contact into milliseconds. Subtract the latest possible takeoff from the earliest possible touchdown for the lower bound and subtract the earliest takeoff from the latest touchdown for the upper bound.
+
+| Attempt | Takeoff frames | Apparent apex frames | Grip recontact frames | First ground contact frames | Published air interval | Visible outcome |
+| --- | --- | --- | --- | --- | --- | --- |
+| A | 4068–4070 | 4074–4075 | 4078–4080 | 4079–4081 | 300–433 ms | Upright wheel landing and roll-away |
+| B | 4336–4339 | 4340–4343 | Occluded | 4346–4348 | 234–400 ms | Deck edge hits and the deck settles upside down |
+| C | 4473–4475 | 4477–4479 | 4480–4482 | 4481–4483 | 200–333 ms | Upright wheel landing and roll-away |
+| D | 5109–5112 | 5111–5113 | Occluded | 5116–5118 | 133–300 ms | Deck side contacts and stays on its edge |
+
+In A and C the observed grip-recontact and ground-contact intervals overlap. The clip cannot resolve whether the fingers touch down before the wheels. In B and D there is no confirmed grip-side catch in the visible frames. Takeoff motion is visible, while the exact deck strike is obscured. Single-view roll, yaw, first-wheel identity and stance are unresolved. Apparent apex describes the projected deck center, without a physical height estimate or assigned trick name.
+
+For reproduction, download the linked original and request `frame=best_effort_timestamp` from `ffprobe` for video stream 0. Index the frames in decoded presentation order. The coordinates and timestamps in this note can be checked without publishing the source video or extracted frames.
+
+[Original video and attribution](https://commons.wikimedia.org/wiki/File:8_last_clip....%ED%95%91%EA%B1%B0%EB%B3%B4%EB%93%9C.webm)
+[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Higher-speed candidates
+
+Beyond Slow Motion's *1000FPS FINGERBOARDING TRICKS* is a useful contact-order candidate from the filmmaker. Its public teaser includes edits and the acquisition rate for individual takes, time conversion, and physical scale have yet to be verified. Mike Schneider's 240 fps capture remains a candidate from a separate session. Both would benefit from the original flatground takes and a measured deck length or ruler position.
+
+[Beyond Slow Motion original publication](https://www.youtube.com/watch?v=cj_5uulC5hs)
+[Mike Schneider original publication](https://www.youtube.com/watch?v=3lVcufCb-5M)
