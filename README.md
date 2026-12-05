@@ -29,6 +29,6 @@ npm run replay -- test/fixtures/scoop-touch-quarter.json
 npm run --silent physics:bench
 ```
 
-The physics bench reports airtime, apex, peak pitch, roll and yaw, estimated first-wheel contact, and recognized outcome from synthetic inputs. Replay also reports takeoff, apex, catch, and landing measurements. Use the matching tune to reproduce a saved run and physical-reference captures to calibrate the model.
+The physics bench reports deck strike, airtime, apex, peak pitch, roll and yaw, estimated first-wheel contact, and recognized outcome from synthetic inputs. Replay reports strike, takeoff, apex, catch, and landing measurements. The flatground pop model uses the starter board's side profile to resolve kick contact. The impulse and restitution are provisional. Replay can reproduce the previous tune's saved traces as well.
 
 The [Superbee board](https://github.com/mikec-ai/fingerboard-game/tree/board) tracks the design, implementation, and phone playtests.

@@ -40,7 +40,13 @@ test('flatground responds to lean and pop without forward travel', () => {
     session.step(NEUTRAL_INPUT, { ...NEUTRAL_INPUT, steer: 0.8 }, tick === 0);
   }
   assert.ok(session.current.roll < -0.02);
-  session.step(NEUTRAL_INPUT, { ...NEUTRAL_INPUT, pop: 0.7 }, false);
+  const pop = session.step(NEUTRAL_INPUT, { ...NEUTRAL_INPUT, pop: 0.7 }, false);
+  assert.equal(session.current.phase, 'rolling');
+  assert.deepEqual(pop.events, []);
+  const strike = session.step(NEUTRAL_INPUT, NEUTRAL_INPUT, false);
+  assert.deepEqual(strike.events.map(event => event.type), ['deck-strike']);
+  const lift = session.step(NEUTRAL_INPUT, NEUTRAL_INPUT, false);
+  assert.deepEqual(lift.events.map(event => event.type), ['pop']);
   assert.equal(session.current.phase, 'airborne');
 
   for (let tick = 0; tick < TICK_RATE; tick++) session.step(NEUTRAL_INPUT, NEUTRAL_INPUT, false);

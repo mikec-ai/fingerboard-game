@@ -32,19 +32,22 @@ function measure(probe: Probe) {
     ...(tick === 0 ? probe.pop : {}),
     catch: tick === probe.catchTick,
   }));
-  const { attempts, events } = measureAttempts(board, inputs);
+  const { attempts, events, strikes } = measureAttempts(board, inputs);
   const attempt = attempts[0];
-  const landed = attempt.landing?.result;
+  const landed = attempt?.landing?.result;
 
   return {
     probe: probe.name,
-    apexMm: attempt.apex.heightMm,
-    airMs: attempt.airtimeMs,
-    peakPitchDeg: attempt.peaks.pitchDegrees,
-    peakRollDeg: attempt.peaks.rollDegrees,
-    peakYawDeg: attempt.peaks.yawDegrees,
+    strike: strikes[0],
+    strikeToTakeoffMs: attempt?.strikeToTakeoffMs,
+    apexMm: attempt?.apex.heightMm,
+    airMs: attempt?.airtimeMs,
+    peakPitchDeg: attempt?.peaks.pitchDegrees,
+    peakRollDeg: attempt?.peaks.rollDegrees,
+    peakYawDeg: attempt?.peaks.yawDegrees,
     firstWheels: landed?.type === 'land' ? landed.wheels : undefined,
-    outcome: landed?.type === 'land' ? (landed.trick ?? 'unnamed landing') : (landed?.reason ?? 'incomplete'),
+    outcome: landed?.type === 'land' ? (landed.trick ?? 'unnamed landing')
+      : (landed?.reason ?? (attempt ? 'incomplete' : 'no takeoff')),
     events: events.map(({ type }) => type),
   };
 }

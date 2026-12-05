@@ -1,5 +1,7 @@
 import type { BoardInput, DeckContact } from './contracts.ts';
 
+const TAP_SNAP = 0.67;
+
 interface Point {
   x: number;
   y: number;
@@ -196,7 +198,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
         updateTail(event, tail);
         const tap = tail.maxTravel < 9 && event.timeStamp - tail.startedAt < 325;
         if (tail.deepestPull >= LOAD_THRESHOLD || tap) {
-          pop = 0.58 + 0.42 * tail.deepestPull;
+          pop = tap ? TAP_SNAP : 0.58 + 0.42 * tail.deepestPull;
           popEnd = 'tail';
           popContact = tail.deckContact;
           scoop = tail.scoop;
@@ -213,7 +215,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
         updateNose(event, nose);
         if (!nose.catchOnly && !isAirborne() && !tail && pop === 0
             && nose.maxTravel < 9 && event.timeStamp - nose.startedAt < 270) {
-          pop = 0.58;
+          pop = TAP_SNAP;
           popEnd = 'nose';
           popContact = nose.deckContact;
         }
@@ -238,7 +240,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     const input = {
       steer, load, pop, flick, catch: catchBoard,
       ...(popEnd ? { popEnd } : {}),
-      ...(popContact ? { contact: popContact } : {}),
+      ...(popContact || tail?.deckContact ? { contact: popContact ?? tail?.deckContact } : {}),
       ...(scoop ? { scoop } : {}),
     };
     pop = 0;

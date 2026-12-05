@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { MAX_TRACE_TICKS, TICK_RATE } from '../src/contracts.ts';
 import type { BoardInput } from '../src/contracts.ts';
-import { BoardSimulation, DEFAULT_BOARD_SETUP, DEFAULT_BOARD_TUNE, TUNE_ID } from '../src/simulation.ts';
+import { BoardSimulation, DEFAULT_BOARD_SETUP, DEFAULT_BOARD_TUNE, PREVIOUS_TUNE_ID, TUNE_ID } from '../src/simulation.ts';
 import type { ResetPosition } from '../src/simulation.ts';
 import { measureAttempts } from './attempt-measurements.ts';
 
@@ -47,7 +47,8 @@ for (const input of inputs) {
   }
 }
 
-const { events, snapshot, attempts } = measureAttempts(new BoardSimulation(spawn, tuning, setup), inputs);
+const version = trace.tune === PREVIOUS_TUNE_ID ? PREVIOUS_TUNE_ID : TUNE_ID;
+const { events, snapshot, attempts, strikes } = measureAttempts(new BoardSimulation(spawn, tuning, setup, version), inputs);
 // Older traces did not include wheel-contact estimates. Compare the fields
 // those traces recorded while printing the complete measurements.
 const comparable = events.map((event, index) => {
@@ -59,9 +60,10 @@ const match = isDeepStrictEqual(JSON.parse(JSON.stringify(comparable)), trace.ev
 console.log(JSON.stringify({
   build: trace.build,
   recordedTune: trace.tune,
-  localTune: TUNE_ID,
+  localTune: version,
   match,
   snapshot,
+  strikes,
   attempts,
   events,
 }, null, 2));

@@ -1,8 +1,10 @@
 import { BENCH, CURB, RAIL, RIDE_HEIGHT, STEP, WHEEL_SPIN_RADIUS } from './contracts.ts';
 import type { BoardEvent, BoardInput, BoardSnapshot, Stance, Wheel } from './contracts.ts';
+import { advanceSnap, clearsPopSupport, fingerLever, pivotHeight, snapRate } from './pop-contact.ts';
 import { recognizeLanding } from './trick-recognition.ts';
 
-export const TUNE_ID = 'bench-06';
+export const TUNE_ID = 'bench-07';
+export const PREVIOUS_TUNE_ID = 'bench-06';
 const TWO_PI = Math.PI * 2;
 const GRAVITY = 9.8;
 const TRUCK_X = 0.028;
@@ -38,6 +40,13 @@ export interface BoardSetup {
   switch: boolean;
 }
 
+interface PendingSnap {
+  input: Readonly<BoardInput>;
+  end: 'nose' | 'tail';
+  rate: number;
+  strikeSpeed?: number;
+}
+
 export const DEFAULT_BOARD_TUNE: Readonly<BoardTune> = { truckTightness: 0.5 };
 export const DEFAULT_BOARD_SETUP: Readonly<BoardSetup> = { surface: 'bench', stance: 'regular', switch: false };
 export const SPAWN: Readonly<ResetPosition> = { x: -0.29, z: 0, yaw: 0, speed: 0 };
@@ -65,6 +74,7 @@ export class BoardSimulation {
   private pitchRate = 0;
   private rollRate = 0;
   private yawRate = 0;
+  private snap?: PendingSnap;
   private flightTime = 0;
   private catchTime = 0;
   private rotation = 0;
@@ -77,14 +87,17 @@ export class BoardSimulation {
   private events: BoardEvent[] = [];
   private readonly truckResponse: number;
   private readonly setup: Readonly<BoardSetup>;
+  private readonly contactPop: boolean;
 
   constructor(
     position: Readonly<ResetPosition> = SPAWN,
     tune: Readonly<BoardTune> = DEFAULT_BOARD_TUNE,
     setup: Readonly<BoardSetup> = DEFAULT_BOARD_SETUP,
+    version: typeof TUNE_ID | typeof PREVIOUS_TUNE_ID = TUNE_ID,
   ) {
     this.truckResponse = 1.4 - 0.8 * clamp(tune.truckTightness, 0, 1);
     this.setup = setup;
+    this.contactPop = setup.surface === 'flatground' && version === TUNE_ID;
     this.reset(position);
   }
 
@@ -98,6 +111,7 @@ export class BoardSimulation {
     this.pitchRate = 0;
     this.rollRate = 0;
     this.yawRate = 0;
+    this.snap = undefined;
     this.flightTime = 0;
     this.catchTime = 0;
     this.rotation = 0;
@@ -151,7 +165,8 @@ export class BoardSimulation {
 
   private ride(input: Readonly<BoardInput>) {
     const board = this.state;
-    if (input.pop > 0) {
+    const contactPop = this.contactPop;
+    if (!contactPop && input.pop > 0) {
       this.pop(input);
       return;
     }
@@ -160,8 +175,20 @@ export class BoardSimulation {
     board.yaw = wrap(board.yaw + input.steer * Math.min(board.speed * 5.4, 3.25) * this.truckResponse * STEP);
     this.move(board.speed * STEP);
     board.wheelSpin += board.speed * STEP / WHEEL_SPIN_RADIUS;
-    // Loading the tail rocks the board about its rear wheels, lowering the tail.
-    board.pitch += (input.load * 0.16 - board.pitch) * 0.18;
+    if (contactPop) {
+      if (input.pop > 0 && !this.snap) {
+        const end = input.popEnd ?? 'tail';
+        const rate = snapRate(input, end);
+        if (rate > 1) this.snap = { input, end, rate };
+      }
+      if (this.snap) {
+        this.advancePop(this.snap, input.flick);
+        return;
+      }
+    }
+
+    const leverage = contactPop && input.contact ? fingerLever('tail', input.contact.x) / 0.0205 : 1;
+    board.pitch += (input.load * 0.16 * leverage - board.pitch) * 0.18;
     const leanSpeed = board.speed === 0 ? 0.18 : Math.min(board.speed, 0.5);
     board.roll += (-input.steer * leanSpeed * 0.27 * this.truckResponse - board.roll) * 0.12;
     if (!this.onSurface(board.x, board.z)) {
@@ -186,18 +213,52 @@ export class BoardSimulation {
       this.popEnd = undefined;
       return;
     }
-    board.y += (floor - board.y) * 0.25;
+    board.y = contactPop ? floor : board.y + (floor - board.y) * 0.25;
   }
 
-  private pop(input: Readonly<BoardInput>) {
+  private advancePop(snap: PendingSnap, flick: number) {
+    const board = this.state;
+    const sign = snap.end === 'tail' ? 1 : -1;
+    if (flick) snap.input = { ...snap.input, flick };
+    if (snap.strikeSpeed !== undefined) {
+      // Check for separation on the following tick, after the contact solver
+      // has changed both the center velocity and pitch rate.
+      const nextPitch = board.pitch + snap.rate * sign * STEP;
+      const nextY = board.y + (snap.strikeSpeed - GRAVITY * STEP) * STEP;
+      this.snap = undefined;
+      if (!clearsPopSupport(nextY, nextPitch * sign, snap.end)) return;
+      this.pop(snap.input, { vertical: snap.strikeSpeed, pitch: snap.rate * sign });
+      this.verticalSpeed -= GRAVITY * STEP;
+      board.y = nextY;
+      board.pitch = nextPitch;
+      return;
+    }
+
+    const step = advanceSnap(Math.max(0, sign * board.pitch), snap.rate, snap.end);
+    board.pitch = step.pitch * sign;
+    board.y = pivotHeight(board.pitch);
+    snap.rate = step.rate;
+    if (step.strike) {
+      snap.strikeSpeed = step.strike.verticalSpeed;
+      this.events.push({
+        type: 'deck-strike', tick: board.tick, end: snap.end,
+        speed: step.strike.approachSpeed, impulsePerMass: step.strike.impulsePerMass,
+      });
+    } else if (snap.rate <= 1) {
+      this.snap = undefined;
+    }
+  }
+
+  private pop(input: Readonly<BoardInput>, strike?: { vertical: number; pitch: number }) {
     const board = this.state;
     board.phase = 'airborne';
-    board.speed = Math.min(MAX_SPEED, board.speed + input.push * 0.08);
+    if (!strike) board.speed = Math.min(MAX_SPEED, board.speed + input.push * 0.08);
     const leverage = input.contact ? clamp(Math.abs(input.contact.x) / 0.045, 0, 1) : 1;
     const lift = input.pop * (0.58 + leverage * 0.42);
-    this.verticalSpeed = 1.02 + lift * 0.64;
+    this.verticalSpeed = strike?.vertical ?? 1.02 + lift * 0.64;
     this.popEnd = input.popEnd ?? 'tail';
-    this.pitchRate = (this.popEnd === 'nose' ? -1 : 1) * (4.0 + lift * 4.5) * (0.44 + leverage * 0.56);
+    this.pitchRate = strike?.pitch
+      ?? (this.popEnd === 'nose' ? -1 : 1) * (4.0 + lift * 4.5) * (0.44 + leverage * 0.56);
     this.flipDirection = 0;
     this.rollRate = 0;
     const contactX = input.contact?.x ?? (this.popEnd === 'nose' ? 0.044 : -0.044);
@@ -211,7 +272,7 @@ export class BoardSimulation {
     if (input.contact) this.rollRate -= clamp(input.contact.z / 0.017, -1, 1) * lift * 2.2;
     this.catchTime = 0;
     this.caught = false;
-    this.events.push({ type: 'pop', tick: board.tick });
+    this.events.push({ type: 'pop', tick: board.tick, ...(strike ? { fromStrike: true } : {}) });
   }
 
   private flick(direction: number) {

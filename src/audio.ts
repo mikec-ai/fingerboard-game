@@ -17,6 +17,7 @@ export function createAudio() {
 
   function play(event: BoardEvent) {
     if (!enabled || !context || context.state !== 'running') return;
+    if (event.type === 'pop' && event.fromStrike) return;
     const sound = context;
     const now = sound.currentTime;
     if (!noise) {
@@ -27,6 +28,7 @@ export function createAudio() {
 
     const profile = {
       pop: { frequency: 1400, duration: 0.08, volume: 0.25 },
+      'deck-strike': { frequency: 1400, duration: 0.08, volume: 0.25 },
       catch: { frequency: 2100, duration: 0.04, volume: 0.11 },
       land: { frequency: 560, duration: 0.10, volume: 0.27 },
       grind: { frequency: 2800, duration: 0.22, volume: 0.19 },

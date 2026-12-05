@@ -1,8 +1,9 @@
-import { TICK_RATE } from '../src/contracts.ts';
+import { RIDE_HEIGHT, TICK_RATE } from '../src/contracts.ts';
 import type { BoardEvent, BoardInput, BoardSnapshot } from '../src/contracts.ts';
 import type { BoardSimulation } from '../src/simulation.ts';
 
 type Landing = Extract<BoardEvent, { type: 'land' | 'bail' }>;
+type Strike = Landmark & { result: Extract<BoardEvent, { type: 'deck-strike' }> };
 
 interface Landmark {
   tick: number;
@@ -13,6 +14,7 @@ interface Landmark {
 }
 
 interface Attempt {
+  strike?: Strike;
   takeoff: Landmark;
   apex: Landmark;
   peaks: Pick<Landmark, 'pitchDegrees' | 'rollDegrees' | 'yawDegrees'>;
@@ -30,8 +32,10 @@ const signedPeak = (current: number, next: number) => Math.abs(next) > Math.abs(
 export function measureAttempts(board: BoardSimulation, inputs: readonly Readonly<BoardInput>[]) {
   const attempts: Attempt[] = [];
   const events: BoardEvent[] = [];
+  const strikes: Strike[] = [];
   let previous = board.snapshot();
   let attempt: Attempt | undefined;
+  let lastStrike: Strike | undefined;
   let startingY = 0;
   let accumulatedRoll = 0;
   let accumulatedYaw = 0;
@@ -50,12 +54,22 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
     const tickEvents = board.step(input);
     const current = board.snapshot();
     events.push(...tickEvents);
-    if (tickEvents.some(event => event.type === 'pop')) {
-      startingY = previous.y;
+    const hit = tickEvents.find(event => event.type === 'deck-strike');
+    if (hit) {
+      startingY = RIDE_HEIGHT;
+      accumulatedRoll = 0;
+      accumulatedYaw = 0;
+      lastStrike = { ...mark(current), result: hit };
+      strikes.push(lastStrike);
+    }
+    const pop = tickEvents.find(event => event.type === 'pop');
+    if (pop) {
+      startingY = pop.fromStrike ? RIDE_HEIGHT : previous.y;
       accumulatedRoll = 0;
       accumulatedYaw = 0;
       const takeoff = mark(current);
       attempt = {
+        ...(pop.fromStrike && lastStrike ? { strike: lastStrike } : {}),
         takeoff,
         apex: takeoff,
         peaks: { pitchDegrees: takeoff.pitchDegrees, rollDegrees: 0, yawDegrees: 0 },
@@ -82,8 +96,10 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
   return {
     events,
     snapshot: previous,
+    strikes,
     attempts: attempts.map(attempt => ({
       ...attempt,
+      ...(attempt.strike ? { strikeToTakeoffMs: (attempt.takeoff.tick - attempt.strike.tick) * 1000 / TICK_RATE } : {}),
       airtimeMs: attempt.landing ? Math.round((attempt.landing.tick - attempt.takeoff.tick) * 1000 / TICK_RATE) : null,
     })),
   };

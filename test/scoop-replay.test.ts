@@ -24,6 +24,35 @@ test('preloading the rear finger raises the nose before takeoff', () => {
   assert.ok(state.pitch > 0.07);
 });
 
+test('a held load and an inboard impulse do not launch the board', () => {
+  const board = new BoardSimulation(undefined, undefined, flatground);
+  const load = { ...NEUTRAL_INPUT, load: 1, contact: { x: -0.047, z: 0 } };
+  const inputs = [
+    ...Array.from({ length: 30 }, () => load),
+    { ...NEUTRAL_INPUT, pop: 1, contact: { x: -0.020, z: 0 } },
+    ...Array.from({ length: 30 }, () => NEUTRAL_INPUT),
+  ];
+  assert.deepEqual(measureAttempts(board, inputs).events, []);
+  assert.equal(board.snapshot().phase, 'rolling');
+  assert.ok(board.snapshot().pitch < 0.002);
+});
+
+test('both kick profiles produce a strike before wheel and deck separation', () => {
+  for (const end of ['nose', 'tail'] as const) {
+    const board = new BoardSimulation(undefined, undefined, flatground);
+    const pop = { ...NEUTRAL_INPUT, pop: 0.80, popEnd: end, contact: { x: end === 'nose' ? 0.043 : -0.043, z: 0 } };
+    const { attempts, events } = measureAttempts(board, [pop, ...Array.from({ length: 100 }, () => NEUTRAL_INPUT)]);
+    assert.deepEqual(events.map(event => event.type), ['deck-strike', 'pop', 'land']);
+    const [{ strike, takeoff, landing }] = attempts;
+    assert.ok(strike && strike.tick < takeoff.tick);
+    assert.equal(strike.result.end, end);
+    assert.ok(strike.result.speed > 0 && strike.result.impulsePerMass > 0);
+    assert.ok(takeoff.heightMm > strike.heightMm);
+    assert.equal(Math.sign(strike.pitchDegrees), end === 'tail' ? 1 : -1);
+    assert.equal(landing?.result.type === 'land' && landing.result.trick, end === 'tail' ? 'Ollie' : 'Nollie');
+  }
+});
+
 test('scoop, flick and catch generate a measured 360 landing in either stance', () => {
   for (const { stance, switchActive, mirror, trick } of [
     { stance: 'regular', switchActive: false, mirror: 1, trick: '360 Flip' },

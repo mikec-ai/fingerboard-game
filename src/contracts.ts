@@ -54,6 +54,8 @@ export type Trick = 'Ollie' | 'Nollie' | 'Kickflip' | 'Heelflip' | '360 Flip' | 
 export type Wheel = 'tail-left' | 'tail-right' | 'nose-left' | 'nose-right';
 
 export type BoardEvent =
-  | { type: 'pop' | 'catch' | 'grind'; tick: number }
+  | { type: 'deck-strike'; tick: number; end: 'tail' | 'nose'; speed: number; impulsePerMass: number }
+  | { type: 'pop'; tick: number; fromStrike?: true }
+  | { type: 'catch' | 'grind'; tick: number }
   | { type: 'land'; tick: number; impact: number; wheels?: Wheel[]; trick?: Trick }
   | { type: 'bail'; tick: number; reason: 'edge' | 'curb' | 'angle' };
