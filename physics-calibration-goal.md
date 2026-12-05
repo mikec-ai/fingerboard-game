@@ -3,7 +3,7 @@ type: Project Plan
 title: Match real fingerboard motion and recognize the landing
 generated:
   by: openai/codex
-  at: '2026-12-05T05:22:38.474Z'
+  at: '2026-12-05T05:26:22.612Z'
 superbee_updated_by: openai/codex
 ---
 ## Goal
@@ -74,3 +74,9 @@ Build 176dc15 publishes bench-12 as the default and bench-10 as a comparison lin
 
 [Phone comparison instructions](tasks/flatground-scoop.md)
 [Pages CI](https://github.com/mikec-ai/fingerboard-game/actions/runs/47483383684)
+
+## Pop failure measurements
+
+Saved inputs now show which stage of a simulated pop succeeds or fails, even when no airborne attempt is created. The inboard, weak tip and stronger tip cases distinguish insufficient leverage, a stalled pivot, and a measured strike followed by separation. The two saved browser 360 replays still match. Use this output to compare strike and release on calibrated footage and to interpret weak pops from physical-phone exports.
+
+[Pop diagnostics and fixtures](tasks/pop-ground-contact.md)
