@@ -3,7 +3,7 @@ type: Project Plan
 title: Playtest feedback and web publishing
 generated:
   by: openai/codex
-  at: '2026-12-05T02:59:59.806Z'
+  at: '2026-12-05T03:00:39.026Z'
 superbee_updated_by: openai/codex
 ---
 ## A repeatable phone playtest for every change to feel
@@ -27,15 +27,15 @@ For a report, the player can give us the visible build ID and one sentence, such
 
 ## Production-only playtest deployment
 
-Use Cloudflare Workers Static Assets with Git-connected Workers Builds once the game has a playable static build. Cloudflare recommends Workers for new static sites. Connect the existing GitHub repository to a user-owned Cloudflare project. Run the game build, point Wrangler's static assets directory at the output (for example Vite's `dist`), and deploy with `wrangler deploy`. The Three.js game runs in the browser and the initial deployment only needs static assets.
+Use GitHub Pages with a GitHub Actions deployment from `main` for the initial public game. The existing GitHub repository and one production link are enough for early playtesting. The game runs client-side. Build the static site, upload the build output as a Pages artifact, and deploy after the build and basic checks pass. Configure the Vite base for the project site path, expected to be `/fingerboard-game/`, and verify that models, audio and game routes load there. The expected public URL is `https://mikec-ai.github.io/fingerboard-game/`.
 
-Use one stable public `workers.dev` URL for both playtesting and release. Select `main` as the production branch and turn off preview builds for other branches. `board` holds the Superbee planning bundle. It is currently the only branch, so explicitly select `main` when the code branch exists. Confirm `main` is the GitHub default when the project code is published.
+Create `main` once the game code exists, make it the default code branch, and select GitHub Actions as the Pages publishing source. Deploy only from `main`. Keep the existing `board` branch for Superbee. Pin reports to the displayed build ID and Git commit, and record the GitHub deployment run. Verify landscape load and retry on the live URL. If a deployment breaks play, redeploy the last working commit. Compare tuning presets within the same build when useful.
 
-Ship test builds after a basic smoke test and verify the displayed build ID, landscape load and restart on the live URL. Record the build ID, Git commit and Worker deployment version in Superbee so reports survive updates to the live URL. Compare tuning presets inside the same build when useful. If a deployment breaks basic play, roll back to the last working Worker version and record the rollback.
+Vercel and Netlify also support Vite static sites and Git deployments. Cloudflare recommends Workers Static Assets for new Cloudflare static projects. All three are viable if later needs justify a host change. Keep the initial build portable by producing ordinary static files. GitHub Pages has usage limits for sites primarily directed at facilitating commercial transactions or providing commercial SaaS. Revisit hosting if the game's launch model or technical requirements change.
 
+[GitHub Pages publishing sources](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+[Vite deployment to GitHub Pages](https://vite.dev/guide/static-deploy.html#github-pages)
+[GitHub Pages usage limits](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
 [Cloudflare guidance for new static sites](https://developers.cloudflare.com/pages/)
-[Workers Static Assets](https://developers.cloudflare.com/workers/static-assets/)
-[Workers Builds branch controls](https://developers.cloudflare.com/workers/ci-cd/builds/build-branches/)
-[Workers rollbacks](https://developers.cloudflare.com/workers/versions-and-deployments/rollbacks/)
 
 [gameplay design](gameplay-design.md)
