@@ -1,0 +1,46 @@
+// Meters and radians. Y is up, +X is forward at neutral yaw, +Z is
+// toward the camera. Pitch lifts the nose; roll rotates about the deck.
+export const TICK_RATE = 120;
+export const STEP = 1 / TICK_RATE;
+
+export const BENCH = { minX: -0.52, maxX: 0.58, halfWidth: 0.27 };
+export const CURB = { minX: 0.085, maxX: 0.235, minZ: 0.0725, maxZ: 0.1375, height: 0.025 };
+export const RAIL = { minX: 0.02, maxX: 0.24, z: -0.085, height: 0.036 };
+
+export interface BoardInput {
+  push: number;
+  steer: number;
+  load: number;
+  pop: number;
+  flick: number;
+  catch: boolean;
+}
+
+export const NEUTRAL_INPUT: Readonly<BoardInput> = {
+  push: 0, steer: 0, load: 0, pop: 0, flick: 0, catch: false,
+};
+
+export type BoardPhase = 'rolling' | 'airborne' | 'grinding' | 'bailed';
+
+export interface BoardPose {
+  x: number;
+  y: number;
+  z: number;
+  yaw: number;
+  pitch: number;
+  roll: number;
+  wheelSpin: number;
+}
+
+export interface BoardSnapshot extends BoardPose {
+  tick: number;
+  phase: BoardPhase;
+  speed: number;
+}
+
+export type Trick = 'Ollie' | 'Kickflip' | 'Heelflip' | '50–50';
+
+export type BoardEvent =
+  | { type: 'pop' | 'catch' | 'grind'; tick: number }
+  | { type: 'land'; tick: number; impact: number; trick?: Trick }
+  | { type: 'bail'; tick: number; reason: 'edge' | 'curb' | 'angle' };

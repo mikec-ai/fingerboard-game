@@ -1,0 +1,6 @@
+# shared boards — managed on the 'board' branch by superbee sync
+.superbee/
+.agentstate-lite/
+
+node_modules/
+dist/
