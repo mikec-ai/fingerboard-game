@@ -3,7 +3,7 @@ type: Project Plan
 title: Match real fingerboard motion and recognize the landing
 generated:
   by: openai/codex
-  at: '2026-12-05T04:07:35.574Z'
+  at: '2026-12-05T04:15:44.415Z'
 superbee_updated_by: openai/codex
 ---
 ## Goal
@@ -30,3 +30,14 @@ Distinguish travel, selected home stance, active switch stance, pop end, actual 
 
 [Deck contact task](tasks/exact-deck-contact.md)
 [Measured trick recognition task](tasks/measured-tricks.md)
+
+## Active multi-session objective
+
+The Codex thread goal is active. It covers real-reference calibration, gameplay physics and outcome recognition, repeatable verification, then phone validation and a published build. Keep the work on the overhead board. Separate the real capture, scoring, and scoop implementation so they can advance independently where inputs are available.
+
+The starting revision is `05839a6` with simulator tune `bench-05`. All 18 tests pass and CI reports eight synthetic probes. The tail-tip and inboard probes currently produce 112 mm and 88 mm apex heights. The caught flip rolls about 354 degrees and lands, while the uncaught version reaches about 479 degrees and bails. These are regression observations from the simulator. Establish real reference values before drawing conclusions about their accuracy.
+
+[Collect and label real reference runs](tasks/calibration-references.md)
+[Score against held-out runs](tasks/calibration-report.md)
+[Implement and validate a physical scoop](tasks/flatground-scoop.md)
+[Baseline deployment and CI report](https://github.com/mikec-ai/fingerboard-game/actions/runs/47477022197)
