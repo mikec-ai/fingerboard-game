@@ -106,6 +106,18 @@ test('an incomplete scoop or a scoop without a flip does not earn a 360', () => 
   }
 });
 
+test('a deck-first flip miss reports the impact without a trick name', () => {
+  const board = new BoardSimulation(undefined, undefined, flatground);
+  const inputs = [{ ...NEUTRAL_INPUT, pop: 0.8, flick: 0.32 }, ...Array.from({ length: 90 }, () => NEUTRAL_INPUT)];
+  const { attempts } = measureAttempts(board, inputs);
+  const impact = attempts[0].landing?.result;
+  assert.equal(impact?.type, 'bail');
+  assert.ok(impact.ground?.deck);
+  assert.deepEqual(impact.ground.wheels, []);
+  assert.ok(impact.ground.fraction > 0 && impact.ground.fraction < 1);
+  assert.ok(!('trick' in impact));
+});
+
 test('identical tick inputs retain the same poses and outcomes across frame times and speed settings', () => {
   const inputs = recordedInputs();
   const baselineBoard = new BoardSimulation(undefined, undefined, flatground);

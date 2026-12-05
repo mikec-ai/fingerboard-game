@@ -54,11 +54,12 @@ export type Trick = 'Ollie' | 'Nollie' | 'Kickflip' | 'Heelflip' | '360 Flip' | 
   | 'Switch Ollie' | 'Switch Nollie' | 'Switch Kickflip' | 'Switch Heelflip';
 
 export type Wheel = 'tail-left' | 'tail-right' | 'nose-left' | 'nose-right';
+export interface GroundContact { fraction: number; deck: boolean; wheels: Wheel[] }
 
 export type BoardEvent =
   | { type: 'deck-strike'; tick: number; end: 'tail' | 'nose'; speed: number; impulsePerMass: number }
   | { type: 'pop'; tick: number; fromStrike?: true }
   | { type: 'guide'; tick: number; contact: DeckContact; impulsePerMass: number }
   | { type: 'catch' | 'grind'; tick: number }
-  | { type: 'land'; tick: number; impact: number; wheels?: Wheel[]; trick?: Trick }
-  | { type: 'bail'; tick: number; reason: 'edge' | 'curb' | 'angle' };
+  | { type: 'land'; tick: number; impact: number; wheels?: Wheel[]; trick?: Trick; ground?: GroundContact }
+  | { type: 'bail'; tick: number; reason: 'edge' | 'curb' | 'angle'; ground?: GroundContact };

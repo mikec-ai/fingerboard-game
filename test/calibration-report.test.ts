@@ -18,11 +18,13 @@ test('calibration compares independent frame intervals, pose, and wheel contact 
   const [attempt] = report.attempts;
   assert.equal(attempt.state, 'land');
   assert.equal(attempt.result, '360 Flip');
-  assert.equal(attempt.airtime?.error, 0);
-  assert.ok(attempt.airtime && attempt.airtime.reference[0] < 325 && attempt.airtime.reference[1] > 325);
+  assert.ok(attempt.airtime && attempt.airtime.simulation !== null);
+  assert.ok(attempt.airtime.reference[0] < attempt.airtime.simulation && attempt.airtime.reference[1] > attempt.airtime.simulation);
+  assert.equal(attempt.airtime.error, Math.abs(attempt.airtime.simulation - 325) * 100 / 325);
   assert.ok(attempt.apex && attempt.apex.error !== null && attempt.apex.error < 0.1);
   assert.ok(attempt.orientation[0].error !== null && attempt.orientation[0].error < 0.01);
   assert.equal(attempt.firstWheels?.match, true);
+  assert.deepEqual(attempt.deckContact, { reference: false, simulation: false, match: true });
   assert.equal(report.byTrick['360 Flip'].correct, 1);
   assert.equal(report.passesPhysicsTargets, false);
   assert.equal(report.passesMissCheck, false);

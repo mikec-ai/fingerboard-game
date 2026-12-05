@@ -29,7 +29,7 @@ npm run replay -- test/fixtures/scoop-touch-quarter.json
 npm run --silent physics:bench
 ```
 
-The physics bench reports deck strike, front-finger guide, airtime, apex, peak pitch, roll and yaw, estimated first-wheel contact, and recognized outcome from synthetic inputs. Replay reports strike, takeoff, guide, apex, catch, and landing measurements. The flatground pop model uses the starter board's side profile to resolve kick contact. The impulse, restitution, and guide strength are provisional. Replay can reproduce the previous tunes' saved traces as well.
+The physics bench reports deck strike, front-finger guide, airtime, apex, peak pitch, roll and yaw, first contact, and recognized outcome from synthetic inputs. Replay reports strike, takeoff, guide, apex, catch, and landing measurements. Flatground uses the starter deck profile and rounded wheel tread to distinguish wheel contact from deck contact. The landing time is estimated between simulation ticks. Pop impulse, restitution, and guide strength are provisional. Replay can reproduce the previous tunes' saved traces as well.
 
 The [Superbee board](https://github.com/mikec-ai/fingerboard-game/tree/board) tracks the design, implementation, and phone playtests.
 
@@ -41,7 +41,7 @@ Run the scorer with a corpus of labeled attempts and a frozen replay paired to e
 npm run --silent physics:score -- test/fixtures/calibration-synthetic.json
 ```
 
-Use `kind: "real"` for independently labeled original captures. Record the filming session, source, permission, original frame rate, and a calibrated scale as lower and upper millimeters per pixel. For each event, use frame bounds in the original recording. Tag the start of front-finger guidance as `guide` when visible. Use `"absent"` for an event that did not occur and `"occluded"` when it could not be observed. Measure apex height in pixels above the deck center at rest. Record signed pitch, unwrapped roll, and unwrapped yaw using the simulation's axes. Measure roll and yaw from takeoff. Include first-wheel labels when visible. Use `recognized: null` for a failed trick.
+Use `kind: "real"` for independently labeled original captures. Record the filming session, source, permission, original frame rate, and a calibrated scale as lower and upper millimeters per pixel. For each event, use frame bounds in the original recording. Tag the start of front-finger guidance as `guide` when visible. Use `"absent"` for an event that did not occur and `"occluded"` when it could not be observed. Measure apex height in pixels above the deck center at rest. Record signed pitch, unwrapped roll, and unwrapped yaw using the simulation's axes. Measure roll and yaw from takeoff. Label the first ground contact as `landing` on successes and misses. Include the first wheels that touch and whether the deck touches at that moment when visible. Use `recognized: null` for a failed trick.
 
 Assign entire filming sessions to the fitting or held-out split. Freeze the paired replay inputs before scoring. Each relative trace path points to one attempt, with a matching flatground stance and switch setting. The scorer replays those inputs with the current tune. It reports the input and corpus digests so the same evidence can be used with a different tune.
 

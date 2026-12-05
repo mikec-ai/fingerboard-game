@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { TICK_RATE } from '../src/contracts.ts';
 import type { Stance, Trick, Wheel } from '../src/contracts.ts';
 import { TUNE_ID } from '../src/simulation.ts';
+import { landingTick } from './attempt-measurements.ts';
 import { parseTrace, simulateTrace } from './replay-trace.ts';
 
 const REQUIRED_TRICKS = ['Ollie', 'Nollie', 'Kickflip'] as const;
@@ -41,6 +42,7 @@ interface Reference {
   apexPx?: Interval;
   orientation: { at: Landmark; axis: Angle; degrees: Interval }[];
   wheels?: Wheel[];
+  deckContact?: boolean;
   trace: string;
 }
 
@@ -112,8 +114,10 @@ function parseCorpus(source: string): Corpus {
       && new Set(row.orientation.map(({ at, axis }) => `${at}/${axis}`)).size === row.orientation.length,
     `${row.id}: invalid, missing, or duplicate orientation landmark.`);
     assert(row.wheels === undefined || (interval(row.frames.landing) && Array.isArray(row.wheels)
-      && row.wheels.length > 0 && new Set(row.wheels).size === row.wheels.length
+      && new Set(row.wheels).size === row.wheels.length
       && row.wheels.every(wheel => WHEELS.includes(wheel))), `${row.id}: invalid first-wheel labels.`);
+    assert(row.deckContact === undefined || (typeof row.deckContact === 'boolean' && interval(row.frames.landing)),
+      `${row.id}: invalid deck-contact label.`);
   }
   return corpus;
 }
@@ -141,11 +145,12 @@ function compare(row: Reference, directory: string) {
   const result = finish?.type === 'land' ? finish.trick ?? null : null;
   const state = finish?.type ?? (attempt ? 'incomplete' : 'no takeoff');
   const landing = finish?.type === 'land';
+  const touchdown = landing || finish?.ground ? attempt?.landing : undefined;
   const frameMs = 1000 / row.frameRate;
   const { takeoff, landing: touchDown } = row.frames;
   const airtime = interval(takeoff) && interval(touchDown) && touchDown[0] > takeoff[1]
     ? measurement([(touchDown[0] - takeoff[1]) * frameMs, (touchDown[1] - takeoff[0]) * frameMs],
-      landing && attempt?.landing ? (attempt.landing.tick - attempt.takeoff.tick) * 1000 / TICK_RATE : undefined, true)
+      landing && touchdown && attempt ? (landingTick(touchdown) - attempt.takeoff.tick) * 1000 / TICK_RATE : undefined, true)
     : null;
   const apex = row.apexPx ? measurement(
     [row.apexPx[0] * row.mmPerPixel[0], row.apexPx[1] * row.mmPerPixel[1]],
@@ -154,22 +159,23 @@ function compare(row: Reference, directory: string) {
   function poseAt(at: Landmark) {
     if (at === 'guide') return attempt?.guide?.first;
     if (at === 'strike') return attempt?.strike ?? replay.strikes[0];
-    if (at !== 'landing' || landing) return attempt?.[at];
+    return at === 'landing' ? touchdown : attempt?.[at];
   }
   const timing = TIMED_CONTACTS.flatMap(at => {
     const frames = row.frames[at];
     if (!interval(takeoff) || !interval(frames)) return [];
     const pose = poseAt(at);
+    const tick = at === 'landing' && touchdown ? landingTick(touchdown) : pose?.tick;
     return [{
       at,
       ...measurement([(frames[0] - takeoff[1]) * frameMs, (frames[1] - takeoff[0]) * frameMs],
-        attempt && pose ? (pose.tick - attempt.takeoff.tick) * 1000 / TICK_RATE : undefined),
+        attempt && tick !== undefined ? (tick - attempt.takeoff.tick) * 1000 / TICK_RATE : undefined),
     }];
   });
   const orientation = row.orientation.map(({ at, axis, degrees }) => {
     return { at, axis, ...measurement(degrees, poseAt(at)?.[axis]) };
   });
-  const actualWheels = finish?.type === 'land' ? finish.wheels ?? [] : [];
+  const actualWheels = finish?.ground?.wheels ?? (finish?.type === 'land' ? finish.wheels ?? [] : []);
   const wheelAgreement = row.wheels
     ? actualWheels.length === row.wheels.length && row.wheels.every(wheel => actualWheels.includes(wheel))
     : null;
@@ -180,6 +186,11 @@ function compare(row: Reference, directory: string) {
     namedMiss: row.recognized === null && result !== null,
     airtime, apex, timing, orientation,
     firstWheels: row.wheels ? { reference: row.wheels, simulation: actualWheels, match: wheelAgreement } : null,
+    deckContact: row.deckContact === undefined ? null : {
+      reference: row.deckContact,
+      simulation: finish?.ground?.deck ?? null,
+      match: finish?.ground?.deck === row.deckContact,
+    },
     inputHash: createHash('sha256').update(JSON.stringify([trace.spawn, trace.tuning, trace.setup, trace.inputs])).digest('hex'),
   };
 }

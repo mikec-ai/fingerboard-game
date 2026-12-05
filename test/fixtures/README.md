@@ -7,3 +7,5 @@ This is a synthetic input demonstration from the application. The trace measures
 `deck-strike-scoop-quarter.json` repeats the touch demonstration with tune `bench-07`. The trace includes separate deck-strike and takeoff events followed by catch and first wheel contact. The timing between those events is reported at the simulator's 120 Hz resolution.
 
 `guide-touch-quarter.json` records a quarter-speed Chromium tail pop where the front finger remains on the deck and moves toward the nose after takeoff. The trace records each guide contact and the eventual ollie landing. It is synthetic browser input and simulator output.
+
+`wheel-touchdown-quarter.json` repeats the synthetic 360 flip on `bench-09`. The trace records which part of the board hits first and the estimated contact position within the landing tick.

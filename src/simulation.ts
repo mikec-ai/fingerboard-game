@@ -1,21 +1,19 @@
 import { BENCH, CURB, RAIL, RIDE_HEIGHT, STEP, WHEEL_SPIN_RADIUS } from './contracts.ts';
-import type { BoardEvent, BoardInput, BoardSnapshot, DeckGuide, Stance, Wheel } from './contracts.ts';
+import type { BoardEvent, BoardInput, BoardSnapshot, DeckGuide, GroundContact, Stance, Wheel } from './contracts.ts';
+import { AXLE_OFFSET, CONTACT_TOLERANCE, flatgroundSupport, flatgroundTouchdown, flatgroundWheelSupport, WHEEL_NAMES } from './flatground-contact.ts';
 import { advanceSnap, clearsPopSupport, fingerLever, PITCH_INERTIA_PER_MASS, pivotHeight, snapRate } from './pop-contact.ts';
 import { recognizeLanding } from './trick-recognition.ts';
 
-export const TUNE_ID = 'bench-08';
-export const CONTACT_TUNE_ID = 'bench-07';
-export const PREVIOUS_TUNE_ID = 'bench-06';
-export type TuneId = typeof TUNE_ID | typeof CONTACT_TUNE_ID | typeof PREVIOUS_TUNE_ID;
+export const TUNE_ID = 'bench-09';
+export const TUNE_VERSIONS = ['bench-06', 'bench-07', 'bench-08', TUNE_ID] as const;
+export type TuneId = typeof TUNE_VERSIONS[number];
 const TWO_PI = Math.PI * 2;
 const GRAVITY = 9.8;
-const TRUCK_X = 0.028;
+const TRUCK_X = AXLE_OFFSET;
 const WHEEL_Z = 0.0137;
 const MAX_SPEED = 0.74;
 const GUIDE_ACCELERATION = 7;
 const ROLL_INERTIA_PER_MASS = 0.00014;
-const WHEEL_NAMES: readonly Wheel[] = ['tail-left', 'tail-right', 'nose-left', 'nose-right'];
-const WHEEL_CONTACT_TOLERANCE = 0.00025;
 
 // Axle positions are enough to sample floor and curb clearance for this
 // prototype. The deck corners are checked separately during landing.
@@ -93,6 +91,7 @@ export class BoardSimulation {
   private readonly setup: Readonly<BoardSetup>;
   private readonly contactPop: boolean;
   private readonly fingerGuide: boolean;
+  private readonly contactLanding: boolean;
 
   constructor(
     position: Readonly<ResetPosition> = SPAWN,
@@ -102,8 +101,9 @@ export class BoardSimulation {
   ) {
     this.truckResponse = 1.4 - 0.8 * clamp(tune.truckTightness, 0, 1);
     this.setup = setup;
-    this.contactPop = setup.surface === 'flatground' && version !== PREVIOUS_TUNE_ID;
-    this.fingerGuide = this.contactPop && version === TUNE_ID;
+    this.contactPop = setup.surface === 'flatground' && version !== 'bench-06';
+    this.fingerGuide = this.contactPop && version !== 'bench-07';
+    this.contactLanding = this.fingerGuide && version === TUNE_ID;
     this.reset(position);
   }
 
@@ -202,7 +202,7 @@ export class BoardSimulation {
       return;
     }
 
-    const floor = this.wheelSupport();
+    const floor = this.contactLanding ? flatgroundWheelSupport(board.pitch, board.roll) : this.wheelSupport();
     if (floor > board.y + 0.007) {
       this.bail('curb');
       return;
@@ -232,7 +232,9 @@ export class BoardSimulation {
       const nextPitch = board.pitch + snap.rate * sign * STEP;
       const nextY = board.y + (snap.strikeSpeed - GRAVITY * STEP) * STEP;
       this.snap = undefined;
-      if (!clearsPopSupport(nextY, nextPitch * sign, snap.end)) return;
+      const supported = this.contactLanding ? nextY <= flatgroundSupport(nextPitch, board.roll).height
+        : !clearsPopSupport(nextY, nextPitch * sign, snap.end);
+      if (supported) return;
       this.pop(snap.input, { vertical: snap.strikeSpeed, pitch: snap.rate * sign });
       this.verticalSpeed -= GRAVITY * STEP;
       board.y = nextY;
@@ -307,13 +309,15 @@ export class BoardSimulation {
 
   private fly(input: Readonly<BoardInput>) {
     const board = this.state;
+    const previous = this.contactLanding ? { ...board } : undefined;
     const oldY = board.y;
     this.flightTime += STEP;
     if (!this.caught && this.flipDirection === 0 && this.flightTime <= 0.10) this.flick(input.flick);
     if (input.catch) this.catchTime = 0.17;
     const beforeYaw = board.yaw;
     board.yaw = wrap(beforeYaw + (input.steer * 0.45 + this.yawRate) * STEP);
-    this.airYaw += wrap(board.yaw - beforeYaw);
+    const yawTurn = wrap(board.yaw - beforeYaw);
+    this.airYaw += yawTurn;
     this.move(board.speed * STEP);
     board.wheelSpin += board.speed * STEP / WHEEL_SPIN_RADIUS;
 
@@ -352,6 +356,24 @@ export class BoardSimulation {
     }
     if (this.setup.surface === 'bench' && this.verticalSpeed < 0 && this.tryRail(oldY)) return;
 
+    if (previous) {
+      const hit = flatgroundTouchdown(previous, board);
+      if (!hit) return;
+      const { fraction, height, deck, wheels } = hit;
+      const unused = 1 - fraction;
+      board.x = previous.x + (board.x - previous.x) * fraction;
+      board.z = previous.z + (board.z - previous.z) * fraction;
+      board.pitch = previous.pitch + (board.pitch - previous.pitch) * fraction;
+      board.roll = previous.roll + turn * fraction;
+      board.yaw = wrap(previous.yaw + yawTurn * fraction);
+      board.wheelSpin = previous.wheelSpin + (board.wheelSpin - previous.wheelSpin) * fraction;
+      this.rotation -= turn * unused;
+      this.airYaw -= yawTurn * unused;
+      this.flightTime -= STEP * unused;
+      this.land(height, wheels, { fraction, deck, wheels });
+      return;
+    }
+
     const support = this.wheelSupport();
     const clearance = Math.max(support, this.deckSupport());
     if (board.y >= clearance || this.flightTime < 0.038) return;
@@ -361,17 +383,22 @@ export class BoardSimulation {
       return;
     }
 
-    const impact = -this.verticalSpeed;
+    const heights: number[] = [];
+    this.support(WHEELS, -RIDE_HEIGHT, heights);
+    const wheels = WHEEL_NAMES.filter((_, index) => clearance - heights[index] <= CONTACT_TOLERANCE);
+    this.land(clearance, wheels);
+  }
+
+  private land(clearance: number, wheels: Wheel[], ground?: GroundContact) {
+    const board = this.state;
+    const impact = Math.max(0, -this.verticalSpeed);
     board.y = clearance;
     if (Math.abs(wrap(board.roll)) > 0.64 || Math.abs(board.pitch) > 0.50) {
-      this.bail('angle');
+      this.bail('angle', ground);
       return;
     }
 
-    const heights: number[] = [];
-    this.support(WHEELS, -RIDE_HEIGHT, heights);
-    const wheels = WHEEL_NAMES.filter((_, index) => clearance - heights[index] <= WHEEL_CONTACT_TOLERANCE);
-    const trick = wheels.length ? recognizeLanding({
+    const trick = wheels.length && !ground?.deck ? recognizeLanding({
       popEnd: this.popEnd, stance: this.setup.stance, switch: this.setup.switch, grinded: this.grindStarted,
       airSeconds: this.flightTime, roll: this.rotation, yaw: this.airYaw,
     }) : undefined;
@@ -379,7 +406,7 @@ export class BoardSimulation {
     board.phase = 'rolling';
     board.roll = wrap(board.roll);
     this.grindStarted = false;
-    this.events.push({ type: 'land', tick: board.tick, impact, wheels, trick });
+    this.events.push({ type: 'land', tick: board.tick, impact, wheels, trick, ...(ground ? { ground } : {}) });
   }
 
   private tryRail(oldY: number) {
@@ -458,7 +485,7 @@ export class BoardSimulation {
     return floor;
   }
 
-  private bail(reason: Extract<BoardEvent, { type: 'bail' }>['reason']) {
+  private bail(reason: Extract<BoardEvent, { type: 'bail' }>['reason'], ground?: GroundContact) {
     const board = this.state;
     board.phase = 'bailed';
     this.fellOffBench = reason === 'edge';
@@ -466,7 +493,7 @@ export class BoardSimulation {
     this.rollRate = Math.sign(this.rollRate || board.z || 1) * 8;
     this.pitchRate = 5;
     board.speed *= reason === 'edge' ? 0.85 : 0.4;
-    this.events.push({ type: 'bail', tick: board.tick, reason });
+    this.events.push({ type: 'bail', tick: board.tick, reason, ...(ground ? { ground } : {}) });
   }
 
   private tumble() {
@@ -481,7 +508,8 @@ export class BoardSimulation {
 
     if (!this.fellOffBench && !this.onSurface(board.x, board.z)) this.fellOffBench = true;
     if (this.fellOffBench) return;
-    const floor = Math.max(this.wheelSupport(), this.deckSupport());
+    const floor = this.contactLanding ? flatgroundSupport(board.pitch, board.roll).height
+      : Math.max(this.wheelSupport(), this.deckSupport());
     if (board.y < floor) {
       board.y = floor;
       this.verticalSpeed = Math.abs(this.verticalSpeed) > 0.2 ? -this.verticalSpeed * 0.18 : 0;

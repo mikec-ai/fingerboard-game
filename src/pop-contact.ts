@@ -1,10 +1,9 @@
 import { RIDE_HEIGHT, STEP } from './contracts.ts';
 import type { BoardInput } from './contracts.ts';
+import { AXLE_OFFSET, WHEEL_RADIUS } from './flatground-contact.ts';
 
 // Side profile of the starter GLB, in meters. The single-axis solver treats
 // the wheels as circles and the centerline of each kick as the strike surface.
-const AXLE_OFFSET = 0.028;
-const WHEEL_RADIUS = 0.0042;
 const AXLE_Y = WHEEL_RADIUS - RIDE_HEIGHT;
 const TIP_X = 0.0485;
 const UNDERSIDE = 0.001125;

@@ -20,6 +20,7 @@
       "apexPx": [140, 144],
       "orientation": [{ "at": "strike", "axis": "pitchDegrees", "degrees": [44.5, 45.9] }],
       "wheels": ["nose-right"],
+      "deckContact": false,
       "trace": "deck-strike-scoop-quarter.json"
     }
   ]

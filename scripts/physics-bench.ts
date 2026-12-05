@@ -50,7 +50,8 @@ function measure(probe: Probe) {
     peakPitchDeg: attempt?.peaks.pitchDegrees,
     peakRollDeg: attempt?.peaks.rollDegrees,
     peakYawDeg: attempt?.peaks.yawDegrees,
-    firstWheels: landed?.type === 'land' ? landed.wheels : undefined,
+    firstWheels: landed?.ground?.wheels ?? (landed?.type === 'land' ? landed.wheels : undefined),
+    contact: landed?.ground,
     outcome: landed?.type === 'land' ? (landed.trick ?? 'unnamed landing')
       : (landed?.reason ?? (attempt ? 'incomplete' : 'no takeoff')),
     events: events.map(({ type }) => type),

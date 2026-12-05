@@ -30,6 +30,10 @@ function angleDelta(from: number, to: number) {
 const degrees = (radians: number) => Math.round(radians * 1800 / Math.PI) / 10;
 const signedPeak = (current: number, next: number) => Math.abs(next) > Math.abs(current) ? next : current;
 
+export function landingTick(landing: NonNullable<Attempt['landing']>) {
+  return landing.tick - 1 + (landing.result.ground?.fraction ?? 1);
+}
+
 export function measureAttempts(board: BoardSimulation, inputs: readonly Readonly<BoardInput>[]) {
   const attempts: Attempt[] = [];
   const events: BoardEvent[] = [];
@@ -108,7 +112,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
     attempts: attempts.map(attempt => ({
       ...attempt,
       ...(attempt.strike ? { strikeToTakeoffMs: (attempt.takeoff.tick - attempt.strike.tick) * 1000 / TICK_RATE } : {}),
-      airtimeMs: attempt.landing ? Math.round((attempt.landing.tick - attempt.takeoff.tick) * 1000 / TICK_RATE) : null,
+      airtimeMs: attempt.landing ? Math.round((landingTick(attempt.landing) - attempt.takeoff.tick) * 1000 / TICK_RATE) : null,
     })),
   };
 }
