@@ -14,6 +14,8 @@ const FLATGROUND_TRICKS: readonly Trick[] = [
   'Switch Kickflip', 'Switch Heelflip', 'Switch 360 Flip',
 ];
 const LANDMARKS = ['strike', 'takeoff', 'apex', 'catch', 'landing'] as const;
+const POP_PHASES = ['pivot', 'strike', 'takeoff'] as const;
+const OPTIONAL_LANDMARKS = ['pivot', 'guide', 'flick', 'scoop'] as const;
 const TIMED_CONTACTS = ['strike', 'scoop', 'flick', 'guide', 'apex', 'catch', 'landing'] as const;
 const ORIENTATION_LANDMARKS = new Set(['takeoff', ...TIMED_CONTACTS]);
 const ANGLES = ['pitchDegrees', 'rollDegrees', 'yawDegrees'] as const;
@@ -41,8 +43,9 @@ interface Reference {
   popEnd: 'nose' | 'tail' | 'absent' | 'occluded';
   intended: Trick;
   recognized: Trick | null;
-  frames: Record<RequiredLandmark, FrameLabel> & Partial<Record<'guide' | 'flick' | 'scoop', FrameLabel>>;
+  frames: Record<RequiredLandmark, FrameLabel> & Partial<Record<typeof OPTIONAL_LANDMARKS[number], FrameLabel>>;
   apexPx?: Interval;
+  popMm?: { x: Interval; z?: Interval };
   flickMm?: ContactBounds;
   catchMm?: ContactBounds;
   scoopMm?: ContactBounds;
@@ -100,14 +103,15 @@ function parseCorpus(source: string): Corpus {
       assert(interval(label) && label.every(Number.isSafeInteger) && label[0] >= 0,
         `${row.id}: invalid ${event} frame bounds.`);
     }
-    const { strike, takeoff, guide, flick, scoop, apex, catch: caught, landing } = row.frames;
-    for (const [event, label] of [['guide', guide], ['flick', flick], ['scoop', scoop]] as const) {
+    const { pivot, strike, takeoff, guide, flick, scoop, apex, catch: caught, landing } = row.frames;
+    for (const event of OPTIONAL_LANDMARKS) {
+      const label = row.frames[event];
       assert(label === undefined || label === 'absent' || label === 'occluded'
         || (interval(label) && label.every(Number.isSafeInteger) && label[0] >= 0), `${row.id}: invalid ${event} frame bounds.`);
     }
     // A front finger can catch the board on either side of the apex.
     for (const [before, after] of [
-      [strike, takeoff], [takeoff, guide], [takeoff, apex], [takeoff, caught],
+      [pivot, strike], [pivot, takeoff], [strike, takeoff], [takeoff, guide], [takeoff, apex], [takeoff, caught],
       [apex, landing], [caught, landing], [guide, landing], [flick, landing], [scoop, landing],
     ]) {
       assert(!interval(before) || !interval(after) || before[0] <= after[1], `${row.id}: out-of-order landmarks.`);
@@ -126,6 +130,8 @@ function parseCorpus(source: string): Corpus {
     }
     assert(row.apexPx === undefined || (interval(row.apexPx) && row.apexPx[0] > 0 && interval(row.frames.apex)),
       `${row.id}: invalid apex height or missing apex frame.`);
+    assert(row.popMm === undefined || (row.popMm && interval(row.popMm.x)
+      && (row.popMm.z === undefined || interval(row.popMm.z))), `${row.id}: invalid pop position.`);
     for (const [event, position] of [
       ['flick', row.flickMm], ['catch', row.catchMm], ['scoop', row.scoopMm], ['landing', row.landingTravelMm],
     ] as const) {
@@ -166,6 +172,49 @@ function contactMeasurement(reference?: ContactBounds, point?: DeckContact) {
   return {
     x: measurement(reference.x, point && point.x * 1000),
     z: measurement(reference.z, point && point.z * 1000),
+  };
+}
+
+function comparePop(
+  row: Reference,
+  replay: ReturnType<typeof simulateTrace>,
+  elapsedMs: (from: number, to: number) => number,
+) {
+  if (row.frames.pivot === undefined && row.popMm === undefined) return null;
+  const inputs = replay.popDiagnostics.filter(reading => reading.type === 'input');
+  assert(inputs.length <= 1, `${row.id}: pop comparison needs one snap per replay.`);
+  const [input] = inputs;
+  const ticks = {
+    pivot: input?.pivotStarted ? input.tick : undefined,
+    strike: replay.strikes[0]?.tick,
+    takeoff: replay.attempts[0]?.takeoff.tick,
+  };
+  const phases = POP_PHASES.flatMap(at => {
+    const label = row.frames[at];
+    if (label === undefined) return [];
+    const reference = interval(label) ? 'present' : label;
+    const simulation = ticks[at] !== undefined;
+    return [{ at, reference, simulation, match: reference === 'occluded' ? null : simulation === (reference === 'present') }];
+  });
+  const intervals = ([['pivot', 'strike'], ['strike', 'takeoff']] as const).flatMap(([from, to]) => {
+    const start = row.frames[from];
+    const end = row.frames[to];
+    if (!interval(start) || !interval(end)) return [];
+    const startTick = ticks[from];
+    const endTick = ticks[to];
+    return [{ from, to, ...measurement(
+      [Math.max(0, elapsedMs(start[1], end[0])), elapsedMs(start[0], end[1])],
+      startTick !== undefined && endTick !== undefined ? (endTick - startTick) * 1000 / TICK_RATE : undefined,
+    ) }];
+  });
+  const point = input?.point;
+  return {
+    phases,
+    intervals,
+    contact: row.popMm ? {
+      x: measurement(row.popMm.x, point && point.x * 1000),
+      z: row.popMm.z ? measurement(row.popMm.z, point && point.z * 1000) : null,
+    } : null,
   };
 }
 
@@ -226,6 +275,7 @@ function compare(row: Reference, directory: string) {
     matches: state !== 'incomplete' && result === row.recognized,
     namedMiss: row.recognized === null && result !== null,
     airtime, apex, timing, orientation,
+    pop: comparePop(row, replay, elapsedMs),
     flickContact: contactMeasurement(row.flickMm, attempt?.flick?.result.contact),
     catchContact: contactMeasurement(row.catchMm, attempt?.catch?.result.contact),
     scoopContact: contactMeasurement(row.scoopMm, attempt?.scoop?.result.contact),

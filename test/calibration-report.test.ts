@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
+import { mkdtempDisposableSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { test } from 'node:test';
+import { NEUTRAL_INPUT, TICK_RATE } from '../src/contracts.ts';
 import { reportCalibration } from '../scripts/calibration-report.ts';
 
 const directory = fileURLToPath(new URL('./fixtures/', import.meta.url));
@@ -64,6 +67,7 @@ test('frame validation permits a catch before apex and rejects a catch before ta
 
 test('calibration uses acquisition timestamps when adjacent frame durations differ', () => {
   const captureTimesMs = {
+    96: 985,
     98: 994,
     99: 998,
     101: 1007,
@@ -78,10 +82,49 @@ test('calibration uses acquisition timestamps when adjacent frame durations diff
   assert.deepEqual(attempt.airtime?.reference, [309, 328]);
   assert.deepEqual(attempt.timing.find(event => event.at === 'strike')?.reference, [-13, -4]);
   assert.deepEqual(attempt.timing.find(event => event.at === 'catch')?.reference, [201, 222]);
+  assert.deepEqual(attempt.pop?.intervals.map(interval => interval.reference), [[9, 9], [4, 13]]);
+  assert.deepEqual(attempt.pop?.intervals.map(interval => interval.simulation), [1000 / TICK_RATE, 1000 / TICK_RATE]);
+  assert.ok(attempt.pop?.phases.every(phase => phase.match));
+  assert.ok(attempt.pop?.contact && attempt.pop.contact.x.error !== null && attempt.pop.contact.x.error < 0.01);
+  assert.equal(attempt.pop.contact.z, null);
   assert.throws(() => score([{ ...reference, captureTimesMs: { ...captureTimesMs, 101: undefined } }]),
     /missing or out-of-order acquisition timestamp for frame 101/);
   assert.throws(() => score([{ ...reference, captureTimesMs: { ...captureTimesMs, 101: 997 } }]),
     /missing or out-of-order acquisition timestamp for frame 101/);
+});
+
+test('a visible pivot on a grounded miss is scored without a takeoff time', () => {
+  using scratch = mkdtempDisposableSync(join(tmpdir(), 'offcut-grounded-'));
+  const trace = {
+    schema: 1, scene: 'offcut-bench', tickRate: TICK_RATE,
+    spawn: { x: 0, z: 0, yaw: 0, speed: 0 },
+    boardSetup: { surface: 'flatground', stance: 'regular', switch: false },
+    inputs: [
+      { ...NEUTRAL_INPUT, pop: 0.12, contact: { x: -0.043, z: 0 } },
+      ...Array.from({ length: 40 }, () => NEUTRAL_INPUT),
+    ],
+    events: [],
+  };
+  writeFileSync(join(scratch.path, 'weak.json'), JSON.stringify(trace));
+
+  const row = {
+    ...reference,
+    intended: 'Ollie', recognized: null, trace: 'weak.json',
+    frames: { pivot: [95, 96], strike: 'occluded', takeoff: 'absent', apex: 'absent', catch: 'absent', landing: 'absent' },
+    popMm: { x: [-43.5, -42.5] },
+    orientation: [],
+    apexPx: undefined, flickMm: undefined, catchMm: undefined, scoopMm: undefined,
+    wheels: undefined, deckContact: undefined, landingTravelMm: undefined,
+  };
+  const [attempt] = reportCalibration(JSON.stringify({ ...corpus, attempts: [row] }), scratch.path).attempts;
+  assert.equal(attempt.state, 'no takeoff');
+  assert.equal(attempt.airtime, null);
+  assert.deepEqual(attempt.pop?.phases, [
+    { at: 'pivot', reference: 'present', simulation: true, match: true },
+    { at: 'strike', reference: 'occluded', simulation: false, match: null },
+    { at: 'takeoff', reference: 'absent', simulation: false, match: true },
+  ]);
+  assert.equal(attempt.pop?.contact?.x.error, 0);
 });
 
 test('calibration can compare the start of a front-finger guide', () => {
@@ -90,7 +133,8 @@ test('calibration can compare the start of a front-finger guide', () => {
     id: 'synthetic-guide',
     intended: 'Ollie',
     recognized: 'Ollie',
-    frames: { ...reference.frames, scoop: 'absent', flick: 'absent', guide: [104, 104], catch: 'absent' },
+    frames: { ...reference.frames, pivot: undefined, scoop: 'absent', flick: 'absent', guide: [104, 104], catch: 'absent' },
+    popMm: undefined,
     flickMm: undefined,
     catchMm: undefined,
     scoopMm: undefined,
