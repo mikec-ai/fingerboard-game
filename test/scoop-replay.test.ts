@@ -81,6 +81,26 @@ test('both kick profiles produce a strike before wheel and deck separation', () 
   }
 });
 
+test('strike speed changes smoothly when the strike moves to an earlier tick', () => {
+  function strikeAt(x: number, tune: 'bench-12' | 'bench-13') {
+    const board = new BoardSimulation(undefined, undefined, flatground, tune);
+    const pop = { ...NEUTRAL_INPUT, pop: 1, contact: { x, z: 0 } };
+    const { strikes } = measureAttempts(board, [pop, NEUTRAL_INPUT, NEUTRAL_INPUT]);
+    assert.ok(strikes[0]);
+    return strikes[0].result;
+  }
+
+  const contacts = Array.from({ length: 50 }, (_, index) => -0.039 - index * 0.0001);
+  for (const tune of ['bench-12', 'bench-13'] as const) {
+    const strikes = contacts.map(x => strikeAt(x, tune));
+    const earlier = strikes.findIndex((strike, index) => index > 0 && strike.tick < strikes[index - 1].tick);
+    assert.ok(earlier > 0);
+    const jump = strikes[earlier].speed - strikes[earlier - 1].speed;
+    if (tune === 'bench-12') assert.ok(jump > 0.3);
+    else assert.ok(jump > 0 && jump < 0.025);
+  }
+});
+
 test('guiding at the end of the deck has more leverage than guiding near its center', () => {
   function attempt(x?: number, z = 0) {
     const board = new BoardSimulation(undefined, undefined, flatground);

@@ -118,7 +118,7 @@ function startGame() {
     fingers.clear();
     clock.reset();
     startRequested = false;
-    message('Touch the tail or nose to pop');
+    message('Quick-tap a marked tip to pop');
   }
 
   function speedLabels() {
@@ -170,9 +170,8 @@ function startGame() {
   }
 
   function tick() {
-    const { started, events } = session.step(keyboard.sample(), fingers.sample(), startRequested);
+    const { events } = session.step(keyboard.sample(), fingers.sample(), startRequested);
     startRequested = false;
-    if (started) message('');
     for (const event of events) processEvent(event);
     if (noticeUntil && session.current.tick >= noticeUntil) message('');
   }
@@ -185,6 +184,7 @@ function startGame() {
     scene.render(interpolate(session.previous, session.current, interpolation));
     const targets = scene.boardTargets();
     const held = fingers.contact();
+    tailTarget.dataset.loaded = String(held.tailLoaded);
     for (const [element, point, active] of [
       [tailTarget, targets.tail, held.tail], [noseTarget, targets.nose, held.nose],
     ] as const) {

@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { TICK_RATE } from '../src/contracts.ts';
 import type { DeckContact, Stance, Trick, Wheel } from '../src/contracts.ts';
 import { TUNE_ID } from '../src/simulation.ts';
+import type { TuneId } from '../src/simulation.ts';
 import { landingTick } from './attempt-measurements.ts';
 import { parseTrace, simulateTrace } from './replay-trace.ts';
 
@@ -218,12 +219,12 @@ function comparePop(
   };
 }
 
-function compare(row: Reference, directory: string) {
+function compare(row: Reference, directory: string, tune: TuneId) {
   const path = resolve(directory, row.trace);
   const trace = parseTrace(readFileSync(path, 'utf8'));
   assert(trace.setup.surface === 'flatground' && trace.setup.stance === row.stance && trace.setup.switch === row.switch,
     `${row.id}: replay needs matching stance and a flatground setup.`);
-  const replay = simulateTrace(trace, TUNE_ID);
+  const replay = simulateTrace(trace, tune);
   assert(replay.attempts.length <= 1 && replay.events.filter(event => event.type === 'land' || event.type === 'bail').length <= 1,
     `${row.id}: supply one attempt per replay.`);
   const [attempt] = replay.attempts;
@@ -299,9 +300,9 @@ function median(values: (number | null)[]) {
   return (ordered[Math.floor((ordered.length - 1) / 2)] + ordered[Math.floor(ordered.length / 2)]) / 2;
 }
 
-export function reportCalibration(source: string, directory: string) {
+export function reportCalibration(source: string, directory: string, tune: TuneId = TUNE_ID) {
   const corpus = parseCorpus(source);
-  const attempts = corpus.attempts.map(row => compare(row, directory));
+  const attempts = corpus.attempts.map(row => compare(row, directory, tune));
   const heldOut = attempts.filter(row => row.split === 'held-out');
   const fitHashes = new Set(attempts.filter(row => row.split === 'fit').map(row => row.inputHash));
   assert(!heldOut.some(row => fitHashes.has(row.inputHash)), 'A frozen replay input is used in both splits.');
@@ -329,7 +330,7 @@ export function reportCalibration(source: string, directory: string) {
   const missingRecognitionCases = REQUIRED_TRICKS.filter(trick => !heldOut.some(row => row.intended === trick && row.expected === null));
   return {
     kind: corpus.kind,
-    tune: TUNE_ID,
+    tune,
     corpusHash: createHash('sha256').update(source).digest('hex'),
     thresholds, byTrick, metrics, namedMisses, missingRecognitionCases,
     passesPhysicsTargets: corpus.kind === 'real' && metrics.every(metric => metric.pass),

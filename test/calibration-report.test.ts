@@ -13,7 +13,7 @@ const corpus = JSON.parse(readFileSync(new URL('./fixtures/calibration-synthetic
 const [reference] = corpus.attempts;
 
 function score(attempts: unknown[]) {
-  return reportCalibration(JSON.stringify({ ...corpus, attempts }), directory);
+  return reportCalibration(JSON.stringify({ ...corpus, attempts }), directory, 'bench-12');
 }
 
 test('calibration compares independent frame intervals, pose, and wheel contact from a replay', () => {

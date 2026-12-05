@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
+import type { TestContext } from 'node:test';
 import { createDirectInput } from '../src/direct-input.ts';
 
-test('following the nose guides the board and a sideways exit uses the last deck contact', (context) => {
+function mockPointerSurface(context: TestContext) {
   const surface = Object.assign(new EventTarget(), {
     setPointerCapture() {},
     hasPointerCapture() { return false; },
@@ -18,6 +19,11 @@ test('following the nose guides the board and a sideways exit uses the last deck
     else Reflect.deleteProperty(globalThis, 'document');
   });
 
+  return surface;
+}
+
+test('following the nose guides the board and a sideways exit uses the last deck contact', (context) => {
+  const surface = mockPointerSurface(context);
   let airborne = false;
   const input = createDirectInput({
     surface: surface as unknown as HTMLElement,
@@ -82,4 +88,58 @@ test('following the nose guides the board and a sideways exit uses the last deck
   assert.equal(scooped.contact?.x, -0.040);
   assert.equal(scooped.scoopContact?.x, -0.043);
   assert.equal(input.sample().scoopContact, undefined);
+});
+
+test('pop uses tap or outward pull and release regardless of screen scale and pressure', (context) => {
+  const surface = mockPointerSurface(context);
+  let span = 200;
+  let direction = 1;
+  const input = createDirectInput({
+    surface: surface as unknown as HTMLElement,
+    targets: () => ({ tail: { x: 300, y: 100 }, nose: { x: 300 + span * direction, y: 100 } }),
+    locate: x => ({ x: x === 300 ? -0.04 : 0.04, z: 0 }),
+    isAirborne: () => false,
+    isEnabled: () => true,
+    onInteract() {},
+  });
+  function pointer(type: string, time: number, x = 300, y = 100, pressure = 0.5) {
+    const event = Object.assign(new Event(type, { cancelable: true }), {
+      pointerId: 1, button: 0, clientX: x, clientY: y, pressure,
+    });
+    Object.defineProperty(event, 'timeStamp', { value: time });
+    surface.dispatchEvent(event);
+  }
+
+  pointer('pointerdown', 0);
+  assert.equal(input.sample().pop, 0);
+  pointer('pointerup', 90);
+  const tap = input.sample().pop;
+  assert.ok(tap > 0);
+  pointer('pointerdown', 100, 500);
+  pointer('pointerup', 190, 500);
+  assert.equal(input.sample().popEnd, 'nose');
+
+  pointer('pointerdown', 200);
+  pointer('pointerup', 700);
+  assert.equal(input.sample().pop, 0);
+  pointer('pointerdown', 800);
+  pointer('pointermove', 850, 300, 140);
+  pointer('pointerup', 900, 300, 140);
+  assert.equal(input.sample().pop, 0);
+
+  const pulls = [];
+  for (const [scale, mirror, pressure] of [[200, 1, 0.5], [400, -1, 0.95]]) {
+    span = scale;
+    direction = mirror;
+    const end = 300 - span * direction / 8;
+    pointer('pointerdown', 1000, 300, 100, pressure);
+    pointer('pointermove', 1060, end, 100, pressure);
+    assert.equal(input.contact().tailLoaded, true);
+    assert.equal(input.sample().pop, 0);
+    pointer('pointerup', 1320, end, 100, pressure);
+    pulls.push(input.sample().pop);
+  }
+  assert.ok(pulls[0] > tap);
+  assert.equal(pulls[0], pulls[1]);
+  assert.equal(input.sample().pop, 0);
 });

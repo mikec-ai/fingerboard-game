@@ -1,5 +1,6 @@
 import { PerspectiveCamera, Raycaster, Vector2, Vector3 } from 'three';
 import type { Object3D } from 'three';
+import { RIDE_HEIGHT } from './contracts.ts';
 import type { BoardPose } from './contracts.ts';
 import type { ViewDirection } from './line-route.ts';
 
@@ -22,8 +23,10 @@ export function createSkateCamera(canvas: HTMLCanvasElement) {
   }
 
   function update(pose: BoardPose) {
-    camera.position.set(pose.x, FRAMING.height, pose.z + FRAMING.side * direction);
-    camera.lookAt(pose.x, 0.009, pose.z);
+    const lift = Math.max(0, pose.y - RIDE_HEIGHT);
+    camera.position.set(pose.x, FRAMING.height + lift, pose.z + FRAMING.side * direction);
+    camera.lookAt(pose.x, 0.009 + lift, pose.z);
+    camera.updateMatrixWorld();
   }
 
   function toClient(point: Vector3) {

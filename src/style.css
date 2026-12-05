@@ -180,6 +180,7 @@ button:focus-visible {
 }
 
 .deck-target[data-held="true"] { background: #f3ca71; }
+.deck-target[data-loaded="true"] { outline: 2px solid #f3ca71; outline-offset: 3px; }
 body:not([data-board-phase="rolling"]) .deck-targets { display: none; }
 
 .hud-footer p {

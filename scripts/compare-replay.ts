@@ -4,7 +4,7 @@ import type { BoardSnapshot } from '../src/contracts.ts';
 import { TUNE_ID, TUNE_VERSIONS } from '../src/simulation.ts';
 import { parseTrace, simulateTrace } from './replay-trace.ts';
 
-const [path, before = 'bench-10', after = TUNE_ID] = process.argv.slice(2);
+const [path, before = 'bench-12', after = TUNE_ID] = process.argv.slice(2);
 const beforeTune = TUNE_VERSIONS.find(version => version === before);
 const afterTune = TUNE_VERSIONS.find(version => version === after);
 if (!path || !beforeTune || !afterTune || beforeTune === afterTune || process.argv.length > 5) {

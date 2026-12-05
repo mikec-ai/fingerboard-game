@@ -1,6 +1,10 @@
 import type { BoardInput, DeckContact } from './contracts.ts';
 
 const TAP_SNAP = 0.67;
+const TAP_LIMIT_MS = 300;
+const TAP_TRAVEL_MM = 3.5;
+// The camera targets are 80 mm apart along the deck.
+const TARGET_SPAN_MM = 80;
 
 interface Point {
   x: number;
@@ -26,6 +30,7 @@ interface BoardContact extends Point {
   startedAt: number;
   catchOnly: boolean;
   deckContact: DeckContact;
+  mmPerPixel: number;
 }
 
 interface TailContact extends BoardContact {
@@ -56,6 +61,10 @@ const unit = (value: number) => Math.min(1, Math.max(0, value));
 
 function displacement(event: PointerEvent, origin: Point): Point {
   return { x: event.clientX - origin.x, y: event.clientY - origin.y };
+}
+
+function quickTap(event: PointerEvent, contact: BoardContact, travel: number) {
+  return event.timeStamp - contact.startedAt <= TAP_LIMIT_MS && travel < TAP_TRAVEL_MM;
 }
 
 export function createDirectInput({ surface, targets, locate, onInteract, isAirborne, isEnabled }: DirectInputOptions) {
@@ -99,12 +108,11 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     const delta = displacement(event, contact);
     const back = -(delta.x * contact.along.x + delta.y * contact.along.y);
     const across = -delta.x * contact.along.y + delta.y * contact.along.x;
-    load = unit((Math.max(delta.y, back) - 4) / 38);
+    load = unit((back * contact.mmPerPixel - 2) / 12);
     contact.deepestPull = Math.max(contact.deepestPull, load);
-    contact.maxTravel = Math.max(contact.maxTravel, Math.hypot(delta.x, delta.y));
+    contact.maxTravel = Math.max(contact.maxTravel, Math.hypot(delta.x, delta.y) * contact.mmPerPixel);
 
-    // Load along the deck before measuring the sideways scoop. A straight
-    // downward pull still pops, without also adding yaw.
+    // Pull outward before measuring the separate sideways scoop.
     if (back >= 17 && contact.sweepOrigin === undefined) contact.sweepOrigin = across;
     if (contact.sweepOrigin !== undefined) {
       const swept = across - contact.sweepOrigin;
@@ -116,7 +124,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     if (contact.catchOnly) return;
 
     const delta = displacement(event, contact);
-    contact.maxTravel = Math.max(contact.maxTravel, Math.hypot(delta.x, delta.y));
+    contact.maxTravel = Math.max(contact.maxTravel, Math.hypot(delta.x, delta.y) * contact.mmPerPixel);
     contact.offset = delta.x * contact.across.x + delta.y * contact.across.y;
     contact.position = { x: event.clientX, y: event.clientY };
     const airborne = isAirborne();
@@ -171,6 +179,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
       startedAt: event.timeStamp,
       catchOnly: airborne,
       deckContact,
+      mmPerPixel: TARGET_SPAN_MM / Math.max(length, 1),
     };
     if (takeTail) {
       tail = { ...contact, along, lastDeckContact: deckContact, deepestPull: 0, maxTravel: 0, scoop: 0 };
@@ -199,9 +208,11 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     if (tail?.id === event.pointerId) {
       if (!cancelled && !tail.catchOnly && !isAirborne()) {
         updateTail(event, tail);
-        const tap = tail.maxTravel < 9 && event.timeStamp - tail.startedAt < 325;
-        if (tail.deepestPull >= LOAD_THRESHOLD || tap) {
-          pop = tap ? TAP_SNAP : 0.58 + 0.42 * tail.deepestPull;
+        const pulled = tail.deepestPull >= LOAD_THRESHOLD;
+        if (pulled || quickTap(event, tail, tail.maxTravel)) {
+          pop = pulled
+            ? TAP_SNAP + (1 - TAP_SNAP) * (tail.deepestPull - LOAD_THRESHOLD) / (1 - LOAD_THRESHOLD)
+            : TAP_SNAP;
           popEnd = 'tail';
           popContact = tail.deckContact;
           scoop = tail.scoop ? { strength: tail.scoop, contact: tail.lastDeckContact } : undefined;
@@ -217,7 +228,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
       } else {
         updateNose(event, nose);
         if (!nose.catchOnly && !isAirborne() && !tail && pop === 0
-            && nose.maxTravel < 9 && event.timeStamp - nose.startedAt < 270) {
+            && quickTap(event, nose, nose.maxTravel)) {
           pop = TAP_SNAP;
           popEnd = 'nose';
           popContact = nose.deckContact;
@@ -270,5 +281,8 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     return input;
   }
 
-  return { sample, clear, contact: () => ({ tail: tail !== null, nose: nose !== null }) };
+  return {
+    sample, clear,
+    contact: () => ({ tail: tail !== null, nose: nose !== null, tailLoaded: (tail?.deepestPull ?? 0) >= LOAD_THRESHOLD }),
+  };
 }

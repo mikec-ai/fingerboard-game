@@ -4,8 +4,8 @@ import { AXLE_OFFSET, CONTACT_TOLERANCE, flatgroundSupport, flatgroundTouchdown,
 import { advanceSnap, fingerLever, measureSnap, PITCH_INERTIA_PER_MASS, pivotHeight, popSupportHeight } from './pop-contact.ts';
 import { recognizeLanding } from './trick-recognition.ts';
 
-export const TUNE_ID = 'bench-12';
-export const TUNE_VERSIONS = ['bench-06', 'bench-07', 'bench-08', 'bench-09', 'bench-10', 'bench-11', TUNE_ID] as const;
+export const TUNE_ID = 'bench-13';
+export const TUNE_VERSIONS = ['bench-06', 'bench-07', 'bench-08', 'bench-09', 'bench-10', 'bench-11', 'bench-12', TUNE_ID] as const;
 export type TuneId = typeof TUNE_VERSIONS[number];
 const TWO_PI = Math.PI * 2;
 const GRAVITY = 9.8;
@@ -112,6 +112,7 @@ export class BoardSimulation {
   private readonly fingerFlick: boolean;
   private readonly contactCatch: boolean;
   private readonly contactScoop: boolean;
+  private readonly continuousSnapDecay: boolean;
 
   constructor(
     position: Readonly<ResetPosition> = SPAWN,
@@ -126,7 +127,8 @@ export class BoardSimulation {
     this.contactLanding = this.fingerGuide && version !== 'bench-08';
     this.fingerFlick = this.contactLanding && version !== 'bench-09';
     this.contactCatch = this.fingerFlick && version !== 'bench-10';
-    this.contactScoop = this.contactCatch && version === TUNE_ID;
+    this.contactScoop = this.contactCatch && (version === 'bench-12' || version === 'bench-13');
+    this.continuousSnapDecay = this.contactPop && version === 'bench-13';
     this.reset(position);
   }
 
@@ -271,7 +273,7 @@ export class BoardSimulation {
       return;
     }
 
-    const step = advanceSnap(Math.max(0, sign * board.pitch), snap.rate, snap.end);
+    const step = advanceSnap(Math.max(0, sign * board.pitch), snap.rate, snap.end, this.continuousSnapDecay);
     board.pitch = step.pitch * sign;
     board.y = pivotHeight(board.pitch);
     snap.rate = step.rate;

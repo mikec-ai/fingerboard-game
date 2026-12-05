@@ -9,7 +9,7 @@ npm test
 npm run build
 ```
 
-In landscape, tap either end of the board to pop. Pull and release the tail for a stronger pop. To level a tail pop, keep the front finger on the deck and slide it toward the nose after takeoff. To scoop, pull back along the tail, then sweep sideways before releasing. Flick the nose to add roll and tap the grip as it comes around to catch the board. Change practice speed from ¼× to 1× and choose regular, goofy, or switch. On desktop, Space pops or catches, Q/E adds a flick, and R resets.
+In landscape, quick-tap either marked tip and lift to pop. For more pop, touch the tail and pull it straight outward until its ring lights, then lift. Pull farther for more strength. To level a tail pop, keep the front finger on the deck and slide it toward the nose after takeoff. To scoop, pull back along the tail, then sweep sideways before releasing. Flick the nose to add roll and tap the grip as it comes around to catch the board. Change practice speed from ¼× to 1× and choose regular, goofy, or switch. On desktop, Space pops or catches, Q/E adds a flick, and R resets.
 
 The model and studio lighting are editable in `art/teak-34.blend`. The runtime model and studio image live in `public/boards/teak-34/`. The published width and component specifications come from the 34 mm Teak Tuning PROlific Gen2 Out of the Woods complete. The unlisted dimensions are estimates from the product references. [Teak Tuning reference](https://www.teaktuning.com/collections/all/products/34mm-prolific-gen2-fingerboard-complete-out-of-the-woods)
 
@@ -37,12 +37,12 @@ The [Superbee board](https://github.com/mikec-ai/fingerboard-game/tree/board) tr
 
 ### Compare physics on a phone
 
-Open the same game in landscape with `?tune=bench-10` for the previous phone-test physics or `?tune=bench-12` for the currently published candidate. Both use the same touch controls. Keep your practice speed and stance consistent between versions. **Export run** saves the active tune, input ticks, frame timings, and outcome from that attempt.
+Open the same game in landscape with `?tune=bench-12` for the previous physics or `?tune=bench-13` for the current tune. Both use the new camera and touch controls. Keep your practice speed and stance consistent between versions. **Export run** saves the active tune, input ticks, frame timings, and outcome from that attempt.
 
 Run a saved attempt through both physics versions with the same input ticks. The report includes the first tick where the board moves differently, the first changed set of events, and the measured trajectories and outcomes for both versions.
 
 ```sh
-npm run --silent physics:compare -- exported-run.json bench-10 bench-12
+npm run --silent physics:compare -- exported-run.json bench-12 bench-13
 ```
 
 ### Calibration from footage
@@ -59,6 +59,7 @@ Run the scorer with a corpus of labeled attempts and a frozen replay paired to e
 
 ```sh
 npm run --silent physics:score -- test/fixtures/calibration-synthetic.json
+npm run --silent physics:score -- test/fixtures/calibration-synthetic.json bench-12
 ```
 
 Use `kind: "real"` for independently labeled original captures. Record the filming session, source, permission, original frame rate, and a calibrated scale as lower and upper millimeters per pixel. For each event, use frame bounds in the original recording. Label the start of the front finger's level correction as `guide` and the release from the grip that starts the flip as `flick` when visible. Use `"absent"` for an event that did not occur and `"occluded"` when it could not be observed. Measure apex height in pixels above the deck center at rest. Record signed pitch, unwrapped roll, and unwrapped yaw using the simulation's axes. Measure roll and yaw from takeoff. Label the first ground contact as `landing` on successes and misses. Include the first wheels that touch and whether the deck touches at that moment when visible. Use `recognized: null` for a failed trick.

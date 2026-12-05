@@ -56,8 +56,9 @@ export function popSupportHeight(pitch: number, end: End) {
   return Math.max(pivotHeight(pitch), -lowestDeckPoint(pitch, end).y);
 }
 
-export function advanceSnap(pitch: number, rate: number, end: End) {
-  const nextPitch = Math.min(Math.PI / 2, pitch + rate * STEP);
+export function advanceSnap(pitch: number, rate: number, end: End, continuousDecay: boolean) {
+  const duration = continuousDecay ? -Math.expm1(-PULSE_DECAY * STEP) / PULSE_DECAY : STEP;
+  const nextPitch = Math.min(Math.PI / 2, pitch + rate * duration);
   if (gap(nextPitch, end) > 0) {
     return { pitch: nextPitch, rate: rate * Math.exp(-PULSE_DECAY * STEP) };
   }
@@ -70,17 +71,20 @@ export function advanceSnap(pitch: number, rate: number, end: End) {
     else aboveStrike = mid;
   }
   const strikePitch = aboveStrike;
+  // With exponential rate decay, d(rate)/d(pitch) is -PULSE_DECAY. Evaluate
+  // the speed at impact so crossing a tick boundary cannot skip decay.
+  const strikeRate = continuousDecay ? rate - PULSE_DECAY * (strikePitch - pitch) : rate;
   const contact = lowestDeckPoint(strikePitch, end);
   const wheelX = -AXLE_OFFSET * Math.cos(strikePitch) - AXLE_Y * Math.sin(strikePitch);
-  const verticalSpeed = -rate * wheelX;
-  const approachSpeed = -(verticalSpeed + rate * contact.x);
+  const verticalSpeed = -strikeRate * wheelX;
+  const approachSpeed = -(verticalSpeed + strikeRate * contact.x);
   // J/m changes the center velocity. The same impulse times the deck's
   // moment arm changes pitch without requiring a prescribed launch velocity.
   const impulsePerMass = (1 + DECK_RESTITUTION) * approachSpeed
     / (1 + contact.x ** 2 / PITCH_INERTIA_PER_MASS);
   return {
     pitch: strikePitch,
-    rate: rate + contact.x * impulsePerMass / PITCH_INERTIA_PER_MASS,
+    rate: strikeRate + contact.x * impulsePerMass / PITCH_INERTIA_PER_MASS,
     strike: { approachSpeed, impulsePerMass, verticalSpeed: verticalSpeed + impulsePerMass, momentArm: contact.x },
   };
 }
