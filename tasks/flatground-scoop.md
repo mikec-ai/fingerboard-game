@@ -4,7 +4,7 @@ title: 'Make a 360 flip emerge from scoop, flick and catch'
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T05:07:38.897Z'
+  at: '2026-12-05T05:22:38.131Z'
 superbee_updated_by: openai/codex
 ---
 Model a scoop as an off-center impulse that can produce yaw while a front-finger flick contributes roll. Compare successful and failed traces, including under-rotation and a full roll with insufficient yaw. Demonstrate a landed 360 flip on a phone and prove that the recognizer identifies it from the measured rotation and landing. Keep the surface and board unchanged through the experiment.
@@ -35,3 +35,17 @@ The bootstrapped Chromium touch run landed a 360 flip, with 3 mm forward and 36 
 
 [Scoop and flight revision](https://github.com/mikec-ai/fingerboard-game/commit/87bda70)
 [Synthetic scoop replay](https://github.com/mikec-ai/fingerboard-game/blob/87bda70/test/fixtures/scoop-flight-quarter.json)
+
+## Compare two tunes on the same phone
+
+The two links load the same application and touch controls with different physics. The page keeps the same saved stance and practice speed. Open both in landscape on one phone. Start with a tail pop, then try a scoop and late catch. Export a land and a miss when available. Include what trick was intended and whether the pop, sideways travel, or catch felt early or late. A replay filename and its JSON both identify the physics tune and build.
+
+Run `npm run --silent physics:compare -- exported-run.json bench-10 bench-12` to play the same input ticks through both versions. It reports the first different pose and event tick, plus each trace's airtime, height, rotation, travel and landing. The frozen Chromium 360 attempt lands on both versions, with 1 mm of sideways motion on bench-10 and 36 mm on bench-12. The first different pose is one tick after takeoff. These are simulator observations.
+
+[Previous phone-playtest physics](https://mikec-ai.github.io/fingerboard-game/?tune=bench-10)
+[Current phone-playtest physics](https://mikec-ai.github.io/fingerboard-game/?tune=bench-12)
+[Playtest and replay comparison revision](https://github.com/mikec-ai/fingerboard-game/commit/176dc15)
+
+GitHub Actions passed all 39 tests and published build 176dc15. Both live comparison links were verified in mobile-emulated Chromium. Each landed a two-finger 360 flip and the exports replayed exactly on their selected tunes. Actual touch timing and responsiveness on a physical phone remain to be tested.
+
+[Verified Pages CI run](https://github.com/mikec-ai/fingerboard-game/actions/runs/47483383684)

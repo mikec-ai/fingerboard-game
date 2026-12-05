@@ -3,7 +3,7 @@ type: Project Plan
 title: Match real fingerboard motion and recognize the landing
 generated:
   by: openai/codex
-  at: '2026-12-05T04:55:54.053Z'
+  at: '2026-12-05T05:22:38.474Z'
 superbee_updated_by: openai/codex
 ---
 ## Goal
@@ -67,3 +67,10 @@ Bench-10 is live on GitHub Pages as build 77da473. The GitHub Actions run passed
 [Live playtest](https://mikec-ai.github.io/fingerboard-game/)
 [CI run](https://github.com/mikec-ai/fingerboard-game/actions/runs/47481079903)
 [Physical-phone playtest notes](tasks/flatground-scoop.md)
+
+## Side-by-side phone playtest
+
+Build 176dc15 publishes bench-12 as the default and bench-10 as a comparison link with the same current app, saved practice speed, stance, and input controls. The exported JSON identifies the tune. A replay command runs the same tick inputs through both solvers and reports the first changed pose and event tick. Both deployed links were checked in mobile-emulated Chromium. All 39 tests passed and the live 360 exports reproduced on each tune. Physical-phone feedback, a calibrated real corpus, and held-out comparison are still open.
+
+[Phone comparison instructions](tasks/flatground-scoop.md)
+[Pages CI](https://github.com/mikec-ai/fingerboard-game/actions/runs/47483383684)
