@@ -3,7 +3,7 @@ type: Design Decision
 title: The overhead board is the game
 generated:
   by: openai/codex
-  at: '2026-12-05T04:03:53.563Z'
+  at: '2026-12-05T04:07:36.317Z'
 superbee_updated_by: openai/codex
 ---
 ## Product focus
@@ -30,3 +30,5 @@ Record real-phone traces for different contact points, front and rear pops, and 
 
 [Original board and line loop](board-line-skate.md)
 [Playtest plan](playtest-and-publishing.md)
+
+[calibration method](physics-calibration-goal.md)
