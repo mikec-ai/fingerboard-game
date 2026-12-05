@@ -248,6 +248,46 @@ button {
   display: none;
 }
 
+.deck-targets {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.deck-target {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #fff2c8;
+  border-radius: 50%;
+  background: #211e1dd0;
+  box-shadow: 0 0 0 2px #1e211cab;
+  transform: translate(-50%, -50%);
+}
+
+.deck-target[data-held="true"] {
+  background: #f3ca71;
+}
+
+.deck-targets,
+.line-help,
+body[data-mode="line"] .thumb-pad,
+body[data-mode="line"] .keyboard-help,
+body[data-mode="line"] .touch-help,
+body[data-board-phase="bailed"] .deck-targets,
+body[data-board-phase="airborne"] .deck-targets,
+body[data-line-finished="true"] .deck-targets {
+  display: none;
+}
+
+body[data-mode="line"] .line-help {
+  display: block;
+}
+
+body[data-mode="line"][data-board-phase="rolling"]:not([data-line-finished="true"]) .deck-targets {
+  display: block;
+}
+
 .thumb-pad {
   position: absolute;
   bottom: calc(var(--edge-b) + 28px);

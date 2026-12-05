@@ -21,7 +21,9 @@
         </div>
 
         <div class="hud-tools" aria-label="Game settings">
-          <button class="hud-button mode-button" id="mode-button" type="button">Practice</button>
+          <button class="hud-button" id="setup-button" type="button" aria-haspopup="dialog">Board</button>
+          <button class="hud-button" id="line-button" type="button" aria-haspopup="dialog">Line</button>
+          <button class="hud-button mode-button" id="mode-button" type="button">Auto Line</button>
           <button class="hud-button sound-button" id="sound-button" type="button" aria-pressed="false">Sound off</button>
         </div>
 
@@ -37,7 +39,11 @@
         </div>
       </header>
 
-      <div id="notice" class="notice" role="status" aria-live="polite">Push to roll in</div>
+      <div id="notice" class="notice" role="status" aria-live="polite">Touch the tail to roll in</div>
+      <div class="deck-targets" aria-hidden="true">
+        <span id="tail-target" class="deck-target"></span>
+        <span id="nose-target" class="deck-target"></span>
+      </div>
 
       <div class="thumb-pad travel-pad" id="travel-pad" aria-hidden="true">
         <span class="pad-symbol drive-symbol"></span>
@@ -61,6 +67,7 @@
           <span><kbd>R</kbd> Retry</span>
         </div>
         <p class="input-help touch-help">Drag Drive to roll. Tap Trick to pop or catch. Flick sideways to flip.</p>
+        <p class="input-help line-help">Touch to roll · Lean at the nose · Pull and release the tail to pop · Tap to catch</p>
         <span class="build-id" id="build-id" aria-label="Build ID"></span>
       </footer>
 

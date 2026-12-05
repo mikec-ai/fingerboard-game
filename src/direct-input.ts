@@ -1,0 +1,209 @@
+import type { BoardInput } from './contracts.ts';
+
+interface Point {
+  x: number;
+  y: number;
+}
+
+interface BoardTargets {
+  tail: Point;
+  nose: Point;
+  radius: number;
+}
+
+interface DirectInputOptions {
+  surface: HTMLElement;
+  targets: () => BoardTargets & { recent?: readonly BoardTargets[] };
+  onInteract: () => void;
+  isAirborne: () => boolean;
+  isEnabled: () => boolean;
+}
+
+interface BoardContact extends Point {
+  id: number;
+  startedAt: number;
+  catchOnly: boolean;
+}
+
+interface TailContact extends BoardContact {
+  deepestPull: number;
+  maxTravel: number;
+}
+
+interface NoseContact extends BoardContact {
+  across: Point;
+  offset: number;
+  flickOrigin: number;
+  flicked: boolean;
+}
+
+type DirectIntent = Pick<BoardInput, 'steer' | 'load' | 'pop' | 'flick' | 'catch'>;
+
+const LOAD_THRESHOLD = 0.13;
+const unit = (value: number) => Math.min(1, Math.max(0, value));
+
+function displacement(event: PointerEvent, origin: Point): Point {
+  return { x: event.clientX - origin.x, y: event.clientY - origin.y };
+}
+
+function distanceToDeck(event: PointerEvent, deck: BoardTargets) {
+  const axis = { x: deck.nose.x - deck.tail.x, y: deck.nose.y - deck.tail.y };
+  const length = Math.hypot(axis.x, axis.y);
+  const fromTail = displacement(event, deck.tail);
+  if (length < 1) return Math.hypot(fromTail.x, fromTail.y);
+  const along = unit((fromTail.x * axis.x + fromTail.y * axis.y) / (length * length));
+  return Math.hypot(fromTail.x - along * axis.x, fromTail.y - along * axis.y);
+}
+
+export function createDirectInput({ surface, targets, onInteract, isAirborne, isEnabled }: DirectInputOptions) {
+  let tail: TailContact | null = null;
+  let nose: NoseContact | null = null;
+  let load = 0;
+  let pop = 0;
+  let flick = 0;
+  let stagedFlick = 0;
+  let catchBoard = false;
+
+  function release(id: number | undefined) {
+    if (id !== undefined && surface.hasPointerCapture(id)) surface.releasePointerCapture(id);
+  }
+
+  function clear() {
+    const tailId = tail?.id;
+    const noseId = nose?.id;
+    tail = null;
+    nose = null;
+    load = 0;
+    pop = 0;
+    flick = 0;
+    stagedFlick = 0;
+    catchBoard = false;
+    release(tailId);
+    release(noseId);
+  }
+
+  function updateTail(event: PointerEvent, contact: TailContact) {
+    if (contact.catchOnly) return;
+
+    const delta = displacement(event, contact);
+    load = unit((delta.y - 4) / 38);
+    contact.deepestPull = Math.max(contact.deepestPull, load);
+    contact.maxTravel = Math.max(contact.maxTravel, Math.hypot(delta.x, delta.y));
+  }
+
+  function updateNose(event: PointerEvent, contact: NoseContact) {
+    if (contact.catchOnly) return;
+
+    const delta = displacement(event, contact);
+    contact.offset = delta.x * contact.across.x + delta.y * contact.across.y;
+    const airborne = isAirborne();
+    if (!airborne && pop === 0 && load < LOAD_THRESHOLD) {
+      // Measuring the next flick from the current lean keeps steering from
+      // turning into a flip when the tail finger begins its load.
+      contact.flickOrigin = contact.offset;
+      return;
+    }
+    if (contact.flicked) return;
+
+    const across = contact.offset - contact.flickOrigin;
+    if (Math.abs(across) < 14) return;
+
+    const strength = Math.sign(across) * (0.72 + 0.28 * unit((Math.abs(across) - 14) / 19));
+    if (airborne || pop > 0) {
+      flick = strength;
+    } else {
+      stagedFlick = strength;
+    }
+    contact.flicked = true;
+  }
+
+  surface.addEventListener('pointerdown', (event) => {
+    if (!isEnabled() || event.button !== 0) return;
+
+    const current = targets();
+    if (current.radius <= 0) return;
+    const axis = { x: current.nose.x - current.tail.x, y: current.nose.y - current.tail.y };
+    const length = Math.hypot(axis.x, axis.y);
+    const fromTail = displacement(event, current.tail);
+    const fromNose = displacement(event, current.nose);
+    const tailDistance = Math.hypot(fromTail.x, fromTail.y);
+    const noseDistance = Math.hypot(fromNose.x, fromNose.y);
+    const airborne = isAirborne();
+    // Test recently rendered poses too, since a flip can move the deck
+    // substantially between the frame a player sees and touch delivery.
+    const onAirborneDeck = airborne && [current, ...(current.recent ?? [])]
+      .some(deck => distanceToDeck(event, deck) <= deck.radius + 10);
+    const canTakeTail = !tail && (tailDistance <= current.radius || onAirborneDeck);
+    const canTakeNose = !nose && (noseDistance <= current.radius || onAirborneDeck);
+    if (!canTakeTail && !canTakeNose) return;
+
+    const contact = {
+      id: event.pointerId,
+      x: event.clientX,
+      y: event.clientY,
+      startedAt: event.timeStamp,
+      catchOnly: airborne,
+    };
+    if (canTakeTail && (!canTakeNose || tailDistance <= noseDistance)) {
+      tail = { ...contact, deepestPull: 0, maxTravel: 0 };
+    } else {
+      const across = length >= 1 ? { x: -axis.y / length, y: axis.x / length } : { x: 0, y: 1 };
+      nose = { ...contact, across, offset: 0, flickOrigin: 0, flicked: false };
+    }
+    if (airborne) catchBoard = true;
+
+    surface.setPointerCapture(event.pointerId);
+    event.preventDefault();
+    onInteract();
+  });
+
+  surface.addEventListener('pointermove', (event) => {
+    if (tail?.id === event.pointerId) updateTail(event, tail);
+    if (nose?.id === event.pointerId) updateNose(event, nose);
+  });
+
+  function endContact(event: PointerEvent, cancelled: boolean) {
+    if (tail?.id === event.pointerId) {
+      if (!cancelled && !tail.catchOnly && !isAirborne()) {
+        updateTail(event, tail);
+        const tap = tail.maxTravel < 9 && event.timeStamp - tail.startedAt < 325;
+        if (tail.deepestPull >= LOAD_THRESHOLD || tap) {
+          pop = 0.58 + 0.42 * tail.deepestPull;
+          flick = stagedFlick;
+        }
+      }
+      tail = null;
+      load = 0;
+      stagedFlick = 0;
+    } else if (nose?.id === event.pointerId) {
+      if (cancelled) {
+        if (nose.flicked) stagedFlick = 0;
+      } else {
+        updateNose(event, nose);
+      }
+      nose = null;
+    }
+  }
+
+  surface.addEventListener('pointerup', (event) => endContact(event, false));
+  surface.addEventListener('pointercancel', (event) => endContact(event, true));
+  surface.addEventListener('lostpointercapture', (event) => endContact(event, true));
+  window.addEventListener('blur', clear);
+  window.addEventListener('pagehide', clear);
+  document.addEventListener('visibilitychange', clear);
+
+  function sample(): DirectIntent {
+    if (!isEnabled()) clear();
+
+    const lean = nose && !nose.catchOnly && !isAirborne() && pop === 0 && load < LOAD_THRESHOLD
+      ? nose.offset : 0;
+    const steer = Math.sign(lean) * unit((Math.abs(lean) - 5) / 26);
+    const input = { steer, load, pop, flick, catch: catchBoard };
+    pop = 0;
+    flick = 0;
+    catchBoard = false;
+    return input;
+  }
+
+  return { sample, clear, contact: () => ({ tail: tail !== null, nose: nose !== null }) };
+}

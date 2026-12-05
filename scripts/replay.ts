@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { isDeepStrictEqual } from 'node:util';
 import { TICK_RATE } from '../src/contracts.ts';
 import type { BoardInput } from '../src/contracts.ts';
-import { BoardSimulation, TUNE_ID } from '../src/simulation.ts';
+import { BoardSimulation, DEFAULT_BOARD_TUNE, TUNE_ID } from '../src/simulation.ts';
 import type { ResetPosition } from '../src/simulation.ts';
 
 const path = process.argv[2];
@@ -23,7 +23,12 @@ if (![spawn.x, spawn.z, spawn.yaw, spawn.speed].every(Number.isFinite)) {
   throw new Error('The replay spawn is invalid.');
 }
 
-const board = new BoardSimulation(spawn);
+const tuning = trace.boardTune ?? DEFAULT_BOARD_TUNE;
+if (!Number.isFinite(tuning.truckTightness) || tuning.truckTightness < 0 || tuning.truckTightness > 1) {
+  throw new Error('The replay truck setting is invalid.');
+}
+
+const board = new BoardSimulation(spawn, tuning);
 const events = [];
 for (const input of trace.inputs as BoardInput[]) {
   if (!input || ![input.push, input.steer, input.load, input.pop, input.flick].every(Number.isFinite)

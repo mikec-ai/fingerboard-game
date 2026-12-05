@@ -2,6 +2,8 @@
 // toward the camera. Pitch lifts the nose; roll rotates about the deck.
 export const TICK_RATE = 120;
 export const STEP = 1 / TICK_RATE;
+export const RIDE_HEIGHT = 0.014;
+export const WHEEL_SPIN_RADIUS = 0.006;
 
 export const BENCH = { minX: -0.52, maxX: 0.58, halfWidth: 0.27 };
 export const CURB = { minX: 0.085, maxX: 0.235, minZ: 0.0725, maxZ: 0.1375, height: 0.025 };

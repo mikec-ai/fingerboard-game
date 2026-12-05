@@ -1,15 +1,26 @@
 import './style.css';
 import { createAudio } from './audio.ts';
+import { TEAK_34 } from './board-catalog.ts';
 import { NEUTRAL_INPUT, STEP, TICK_RATE } from './contracts.ts';
 import type { BoardEvent, BoardInput, BoardPose, Trick } from './contracts.ts';
+import { createDirectInput } from './direct-input.ts';
 import { createInput } from './input.ts';
+import { createLinePicker } from './line-picker.ts';
+import { LINE_PRESETS, lineComplete, linePush, lineSpawn, lineSteer } from './line-route.ts';
+import type { LineRoute, ViewDirection } from './line-route.ts';
 import { createScene } from './scene.ts';
-import { BoardSimulation, SPAWN, TUNE_ID } from './simulation.ts';
+import { BoardSimulation, DEFAULT_BOARD_TUNE, SPAWN, TUNE_ID } from './simulation.ts';
+import type { ResetPosition } from './simulation.ts';
+import { createWorkbench } from './workbench.ts';
 
 declare const __BUILD_ID__: string;
 
 const CHALLENGE_TICKS = 30 * TICK_RATE;
 const TRACE_LIMIT = 60 * TICK_RATE;
+const DIRECTION_KEY = 'offcut-bench.screen-direction';
+const MODES = ['line', 'practice', 'challenge'] as const;
+type Mode = (typeof MODES)[number];
+const MODE_LABELS: Record<Mode, string> = { line: 'Auto Line', practice: 'Free Skate', challenge: '30s Run' };
 const TRICK_POINTS: Record<Trick, number> = {
   Ollie: 100,
   Kickflip: 220,
@@ -45,15 +56,28 @@ function interpolate(a: BoardPose, b: BoardPose, fraction: number): BoardPose {
   };
 }
 
-function newTrace(mode: 'practice' | 'challenge') {
+function preferredDirection(): ViewDirection {
+  try {
+    if (localStorage.getItem(DIRECTION_KEY) === 'left') return 'left';
+  } catch {
+    // Play still works when a browser blocks local preferences.
+  }
+  return 'right';
+}
+
+function newTrace(mode: Mode, spawn: Readonly<ResetPosition>, route?: LineRoute, direction?: ViewDirection) {
   return {
     schema: 1,
     build: __BUILD_ID__,
     tune: TUNE_ID,
+    boardTune: DEFAULT_BOARD_TUNE,
     scene: 'offcut-bench',
+    setup: TEAK_34.id,
     tickRate: TICK_RATE,
     mode,
-    spawn: SPAWN,
+    spawn,
+    route,
+    direction,
     inputs: [] as BoardInput[],
     events: [] as BoardEvent[],
     frameTiming: { frames: 0, longestMs: 0, over25Ms: 0 },
@@ -68,10 +92,14 @@ function startGame() {
   const timerView = element('timer');
   const restart = element<HTMLButtonElement>('restart-button');
   const sound = element<HTMLButtonElement>('sound-button');
+  const setup = element<HTMLButtonElement>('setup-button');
+  const chooseLine = element<HTMLButtonElement>('line-button');
   const changeMode = element<HTMLButtonElement>('mode-button');
   const exportRun = element<HTMLButtonElement>('replay-button');
   const travel = element('travel-pad');
   const trick = element('trick-pad');
+  const tailTarget = element('tail-target');
+  const noseTarget = element('nose-target');
   element('build-id').textContent = __BUILD_ID__;
 
   let scene: ReturnType<typeof createScene>;
@@ -80,13 +108,15 @@ function startGame() {
   } catch (error) {
     console.error(error);
     notice.textContent = 'WebGL is unavailable in this browser.';
-    for (const button of [restart, sound, changeMode, exportRun]) button.disabled = true;
+    for (const button of [restart, sound, changeMode, setup, chooseLine, exportRun]) button.disabled = true;
     return;
   }
 
-  const board = new BoardSimulation();
+  let mode: Mode = 'line';
+  let activeLine = LINE_PRESETS[0];
+  let viewDirection = preferredDirection();
+  const board = new BoardSimulation(lineSpawn(activeLine));
   const audio = createAudio();
-  let mode: 'practice' | 'challenge' = 'practice';
   let previous = board.snapshot();
   let current = previous;
   let score = 0;
@@ -96,11 +126,16 @@ function startGame() {
   let awaitingRetry = false;
   let finished = false;
   let challengeElapsed = 0;
+  let paused = false;
+  let directStartRequested = false;
+  let equipped = false;
+  let equipping: Promise<boolean> | undefined;
   let noticeUntil = 0;
-  let trace = newTrace(mode);
+  let trace = newTrace(mode, lineSpawn(activeLine), activeLine, viewDirection);
   let lastTrace: typeof trace | undefined;
   let accumulator = 0;
   let lastFrame = performance.now();
+  let recentTargets: Array<ReturnType<typeof scene.boardTargets> & { at: number }> = [];
 
   const input = createInput({
     travel,
@@ -108,7 +143,76 @@ function startGame() {
     onInteract: audio.unlock,
     onReset: retry,
     isAirborne: () => current.phase === 'airborne',
+    isEnabled: () => !paused,
   });
+
+  const direct = createDirectInput({
+    surface: canvas,
+    targets: () => ({ ...scene.boardTargets(), recent: recentTargets }),
+    onInteract() {
+      audio.unlock();
+      directStartRequested = true;
+    },
+    isAirborne: () => current.phase === 'airborne',
+    isEnabled: () => mode === 'line' && !paused && !finished && !awaitingRetry,
+  });
+
+  function equipBoard() {
+    if (equipped) return Promise.resolve(true);
+    equipping ??= scene.setBoardModel(TEAK_34.modelUrl, TEAK_34.wheelRadius)
+      .then(() => { equipped = true; return true; })
+      .catch(error => {
+        console.warn('The detailed board could not be loaded.', error);
+        return false;
+      })
+      .finally(() => { equipping = undefined; });
+    return equipping;
+  }
+
+  const workbench = createWorkbench({
+    onEquip(setupId) {
+      if (setupId === TEAK_34.id) {
+        void equipBoard().then(ok => show(ok ? 'SETUP EQUIPPED' : 'SETUP COULD NOT LOAD', 1.5));
+      }
+    },
+    onClose: resume,
+  });
+  const linePicker = createLinePicker({
+    onSelect(route, direction) {
+      activeLine = route;
+      viewDirection = direction;
+      try {
+        localStorage.setItem(DIRECTION_KEY, direction);
+      } catch {
+        // The in-session preference is still kept.
+      }
+      mode = 'line';
+      reset();
+    },
+    onClose: resume,
+  });
+
+  function pause() {
+    paused = true;
+    input.clear();
+    direct.clear();
+    accumulator = 0;
+  }
+
+  function resume() {
+    paused = false;
+    lastFrame = performance.now();
+  }
+
+  setup.addEventListener('click', () => {
+    pause();
+    workbench.open(equipped ? TEAK_34.id : undefined);
+  });
+  chooseLine.addEventListener('click', () => {
+    pause();
+    linePicker.open(activeLine, viewDirection);
+  });
+  void equipBoard();
 
   function show(message: string, seconds = 0) {
     notice.textContent = message;
@@ -121,12 +225,17 @@ function startGame() {
     exportRun.disabled = !trace.inputs.length && !lastTrace;
     document.body.dataset.boardPhase = current.phase;
     document.body.dataset.mode = mode;
+    document.body.dataset.lineFinished = String(finished);
+    changeMode.textContent = MODE_LABELS[mode];
   }
 
   function reset() {
     if (trace.inputs.length) lastTrace = trace;
-    trace = newTrace(mode);
-    board.reset();
+    const route = mode === 'line' ? activeLine : undefined;
+    const position = route ? lineSpawn(route) : SPAWN;
+    trace = newTrace(mode, position, route, route ? viewDirection : undefined);
+    board.reset(position);
+    scene.setLine(route, viewDirection);
     previous = board.snapshot();
     current = previous;
     accumulator = 0;
@@ -134,23 +243,26 @@ function startGame() {
     pendingScore = 0;
     bankAt = 0;
     runStarted = false;
+    directStartRequested = false;
+    recentTargets = [];
     awaitingRetry = false;
     finished = false;
     challengeElapsed = 0;
     input.clear();
-    show('');
+    direct.clear();
+    show(route ? `${route.name} · Touch the tail to roll in` : '');
     updateHud();
   }
 
   function restageAfterBail() {
-    if (mode === 'practice' || finished) {
+    if (mode !== 'challenge' || finished) {
       reset();
       return;
     }
     // Each trace has one spawn. A restage starts a new trace while preserving
     // the remaining challenge time and points already banked.
     if (trace.inputs.length) lastTrace = trace;
-    trace = newTrace(mode);
+    trace = newTrace(mode, SPAWN);
     const elapsed = current.tick;
     board.reset();
     previous = board.snapshot();
@@ -169,8 +281,9 @@ function startGame() {
   }
 
   function displayTime() {
-    return mode === 'practice' ? '∞'
-      : String(Math.max(0, Math.ceil((CHALLENGE_TICKS - timeInChallenge()) / TICK_RATE))).padStart(2, '0');
+    if (mode === 'practice') return '∞';
+    if (mode === 'line') return (current.tick / TICK_RATE).toFixed(1);
+    return String(Math.max(0, Math.ceil((CHALLENGE_TICKS - timeInChallenge()) / TICK_RATE))).padStart(2, '0');
   }
 
   function retry() {
@@ -189,11 +302,9 @@ function startGame() {
   });
   changeMode.addEventListener('click', () => {
     audio.unlock();
-    mode = mode === 'practice' ? 'challenge' : 'practice';
-    changeMode.textContent = mode === 'practice' ? 'Practice' : '30s Run';
-    changeMode.setAttribute('aria-pressed', String(mode === 'challenge'));
+    mode = MODES[(MODES.indexOf(mode) + 1) % MODES.length];
     reset();
-    show(mode === 'challenge' ? '30 SECONDS · MOVE TO START' : 'FREE PRACTICE', 2);
+    if (mode !== 'line') show(mode === 'challenge' ? '30 SECONDS · MOVE TO START' : 'FREE PRACTICE', 2);
   });
   exportRun.addEventListener('click', () => {
     const data = trace.inputs.length ? trace : lastTrace;
@@ -238,12 +349,23 @@ function startGame() {
   }
 
   function tick() {
-    const controls = input.sample();
-    if (!runStarted && (controls.push > 0 || controls.pop > 0 || controls.load > 0)) {
+    const keyboardOrPads = input.sample();
+    const fingers = direct.sample();
+    if (!runStarted && (directStartRequested || keyboardOrPads.push > 0
+        || keyboardOrPads.pop > 0 || keyboardOrPads.load > 0)) {
       runStarted = true;
+      show('');
     }
     if (!runStarted || finished) return;
 
+    const controls = mode === 'line' ? {
+      push: linePush(activeLine, current.speed),
+      steer: lineSteer(activeLine, current, fingers.steer || keyboardOrPads.steer),
+      load: fingers.load,
+      pop: fingers.pop || keyboardOrPads.pop,
+      flick: fingers.flick || keyboardOrPads.flick,
+      catch: fingers.catch || keyboardOrPads.catch,
+    } : keyboardOrPads;
     previous = current;
     const applied = awaitingRetry ? NEUTRAL_INPUT : controls;
     const events = board.step(applied);
@@ -267,12 +389,24 @@ function startGame() {
       finished = true;
       show(`TIME · ${score} PTS · RESET TO RETRY`);
     }
+    if (mode === 'line' && lineComplete(activeLine, current)) {
+      finished = true;
+      score += pendingScore;
+      pendingScore = 0;
+      updateHud();
+      show(`LINE COMPLETE · ${score} PTS`);
+      direct.clear();
+    }
   }
 
   function frame(now: number) {
     const elapsed = Math.max(0, (now - lastFrame) / 1000);
     const delta = Math.min(0.08, elapsed);
     lastFrame = now;
+    if (paused) {
+      requestAnimationFrame(frame);
+      return;
+    }
     if (runStarted && !finished) {
       const timing = trace.frameTiming;
       timing.frames++;
@@ -286,6 +420,19 @@ function startGame() {
     }
 
     scene.render(interpolate(previous, current, accumulator / STEP), delta);
+    if (mode === 'line' && !finished) {
+      const targets = scene.boardTargets();
+      recentTargets = recentTargets.filter(target => now - target.at < 180).slice(-7);
+      recentTargets.push({ ...targets, at: now });
+      const { tail, nose } = targets;
+      const held = direct.contact();
+      tailTarget.style.left = `${tail.x}px`;
+      tailTarget.style.top = `${tail.y}px`;
+      tailTarget.dataset.held = String(held.tail);
+      noseTarget.style.left = `${nose.x}px`;
+      noseTarget.style.top = `${nose.y}px`;
+      noseTarget.dataset.held = String(held.nose);
+    }
     const seconds = displayTime();
     if (timerView.textContent !== seconds) timerView.textContent = seconds;
     const canExport = Boolean(trace.inputs.length || lastTrace);
@@ -297,11 +444,12 @@ function startGame() {
   window.addEventListener('resize', () => scene.resize());
   document.addEventListener('visibilitychange', () => {
     input.clear();
+    direct.clear();
     accumulator = 0;
     lastFrame = performance.now();
   });
   scene.resize();
-  updateHud();
+  reset();
   requestAnimationFrame(frame);
 }
 

@@ -1,10 +1,9 @@
-import { BENCH, CURB, RAIL, STEP } from './contracts.ts';
+import { BENCH, CURB, RAIL, RIDE_HEIGHT, STEP, WHEEL_SPIN_RADIUS } from './contracts.ts';
 import type { BoardEvent, BoardInput, BoardSnapshot, Trick } from './contracts.ts';
 
-export const TUNE_ID = 'bench-01';
+export const TUNE_ID = 'bench-02';
 const TWO_PI = Math.PI * 2;
 const GRAVITY = 9.8;
-const RIDE_HEIGHT = 0.014;
 const TRUCK_X = 0.028;
 const WHEEL_Z = 0.0137;
 const MAX_SPEED = 0.74;
@@ -25,6 +24,12 @@ export interface ResetPosition {
   speed: number;
 }
 
+export interface BoardTune {
+  // 0 is loose, 1 is tight. Setup-specific tuning is part of a recorded run.
+  truckTightness: number;
+}
+
+export const DEFAULT_BOARD_TUNE: Readonly<BoardTune> = { truckTightness: 0.5 };
 export const SPAWN: Readonly<ResetPosition> = { x: -0.29, z: 0, yaw: 0, speed: 0 };
 
 function clamp(value: number, min: number, max: number) {
@@ -57,8 +62,10 @@ export class BoardSimulation {
   private grindStarted = false;
   private fellOffBench = false;
   private events: BoardEvent[] = [];
+  private readonly truckResponse: number;
 
-  constructor(position: Readonly<ResetPosition> = SPAWN) {
+  constructor(position: Readonly<ResetPosition> = SPAWN, tune: Readonly<BoardTune> = DEFAULT_BOARD_TUNE) {
+    this.truckResponse = 1.4 - 0.8 * clamp(tune.truckTightness, 0, 1);
     this.reset(position);
   }
 
@@ -120,11 +127,11 @@ export class BoardSimulation {
     }
 
     board.speed = clamp(board.speed + (input.push * 1.85 - 0.22) * STEP, 0, MAX_SPEED);
-    board.yaw = wrap(board.yaw + input.steer * Math.min(board.speed * 5.4, 3.25) * STEP);
+    board.yaw = wrap(board.yaw + input.steer * Math.min(board.speed * 5.4, 3.25) * this.truckResponse * STEP);
     this.move(board.speed * STEP);
-    board.wheelSpin += board.speed * STEP / 0.006;
+    board.wheelSpin += board.speed * STEP / WHEEL_SPIN_RADIUS;
     board.pitch += (-input.load * 0.16 - board.pitch) * 0.18;
-    board.roll += (-input.steer * Math.min(board.speed, 0.5) * 0.17 - board.roll) * 0.12;
+    board.roll += (-input.steer * Math.min(board.speed, 0.5) * 0.27 * this.truckResponse - board.roll) * 0.12;
     if (!onBench(board.x, board.z)) {
       this.bail('edge');
       return;
@@ -152,24 +159,32 @@ export class BoardSimulation {
     board.speed = Math.min(MAX_SPEED, board.speed + input.push * 0.08);
     this.verticalSpeed = 1.02 + input.pop * 0.64;
     this.pitchRate = 4.0 + input.pop * 4.5;
-    const flick = Math.abs(input.flick);
-    this.flipDirection = flick >= 0.18 ? Math.sign(input.flick) : 0;
-    this.rollRate = this.flipDirection * (25 + flick * 10);
+    this.flipDirection = 0;
+    this.rollRate = 0;
     this.rotation = 0;
     this.flightTime = 0;
+    this.flick(input.flick);
     this.catchTime = 0;
     this.caught = false;
     this.events.push({ type: 'pop', tick: board.tick });
+  }
+
+  private flick(direction: number) {
+    const strength = Math.abs(direction);
+    if (strength < 0.18) return;
+    this.flipDirection = Math.sign(direction);
+    this.rollRate = this.flipDirection * (25 + strength * 10 + this.flightTime * 60);
   }
 
   private fly(input: Readonly<BoardInput>) {
     const board = this.state;
     const oldY = board.y;
     this.flightTime += STEP;
-    if (input.catch) this.catchTime = 0.11;
+    if (!this.caught && this.flipDirection === 0 && this.flightTime <= 0.10) this.flick(input.flick);
+    if (input.catch) this.catchTime = 0.17;
     board.yaw = wrap(board.yaw + input.steer * 0.45 * STEP);
     this.move(board.speed * STEP);
-    board.wheelSpin += board.speed * STEP / 0.006;
+    board.wheelSpin += board.speed * STEP / WHEEL_SPIN_RADIUS;
 
     this.verticalSpeed -= GRAVITY * STEP;
     board.y += this.verticalSpeed * STEP;
@@ -178,7 +193,7 @@ export class BoardSimulation {
     board.pitch += this.pitchRate * STEP;
 
     const roll = wrap(board.roll);
-    const nearlyLevel = Math.abs(roll) < 0.85 && Math.abs(board.pitch) < 0.45;
+    const nearlyLevel = Math.abs(roll) < 1.3 && Math.abs(board.pitch) < 0.45;
     const flipReady = this.flipDirection === 0 || Math.abs(this.rotation) > TWO_PI - 0.82;
     if (!this.caught && this.catchTime > 0 && nearlyLevel && flipReady && this.flightTime > 0.065) {
       this.caught = true;

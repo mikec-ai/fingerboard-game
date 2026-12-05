@@ -21,7 +21,9 @@ import {
   WebGLRenderer,
 } from 'three';
 import type { Material, Object3D } from 'three';
-import { BENCH, CURB, RAIL, type BoardPose } from './contracts.ts';
+import { loadBoardModel } from './board-model.ts';
+import { BENCH, CURB, RAIL, WHEEL_SPIN_RADIUS, type BoardPose } from './contracts.ts';
+import type { LineRoute, ViewDirection } from './line-route.ts';
 
 const DECK_LENGTH = 0.097;
 const DECK_WIDTH = 0.033;
@@ -485,27 +487,110 @@ export function createScene(canvas: HTMLCanvasElement) {
   const boardShadowMaterial = new MeshBasicMaterial({ map: shadowMap, transparent: true, depthWrite: false });
   const boardShadow = horizontalPlane(scene, 0.14, 0.065, 0, 0.0003, 0, boardShadowMaterial);
   boardShadow.rotation.order = 'YXZ';
-  const { board, wheels } = makeBoard(scene);
+  const initialBoard = makeBoard(scene);
+  let board = initialBoard.board;
+  let wheels: Object3D[] = initialBoard.wheels;
+  let wheelSpinScale = 1;
+
+  async function setBoardModel(url: string, wheelRadius: number) {
+    const model = await loadBoardModel(url);
+    const nextBoard = new Group();
+    nextBoard.rotation.order = 'YZX';
+    nextBoard.add(model);
+    const wheelNames = ['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'];
+    const nextWheels = wheelNames.flatMap(name => {
+      const wheel = model.getObjectByName(name);
+      return wheel ? [wheel] : [];
+    });
+    scene.remove(board);
+    if (board === initialBoard.board) board.traverse(node => {
+      if (!(node instanceof Mesh)) return;
+      node.geometry.dispose();
+      const materials: Material[] = Array.isArray(node.material) ? node.material : [node.material];
+      for (const material of materials) {
+        if (material instanceof MeshStandardMaterial) material.map?.dispose();
+        material.dispose();
+      }
+    });
+    scene.add(nextBoard);
+    board = nextBoard;
+    wheels = nextWheels;
+    wheelSpinScale = WHEEL_SPIN_RADIUS / wheelRadius;
+  }
 
   const camera = new PerspectiveCamera(41, 1, 0.013, 3.4);
   const cameraTarget = new Vector3();
+  const projectedTail = new Vector3();
+  const projectedNose = new Vector3();
+  const routeGuide = new Group();
+  const routeMaterial = new MeshBasicMaterial({
+    color: 0xe6d5a3, transparent: true, opacity: 0.63, depthWrite: false,
+  });
+  const path = horizontalPlane(routeGuide, 1, 0.003, 0, 0.00045, 0, routeMaterial);
+  const startMark = horizontalPlane(routeGuide, 0.009, 0.055, 0, 0.00047, 0, routeMaterial);
+  const finishMark = horizontalPlane(routeGuide, 0.009, 0.055, 0, 0.00047, 0, routeMaterial);
+  scene.add(routeGuide);
   let cameraX: number | undefined;
   let cameraZ = 0;
+  let routeYaw: number | undefined;
+  let cameraSide = 1;
+  let view = canvas.getBoundingClientRect();
+
+  function setLine(route?: LineRoute, direction: ViewDirection = 'right') {
+    routeGuide.visible = Boolean(route);
+    cameraX = undefined;
+    routeYaw = undefined;
+    if (!route) {
+      updateLens();
+      return;
+    }
+    const dx = route.finish.x - route.start.x;
+    const dz = route.finish.z - route.start.z;
+    const length = Math.hypot(dx, dz);
+    routeYaw = Math.atan2(dz, dx);
+    cameraSide = direction === 'right' ? 1 : -1;
+    updateLens();
+    routeGuide.rotation.y = -routeYaw;
+    routeGuide.position.set((route.start.x + route.finish.x) / 2, 0, (route.start.z + route.finish.z) / 2);
+    path.scale.x = length;
+    startMark.position.x = -length / 2;
+    finishMark.position.x = length / 2;
+  }
+
+  function boardTargets() {
+    board.localToWorld(projectedTail.set(-0.034, 0.002, 0)).project(camera);
+    board.localToWorld(projectedNose.set(0.034, 0.002, 0)).project(camera);
+    const fromProjection = (point: Vector3) => ({
+      x: view.left + (point.x + 1) * view.width / 2,
+      y: view.top + (1 - point.y) * view.height / 2,
+    });
+    const tail = fromProjection(projectedTail);
+    const nose = fromProjection(projectedNose);
+    const separation = Math.hypot(nose.x - tail.x, nose.y - tail.y);
+    return { tail, nose, radius: Math.max(21, Math.min(39, separation * 0.29)) };
+  }
+
+  function updateLens() {
+    camera.fov = routeYaw === undefined
+      ? (camera.aspect < 1.25 ? 54 : 41)
+      : (camera.aspect < 1.25 ? 43 : 33);
+    camera.updateProjectionMatrix();
+  }
 
   function resize(): void {
+    view = canvas.getBoundingClientRect();
     const width = Math.max(1, canvas.clientWidth);
     const height = Math.max(1, canvas.clientHeight);
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.7));
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
-    camera.fov = camera.aspect < 1.25 ? 54 : 41;
-    camera.updateProjectionMatrix();
+    updateLens();
   }
 
   function render(pose: BoardPose, deltaSeconds: number): void {
     board.position.set(pose.x, pose.y, pose.z);
     board.rotation.set(pose.roll, -pose.yaw, pose.pitch);
-    for (const wheel of wheels) wheel.rotation.z = -pose.wheelSpin;
+    for (const wheel of wheels) wheel.rotation.z = -pose.wheelSpin * wheelSpinScale;
 
     const aboveCurb = pose.x >= CURB.minX && pose.x <= CURB.maxX &&
       pose.z >= CURB.minZ && pose.z <= CURB.maxZ && pose.y > CURB.height;
@@ -518,6 +603,18 @@ export function createScene(canvas: HTMLCanvasElement) {
     boardShadowMaterial.opacity = Math.max(0.12, 0.75 - boardHeight * 4.3);
 
     const smoothing = 1 - Math.exp(-Math.max(0, deltaSeconds) * 8);
+    if (routeYaw !== undefined) {
+      const dx = Math.cos(routeYaw);
+      const dz = Math.sin(routeYaw);
+      const ahead = 0.075;
+      const side = 0.17 * cameraSide;
+      const inset = 0.016 * cameraSide;
+      camera.position.set(pose.x + dx * 0.01 - dz * side, 0.365, pose.z + dz * 0.01 + dx * side);
+      cameraTarget.set(pose.x + dx * ahead + dz * inset, 0.007, pose.z + dz * ahead - dx * inset);
+      camera.lookAt(cameraTarget);
+      renderer.render(scene, camera);
+      return;
+    }
     const followX = Math.max(-0.33, Math.min(0.46, pose.x));
     cameraX = cameraX === undefined || Math.abs(cameraX - followX) > 0.28
       ? followX
@@ -532,5 +629,5 @@ export function createScene(canvas: HTMLCanvasElement) {
   }
 
   resize();
-  return { render, resize };
+  return { render, resize, setBoardModel, setLine, boardTargets };
 }

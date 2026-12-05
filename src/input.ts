@@ -6,6 +6,7 @@ interface InputOptions {
   onInteract: () => void;
   onReset: () => void;
   isAirborne?: () => boolean;
+  isEnabled?: () => boolean;
 }
 
 interface PointerOrigin {
@@ -27,7 +28,11 @@ const actionKeys = new Set(['Space', 'KeyQ', 'KeyE', 'KeyR']);
 const unit = (value: number) => Math.min(1, Math.max(0, value));
 const signedUnit = (value: number) => Math.min(1, Math.max(-1, value));
 
-export function createInput({ travel, trick, onInteract, onReset, isAirborne = () => false }: InputOptions) {
+export function createInput({
+  travel, trick, onInteract, onReset,
+  isAirborne = () => false,
+  isEnabled = () => true,
+}: InputOptions) {
   const keys = new Set<string>();
   let travelGesture: PointerOrigin | null = null;
   let trickGesture: TrickGesture | null = null;
@@ -80,7 +85,7 @@ export function createInput({ travel, trick, onInteract, onReset, isAirborne = (
   }
 
   travel.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || travelGesture) return;
+    if (!isEnabled() || event.button !== 0 || travelGesture) return;
     travelGesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
     capture(travel, event);
   });
@@ -102,7 +107,7 @@ export function createInput({ travel, trick, onInteract, onReset, isAirborne = (
   travel.addEventListener('lostpointercapture', endTravel);
 
   trick.addEventListener('pointerdown', (event) => {
-    if (event.button !== 0 || trickGesture) return;
+    if (!isEnabled() || event.button !== 0 || trickGesture) return;
     const airborne = isAirborne();
     trickGesture = {
       id: event.pointerId,
@@ -161,6 +166,7 @@ export function createInput({ travel, trick, onInteract, onReset, isAirborne = (
 
   window.addEventListener('keydown', (event) => {
     const { code, target } = event;
+    if (!isEnabled()) return;
     if (!movementKeys.has(code) && !actionKeys.has(code)) return;
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable]')) return;

@@ -63,3 +63,29 @@ test('reset and replay reproduce contact events and pose across batches', () => 
   assert.deepEqual(batched, expected);
   assert.deepEqual(board.snapshot(), pose);
 });
+
+test('a front-finger flick can add rotation after the tail leaves the bench', () => {
+  const board = new BoardSimulation(rollingSpawn);
+  const inputs = attempt(0.95, 0, 30);
+  inputs[7] = { flick: 0.95 };
+  const events = play(board, inputs);
+  assert.deepEqual(events.map(event => event.type), ['pop', 'catch', 'land']);
+  assert.equal(events[2].type === 'land' && events[2].trick, 'Kickflip');
+});
+
+test('looser trucks turn and lean more under the same input', () => {
+  const loose = new BoardSimulation(rollingSpawn, { truckTightness: 0 });
+  const tight = new BoardSimulation(rollingSpawn, { truckTightness: 1 });
+  const steer = Array.from({ length: 22 }, () => ({ steer: 0.8 }));
+  play(loose, steer);
+  play(tight, steer);
+  assert.ok(loose.snapshot().yaw > tight.snapshot().yaw);
+  assert.ok(Math.abs(loose.snapshot().roll) > Math.abs(tight.snapshot().roll));
+});
+
+test('a late catch can settle a nearly completed flip before landing', () => {
+  const board = new BoardSimulation(rollingSpawn);
+  const events = play(board, attempt(0.967, -0.936, 29));
+  assert.deepEqual(events.map(event => event.type), ['pop', 'catch', 'land']);
+  assert.equal(events[2].type === 'land' && events[2].trick, 'Heelflip');
+});
