@@ -33,6 +33,7 @@ interface Reference {
   source: string;
   permission: string;
   frameRate: number;
+  captureTimesMs?: Record<number, number>;
   mmPerPixel: Interval;
   stance: Stance;
   switch: boolean;
@@ -111,6 +112,18 @@ function parseCorpus(source: string): Corpus {
     ]) {
       assert(!interval(before) || !interval(after) || before[0] <= after[1], `${row.id}: out-of-order landmarks.`);
     }
+    if (row.captureTimesMs !== undefined) {
+      assert(row.captureTimesMs && typeof row.captureTimesMs === 'object' && !Array.isArray(row.captureTimesMs),
+        `${row.id}: captureTimesMs must map frame numbers to timestamps.`);
+      const numbered = Object.values(row.frames).flatMap(label => interval(label) ? label : []);
+      let precedingTime = -Infinity;
+      for (const frame of [...new Set(numbered)].sort((a, b) => a - b)) {
+        const time = row.captureTimesMs[frame];
+        assert(Number.isFinite(time) && time > precedingTime,
+          `${row.id}: missing or out-of-order acquisition timestamp for frame ${frame}.`);
+        precedingTime = time;
+      }
+    }
     assert(row.apexPx === undefined || (interval(row.apexPx) && row.apexPx[0] > 0 && interval(row.frames.apex)),
       `${row.id}: invalid apex height or missing apex frame.`);
     for (const [event, position] of [
@@ -171,9 +184,12 @@ function compare(row: Reference, directory: string) {
   const landing = finish?.type === 'land';
   const touchdown = landing || finish?.ground ? attempt?.landing : undefined;
   const frameMs = 1000 / row.frameRate;
+  const elapsedMs = (from: number, to: number) => row.captureTimesMs
+    ? row.captureTimesMs[to] - row.captureTimesMs[from]
+    : (to - from) * frameMs;
   const { takeoff, landing: touchDown } = row.frames;
   const airtime = interval(takeoff) && interval(touchDown) && touchDown[0] > takeoff[1]
-    ? measurement([(touchDown[0] - takeoff[1]) * frameMs, (touchDown[1] - takeoff[0]) * frameMs],
+    ? measurement([elapsedMs(takeoff[1], touchDown[0]), elapsedMs(takeoff[0], touchDown[1])],
       landing && touchdown && attempt ? (landingTick(touchdown) - attempt.takeoff.tick) * 1000 / TICK_RATE : undefined, true)
     : null;
   const apex = row.apexPx ? measurement(
@@ -192,7 +208,7 @@ function compare(row: Reference, directory: string) {
     const tick = at === 'landing' && touchdown ? landingTick(touchdown) : pose?.tick;
     return [{
       at,
-      ...measurement([(frames[0] - takeoff[1]) * frameMs, (frames[1] - takeoff[0]) * frameMs],
+      ...measurement([elapsedMs(takeoff[1], frames[0]), elapsedMs(takeoff[0], frames[1])],
         attempt && tick !== undefined ? (tick - attempt.takeoff.tick) * 1000 / TICK_RATE : undefined),
     }];
   });
@@ -205,6 +221,7 @@ function compare(row: Reference, directory: string) {
     : null;
   return {
     id: row.id, split: row.split, intended: row.intended, expected: row.recognized, result, state,
+    timebase: row.captureTimesMs ? 'acquisition timestamps' : 'constant acquisition rate',
     stance: row.stance, switch: row.switch, travel: row.travel, popEnd: row.popEnd,
     matches: state !== 'incomplete' && result === row.recognized,
     namedMiss: row.recognized === null && result !== null,

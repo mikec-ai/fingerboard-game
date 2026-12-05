@@ -35,6 +35,14 @@ The [Superbee board](https://github.com/mikec-ai/fingerboard-game/tree/board) tr
 
 ### Calibration from footage
 
+Use FFmpeg with its `drawtext` filter and FFprobe to review an original clip by frame. The range is zero-based and inclusive. Include an output directory to create numbered contact sheets and a timestamp report. Omit the directory to print the report by itself.
+
+```sh
+npm run --silent physics:frames -- original.mov 60 95 /tmp/board-frame-review
+```
+
+The frame report includes the file's SHA-256 and its playback timestamps. Verify the acquisition rate and any retiming before using those times for calibration. For an original recording with variable frame spacing, use `captureTimesMs` to supply verified acquisition times for each frame at the ends of the labeled intervals. For a constant acquisition rate, `frameRate` supplies the intervals.
+
 Run the scorer with a corpus of labeled attempts and a frozen replay paired to each attempt. The example contains synthetic labels and exercises the report format.
 
 ```sh

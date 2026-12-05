@@ -62,6 +62,28 @@ test('frame validation permits a catch before apex and rejects a catch before ta
   assert.throws(() => score([{ ...reference, frames: { ...reference.frames, catch: [96, 97] } }]), /out-of-order/);
 });
 
+test('calibration uses acquisition timestamps when adjacent frame durations differ', () => {
+  const captureTimesMs = {
+    98: 994,
+    99: 998,
+    101: 1007,
+    135: 1143,
+    137: 1151,
+    151: 1208,
+    153: 1220,
+    177: 1316,
+    179: 1326,
+  };
+  const [attempt] = score([{ ...reference, captureTimesMs }]).attempts;
+  assert.deepEqual(attempt.airtime?.reference, [309, 328]);
+  assert.deepEqual(attempt.timing.find(event => event.at === 'strike')?.reference, [-13, -4]);
+  assert.deepEqual(attempt.timing.find(event => event.at === 'catch')?.reference, [201, 222]);
+  assert.throws(() => score([{ ...reference, captureTimesMs: { ...captureTimesMs, 101: undefined } }]),
+    /missing or out-of-order acquisition timestamp for frame 101/);
+  assert.throws(() => score([{ ...reference, captureTimesMs: { ...captureTimesMs, 101: 997 } }]),
+    /missing or out-of-order acquisition timestamp for frame 101/);
+});
+
 test('calibration can compare the start of a front-finger guide', () => {
   const [attempt] = score([{
     ...reference,
