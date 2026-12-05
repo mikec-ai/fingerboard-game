@@ -4,7 +4,7 @@ title: Score candidate physics against held-out runs
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T05:02:49.825Z'
+  at: '2026-12-05T05:07:39.322Z'
 superbee_updated_by: openai/codex
 ---
 Build a repeatable comparison of peak height, airtime, orientation landmarks, wheel contact and per-trick classification against the held-out references. Keep synthetic probes and measured reference outcomes separately labeled. Run frozen tick inputs across quarter, half and full speed and across distinct render cadences. Use the provisional targets in the calibration goal and record any adjustment before evaluating a candidate.
@@ -35,3 +35,7 @@ Bench-10 can compare a filmed flick frame interval and optional deck-local conta
 Bench-11 accepts optional measured catch-position bounds in deck-local millimeters. Replay records the exact sampled touch and the resulting pitch, roll and yaw rate changes. The synthetic 360 replay exercises timing and position comparison. The phone-test baseline and real footage collection are recorded in the corresponding tasks.
 
 [Catch measurements and synthetic example](https://github.com/mikec-ai/fingerboard-game/commit/7d56f1f)
+
+Bench-12 adds optional real scoop-frame labels and deck-local rear-finger position bounds. The report also compares landing displacement along and across the deck's takeoff heading. The synthetic 360 flip exercises those measurements. A calibrated overhead clip can provide horizontal trajectories, while a synchronized side clip can provide pitch and contact timing. The physical-reference corpus and phone feedback are pending.
+
+[Scoop calibration and replay](https://github.com/mikec-ai/fingerboard-game/commit/87bda70)
