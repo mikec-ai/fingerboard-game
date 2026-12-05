@@ -22,7 +22,10 @@ test('following the nose guides the board and a sideways exit uses the last deck
   const input = createDirectInput({
     surface: surface as unknown as HTMLElement,
     targets: () => ({ tail: { x: 100, y: 100 }, nose: { x: 300, y: 100 } }),
-    locate: (x) => x < 310 ? { x: x === 262 ? 0.025 : 0.032, z: 0.001 } : undefined,
+    locate: (x) => {
+      if (x >= 86 && x <= 100) return { x: x === 100 ? -0.040 : -0.043, z: 0 };
+      if (x >= 250 && x < 310) return { x: x === 262 ? 0.025 : 0.032, z: 0.001 };
+    },
     isAirborne: () => airborne,
     isEnabled: () => true,
     onInteract() {},
@@ -67,4 +70,16 @@ test('following the nose guides the board and a sideways exit uses the last deck
   assert.equal(catchTap.catch, true);
   assert.deepEqual(catchTap.catchContact, { x: 0.032, z: 0.001 });
   assert.equal(input.sample().catch, false);
+
+  airborne = false;
+  pointer('pointerdown', 100, 100);
+  pointer('pointermove', 90, 102);
+  pointer('pointermove', 70, 102);
+  pointer('pointermove', 70, 132);
+  pointer('pointerup', 70, 132);
+  const scooped = input.sample();
+  assert.ok(scooped.scoop && scooped.scoop > 0);
+  assert.equal(scooped.contact?.x, -0.040);
+  assert.equal(scooped.scoopContact?.x, -0.043);
+  assert.equal(input.sample().scoopContact, undefined);
 });

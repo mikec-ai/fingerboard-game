@@ -49,4 +49,6 @@ If the flick point is visible, add `flickMm` with the lower and upper coordinate
 
 Use the same coordinate bounds in `catchMm` when the catch point can be seen. Touch catches are applied in the tick that samples the tap and replay records the point and change in angular velocity. The grip friction and stabilization used during a catch are provisional.
 
+Use `frames.scoop` and `scoopMm` for a visible rear-finger sweep and its last contact point. The replay logs the estimated lateral impulse and yaw-rate change. To compare how far the board travels in the air, use `landingTravelMm` with `x` and `z` intervals measured from the takeoff position, along the deck's heading and sideways toward its right wheels at takeoff.
+
 The report compares each simulated value with the midpoint of the measured interval. For successful held-out ollies, nollies, and kickflips, the initial targets are at most 10% median airtime and apex error and at most 15 degrees median orientation error. Orientation is aggregated per attempt before calculating the median across attempts. Missing measurements leave the corresponding target unverified. Failed attempts are scored for false trick names. Synthetic corpora can exercise these calculations without contributing to the real calibration targets.

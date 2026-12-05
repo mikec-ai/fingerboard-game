@@ -4,8 +4,8 @@ import { AXLE_OFFSET, CONTACT_TOLERANCE, flatgroundSupport, flatgroundTouchdown,
 import { advanceSnap, clearsPopSupport, fingerLever, PITCH_INERTIA_PER_MASS, pivotHeight, snapRate } from './pop-contact.ts';
 import { recognizeLanding } from './trick-recognition.ts';
 
-export const TUNE_ID = 'bench-11';
-export const TUNE_VERSIONS = ['bench-06', 'bench-07', 'bench-08', 'bench-09', 'bench-10', TUNE_ID] as const;
+export const TUNE_ID = 'bench-12';
+export const TUNE_VERSIONS = ['bench-06', 'bench-07', 'bench-08', 'bench-09', 'bench-10', 'bench-11', TUNE_ID] as const;
 export type TuneId = typeof TUNE_VERSIONS[number];
 const TWO_PI = Math.PI * 2;
 const GRAVITY = 9.8;
@@ -17,6 +17,10 @@ const ROLL_INERTIA_PER_MASS = 0.00014;
 const MASS_CENTER_DEPTH = 0.006;
 const REFERENCE_FLICK_ARM = MASS_CENTER_DEPTH + starterGripHeight({ x: 0.040, z: 0 });
 const GRIP_RESISTANCE = 4.5;
+const SCOOP_IMPULSE_PER_MASS = 0.374;
+const YAW_INERTIA_PER_MASS = 0.00053;
+// Approximate how much of the scoop's lateral impulse survives ground contact.
+const SCOOP_FLIGHT_TRANSFER = 0.30;
 
 // Axle positions are enough to sample floor and curb clearance for this
 // prototype. The deck corners are checked separately during landing.
@@ -79,6 +83,7 @@ export class BoardSimulation {
   private pitchRate = 0;
   private rollRate = 0;
   private yawRate = 0;
+  private airVelocity?: { x: number; z: number };
   private snap?: PendingSnap;
   private flightTime = 0;
   private catchTime = 0;
@@ -97,6 +102,7 @@ export class BoardSimulation {
   private readonly contactLanding: boolean;
   private readonly fingerFlick: boolean;
   private readonly contactCatch: boolean;
+  private readonly contactScoop: boolean;
 
   constructor(
     position: Readonly<ResetPosition> = SPAWN,
@@ -110,7 +116,8 @@ export class BoardSimulation {
     this.fingerGuide = this.contactPop && version !== 'bench-07';
     this.contactLanding = this.fingerGuide && version !== 'bench-08';
     this.fingerFlick = this.contactLanding && version !== 'bench-09';
-    this.contactCatch = this.fingerFlick && version === TUNE_ID;
+    this.contactCatch = this.fingerFlick && version !== 'bench-10';
+    this.contactScoop = this.contactCatch && version === TUNE_ID;
     this.reset(position);
   }
 
@@ -124,6 +131,7 @@ export class BoardSimulation {
     this.pitchRate = 0;
     this.rollRate = 0;
     this.yawRate = 0;
+    this.airVelocity = undefined;
     this.snap = undefined;
     this.flightTime = 0;
     this.catchTime = 0;
@@ -276,18 +284,41 @@ export class BoardSimulation {
       ?? (this.popEnd === 'nose' ? -1 : 1) * (4.0 + lift * 4.5) * (0.44 + leverage * 0.56);
     this.flipDirection = 0;
     this.rollRate = 0;
-    const contactX = input.contact?.x ?? (this.popEnd === 'nose' ? 0.044 : -0.044);
-    const scoop = clamp(input.scoop ?? 0, -1, 1);
-    // Approximate the yaw impulse from a lateral sweep and its signed lever arm.
-    this.yawRate = scoop * clamp(contactX / 0.044, -1, 1) * 31;
     this.rotation = 0;
     this.airYaw = 0;
     this.flightTime = 0;
     this.events.push({ type: 'pop', tick: board.tick, ...(strike ? { fromStrike: true } : {}) });
+    this.launchHorizontal(input);
     this.flick(input.flick, input.flickContact);
     if (input.contact) this.rollRate -= clamp(input.contact.z / 0.017, -1, 1) * lift * 2.2;
     this.catchTime = 0;
     this.caught = false;
+  }
+
+  private launchHorizontal(input: Readonly<BoardInput>) {
+    const board = this.state;
+    const popPoint = input.contact ?? { x: this.popEnd === 'nose' ? 0.044 : -0.044, z: 0 };
+    const sweep = clamp(input.scoop ?? 0, -1, 1);
+    if (!this.contactScoop) {
+      this.yawRate = sweep * clamp(popPoint.x / 0.044, -1, 1) * 31;
+      return;
+    }
+
+    const contact = input.scoopContact ?? popPoint;
+    const lateralImpulsePerMass = sweep * SCOOP_IMPULSE_PER_MASS;
+    const lateralLaunchSpeed = lateralImpulsePerMass * SCOOP_FLIGHT_TRANSFER;
+    this.yawRate = lateralImpulsePerMass * contact.x / YAW_INERTIA_PER_MASS;
+    const sin = Math.sin(board.yaw);
+    const cos = Math.cos(board.yaw);
+    this.airVelocity = {
+      x: board.speed * cos - lateralLaunchSpeed * sin,
+      z: board.speed * sin + lateralLaunchSpeed * cos,
+    };
+    if (sweep) {
+      this.events.push({
+        type: 'scoop', tick: board.tick, contact, lateralImpulsePerMass, lateralLaunchSpeed, yawRateDelta: this.yawRate,
+      });
+    }
   }
 
   private flick(direction: number, contact?: DeckContact) {
@@ -355,7 +386,12 @@ export class BoardSimulation {
     board.yaw = wrap(beforeYaw + (input.steer * 0.45 + this.yawRate) * STEP);
     const yawTurn = wrap(board.yaw - beforeYaw);
     this.airYaw += yawTurn;
-    this.move(board.speed * STEP);
+    if (this.airVelocity) {
+      board.x += this.airVelocity.x * STEP;
+      board.z += this.airVelocity.z * STEP;
+    } else {
+      this.move(board.speed * STEP);
+    }
     board.wheelSpin += board.speed * STEP / WHEEL_SPIN_RADIUS;
 
     if (this.fingerGuide && !this.caught && input.guide) this.guide(input.guide);
@@ -430,6 +466,13 @@ export class BoardSimulation {
     const board = this.state;
     const impact = Math.max(0, -this.verticalSpeed);
     board.y = clearance;
+    if (this.airVelocity) {
+      // The wheels can continue rolling along their heading. The bench takes
+      // the cross-wheel component at touchdown.
+      const forward = this.airVelocity.x * Math.cos(board.yaw) + this.airVelocity.z * Math.sin(board.yaw);
+      board.speed = clamp(forward, 0, MAX_SPEED);
+      this.airVelocity = undefined;
+    }
     if (Math.abs(wrap(board.roll)) > 0.64 || Math.abs(board.pitch) > 0.50) {
       this.bail('angle', ground);
       return;

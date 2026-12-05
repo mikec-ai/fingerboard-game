@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { NEUTRAL_INPUT } from '../src/contracts.ts';
+import { NEUTRAL_INPUT, STEP } from '../src/contracts.ts';
 import type { BoardEvent, BoardInput } from '../src/contracts.ts';
 import { FixedStepClock } from '../src/fixed-step-clock.ts';
 import { BoardSimulation, DEFAULT_BOARD_SETUP } from '../src/simulation.ts';
@@ -186,6 +186,37 @@ test('moving a recorded 360 catch earlier leaves the yaw incomplete', () => {
   assert.equal(early.landing.result.trick, undefined);
   assert.equal(late.landing.result.trick, '360 Flip');
   assert.ok(Math.abs(early.landing.yawDegrees) < Math.abs(late.landing.yawDegrees));
+});
+
+test('scoop leverage changes spin while the airborne board follows its launch velocity', () => {
+  function launch(x: number) {
+    const board = new BoardSimulation({ x: 0, z: 0, yaw: Math.PI / 2, speed: 0.15 }, undefined, flatground);
+    const input = { ...NEUTRAL_INPUT, pop: 0.8, scoop: 1, scoopContact: { x, z: 0 } };
+    const events = [...board.step(input)];
+    for (let tick = 0; tick < 8 && board.snapshot().phase !== 'airborne'; tick++) {
+      events.push(...board.step(NEUTRAL_INPUT));
+    }
+    const event = events.find(event => event.type === 'scoop');
+    assert.ok(event);
+    const initial = board.snapshot();
+    let earlier = initial;
+    for (let tick = 0; tick < 10; tick++) {
+      board.step(NEUTRAL_INPUT);
+      const pose = board.snapshot();
+      assert.equal(pose.phase, 'airborne');
+      assert.ok(Math.abs(pose.x - earlier.x + event.lateralLaunchSpeed * STEP) < 1e-10);
+      assert.ok(Math.abs(pose.z - earlier.z - initial.speed * STEP) < 1e-10);
+      earlier = pose;
+    }
+    return { spin: event.yawRateDelta, side: event.lateralLaunchSpeed, pose: earlier };
+  }
+  const tip = launch(-0.044);
+  const inboard = launch(-0.020);
+  assert.ok(tip.spin < inboard.spin && inboard.spin < 0);
+  assert.equal(tip.side, inboard.side);
+  assert.equal(tip.pose.x, inboard.pose.x);
+  assert.equal(tip.pose.z, inboard.pose.z);
+  assert.notEqual(tip.pose.yaw, inboard.pose.yaw);
 });
 
 test('identical tick inputs retain the same poses and outcomes across frame times and speed settings', () => {

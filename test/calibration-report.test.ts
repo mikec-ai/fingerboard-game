@@ -34,6 +34,11 @@ test('calibration compares independent frame intervals, pose, and wheel contact 
   const caught = attempt.catchContact;
   assert.ok(caught && caught.x.error !== null && caught.x.error < 0.5);
   assert.ok(caught.z.error !== null && caught.z.error < 0.5);
+  const scoop = attempt.scoopContact;
+  assert.ok(scoop && scoop.x.error !== null && scoop.x.error < 0.5);
+  assert.ok(scoop.z.error !== null && scoop.z.error < 0.5);
+  assert.equal(attempt.landingTravel?.x.error, 0);
+  assert.equal(attempt.landingTravel?.z.error, 0);
   assert.equal(report.byTrick['360 Flip'].correct, 1);
   assert.equal(report.passesPhysicsTargets, false);
   assert.equal(report.passesMissCheck, false);
@@ -63,9 +68,11 @@ test('calibration can compare the start of a front-finger guide', () => {
     id: 'synthetic-guide',
     intended: 'Ollie',
     recognized: 'Ollie',
-    frames: { ...reference.frames, flick: 'absent', guide: [104, 104], catch: 'absent' },
+    frames: { ...reference.frames, scoop: 'absent', flick: 'absent', guide: [104, 104], catch: 'absent' },
     flickMm: undefined,
     catchMm: undefined,
+    scoopMm: undefined,
+    landingTravelMm: undefined,
     orientation: [{ at: 'guide', axis: 'pitchDegrees', degrees: [59.5, 60.5] }],
     trace: 'guide-touch-quarter.json',
   }]).attempts;

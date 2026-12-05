@@ -16,14 +16,16 @@
       "popEnd": "tail",
       "intended": "360 Flip",
       "recognized": "360 Flip",
-      "frames": { "strike": [98, 98], "takeoff": [99, 101], "flick": [99, 101], "apex": [135, 137], "catch": [151, 153], "landing": [177, 179] },
+      "frames": { "strike": [98, 98], "takeoff": [99, 101], "scoop": [99, 101], "flick": [99, 101], "apex": [135, 137], "catch": [151, 153], "landing": [177, 179] },
       "apexPx": [140, 144],
       "flickMm": { "x": [39, 40], "z": [8, 9] },
       "catchMm": { "x": [2.5, 3.5], "z": [-1.5, -0.5] },
+      "scoopMm": { "x": [-40.5, -39.5], "z": [-0.5, 0.5] },
+      "landingTravelMm": { "x": [2.5, 3.5], "z": [35.5, 36.5] },
       "orientation": [{ "at": "strike", "axis": "pitchDegrees", "degrees": [44.5, 45.9] }],
       "wheels": ["tail-right"],
       "deckContact": false,
-      "trace": "catch-contact-quarter.json"
+      "trace": "scoop-flight-quarter.json"
     }
   ]
 }

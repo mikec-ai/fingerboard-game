@@ -6,10 +6,13 @@ type Landing = Extract<BoardEvent, { type: 'land' | 'bail' }>;
 type Strike = Landmark & { result: Extract<BoardEvent, { type: 'deck-strike' }> };
 type Flick = Landmark & { result: Extract<BoardEvent, { type: 'flick' }> };
 type Catch = Landmark & { result: Extract<BoardEvent, { type: 'catch' }> };
+type Scoop = Landmark & { result: Extract<BoardEvent, { type: 'scoop' }> };
 
 interface Landmark {
   tick: number;
   heightMm: number;
+  forwardMm: number;
+  lateralMm: number;
   pitchDegrees: number;
   rollDegrees: number;
   yawDegrees: number;
@@ -22,6 +25,7 @@ interface Attempt {
   peaks: Pick<Landmark, 'pitchDegrees' | 'rollDegrees' | 'yawDegrees'>;
   catch?: Catch;
   flick?: Flick;
+  scoop?: Scoop;
   guide?: { first: Landmark; last: Landmark; ticks: number; impulsePerMass: number };
   landing?: Landmark & { result: Landing };
 }
@@ -45,13 +49,20 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
   let attempt: Attempt | undefined;
   let lastStrike: Strike | undefined;
   let startingY = 0;
+  let launchPose = previous;
   let accumulatedRoll = 0;
   let accumulatedYaw = 0;
 
   function mark(pose: BoardSnapshot): Landmark {
+    const dx = pose.x - launchPose.x;
+    const dz = pose.z - launchPose.z;
+    const sin = Math.sin(launchPose.yaw);
+    const cos = Math.cos(launchPose.yaw);
     return {
       tick: pose.tick,
       heightMm: Math.round((pose.y - startingY) * 1000),
+      forwardMm: Math.round((dx * cos + dz * sin) * 1000),
+      lateralMm: Math.round((-dx * sin + dz * cos) * 1000),
       pitchDegrees: degrees(pose.pitch),
       rollDegrees: degrees(accumulatedRoll),
       yawDegrees: degrees(accumulatedYaw),
@@ -64,6 +75,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
     events.push(...tickEvents);
     const hit = tickEvents.find(event => event.type === 'deck-strike');
     if (hit) {
+      launchPose = current;
       startingY = RIDE_HEIGHT;
       accumulatedRoll = 0;
       accumulatedYaw = 0;
@@ -72,9 +84,11 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
     }
     const pop = tickEvents.find(event => event.type === 'pop');
     const flick = tickEvents.find(event => event.type === 'flick');
+    const scoop = tickEvents.find(event => event.type === 'scoop');
     const caught = tickEvents.find(event => event.type === 'catch');
     if (pop) {
       startingY = pop.fromStrike ? RIDE_HEIGHT : previous.y;
+      launchPose = current;
       accumulatedRoll = 0;
       accumulatedYaw = 0;
       const takeoff = mark(current);
@@ -82,6 +96,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
         ...(pop.fromStrike && lastStrike ? { strike: lastStrike } : {}),
         takeoff,
         ...(flick ? { flick: { ...takeoff, result: flick } } : {}),
+        ...(scoop ? { scoop: { ...takeoff, result: scoop } } : {}),
         apex: takeoff,
         peaks: { pitchDegrees: takeoff.pitchDegrees, rollDegrees: 0, yawDegrees: 0 },
       };

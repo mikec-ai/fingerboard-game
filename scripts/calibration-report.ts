@@ -14,14 +14,14 @@ const FLATGROUND_TRICKS: readonly Trick[] = [
   'Switch Kickflip', 'Switch Heelflip', 'Switch 360 Flip',
 ];
 const LANDMARKS = ['strike', 'takeoff', 'apex', 'catch', 'landing'] as const;
-const TIMED_CONTACTS = ['strike', 'flick', 'guide', 'apex', 'catch', 'landing'] as const;
+const TIMED_CONTACTS = ['strike', 'scoop', 'flick', 'guide', 'apex', 'catch', 'landing'] as const;
 const ORIENTATION_LANDMARKS = new Set(['takeoff', ...TIMED_CONTACTS]);
 const ANGLES = ['pitchDegrees', 'rollDegrees', 'yawDegrees'] as const;
 const WHEELS: readonly Wheel[] = ['tail-left', 'tail-right', 'nose-left', 'nose-right'];
 
 type Interval = readonly [number, number];
 type RequiredLandmark = typeof LANDMARKS[number];
-type Landmark = RequiredLandmark | 'guide' | 'flick';
+type Landmark = 'takeoff' | typeof TIMED_CONTACTS[number];
 type Angle = typeof ANGLES[number];
 type FrameLabel = Interval | 'absent' | 'occluded';
 type ContactBounds = { x: Interval; z: Interval };
@@ -40,10 +40,12 @@ interface Reference {
   popEnd: 'nose' | 'tail' | 'absent' | 'occluded';
   intended: Trick;
   recognized: Trick | null;
-  frames: Record<RequiredLandmark, FrameLabel> & { guide?: FrameLabel; flick?: FrameLabel };
+  frames: Record<RequiredLandmark, FrameLabel> & Partial<Record<'guide' | 'flick' | 'scoop', FrameLabel>>;
   apexPx?: Interval;
   flickMm?: ContactBounds;
   catchMm?: ContactBounds;
+  scoopMm?: ContactBounds;
+  landingTravelMm?: ContactBounds;
   orientation: { at: Landmark; axis: Angle; degrees: Interval }[];
   wheels?: Wheel[];
   deckContact?: boolean;
@@ -97,21 +99,23 @@ function parseCorpus(source: string): Corpus {
       assert(interval(label) && label.every(Number.isSafeInteger) && label[0] >= 0,
         `${row.id}: invalid ${event} frame bounds.`);
     }
-    const { strike, takeoff, guide, flick, apex, catch: caught, landing } = row.frames;
-    for (const [event, label] of [['guide', guide], ['flick', flick]] as const) {
+    const { strike, takeoff, guide, flick, scoop, apex, catch: caught, landing } = row.frames;
+    for (const [event, label] of [['guide', guide], ['flick', flick], ['scoop', scoop]] as const) {
       assert(label === undefined || label === 'absent' || label === 'occluded'
         || (interval(label) && label.every(Number.isSafeInteger) && label[0] >= 0), `${row.id}: invalid ${event} frame bounds.`);
     }
     // A front finger can catch the board on either side of the apex.
     for (const [before, after] of [
       [strike, takeoff], [takeoff, guide], [takeoff, apex], [takeoff, caught],
-      [apex, landing], [caught, landing], [guide, landing], [flick, landing],
+      [apex, landing], [caught, landing], [guide, landing], [flick, landing], [scoop, landing],
     ]) {
       assert(!interval(before) || !interval(after) || before[0] <= after[1], `${row.id}: out-of-order landmarks.`);
     }
     assert(row.apexPx === undefined || (interval(row.apexPx) && row.apexPx[0] > 0 && interval(row.frames.apex)),
       `${row.id}: invalid apex height or missing apex frame.`);
-    for (const [event, position] of [['flick', row.flickMm], ['catch', row.catchMm]] as const) {
+    for (const [event, position] of [
+      ['flick', row.flickMm], ['catch', row.catchMm], ['scoop', row.scoopMm], ['landing', row.landingTravelMm],
+    ] as const) {
       assert(position === undefined || (position && interval(position.x)
         && interval(position.z) && interval(row.frames[event])), `${row.id}: invalid ${event} position or missing frame.`);
     }
@@ -207,6 +211,11 @@ function compare(row: Reference, directory: string) {
     airtime, apex, timing, orientation,
     flickContact: contactMeasurement(row.flickMm, attempt?.flick?.result.contact),
     catchContact: contactMeasurement(row.catchMm, attempt?.catch?.result.contact),
+    scoopContact: contactMeasurement(row.scoopMm, attempt?.scoop?.result.contact),
+    landingTravel: row.landingTravelMm ? {
+      x: measurement(row.landingTravelMm.x, touchdown?.forwardMm),
+      z: measurement(row.landingTravelMm.z, touchdown?.lateralMm),
+    } : null,
     firstWheels: row.wheels ? { reference: row.wheels, simulation: actualWheels, match: wheelAgreement } : null,
     deckContact: row.deckContact === undefined ? null : {
       reference: row.deckContact,

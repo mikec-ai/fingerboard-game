@@ -17,7 +17,7 @@ export function createAudio() {
 
   function play(event: BoardEvent) {
     if (!enabled || !context || context.state !== 'running') return;
-    if (event.type === 'guide' || event.type === 'flick') return;
+    if (event.type === 'guide' || event.type === 'flick' || event.type === 'scoop') return;
     if (event.type === 'pop' && event.fromStrike) return;
     const sound = context;
     const now = sound.currentTime;

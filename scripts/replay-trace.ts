@@ -33,6 +33,8 @@ export function parseTrace(source: string) {
     if (!input || ![input.push, input.steer, input.load, input.pop, input.flick].every(Number.isFinite)
         || typeof input.catch !== 'boolean'
         || (input.scoop !== undefined && (!Number.isFinite(input.scoop) || Math.abs(input.scoop) > 1))
+        || (input.scoopContact !== undefined && (!input.scoopContact
+          || ![input.scoopContact.x, input.scoopContact.z].every(Number.isFinite)))
         || (input.popEnd !== undefined && input.popEnd !== 'nose' && input.popEnd !== 'tail')
         || (input.contact !== undefined && (!input.contact
           || ![input.contact.x, input.contact.z].every(Number.isFinite)))

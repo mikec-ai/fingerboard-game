@@ -204,6 +204,7 @@ export class SkateSession {
       ...(fingers.popEnd ? { popEnd: fingers.popEnd } : {}),
       ...(fingers.contact ? { contact: fingers.contact } : {}),
       ...(fingers.scoop ? { scoop: fingers.scoop } : {}),
+      ...(fingers.scoopContact ? { scoopContact: fingers.scoopContact } : {}),
       ...(fingers.guide ? { guide: fingers.guide } : {}),
       flick: fingers.flick || keyboard.flick,
       ...(fingers.flickContact ? { flickContact: fingers.flickContact } : {}),

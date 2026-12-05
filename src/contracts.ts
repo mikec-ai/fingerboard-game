@@ -19,6 +19,7 @@ export interface BoardInput {
   contact?: DeckContact;
   // Signed rear-finger sweep along the board's local +Z axis.
   scoop?: number;
+  scoopContact?: DeckContact;
   guide?: DeckGuide;
   flick: number;
   flickContact?: DeckContact;
@@ -61,6 +62,7 @@ export interface GroundContact { fraction: number; deck: boolean; wheels: Wheel[
 export type BoardEvent =
   | { type: 'deck-strike'; tick: number; end: 'tail' | 'nose'; speed: number; impulsePerMass: number }
   | { type: 'pop'; tick: number; fromStrike?: true }
+  | { type: 'scoop'; tick: number; contact: DeckContact; lateralImpulsePerMass: number; lateralLaunchSpeed: number; yawRateDelta: number }
   | { type: 'guide'; tick: number; contact: DeckContact; impulsePerMass: number }
   | { type: 'flick'; tick: number; contact?: DeckContact; rollRateDelta: number }
   | { type: 'catch'; tick: number; contact?: DeckContact; rollRateDelta?: number; yawRateDelta?: number; pitchRateDelta?: number }
