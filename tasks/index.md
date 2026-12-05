@@ -11,6 +11,7 @@
 * [Deploy the game to a stable production URL](publish-playtest.md)
 * [Make a 360 flip emerge from scoop, flick and catch](flatground-scoop.md)
 * [Model an original board and tabletop skate spot](original-assets.md)
+* [Model fingerboard pop from wheel pivot and deck strike](pop-ground-contact.md)
 * [Model the first reference board in Blender](reference-board.md)
 * [Pick or design a line on the tabletop](line-designer.md)
 * [Play the line with fingers on the board](direct-controls.md)

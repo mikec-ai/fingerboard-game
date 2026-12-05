@@ -3,7 +3,7 @@ type: Project Plan
 title: Match real fingerboard motion and recognize the landing
 generated:
   by: openai/codex
-  at: '2026-12-05T04:15:44.415Z'
+  at: '2026-12-05T04:24:06.317Z'
 superbee_updated_by: openai/codex
 ---
 ## Goal
@@ -41,3 +41,14 @@ The starting revision is `05839a6` with simulator tune `bench-05`. All 18 tests 
 [Score against held-out runs](tasks/calibration-report.md)
 [Implement and validate a physical scoop](tasks/flatground-scoop.md)
 [Baseline deployment and CI report](https://github.com/mikec-ai/fingerboard-game/actions/runs/47477022197)
+
+## Pop and replay milestone
+
+Prioritize the real pop sequence. Log the wheel pivot, deck strike, and liftoff separately. Measure these events in calibrated high-speed side footage and use weak, held, and missed presses as controls. The bench-06 prototype tips the tail down during preload. It still uses release strength for lift.
+
+The bench-06 synthetic Chromium touch trace yields a 360 flip with a supported landing. The replay reproduces the trace exactly and tick tests agree across render cadences and practice speeds. This establishes a regression fixture. Real phone feel, a measured footage corpus, and held-out comparisons are pending. The qualitative technique sources show the move, but their timing and scale have yet to be verified.
+
+[Pop measurement and implementation task](tasks/pop-ground-contact.md)
+[Prototype replay fixture](https://github.com/mikec-ai/fingerboard-game/blob/c06d797/test/fixtures/README.md)
+[Tech Deck fundamentals](https://www.youtube.com/watch?v=Wh0R7kxIG3E)
+[Fingerboarding ollie technique](https://fingerboarding.com/tricks/how-to-ollie/)

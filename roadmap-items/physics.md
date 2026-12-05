@@ -5,7 +5,7 @@ sequence: '1'
 superbee_progress_status: active
 generated:
   by: openai/codex
-  at: '2026-12-05T04:15:43.748Z'
+  at: '2026-12-05T04:24:04.425Z'
 superbee_updated_by: openai/codex
 ---
 [contains](../tasks/physics-spike.md)
@@ -27,3 +27,5 @@ superbee_updated_by: openai/codex
 [contains](../tasks/calibration-report.md)
 
 [contains](../tasks/flatground-scoop.md)
+
+[contains](../tasks/pop-ground-contact.md)
