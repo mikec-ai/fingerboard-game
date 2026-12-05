@@ -9,7 +9,7 @@ npm test
 npm run build
 ```
 
-In landscape, tap either end of the board to pop. Pull and release the tail for a stronger pop, flick the nose to add spin, and touch the board in the air to catch. Change practice speed from ¼× to 1× and choose regular, goofy, or switch. On desktop, Space pops or catches, Q/E adds a flick, and R resets.
+In landscape, tap either end of the board to pop. Pull and release the tail for a stronger pop. To scoop, pull back along the tail, then sweep sideways before releasing. Flick the nose to add roll and touch the board in the air to catch. Change practice speed from ¼× to 1× and choose regular, goofy, or switch. On desktop, Space pops or catches, Q/E adds a flick, and R resets.
 
 The model and studio lighting are editable in `art/teak-34.blend`. The runtime model and studio image live in `public/boards/teak-34/`. The published width and component specifications come from the 34 mm Teak Tuning PROlific Gen2 Out of the Woods complete. The unlisted dimensions are estimates from the product references. [Teak Tuning reference](https://www.teaktuning.com/collections/all/products/34mm-prolific-gen2-fingerboard-complete-out-of-the-woods)
 
@@ -25,9 +25,10 @@ Use **Export run** to download the current or last attempt. It stays on the devi
 
 ```sh
 npm run replay -- path/to/offcut-bench-run.json
+npm run replay -- test/fixtures/scoop-touch-quarter.json
 npm run --silent physics:bench
 ```
 
-The physics bench reports airtime, apex, pitch, roll, and recognized outcome from synthetic inputs. Use the matching tune to reproduce a saved run and physical-reference captures to calibrate the model.
+The physics bench reports airtime, apex, peak pitch, roll and yaw, estimated first-wheel contact, and recognized outcome from synthetic inputs. Replay also reports takeoff, apex, catch, and landing measurements. Use the matching tune to reproduce a saved run and physical-reference captures to calibrate the model.
 
 The [Superbee board](https://github.com/mikec-ai/fingerboard-game/tree/board) tracks the design, implementation, and phone playtests.

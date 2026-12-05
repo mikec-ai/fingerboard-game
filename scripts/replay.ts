@@ -4,6 +4,7 @@ import { MAX_TRACE_TICKS, TICK_RATE } from '../src/contracts.ts';
 import type { BoardInput } from '../src/contracts.ts';
 import { BoardSimulation, DEFAULT_BOARD_SETUP, DEFAULT_BOARD_TUNE, TUNE_ID } from '../src/simulation.ts';
 import type { ResetPosition } from '../src/simulation.ts';
+import { measureAttempts } from './attempt-measurements.ts';
 
 const path = process.argv[2];
 if (!path) {
@@ -34,26 +35,34 @@ if (!['bench', 'flatground'].includes(setup.surface) || !['regular', 'goofy'].in
   throw new Error('The replay board setup is invalid.');
 }
 
-const board = new BoardSimulation(spawn, tuning, setup);
-const events = [];
-for (const input of trace.inputs as BoardInput[]) {
+const inputs = trace.inputs as BoardInput[];
+for (const input of inputs) {
   if (!input || ![input.push, input.steer, input.load, input.pop, input.flick].every(Number.isFinite)
       || typeof input.catch !== 'boolean'
+      || (input.scoop !== undefined && (!Number.isFinite(input.scoop) || Math.abs(input.scoop) > 1))
       || (input.popEnd !== undefined && input.popEnd !== 'nose' && input.popEnd !== 'tail')
       || (input.contact !== undefined && (!input.contact
         || ![input.contact.x, input.contact.z].every(Number.isFinite)))) {
     throw new Error('The replay contains an invalid board input.');
   }
-  events.push(...board.step(input));
 }
 
-const match = isDeepStrictEqual(events, trace.events);
+const { events, snapshot, attempts } = measureAttempts(new BoardSimulation(spawn, tuning, setup), inputs);
+// Older traces did not include wheel-contact estimates. Compare the fields
+// those traces recorded while printing the complete measurements.
+const comparable = events.map((event, index) => {
+  if (event.type !== 'land' || !trace.events[index] || Object.hasOwn(trace.events[index], 'wheels')) return event;
+  const { wheels: _wheels, ...legacy } = event;
+  return legacy;
+});
+const match = isDeepStrictEqual(JSON.parse(JSON.stringify(comparable)), trace.events);
 console.log(JSON.stringify({
   build: trace.build,
   recordedTune: trace.tune,
   localTune: TUNE_ID,
   match,
-  snapshot: board.snapshot(),
+  snapshot,
+  attempts,
   events,
 }, null, 2));
 if (!match) process.exitCode = 1;

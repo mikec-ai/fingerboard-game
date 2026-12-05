@@ -28,8 +28,11 @@ interface BoardContact extends Point {
 }
 
 interface TailContact extends BoardContact {
+  along: Point;
   deepestPull: number;
   maxTravel: number;
+  sweepOrigin?: number;
+  scoop: number;
 }
 
 interface NoseContact extends BoardContact {
@@ -65,6 +68,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
   let pop = 0;
   let popEnd: BoardInput['popEnd'];
   let popContact: DeckContact | undefined;
+  let scoop = 0;
   let flick = 0;
   let stagedFlick = 0;
   let catchBoard = false;
@@ -82,6 +86,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     pop = 0;
     popEnd = undefined;
     popContact = undefined;
+    scoop = 0;
     flick = 0;
     stagedFlick = 0;
     catchBoard = false;
@@ -93,9 +98,19 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     if (contact.catchOnly) return;
 
     const delta = displacement(event, contact);
-    load = unit((delta.y - 4) / 38);
+    const back = -(delta.x * contact.along.x + delta.y * contact.along.y);
+    const across = -delta.x * contact.along.y + delta.y * contact.along.x;
+    load = unit((Math.max(delta.y, back) - 4) / 38);
     contact.deepestPull = Math.max(contact.deepestPull, load);
     contact.maxTravel = Math.max(contact.maxTravel, Math.hypot(delta.x, delta.y));
+
+    // Load along the deck before measuring the sideways scoop. A straight
+    // downward pull still pops, without also adding yaw.
+    if (back >= 17 && contact.sweepOrigin === undefined) contact.sweepOrigin = across;
+    if (contact.sweepOrigin !== undefined) {
+      const swept = across - contact.sweepOrigin;
+      contact.scoop = Math.sign(swept) * unit((Math.abs(swept) - 5) / 31);
+    }
   }
 
   function updateNose(event: PointerEvent, contact: NoseContact) {
@@ -132,6 +147,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     if (current.radius <= 0) return;
     const axis = { x: current.nose.x - current.tail.x, y: current.nose.y - current.tail.y };
     const length = Math.hypot(axis.x, axis.y);
+    const along = length >= 1 ? { x: axis.x / length, y: axis.y / length } : { x: 1, y: 0 };
     const fromTail = displacement(event, current.tail);
     const fromNose = displacement(event, current.nose);
     const tailDistance = Math.hypot(fromTail.x, fromTail.y);
@@ -157,9 +173,9 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
       deckContact,
     };
     if (canTakeTail && (!canTakeNose || tailDistance <= noseDistance)) {
-      tail = { ...contact, deepestPull: 0, maxTravel: 0 };
+      tail = { ...contact, along, deepestPull: 0, maxTravel: 0, scoop: 0 };
     } else {
-      const across = length >= 1 ? { x: -axis.y / length, y: axis.x / length } : { x: 0, y: 1 };
+      const across = { x: -along.y, y: along.x };
       nose = { ...contact, across, offset: 0, flickOrigin: 0, flicked: false, maxTravel: 0 };
     }
     if (airborne) catchBoard = true;
@@ -183,6 +199,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
           pop = 0.58 + 0.42 * tail.deepestPull;
           popEnd = 'tail';
           popContact = tail.deckContact;
+          scoop = tail.scoop;
           flick = stagedFlick;
         }
       }
@@ -222,10 +239,12 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
       steer, load, pop, flick, catch: catchBoard,
       ...(popEnd ? { popEnd } : {}),
       ...(popContact ? { contact: popContact } : {}),
+      ...(scoop ? { scoop } : {}),
     };
     pop = 0;
     popEnd = undefined;
     popContact = undefined;
+    scoop = 0;
     flick = 0;
     catchBoard = false;
     return input;

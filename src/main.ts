@@ -1,9 +1,10 @@
 import './style.css';
 import { createAudio } from './audio.ts';
 import { TEAK_34 } from './board-catalog.ts';
-import { STEP, TICK_RATE } from './contracts.ts';
+import { TICK_RATE } from './contracts.ts';
 import type { BoardEvent, BoardPose, Stance } from './contracts.ts';
 import { createDirectInput } from './direct-input.ts';
+import { FixedStepClock } from './fixed-step-clock.ts';
 import { createInput } from './input.ts';
 import { createScene } from './scene.ts';
 import { SkateSession } from './skate-session.ts';
@@ -78,7 +79,7 @@ function startGame() {
   let speed = Number(speedButtons.find(button => button.dataset.speed === savedSpeed)?.dataset.speed ?? '0.5');
   let startRequested = false;
   let noticeUntil = 0;
-  let accumulator = 0;
+  const clock = new FixedStepClock();
   let lastFrame = performance.now();
   let recentTargets: Array<ReturnType<typeof scene.boardTargets> & { at: number }> = [];
 
@@ -109,7 +110,7 @@ function startGame() {
     scene.setDirection(session.direction);
     keyboard.clear();
     fingers.clear();
-    accumulator = 0;
+    clock.reset();
     recentTargets = [];
     startRequested = false;
     message('Touch the tail or nose to pop');
@@ -175,13 +176,8 @@ function startGame() {
     const elapsed = Math.max(0, (now - lastFrame) / 1000);
     lastFrame = now;
     session.recordFrame(elapsed, speed);
-    accumulator += Math.min(0.08, elapsed) * speed;
-    while (accumulator >= STEP) {
-      tick();
-      accumulator -= STEP;
-    }
-
-    scene.render(interpolate(session.previous, session.current, accumulator / STEP));
+    const interpolation = clock.advance(elapsed, speed, tick);
+    scene.render(interpolate(session.previous, session.current, interpolation));
     const targets = scene.boardTargets();
     recentTargets = recentTargets.filter(target => now - target.at < 180).slice(-7);
     recentTargets.push({ ...targets, at: now });
@@ -207,7 +203,7 @@ function startGame() {
   document.addEventListener('visibilitychange', () => {
     keyboard.clear();
     fingers.clear();
-    accumulator = 0;
+    clock.reset();
     lastFrame = performance.now();
   });
   void scene.setBoardModel(TEAK_34.modelUrl, TEAK_34.wheelRadius).catch(error => {

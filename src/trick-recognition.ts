@@ -26,9 +26,11 @@ export function recognizeLanding(motion: Readonly<LandingMotion>): Trick | undef
   const stanceSign = (motion.stance === 'goofy' ? -1 : 1) * (motion.switch ? -1 : 1);
   const signedRoll = motion.roll * stanceSign;
   const signedYaw = motion.yaw * stanceSign;
-  if (oneFlip && fullScoop && signedRoll > 0 && signedYaw < 0) return '360 Flip';
+  if (motion.popEnd === 'tail' && oneFlip && fullScoop && signedRoll > 0 && signedYaw < 0) {
+    return motion.switch ? 'Switch 360 Flip' : '360 Flip';
+  }
   if (yaw > 0.55) return undefined;
-  if (oneFlip) {
+  if (oneFlip && motion.popEnd === 'tail') {
     if (signedRoll > 0) return motion.switch ? 'Switch Kickflip' : 'Kickflip';
     return motion.switch ? 'Switch Heelflip' : 'Heelflip';
   }

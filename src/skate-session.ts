@@ -10,7 +10,7 @@ export type SkateMode = 'flatground' | 'line' | 'practice' | 'challenge';
 const CHALLENGE_TICKS = 30 * TICK_RATE;
 const BANK_DELAY_TICKS = Math.round(TICK_RATE * 0.24);
 const TRICK_POINTS: Record<Trick, number> = {
-  Ollie: 100, Nollie: 100, Kickflip: 220, Heelflip: 220, '360 Flip': 440, '50–50': 290,
+  Ollie: 100, Nollie: 100, Kickflip: 220, Heelflip: 220, '360 Flip': 440, 'Switch 360 Flip': 440, '50–50': 290,
   'Switch Ollie': 100, 'Switch Nollie': 100, 'Switch Kickflip': 220, 'Switch Heelflip': 220,
 };
 
@@ -203,6 +203,7 @@ export class SkateSession {
       pop: fingers.pop || keyboard.pop,
       ...(fingers.popEnd ? { popEnd: fingers.popEnd } : {}),
       ...(fingers.contact ? { contact: fingers.contact } : {}),
+      ...(fingers.scoop ? { scoop: fingers.scoop } : {}),
       flick: fingers.flick || keyboard.flick,
       catch: fingers.catch || keyboard.catch,
     };

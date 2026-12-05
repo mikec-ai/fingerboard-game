@@ -17,6 +17,8 @@ export interface BoardInput {
   pop: number;
   popEnd?: 'nose' | 'tail';
   contact?: DeckContact;
+  // Signed rear-finger sweep along the board's local +Z axis.
+  scoop?: number;
   flick: number;
   catch: boolean;
 }
@@ -46,10 +48,12 @@ export interface BoardSnapshot extends BoardPose {
 }
 
 export type Stance = 'regular' | 'goofy';
-export type Trick = 'Ollie' | 'Nollie' | 'Kickflip' | 'Heelflip' | '360 Flip' | '50–50'
+export type Trick = 'Ollie' | 'Nollie' | 'Kickflip' | 'Heelflip' | '360 Flip' | 'Switch 360 Flip' | '50–50'
   | 'Switch Ollie' | 'Switch Nollie' | 'Switch Kickflip' | 'Switch Heelflip';
+
+export type Wheel = 'tail-left' | 'tail-right' | 'nose-left' | 'nose-right';
 
 export type BoardEvent =
   | { type: 'pop' | 'catch' | 'grind'; tick: number }
-  | { type: 'land'; tick: number; impact: number; trick?: Trick }
+  | { type: 'land'; tick: number; impact: number; wheels?: Wheel[]; trick?: Trick }
   | { type: 'bail'; tick: number; reason: 'edge' | 'curb' | 'angle' };

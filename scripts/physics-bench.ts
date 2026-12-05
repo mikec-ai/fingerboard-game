@@ -1,6 +1,7 @@
 import { NEUTRAL_INPUT, TICK_RATE } from '../src/contracts.ts';
-import type { BoardEvent, BoardInput } from '../src/contracts.ts';
+import type { BoardInput } from '../src/contracts.ts';
 import { BoardSimulation, DEFAULT_BOARD_SETUP, DEFAULT_BOARD_TUNE, TUNE_ID } from '../src/simulation.ts';
+import { measureAttempts } from './attempt-measurements.ts';
 
 interface Probe {
   name: string;
@@ -18,40 +19,33 @@ const probes: readonly Probe[] = [
   { name: 'caught-flip', pop: { pop: 0.8, flick: 0.83 }, catchTick: 21 },
   { name: 'uncaught-flip', pop: { pop: 0.8, flick: 0.83 } },
   { name: 'partial-flip', pop: { pop: 0.8, flick: 0.32 } },
+  { name: 'scoop-and-flick', pop: { pop: 0.95, scoop: 1, flick: 0.86, contact: { x: -0.040, z: 0 } }, catchTick: 27 },
+  { name: 'insufficient-scoop', pop: { pop: 0.95, scoop: 0.45, flick: 0.86, contact: { x: -0.040, z: 0 } }, catchTick: 27 },
 ];
-
-const degrees = (radians: number) => Math.round(radians * 1800 / Math.PI) / 10;
 
 function measure(probe: Probe) {
   const board = new BoardSimulation(undefined, DEFAULT_BOARD_TUNE, {
     ...DEFAULT_BOARD_SETUP, surface: 'flatground', switch: probe.switch ?? false,
   });
-  const startY = board.snapshot().y;
-  let maxHeight = 0;
-  let maxPitch = 0;
-  let maxRoll = 0;
-  let landed: Extract<BoardEvent, { type: 'land' | 'bail' }> | undefined;
-  const events: string[] = [];
-
-  for (let tick = 0; tick < TICK_RATE && !landed; tick++) {
-    const changes = tick === 0 ? probe.pop : tick === probe.catchTick ? { catch: true } : {};
-    const result = board.step({ ...NEUTRAL_INPUT, ...changes });
-    const pose = board.snapshot();
-    maxHeight = Math.max(maxHeight, pose.y - startY);
-    maxPitch = Math.abs(pose.pitch) > Math.abs(maxPitch) ? pose.pitch : maxPitch;
-    maxRoll = Math.abs(pose.roll) > Math.abs(maxRoll) ? pose.roll : maxRoll;
-    events.push(...result.map(({ type }) => type));
-    landed = result.find(event => event.type === 'land' || event.type === 'bail');
-  }
+  const inputs = Array.from({ length: TICK_RATE }, (_, tick) => ({
+    ...NEUTRAL_INPUT,
+    ...(tick === 0 ? probe.pop : {}),
+    catch: tick === probe.catchTick,
+  }));
+  const { attempts, events } = measureAttempts(board, inputs);
+  const attempt = attempts[0];
+  const landed = attempt.landing?.result;
 
   return {
     probe: probe.name,
-    apexMm: Math.round(maxHeight * 1000),
-    airMs: landed ? Math.round((landed.tick - 1) / TICK_RATE * 1000) : null,
-    peakPitchDeg: degrees(maxPitch),
-    peakRollDeg: degrees(maxRoll),
+    apexMm: attempt.apex.heightMm,
+    airMs: attempt.airtimeMs,
+    peakPitchDeg: attempt.peaks.pitchDegrees,
+    peakRollDeg: attempt.peaks.rollDegrees,
+    peakYawDeg: attempt.peaks.yawDegrees,
+    firstWheels: landed?.type === 'land' ? landed.wheels : undefined,
     outcome: landed?.type === 'land' ? (landed.trick ?? 'unnamed landing') : (landed?.reason ?? 'incomplete'),
-    events,
+    events: events.map(({ type }) => type),
   };
 }
 
