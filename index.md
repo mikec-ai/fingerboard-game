@@ -12,6 +12,10 @@ okf_version: '0.3'
 
 * [Gameplay design for the Offcut Bench](gameplay-design.md)
 
+# Project Plan
+
+* [Playtest feedback and web publishing](playtest-and-publishing.md)
+
 # Roadmap
 
 * [Fingerboarding game roadmap](roadmap.md)

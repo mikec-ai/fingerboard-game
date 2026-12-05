@@ -5,7 +5,7 @@ sequence: '2'
 superbee_progress_status: queued
 generated:
   by: openai/codex
-  at: '2026-12-05T02:56:02.384Z'
+  at: '2026-12-05T02:58:05.511Z'
 superbee_updated_by: openai/codex
 ---
 [contains](../tasks/first-session.md)
@@ -13,3 +13,5 @@ superbee_updated_by: openai/codex
 [contains](../tasks/original-assets.md)
 
 [contains](../tasks/rail-layout.md)
+
+[contains](../tasks/publish-playtest.md)
