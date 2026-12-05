@@ -1,10 +1,10 @@
 ---
 type: Task
 title: Deploy the game to a stable production URL
-superbee_progress_status: blocked
+superbee_progress_status: done
 generated:
   by: openai/codex
-  at: '2026-12-05T03:27:04.743Z'
+  at: '2026-12-05T03:27:43.992Z'
 superbee_updated_by: openai/codex
 ---
 Enable GitHub Pages with GitHub Actions and deploy the static game only from main. Configure and verify the project site's asset base path. Record the stable production URL, build ID and GitHub deployment run in Superbee. Verify landscape loading and restart on the live URL.
@@ -18,3 +18,8 @@ The production workflow is in `.github/workflows/pages.yml`. It installs depende
 The connected GitHub identity can read workflow metadata. The Actions settings check returned HTTP 403 and named repository Administration read permission. Repository administrators can enable the Pages source in GitHub if the integration lacks the Pages and Administration permissions required by the API.
 
 Build and test jobs passed on main. The owner enabled GitHub Pages with GitHub Actions. The github-pages environment currently permits board and must permit main. GitHub returned HTTP 403 when the connected credential tried to add main to that rule. Once the owner changes the rule, rerun the deploy job and verify the live URL.
+
+The owner changed the environment rule to main. GitHub Actions run 47472894856 deployed build bb34d21 to the production URL and the site now serves the game.
+
+[Production playtest](https://mikec-ai.github.io/fingerboard-game/)
+[Successful GitHub Actions run](https://github.com/mikec-ai/fingerboard-game/actions/runs/47472894856)
