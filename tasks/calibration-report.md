@@ -4,7 +4,7 @@ title: Score candidate physics against held-out runs
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T04:41:40.367Z'
+  at: '2026-12-05T04:48:31.507Z'
 superbee_updated_by: openai/codex
 ---
 Build a repeatable comparison of peak height, airtime, orientation landmarks, wheel contact and per-trick classification against the held-out references. Keep synthetic probes and measured reference outcomes separately labeled. Run frozen tick inputs across quarter, half and full speed and across distinct render cadences. Use the provisional targets in the calibration goal and record any adjustment before evaluating a candidate.
@@ -25,3 +25,7 @@ All 28 tests passed. The bench-06 and bench-07 synthetic browser traces still re
 Bench-08 adds an optional guide-onset frame interval. The calibration report now compares that event's timing and orientation alongside strike, apex, catch and landing. The input and its simulated impulses are independently recorded in replay.
 
 [Guide scoring and replay revision](https://github.com/mikec-ai/fingerboard-game/commit/6d74620)
+
+Bench-09 uses interpolated touchdown time in the airtime and contact timing metrics. The report can compare first wheels and deck contact on measured successful attempts and misses. Use the first physical ground contact as the landing frame interval even when the trick fails. Wheel and deck support have been checked against the rendered starter model. No physical observations were scored in this revision.
+
+[Contact calibration support](https://github.com/mikec-ai/fingerboard-game/commit/75d3c32)
