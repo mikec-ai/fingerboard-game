@@ -4,7 +4,7 @@ title: Score candidate physics against held-out runs
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T05:16:33.952Z'
+  at: '2026-12-05T05:29:30.578Z'
 superbee_updated_by: openai/codex
 ---
 Build a repeatable comparison of peak height, airtime, orientation landmarks, wheel contact and per-trick classification against the held-out references. Keep synthetic probes and measured reference outcomes separately labeled. Run frozen tick inputs across quarter, half and full speed and across distinct render cadences. Use the provisional targets in the calibration goal and record any adjustment before evaluating a candidate.
@@ -45,3 +45,12 @@ Bench-12 adds optional real scoop-frame labels and deck-local rear-finger positi
 An optional `captureTimesMs` map supplies known acquisition timestamps for the labeled frame endpoints. The report derives its contact and airtime intervals from that map. It validates coverage and increasing timestamps and records which timebase each attempt uses. Constant-rate captures can use `frameRate`. The frame review command reports presentation timestamps and a source digest to help verify the footage before assigning acquisition times. All 38 tests and the build passed.
 
 [Timestamp scoring and frame review](https://github.com/mikec-ai/fingerboard-game/commit/0a87975)
+
+### Pop phases and grounded misses
+
+The scorer accepts an optional interval for the start of the sharp wheel pivot and bounds for the fingertip's deck-local position. Side-only footage can supply the longitudinal coordinate. Films that show a press but no takeoff can still verify the observed phases. Occluded phases remain unscored. Report pivot-to-strike and strike-to-takeoff intervals where both endpoints are observable, using the acquisition timebase and the simulator's 120 Hz ticks.
+
+All 41 tests passed locally. The synthetic examples verify the success sequence and a grounded miss separately. The provisional physics thresholds are unchanged. No real records were scored, and the current physics tune remains bench-12. Use calibrated, unretimed close side footage that keeps the wheels, bench, and fingertip visible through the attempted snap.
+
+[Scorer revision](https://github.com/mikec-ai/fingerboard-game/commit/cb60c68)
+[GitHub Pages CI](https://github.com/mikec-ai/fingerboard-game/actions/runs/47484063387)
