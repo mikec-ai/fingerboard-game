@@ -10,6 +10,8 @@
 * [Deploy the game to a stable production URL](publish-playtest.md)
 * [Model an original board and tabletop skate spot](original-assets.md)
 * [Model the first reference board in Blender](reference-board.md)
+* [Pick or design a line on the tabletop](line-designer.md)
+* [Play the line with fingers on the board](direct-controls.md)
 * [Prototype pop, flick, catch, and contact](physics-spike.md)
 * [Prototype two landscape gesture mappings](gesture-prototypes.md)
 * [Test two layouts of the same tabletop rail](rail-layout.md)

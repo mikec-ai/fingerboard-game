@@ -5,7 +5,7 @@ sequence: '2'
 superbee_progress_status: active
 generated:
   by: openai/codex
-  at: '2026-12-05T03:27:07.008Z'
+  at: '2026-12-05T03:36:17.001Z'
 superbee_updated_by: openai/codex
 ---
 [contains](../tasks/first-session.md)
@@ -19,3 +19,7 @@ superbee_updated_by: openai/codex
 [contains](../tasks/reference-board.md)
 
 [contains](../tasks/board-workbench.md)
+
+[contains](../tasks/direct-controls.md)
+
+[contains](../tasks/line-designer.md)
