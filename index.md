@@ -1,0 +1,24 @@
+---
+okf_version: '0.3'
+---
+<!-- agentstate-lite:generated-index:v1 -->
+# fingerboard-game
+
+# Design Brief
+
+* [Fingerboarding game design brief](project-brief.md)
+
+# Game Design
+
+* [Gameplay design for the Offcut Bench](gameplay-design.md)
+
+# Roadmap
+
+* [Fingerboarding game roadmap](roadmap.md)
+
+# Subdirectories
+
+* [context-notes](context-notes/index.md)
+* [conventions](conventions/index.md)
+* [roadmap-items](roadmap-items/index.md)
+* [tasks](tasks/index.md)
