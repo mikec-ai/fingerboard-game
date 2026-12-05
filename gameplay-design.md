@@ -3,7 +3,7 @@ type: Game Design
 title: Gameplay design for the Offcut Bench
 generated:
   by: openai/codex
-  at: '2026-12-05T02:56:00.699Z'
+  at: '2026-12-05T03:39:27.800Z'
 superbee_updated_by: openai/codex
 ---
 ## The game
@@ -60,3 +60,5 @@ Build a board physics test first, then the playable bench with one movable rail,
 - **Mobile.** On landscape iPhone Safari and Android Chrome, check thumb occlusion, safe areas, interrupted touches, camera readability, tap-to-control retry time and frame pacing. Aim for a 60 fps frame budget on representative phones and a retry ready within one second. These are targets for playtesting.
 
 The [project brief](project-brief.md) records the technical and brand constraints. The [physics prototype](tasks/physics-spike.md) and [first session](tasks/first-session.md) own implementation and acceptance.
+
+[current control direction](board-line-skate.md)

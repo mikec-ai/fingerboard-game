@@ -8,6 +8,10 @@ okf_version: '0.3'
 
 * [Fingerboarding game design brief](project-brief.md)
 
+# Design Decision
+
+* [Board, line, and direct skating](board-line-skate.md)
+
 # Game Design
 
 * [Gameplay design for the Offcut Bench](gameplay-design.md)

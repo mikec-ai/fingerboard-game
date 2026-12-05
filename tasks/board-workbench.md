@@ -2,10 +2,10 @@
 type: Task
 title: Build the board selection and inspection workbench
 assignee: Codex interface agent
-superbee_progress_status: in_progress
+superbee_progress_status: done
 generated:
   by: openai/codex
-  at: '2026-12-05T03:34:41.345Z'
+  at: '2026-12-05T03:42:12.372Z'
 superbee_updated_by: openai/codex
 ---
 Show one real starter setup with selectable part categories, a rotatable hardware view and a return-to-skate equip action. Develop the screen in parallel with the Blender model using the agreed asset paths and groups. Verify model loading, the dialog and its focus state on landscape phones before release.
@@ -19,3 +19,5 @@ The production bundle built successfully. Chromium checked the actual Blender GL
 [Manufacturer specifications](https://www.teaktuning.com/collections/all/products/34mm-prolific-gen2-fingerboard-complete-out-of-the-woods)
 
 [depends on](playable-foundation.md)
+
+The first iteration is complete with a single starter setup. The browser uses one shared GLB load, with independently posed objects in the inspector and skating scene. The initial still uses Blender Cycles, and the live inspector renders on demand. The physical-phone work remains tracked in the mobile input task.
