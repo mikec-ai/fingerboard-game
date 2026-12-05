@@ -4,7 +4,7 @@ title: Score candidate physics against held-out runs
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T05:07:39.322Z'
+  at: '2026-12-05T05:16:33.952Z'
 superbee_updated_by: openai/codex
 ---
 Build a repeatable comparison of peak height, airtime, orientation landmarks, wheel contact and per-trick classification against the held-out references. Keep synthetic probes and measured reference outcomes separately labeled. Run frozen tick inputs across quarter, half and full speed and across distinct render cadences. Use the provisional targets in the calibration goal and record any adjustment before evaluating a candidate.
@@ -39,3 +39,9 @@ Bench-11 accepts optional measured catch-position bounds in deck-local millimete
 Bench-12 adds optional real scoop-frame labels and deck-local rear-finger position bounds. The report also compares landing displacement along and across the deck's takeoff heading. The synthetic 360 flip exercises those measurements. A calibrated overhead clip can provide horizontal trajectories, while a synchronized side clip can provide pitch and contact timing. The physical-reference corpus and phone feedback are pending.
 
 [Scoop calibration and replay](https://github.com/mikec-ai/fingerboard-game/commit/87bda70)
+
+### Variable acquisition frame times
+
+An optional `captureTimesMs` map supplies known acquisition timestamps for the labeled frame endpoints. The report derives its contact and airtime intervals from that map. It validates coverage and increasing timestamps and records which timebase each attempt uses. Constant-rate captures can use `frameRate`. The frame review command reports presentation timestamps and a source digest to help verify the footage before assigning acquisition times. All 38 tests and the build passed.
+
+[Timestamp scoring and frame review](https://github.com/mikec-ai/fingerboard-game/commit/0a87975)

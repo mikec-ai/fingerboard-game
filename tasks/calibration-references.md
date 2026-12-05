@@ -4,7 +4,7 @@ title: Collect and label real fingerboard reference runs
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T05:11:49.460Z'
+  at: '2026-12-05T05:16:33.429Z'
 superbee_updated_by: openai/codex
 ---
 Find or capture footage with known timebase and scale. Label multiple successful and failed flatground ollies, nollies, kickflips and heelflips. Use side views for height and pitch and overhead views for rotation. Save source, stance, direction, pop end, labeled contact events, measurement uncertainty, and permission status. Hold out a group of runs before fitting. Evaluate the first 360-flip samples separately as a combined-motion reference.
@@ -47,3 +47,11 @@ Beyond Slow Motion's *1000FPS FINGERBOARDING TRICKS* is a useful contact-order c
 
 [Beyond Slow Motion original publication](https://www.youtube.com/watch?v=cj_5uulC5hs)
 [Mike Schneider original publication](https://www.youtube.com/watch?v=3lVcufCb-5M)
+
+## Frame review command
+
+With FFprobe and FFmpeg available, run `npm run --silent physics:frames -- original.mov 60 95 /tmp/board-frame-review`. The frame range is zero-based and inclusive. This produces contact sheets and `timestamps.json` with the source SHA-256, playback timebase, frame indices and presentation times. Omit the output path for a timestamp report alone.
+
+The command reproduced the Wikimedia clip's frames 4469–4494 and the two contact sheets matched the report. The source SHA-256 is `69a462537139859707b73750e6a633480f8dcd650702073648aff3b37d4f8f6e`. An irregularly spaced test video also preserved its 33, 34, 66 and 67 ms presentation intervals. The source review reports playback times and the physical corpus needs verified acquisition times.
+
+[Frame review tool and documentation](https://github.com/mikec-ai/fingerboard-game/commit/0a87975)
