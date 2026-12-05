@@ -1,6 +1,6 @@
 import { RIDE_HEIGHT, TICK_RATE } from '../src/contracts.ts';
 import type { BoardEvent, BoardInput, BoardSnapshot } from '../src/contracts.ts';
-import type { BoardSimulation } from '../src/simulation.ts';
+import type { BoardSimulation, PopDiagnostic } from '../src/simulation.ts';
 
 type Landing = Extract<BoardEvent, { type: 'land' | 'bail' }>;
 type Strike = Landmark & { result: Extract<BoardEvent, { type: 'deck-strike' }> };
@@ -49,6 +49,8 @@ export function measureAttempts(
   const attempts: Attempt[] = [];
   const events: BoardEvent[] = [];
   const strikes: Strike[] = [];
+  const popDiagnostics: PopDiagnostic[] = [];
+  const reportPop = (reading: PopDiagnostic) => popDiagnostics.push(reading);
   let previous = board.snapshot();
   let attempt: Attempt | undefined;
   let lastStrike: Strike | undefined;
@@ -74,7 +76,7 @@ export function measureAttempts(
   }
 
   for (const input of inputs) {
-    const tickEvents = board.step(input);
+    const tickEvents = board.step(input, reportPop);
     const current = board.snapshot();
     observe?.(current);
     events.push(...tickEvents);
@@ -137,6 +139,7 @@ export function measureAttempts(
     events,
     snapshot: previous,
     strikes,
+    popDiagnostics,
     attempts: attempts.map(attempt => ({
       ...attempt,
       ...(attempt.strike ? { strikeToTakeoffMs: (attempt.takeoff.tick - attempt.strike.tick) * 1000 / TICK_RATE } : {}),

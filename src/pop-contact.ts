@@ -38,21 +38,22 @@ export function fingerLever(end: End, x: number) {
   return Math.min(TIP_X - AXLE_OFFSET, Math.max(0, distance));
 }
 
-export function snapRate(input: Readonly<BoardInput>, end: End) {
+export function measureSnap(input: Readonly<BoardInput>, end: End) {
   // Estimate a downward fingertip impulse from the touchscreen input. Use
   // moments about the supporting axle while both sides of that axle touch.
-  const defaultX = end === 'tail' ? -0.044 : 0.044;
-  const lever = fingerLever(end, input.contact?.x ?? defaultX);
+  const contact = input.contact ?? { x: end === 'tail' ? -0.044 : 0.044, z: 0 };
+  const lever = fingerLever(end, contact.x);
   const pivotInertia = PITCH_INERTIA_PER_MASS + AXLE_OFFSET ** 2 + AXLE_Y ** 2;
-  return FINGER_IMPULSE_PER_MASS * Math.min(input.pop, 1) * lever / pivotInertia;
+  const impulsePerMass = FINGER_IMPULSE_PER_MASS * Math.min(input.pop, 1);
+  return { contact, lever, impulsePerMass, rate: impulsePerMass * lever / pivotInertia };
 }
 
 function gap(pitch: number, end: End) {
   return pivotHeight(pitch) + lowestDeckPoint(pitch, end).y;
 }
 
-export function clearsPopSupport(height: number, pitch: number, end: End) {
-  return height > Math.max(pivotHeight(pitch), -lowestDeckPoint(pitch, end).y);
+export function popSupportHeight(pitch: number, end: End) {
+  return Math.max(pivotHeight(pitch), -lowestDeckPoint(pitch, end).y);
 }
 
 export function advanceSnap(pitch: number, rate: number, end: End) {
@@ -80,6 +81,6 @@ export function advanceSnap(pitch: number, rate: number, end: End) {
   return {
     pitch: strikePitch,
     rate: rate + contact.x * impulsePerMass / PITCH_INERTIA_PER_MASS,
-    strike: { approachSpeed, impulsePerMass, verticalSpeed: verticalSpeed + impulsePerMass },
+    strike: { approachSpeed, impulsePerMass, verticalSpeed: verticalSpeed + impulsePerMass, momentArm: contact.x },
   };
 }

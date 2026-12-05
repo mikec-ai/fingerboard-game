@@ -34,16 +34,33 @@ test('a held load and an inboard impulse do not launch the board', () => {
     { ...NEUTRAL_INPUT, pop: 1, contact: { x: -0.020, z: 0 } },
     ...Array.from({ length: 30 }, () => NEUTRAL_INPUT),
   ];
-  assert.deepEqual(measureAttempts(board, inputs).events, []);
+  const { events, popDiagnostics } = measureAttempts(board, inputs);
+  assert.deepEqual(events, []);
+  assert.deepEqual(popDiagnostics.map(reading => reading.type), ['input']);
+  const [inboard] = popDiagnostics;
+  assert.ok(inboard.type === 'input' && !inboard.pivotStarted);
+  assert.equal(inboard.lever, 0);
+  assert.deepEqual(inboard.point, { x: -0.020, z: 0 });
   assert.equal(board.snapshot().phase, 'rolling');
   assert.ok(board.snapshot().pitch < 0.002);
+});
+
+test('a weak impulse at the tip is measured even when the pivot stalls before strike', () => {
+  const board = new BoardSimulation(undefined, undefined, flatground);
+  const pop = { ...NEUTRAL_INPUT, pop: 0.12, contact: { x: -0.043, z: 0 } };
+  const { events, popDiagnostics } = measureAttempts(board, [pop, ...Array.from({ length: 40 }, () => NEUTRAL_INPUT)]);
+  assert.deepEqual(events, []);
+  assert.deepEqual(popDiagnostics.map(reading => reading.type), ['input', 'pivot-stalled']);
+  const [input, stall] = popDiagnostics;
+  assert.ok(input.type === 'input' && input.pivotStarted && input.lever > 0);
+  assert.ok(stall.tick > input.tick);
 });
 
 test('both kick profiles produce a strike before wheel and deck separation', () => {
   for (const end of ['nose', 'tail'] as const) {
     const board = new BoardSimulation(undefined, undefined, flatground);
     const pop = { ...NEUTRAL_INPUT, pop: 0.80, popEnd: end, contact: { x: end === 'nose' ? 0.043 : -0.043, z: 0 } };
-    const { attempts, events } = measureAttempts(board, [pop, ...Array.from({ length: 100 }, () => NEUTRAL_INPUT)]);
+    const { attempts, events, popDiagnostics } = measureAttempts(board, [pop, ...Array.from({ length: 100 }, () => NEUTRAL_INPUT)]);
     assert.deepEqual(events.map(event => event.type), ['deck-strike', 'pop', 'land']);
     const [{ strike, takeoff, landing }] = attempts;
     assert.ok(strike && strike.tick < takeoff.tick);
@@ -52,6 +69,15 @@ test('both kick profiles produce a strike before wheel and deck separation', () 
     assert.ok(takeoff.heightMm > strike.heightMm);
     assert.equal(Math.sign(strike.pitchDegrees), end === 'tail' ? 1 : -1);
     assert.equal(landing?.result.type === 'land' && landing.result.trick, end === 'tail' ? 'Ollie' : 'Nollie');
+    assert.deepEqual(popDiagnostics.map(reading => reading.type), ['input', 'strike', 'separation']);
+    const [input, impact, separation] = popDiagnostics;
+    assert.ok(input.type === 'input' && impact.type === 'strike' && separation.type === 'separation');
+    assert.ok(input.tick < impact.tick);
+    assert.equal(impact.tick, strike.tick);
+    assert.equal(impact.impulsePerMass, strike.result.impulsePerMass);
+    assert.equal(Math.sign(impact.momentArm), end === 'tail' ? -1 : 1);
+    assert.equal(separation.tick, takeoff.tick);
+    assert.ok(separation.airborne && separation.clearance > 0);
   }
 });
 

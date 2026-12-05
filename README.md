@@ -31,6 +31,8 @@ npm run --silent physics:bench
 
 The physics bench reports deck strike, front-finger guide, flick, airtime, apex, peak pitch, roll and yaw, first contact, and recognized outcome from synthetic inputs. Replay records the last deck point under a flicking finger and the resulting change in roll rate. A point on the raised nose gives the same swipe a longer lever arm than a point farther inboard. Flatground uses the starter deck profile and rounded wheel tread to distinguish wheel contact from deck contact. The landing time is estimated between simulation ticks. Pop impulse, restitution, guide strength and flick leverage are provisional. Replay can reproduce the previous tunes' saved traces as well.
 
+`popDiagnostics` also shows snap inputs that never leave the ground. It reports the point used for the impulse, its lever about the supporting axle, whether that impulse starts a pivot, and whether the pivot stalls before the deck hits. After a strike it reports the projected strike lever, rebound speed, and clearance at the next tick's separation check. Distances are in meters, speeds and impulses per unit mass are in meters per second, and pitch rates are in radians per second. These are simulator estimates. The pivot samples a longitudinal cross section, and the release impulse comes from touch motion and timing.
+
 The [Superbee board](https://github.com/mikec-ai/fingerboard-game/tree/board) tracks the design, implementation, and phone playtests.
 
 ### Compare physics on a phone

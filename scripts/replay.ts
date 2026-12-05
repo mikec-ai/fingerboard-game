@@ -9,7 +9,7 @@ if (!path) {
 }
 
 const trace = parseTrace(readFileSync(path, 'utf8'));
-const { version, events, snapshot, attempts, strikes } = simulateTrace(trace);
+const { version, events, snapshot, attempts, strikes, popDiagnostics } = simulateTrace(trace);
 // Older traces did not include wheel-contact estimates. Compare the fields
 // those traces recorded while printing the complete measurements.
 const comparable = events.map((event, index) => {
@@ -25,6 +25,7 @@ console.log(JSON.stringify({
   match,
   snapshot,
   strikes,
+  popDiagnostics,
   attempts,
   events,
 }, null, 2));

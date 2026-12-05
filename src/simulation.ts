@@ -1,7 +1,7 @@
 import { BENCH, CURB, RAIL, RIDE_HEIGHT, STEP, WHEEL_SPIN_RADIUS } from './contracts.ts';
 import type { BoardEvent, BoardInput, BoardSnapshot, DeckContact, DeckGuide, GroundContact, Stance, Wheel } from './contracts.ts';
 import { AXLE_OFFSET, CONTACT_TOLERANCE, flatgroundSupport, flatgroundTouchdown, flatgroundWheelSupport, starterGripHeight, WHEEL_NAMES } from './flatground-contact.ts';
-import { advanceSnap, clearsPopSupport, fingerLever, PITCH_INERTIA_PER_MASS, pivotHeight, snapRate } from './pop-contact.ts';
+import { advanceSnap, fingerLever, measureSnap, PITCH_INERTIA_PER_MASS, pivotHeight, popSupportHeight } from './pop-contact.ts';
 import { recognizeLanding } from './trick-recognition.ts';
 
 export const TUNE_ID = 'bench-12';
@@ -55,6 +55,15 @@ interface PendingSnap {
   rate: number;
   strikeSpeed?: number;
 }
+
+// Optional replay instrumentation. Length in meters, speed and impulse per
+// mass in meters per second, and angular rates in radians per second.
+export type PopDiagnostic = { tick: number; end: 'nose' | 'tail' } & (
+  | { type: 'input'; point: DeckContact; lever: number; impulsePerMass: number; pitchRate: number; pivotStarted: boolean }
+  | { type: 'pivot-stalled' }
+  | { type: 'strike'; momentArm: number; approachSpeed: number; impulsePerMass: number; verticalSpeed: number; pitchRate: number }
+  | { type: 'separation'; clearance: number; airborne: boolean }
+);
 
 export const DEFAULT_BOARD_TUNE: Readonly<BoardTune> = { truckTightness: 0.5 };
 export const DEFAULT_BOARD_SETUP: Readonly<BoardSetup> = { surface: 'bench', stance: 'regular', switch: false };
@@ -149,13 +158,13 @@ export class BoardSimulation {
     return { ...this.state };
   }
 
-  step(input: Readonly<BoardInput>): readonly BoardEvent[] {
+  step(input: Readonly<BoardInput>, reportPop?: (reading: PopDiagnostic) => void): readonly BoardEvent[] {
     const board = this.state;
     board.tick++;
     this.events = [];
     switch (board.phase) {
       case 'rolling':
-        this.ride(input);
+        this.ride(input, reportPop);
         break;
       case 'airborne':
         this.fly(input);
@@ -184,7 +193,7 @@ export class BoardSimulation {
     return this.setup.surface === 'flatground' ? 0 : surfaceHeight(x, z);
   }
 
-  private ride(input: Readonly<BoardInput>) {
+  private ride(input: Readonly<BoardInput>, reportPop?: (reading: PopDiagnostic) => void) {
     const board = this.state;
     const contactPop = this.contactPop;
     if (!contactPop && input.pop > 0) {
@@ -199,11 +208,14 @@ export class BoardSimulation {
     if (contactPop) {
       if (input.pop > 0 && !this.snap) {
         const end = input.popEnd ?? 'tail';
-        const rate = snapRate(input, end);
-        if (rate > 1) this.snap = { input, end, rate };
+        const { contact, lever, impulsePerMass, rate } = measureSnap(input, end);
+        const pivotStarted = rate > 1;
+        reportPop?.({ type: 'input', tick: board.tick, end, point: contact, lever, impulsePerMass,
+          pitchRate: end === 'tail' ? rate : -rate, pivotStarted });
+        if (pivotStarted) this.snap = { input, end, rate };
       }
       if (this.snap) {
-        this.advancePop(this.snap, input);
+        this.advancePop(this.snap, input, reportPop);
         return;
       }
     }
@@ -237,7 +249,7 @@ export class BoardSimulation {
     board.y = contactPop ? floor : board.y + (floor - board.y) * 0.25;
   }
 
-  private advancePop(snap: PendingSnap, input: Readonly<BoardInput>) {
+  private advancePop(snap: PendingSnap, input: Readonly<BoardInput>, reportPop?: (reading: PopDiagnostic) => void) {
     const board = this.state;
     const sign = snap.end === 'tail' ? 1 : -1;
     if (input.flick) snap.input = { ...snap.input, flick: input.flick, flickContact: input.flickContact };
@@ -247,9 +259,11 @@ export class BoardSimulation {
       const nextPitch = board.pitch + snap.rate * sign * STEP;
       const nextY = board.y + (snap.strikeSpeed - GRAVITY * STEP) * STEP;
       this.snap = undefined;
-      const supported = this.contactLanding ? nextY <= flatgroundSupport(nextPitch, board.roll).height
-        : !clearsPopSupport(nextY, nextPitch * sign, snap.end);
-      if (supported) return;
+      const supportHeight = this.contactLanding ? flatgroundSupport(nextPitch, board.roll).height
+        : popSupportHeight(nextPitch * sign, snap.end);
+      const airborne = nextY > supportHeight;
+      reportPop?.({ type: 'separation', tick: board.tick, end: snap.end, clearance: nextY - supportHeight, airborne });
+      if (!airborne) return;
       this.pop(snap.input, { vertical: snap.strikeSpeed, pitch: snap.rate * sign });
       this.verticalSpeed -= GRAVITY * STEP;
       board.y = nextY;
@@ -267,8 +281,11 @@ export class BoardSimulation {
         type: 'deck-strike', tick: board.tick, end: snap.end,
         speed: step.strike.approachSpeed, impulsePerMass: step.strike.impulsePerMass,
       });
+      reportPop?.({ type: 'strike', tick: board.tick, end: snap.end, ...step.strike,
+        momentArm: step.strike.momentArm * sign, pitchRate: step.rate * sign });
     } else if (snap.rate <= 1) {
       this.snap = undefined;
+      reportPop?.({ type: 'pivot-stalled', tick: board.tick, end: snap.end });
     }
   }
 
