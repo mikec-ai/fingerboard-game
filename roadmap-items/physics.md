@@ -2,10 +2,10 @@
 type: Roadmap Item
 title: Prove the board physics
 sequence: '1'
-superbee_progress_status: queued
+superbee_progress_status: active
 generated:
   by: openai/codex
-  at: '2026-12-05T03:12:56.616Z'
+  at: '2026-12-05T03:27:05.119Z'
 superbee_updated_by: openai/codex
 ---
 [contains](../tasks/physics-spike.md)
