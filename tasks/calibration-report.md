@@ -4,9 +4,20 @@ title: Score candidate physics against held-out runs
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T04:24:05.245Z'
+  at: '2026-12-05T04:34:49.270Z'
 superbee_updated_by: openai/codex
 ---
 Build a repeatable comparison of peak height, airtime, orientation landmarks, wheel contact and per-trick classification against the held-out references. Keep synthetic probes and measured reference outcomes separately labeled. Run frozen tick inputs across quarter, half and full speed and across distinct render cadences. Use the provisional targets in the calibration goal and record any adjustment before evaluating a candidate.
 
 [depends on](calibration-references.md)
+
+## Scorer ready for real references
+
+Run `npm run --silent physics:score -- path/to/corpus.json`. The report compares frozen tick inputs on the current tune with measured capture frame and scale intervals. It reports per-attempt strike, apex, catch and landing timing relative to takeoff, height, signed orientation and first-wheel agreement. It reports recognition by intended trick and false names on misses. It rejects fit/held-out splits that share a filming session or the same replay inputs and records hashes for the inputs and corpus.
+
+The original thresholds remain 10% median airtime, 10% median apex height and 15 degrees median orientation error. Median orientation is calculated per attempt and then across attempts. Required metrics without measurements remain unverified. The synthetic demo exercises the format and cannot satisfy the real-capture targets. The block on measured results is the unretimed, calibrated footage and its paired inputs, rather than the scorer.
+
+All 28 tests passed. The bench-06 and bench-07 synthetic browser traces still replay exactly. The scorer is on the shared physics branch.
+
+[Scoring revision](https://github.com/mikec-ai/fingerboard-game/commit/e03b22d)
+[Synthetic corpus example](https://github.com/mikec-ai/fingerboard-game/blob/e03b22d/test/fixtures/calibration-synthetic.json)
