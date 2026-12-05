@@ -11,7 +11,8 @@
     "replay": "node --experimental-strip-types scripts/replay.ts",
     "physics:bench": "node --experimental-strip-types scripts/physics-bench.ts",
     "physics:score": "node --experimental-strip-types scripts/score-calibration.ts",
-    "physics:frames": "node --experimental-strip-types scripts/capture-frames.ts"
+    "physics:frames": "node --experimental-strip-types scripts/capture-frames.ts",
+    "physics:compare": "node --experimental-strip-types scripts/compare-replay.ts"
   },
   "dependencies": {
     "three": "0.187.0"

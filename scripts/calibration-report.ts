@@ -174,7 +174,7 @@ function compare(row: Reference, directory: string) {
   const trace = parseTrace(readFileSync(path, 'utf8'));
   assert(trace.setup.surface === 'flatground' && trace.setup.stance === row.stance && trace.setup.switch === row.switch,
     `${row.id}: replay needs matching stance and a flatground setup.`);
-  const replay = simulateTrace(trace, false);
+  const replay = simulateTrace(trace, TUNE_ID);
   assert(replay.attempts.length <= 1 && replay.events.filter(event => event.type === 'land' || event.type === 'bail').length <= 1,
     `${row.id}: supply one attempt per replay.`);
   const [attempt] = replay.attempts;

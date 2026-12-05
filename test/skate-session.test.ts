@@ -12,7 +12,7 @@ test('auto line starts on a touch and exports its actual simulation inputs', () 
   session.selectLine(LINE_PRESETS[0], 'left');
   session.step(NEUTRAL_INPUT, NEUTRAL_INPUT, false);
   assert.equal(session.current.tick, 0);
-  assert.equal(session.exportableTrace, undefined);
+  assert.equal(Boolean(session.exportableTrace), false);
 
   const first = session.step(NEUTRAL_INPUT, NEUTRAL_INPUT, true);
   assert.equal(first.started, true);
@@ -68,6 +68,24 @@ test('the line pace can change without changing the route or board tune', () => 
   assert.deepEqual(fast.route, slow.route);
   assert.deepEqual(fast.exportableTrace?.boardTune, slow.exportableTrace?.boardTune);
   assert.equal(slow.exportableTrace?.paceScale, 0.55);
+});
+
+test('an explicitly selected physics tune survives a stance change and is exported', () => {
+  const session = new SkateSession(identity, 'right', { tune: 'bench-10', flatgroundPace: 0 });
+  session.setStance('goofy', true);
+  session.step(NEUTRAL_INPUT, { ...NEUTRAL_INPUT, pop: 0.8, scoop: 0.9, flick: 0.85 }, true);
+  for (let tick = 0; tick < TICK_RATE * 0.15; tick++) session.step(NEUTRAL_INPUT, NEUTRAL_INPUT, false);
+  const trace = session.exportableTrace;
+  assert.ok(trace);
+  assert.equal(session.tune, 'bench-10');
+  assert.equal(trace.tune, session.tune);
+  assert.equal(trace.boardSetup.stance, 'goofy');
+  assert.equal(trace.boardSetup.switch, true);
+  assert.ok(!trace.events.some(event => event.type === 'scoop'));
+
+  const replay = new BoardSimulation(trace.spawn, trace.boardTune, trace.boardSetup, trace.tune);
+  assert.deepEqual(trace.inputs.flatMap(input => replay.step(input)), trace.events);
+  assert.deepEqual(replay.snapshot(), session.current);
 });
 
 test('a challenge retry preserves the timer and banked score while starting a fresh trace', () => {

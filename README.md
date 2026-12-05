@@ -33,6 +33,16 @@ The physics bench reports deck strike, front-finger guide, flick, airtime, apex,
 
 The [Superbee board](https://github.com/mikec-ai/fingerboard-game/tree/board) tracks the design, implementation, and phone playtests.
 
+### Compare physics on a phone
+
+Open the same game in landscape with `?tune=bench-10` for the previous phone-test physics or `?tune=bench-12` for the currently published candidate. Both use the same touch controls. Keep your practice speed and stance consistent between versions. **Export run** saves the active tune, input ticks, frame timings, and outcome from that attempt.
+
+Run a saved attempt through both physics versions with the same input ticks. The report includes the first tick where the board moves differently, the first changed set of events, and the measured trajectories and outcomes for both versions.
+
+```sh
+npm run --silent physics:compare -- exported-run.json bench-10 bench-12
+```
+
 ### Calibration from footage
 
 Use FFmpeg with its `drawtext` filter and FFprobe to review an original clip by frame. The range is zero-based and inclusive. Include an output directory to create numbered contact sheets and a timestamp report. Omit the directory to print the report by itself.

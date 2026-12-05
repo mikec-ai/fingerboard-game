@@ -41,7 +41,11 @@ export function landingTick(landing: NonNullable<Attempt['landing']>) {
   return landing.tick - 1 + (landing.result.ground?.fraction ?? 1);
 }
 
-export function measureAttempts(board: BoardSimulation, inputs: readonly Readonly<BoardInput>[]) {
+export function measureAttempts(
+  board: BoardSimulation,
+  inputs: readonly Readonly<BoardInput>[],
+  observe?: (pose: Readonly<BoardSnapshot>) => void,
+) {
   const attempts: Attempt[] = [];
   const events: BoardEvent[] = [];
   const strikes: Strike[] = [];
@@ -72,6 +76,7 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
   for (const input of inputs) {
     const tickEvents = board.step(input);
     const current = board.snapshot();
+    observe?.(current);
     events.push(...tickEvents);
     const hit = tickEvents.find(event => event.type === 'deck-strike');
     if (hit) {

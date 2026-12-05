@@ -3,7 +3,7 @@ import type { BoardEvent, BoardInput, BoardSnapshot, Stance, Trick } from './con
 import { DEFAULT_LINE_PACE_SCALE, LINE_PRESETS, lineComplete, linePush, lineSpawn, lineSteer } from './line-route.ts';
 import type { LineRoute, ViewDirection } from './line-route.ts';
 import { BoardSimulation, DEFAULT_BOARD_TUNE, SPAWN, TUNE_ID } from './simulation.ts';
-import type { BoardSetup, ResetPosition } from './simulation.ts';
+import type { BoardSetup, ResetPosition, TuneId } from './simulation.ts';
 
 export type SkateMode = 'flatground' | 'line' | 'practice' | 'challenge';
 
@@ -21,6 +21,7 @@ interface TraceIdentity {
 
 function newTrace(
   identity: TraceIdentity,
+  tune: TuneId,
   mode: SkateMode,
   spawn: Readonly<ResetPosition>,
   boardSetup: Readonly<BoardSetup>,
@@ -31,7 +32,7 @@ function newTrace(
   return {
     schema: 1,
     build: identity.build,
-    tune: TUNE_ID,
+    tune,
     boardTune: DEFAULT_BOARD_TUNE,
     boardSetup,
     scene: 'offcut-bench',
@@ -62,6 +63,7 @@ interface SessionStep {
 const IDLE_STEP: Readonly<SessionStep> = { started: false, events: [] };
 
 export class SkateSession {
+  readonly tune: TuneId;
   private readonly identity: TraceIdentity;
   private readonly linePaceScale: number;
   private board = new BoardSimulation();
@@ -86,12 +88,13 @@ export class SkateSession {
   constructor(
     identity: TraceIdentity,
     direction: ViewDirection,
-    options: { linePaceScale?: number; flatgroundPace?: number } = {},
+    options: { linePaceScale?: number; flatgroundPace?: number; tune?: TuneId } = {},
   ) {
     this.identity = identity;
     this.directionValue = direction;
     this.linePaceScale = options.linePaceScale ?? DEFAULT_LINE_PACE_SCALE;
     this.flatgroundPace = options.flatgroundPace ?? 0.044;
+    this.tune = options.tune ?? TUNE_ID;
     this.trace = this.spawn();
   }
 
@@ -250,11 +253,11 @@ export class SkateSession {
     const setup: BoardSetup = {
       surface: flatground ? 'flatground' : 'bench', stance: this.stance, switch: this.switchActive,
     };
-    this.board = new BoardSimulation(position, DEFAULT_BOARD_TUNE, setup);
+    this.board = new BoardSimulation(position, DEFAULT_BOARD_TUNE, setup, this.tune);
     this.currentValue = this.board.snapshot();
     this.previousValue = this.currentValue;
     return newTrace(
-      this.identity, this.mode, position, setup, route,
+      this.identity, this.tune, this.mode, position, setup, route,
       this.directControl ? this.direction : undefined, route ? this.linePaceScale : undefined,
     );
   }

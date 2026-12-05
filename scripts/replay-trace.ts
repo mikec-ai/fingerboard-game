@@ -1,7 +1,7 @@
 import { MAX_TRACE_TICKS, TICK_RATE } from '../src/contracts.ts';
-import type { BoardEvent, BoardInput } from '../src/contracts.ts';
+import type { BoardEvent, BoardInput, BoardSnapshot } from '../src/contracts.ts';
 import { BoardSimulation, DEFAULT_BOARD_SETUP, DEFAULT_BOARD_TUNE, TUNE_ID, TUNE_VERSIONS } from '../src/simulation.ts';
-import type { ResetPosition } from '../src/simulation.ts';
+import type { ResetPosition, TuneId } from '../src/simulation.ts';
 import { measureAttempts } from './attempt-measurements.ts';
 
 export function parseTrace(source: string) {
@@ -51,15 +51,21 @@ export function parseTrace(source: string) {
   return {
     build: trace.build as string,
     tune: trace.tune as string,
+    frameTiming: trace.frameTiming as { frames: number; longestMs: number; over25Ms: number } | undefined,
+    speedChanges: trace.speedChanges as Array<{ tick: number; speed: number }> | undefined,
     events: trace.events as BoardEvent[],
     spawn, tuning, setup, inputs,
   };
 }
 
-export function simulateTrace(trace: ReturnType<typeof parseTrace>, useRecordedTune = true) {
-  const version = (useRecordedTune ? TUNE_VERSIONS.find(tune => tune === trace.tune) : undefined) ?? TUNE_ID;
+export function simulateTrace(
+  trace: ReturnType<typeof parseTrace>,
+  tune?: TuneId,
+  observe?: (pose: Readonly<BoardSnapshot>) => void,
+) {
+  const version = tune ?? TUNE_VERSIONS.find(value => value === trace.tune) ?? TUNE_ID;
   return {
     version,
-    ...measureAttempts(new BoardSimulation(trace.spawn, trace.tuning, trace.setup, version), trace.inputs),
+    ...measureAttempts(new BoardSimulation(trace.spawn, trace.tuning, trace.setup, version), trace.inputs, observe),
   };
 }

@@ -7,6 +7,7 @@ import { createDirectInput } from './direct-input.ts';
 import { FixedStepClock } from './fixed-step-clock.ts';
 import { createInput } from './input.ts';
 import { createScene } from './scene.ts';
+import { TUNE_VERSIONS } from './simulation.ts';
 import { SkateSession } from './skate-session.ts';
 
 declare const __BUILD_ID__: string;
@@ -59,7 +60,8 @@ function startGame() {
   const speedButtons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-speed]'));
   const tailTarget = element('tail-target');
   const noseTarget = element('nose-target');
-  element('build-id').textContent = __BUILD_ID__;
+  const buildId = element('build-id');
+  buildId.textContent = __BUILD_ID__;
 
   let scene: ReturnType<typeof createScene>;
   try {
@@ -72,7 +74,12 @@ function startGame() {
   }
 
   const audio = createAudio();
-  const session = new SkateSession({ build: __BUILD_ID__, setup: TEAK_34.id }, 'right');
+  const requestedTune = new URLSearchParams(location.search).get('tune');
+  const tune = TUNE_VERSIONS.find(version => version === requestedTune);
+  const session = new SkateSession({ build: __BUILD_ID__, setup: TEAK_34.id }, 'right', { tune });
+  document.body.dataset.physicsTune = session.tune;
+  buildId.title = `Physics ${session.tune}`;
+  buildId.setAttribute('aria-label', `Build ${__BUILD_ID__}, physics ${session.tune}`);
   let stance: Stance = preference(STANCE_KEY) === 'goofy' ? 'goofy' : 'regular';
   let switchActive = false;
   const savedSpeed = preference(SPEED_KEY);
@@ -149,7 +156,7 @@ function startGame() {
     const url = URL.createObjectURL(new Blob([JSON.stringify(trace)], { type: 'application/json' }));
     const download = document.createElement('a');
     download.href = url;
-    download.download = `offcut-bench-${__BUILD_ID__}.json`;
+    download.download = `offcut-${trace.tune}-${trace.build}.json`;
     download.click();
     setTimeout(() => URL.revokeObjectURL(url), 1000);
   });
