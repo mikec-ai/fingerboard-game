@@ -4,7 +4,7 @@ title: Deploy the game to a stable production URL
 superbee_progress_status: done
 generated:
   by: openai/codex
-  at: '2026-12-05T03:27:43.992Z'
+  at: '2026-12-05T03:44:49.005Z'
 superbee_updated_by: openai/codex
 ---
 Enable GitHub Pages with GitHub Actions and deploy the static game only from main. Configure and verify the project site's asset base path. Record the stable production URL, build ID and GitHub deployment run in Superbee. Verify landscape loading and restart on the live URL.
@@ -23,3 +23,7 @@ The owner changed the environment rule to main. GitHub Actions run 47472894856 d
 
 [Production playtest](https://mikec-ai.github.io/fingerboard-game/)
 [Successful GitHub Actions run](https://github.com/mikec-ai/fingerboard-game/actions/runs/47472894856)
+
+Build f23b741 deployed the Board, Line, and Auto Line flow. It uses direct finger controls, a near-overhead camera, and a screen-direction setting saved on the device. The production build and 11 automated tests passed in GitHub Actions.
+
+[Deployment run](https://github.com/mikec-ai/fingerboard-game/actions/runs/47474862407)
