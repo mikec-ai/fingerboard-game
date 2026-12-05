@@ -3,7 +3,7 @@ type: Project Plan
 title: Match real fingerboard motion and recognize the landing
 generated:
   by: openai/codex
-  at: '2026-12-05T04:30:41.618Z'
+  at: '2026-12-05T04:55:54.053Z'
 superbee_updated_by: openai/codex
 ---
 ## Goal
@@ -59,3 +59,11 @@ Bench-07 calculates a grounded wheel pivot and normal deck-contact impulse for f
 
 [Contact prototype and remaining work](tasks/pop-ground-contact.md)
 [Bench-07 browser trace and verification](https://github.com/mikec-ai/fingerboard-game/blob/11045fd/test/fixtures/README.md)
+
+## Published phone-test build
+
+Bench-10 is live on GitHub Pages as build 77da473. The GitHub Actions run passed all 34 tests, the synthetic probes, and deployment. Chromium checked the live build ID, stance and speed settings, board contact, ollie, nollie, switch ollie, and a quarter-speed 360 flip. The exported live 360 trace replays exactly. These were emulated touch checks. Physical-phone feel, an independently labeled real corpus, and held-out physical scoring remain open.
+
+[Live playtest](https://mikec-ai.github.io/fingerboard-game/)
+[CI run](https://github.com/mikec-ai/fingerboard-game/actions/runs/47481079903)
+[Physical-phone playtest notes](tasks/flatground-scoop.md)

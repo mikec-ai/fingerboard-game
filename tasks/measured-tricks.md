@@ -4,7 +4,7 @@ title: Recognize tricks from observed board motion and stance
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T04:48:31.159Z'
+  at: '2026-12-05T04:55:34.790Z'
 superbee_updated_by: openai/codex
 ---
 Test a tail ollie, nose pop, switch ollie, kickflip, heelflip, partial rotation and a bail. Track which end popped and compare measured signed roll/yaw at a supported landing. Verify real scoop mechanics against the 360 flip benchmark before calling it playable.
@@ -19,3 +19,10 @@ The quarter-speed Chromium 360 flip landed on the nose-right wheel first and rep
 
 [Touchdown solver revision](https://github.com/mikec-ai/fingerboard-game/commit/75d3c32)
 [360 flip touch trace](https://github.com/mikec-ai/fingerboard-game/blob/75d3c32/test/fixtures/wheel-touchdown-quarter.json)
+
+## Bench-10 flick contact
+
+Replay records the last observed deck point under the front finger and the signed change in roll rate. The grip profile and estimated center of mass determine the moment arm. In synthetic probes, the same swipe gives 30.71 rad/s of roll at the raised nose and 22.49 rad/s inboard. Both outcomes are judged by the actual landing. Chromium touch checks landed a goofy kickflip, a switch heelflip and a regular 360 flip. The current 360 fixture and all four earlier browser traces replay exactly with their recorded tunes.
+
+[Deck-local flick implementation](https://github.com/mikec-ai/fingerboard-game/commit/77da473)
+[Synthetic flick trace](https://github.com/mikec-ai/fingerboard-game/blob/77da473/test/fixtures/flick-contact-quarter.json)
