@@ -5,7 +5,7 @@ sequence: '1'
 superbee_progress_status: active
 generated:
   by: openai/codex
-  at: '2026-12-05T03:27:05.119Z'
+  at: '2026-12-05T04:03:55.844Z'
 superbee_updated_by: openai/codex
 ---
 [contains](../tasks/physics-spike.md)
@@ -17,3 +17,7 @@ superbee_updated_by: openai/codex
 [contains](../tasks/playable-foundation.md)
 
 [contains](../tasks/gesture-prototypes.md)
+
+[contains](../tasks/exact-deck-contact.md)
+
+[contains](../tasks/measured-tricks.md)

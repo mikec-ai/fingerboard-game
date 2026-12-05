@@ -11,6 +11,8 @@ okf_version: '0.3'
 # Design Decision
 
 * [Board, line, and direct skating](board-line-skate.md)
+* [One bench at a time](polish-first.md)
+* [The overhead board is the game](board-only-direction.md)
 
 # Game Design
 
