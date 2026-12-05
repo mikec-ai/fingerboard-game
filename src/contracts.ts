@@ -2,6 +2,7 @@
 // toward the camera. Pitch lifts the nose; roll rotates about the deck.
 export const TICK_RATE = 120;
 export const STEP = 1 / TICK_RATE;
+export const MAX_TRACE_TICKS = 60 * TICK_RATE;
 export const RIDE_HEIGHT = 0.014;
 export const WHEEL_SPIN_RADIUS = 0.006;
 
@@ -14,9 +15,13 @@ export interface BoardInput {
   steer: number;
   load: number;
   pop: number;
+  popEnd?: 'nose' | 'tail';
+  contact?: DeckContact;
   flick: number;
   catch: boolean;
 }
+
+export interface DeckContact { x: number; z: number }
 
 export const NEUTRAL_INPUT: Readonly<BoardInput> = {
   push: 0, steer: 0, load: 0, pop: 0, flick: 0, catch: false,
@@ -40,7 +45,9 @@ export interface BoardSnapshot extends BoardPose {
   speed: number;
 }
 
-export type Trick = 'Ollie' | 'Kickflip' | 'Heelflip' | '50–50';
+export type Stance = 'regular' | 'goofy';
+export type Trick = 'Ollie' | 'Nollie' | 'Kickflip' | 'Heelflip' | '360 Flip' | '50–50'
+  | 'Switch Ollie' | 'Switch Nollie' | 'Switch Kickflip' | 'Switch Heelflip';
 
 export type BoardEvent =
   | { type: 'pop' | 'catch' | 'grind'; tick: number }

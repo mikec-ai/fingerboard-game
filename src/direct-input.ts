@@ -1,4 +1,4 @@
-import type { BoardInput } from './contracts.ts';
+import type { BoardInput, DeckContact } from './contracts.ts';
 
 interface Point {
   x: number;
@@ -14,6 +14,7 @@ interface BoardTargets {
 interface DirectInputOptions {
   surface: HTMLElement;
   targets: () => BoardTargets & { recent?: readonly BoardTargets[] };
+  locate?: (x: number, y: number) => DeckContact | undefined;
   onInteract: () => void;
   isAirborne: () => boolean;
   isEnabled: () => boolean;
@@ -23,6 +24,7 @@ interface BoardContact extends Point {
   id: number;
   startedAt: number;
   catchOnly: boolean;
+  deckContact?: DeckContact;
 }
 
 interface TailContact extends BoardContact {
@@ -35,9 +37,10 @@ interface NoseContact extends BoardContact {
   offset: number;
   flickOrigin: number;
   flicked: boolean;
+  maxTravel: number;
 }
 
-type DirectIntent = Pick<BoardInput, 'steer' | 'load' | 'pop' | 'flick' | 'catch'>;
+type DirectIntent = Omit<BoardInput, 'push'>;
 
 const LOAD_THRESHOLD = 0.13;
 const unit = (value: number) => Math.min(1, Math.max(0, value));
@@ -55,11 +58,13 @@ function distanceToDeck(event: PointerEvent, deck: BoardTargets) {
   return Math.hypot(fromTail.x - along * axis.x, fromTail.y - along * axis.y);
 }
 
-export function createDirectInput({ surface, targets, onInteract, isAirborne, isEnabled }: DirectInputOptions) {
+export function createDirectInput({ surface, targets, locate, onInteract, isAirborne, isEnabled }: DirectInputOptions) {
   let tail: TailContact | null = null;
   let nose: NoseContact | null = null;
   let load = 0;
   let pop = 0;
+  let popEnd: BoardInput['popEnd'];
+  let popContact: DeckContact | undefined;
   let flick = 0;
   let stagedFlick = 0;
   let catchBoard = false;
@@ -75,6 +80,8 @@ export function createDirectInput({ surface, targets, onInteract, isAirborne, is
     nose = null;
     load = 0;
     pop = 0;
+    popEnd = undefined;
+    popContact = undefined;
     flick = 0;
     stagedFlick = 0;
     catchBoard = false;
@@ -95,6 +102,7 @@ export function createDirectInput({ surface, targets, onInteract, isAirborne, is
     if (contact.catchOnly) return;
 
     const delta = displacement(event, contact);
+    contact.maxTravel = Math.max(contact.maxTravel, Math.hypot(delta.x, delta.y));
     contact.offset = delta.x * contact.across.x + delta.y * contact.across.y;
     const airborne = isAirborne();
     if (!airborne && pop === 0 && load < LOAD_THRESHOLD) {
@@ -129,12 +137,15 @@ export function createDirectInput({ surface, targets, onInteract, isAirborne, is
     const tailDistance = Math.hypot(fromTail.x, fromTail.y);
     const noseDistance = Math.hypot(fromNose.x, fromNose.y);
     const airborne = isAirborne();
+    const deckContact = locate?.(event.clientX, event.clientY);
     // Test recently rendered poses too, since a flip can move the deck
     // substantially between the frame a player sees and touch delivery.
-    const onAirborneDeck = airborne && [current, ...(current.recent ?? [])]
-      .some(deck => distanceToDeck(event, deck) <= deck.radius + 10);
-    const canTakeTail = !tail && (tailDistance <= current.radius || onAirborneDeck);
-    const canTakeNose = !nose && (noseDistance <= current.radius || onAirborneDeck);
+    const onAirborneDeck = airborne && (Boolean(deckContact) || [current, ...(current.recent ?? [])]
+      .some(deck => distanceToDeck(event, deck) <= deck.radius + 10));
+    const tailSide = locate ? deckContact !== undefined && deckContact.x <= 0 : tailDistance <= current.radius;
+    const noseSide = locate ? deckContact !== undefined && deckContact.x >= 0 : noseDistance <= current.radius;
+    const canTakeTail = !tail && (tailSide || onAirborneDeck);
+    const canTakeNose = !nose && (noseSide || onAirborneDeck);
     if (!canTakeTail && !canTakeNose) return;
 
     const contact = {
@@ -143,12 +154,13 @@ export function createDirectInput({ surface, targets, onInteract, isAirborne, is
       y: event.clientY,
       startedAt: event.timeStamp,
       catchOnly: airborne,
+      deckContact,
     };
     if (canTakeTail && (!canTakeNose || tailDistance <= noseDistance)) {
       tail = { ...contact, deepestPull: 0, maxTravel: 0 };
     } else {
       const across = length >= 1 ? { x: -axis.y / length, y: axis.x / length } : { x: 0, y: 1 };
-      nose = { ...contact, across, offset: 0, flickOrigin: 0, flicked: false };
+      nose = { ...contact, across, offset: 0, flickOrigin: 0, flicked: false, maxTravel: 0 };
     }
     if (airborne) catchBoard = true;
 
@@ -169,6 +181,8 @@ export function createDirectInput({ surface, targets, onInteract, isAirborne, is
         const tap = tail.maxTravel < 9 && event.timeStamp - tail.startedAt < 325;
         if (tail.deepestPull >= LOAD_THRESHOLD || tap) {
           pop = 0.58 + 0.42 * tail.deepestPull;
+          popEnd = 'tail';
+          popContact = tail.deckContact;
           flick = stagedFlick;
         }
       }
@@ -180,6 +194,12 @@ export function createDirectInput({ surface, targets, onInteract, isAirborne, is
         if (nose.flicked) stagedFlick = 0;
       } else {
         updateNose(event, nose);
+        if (!nose.catchOnly && !isAirborne() && !tail && pop === 0
+            && nose.maxTravel < 9 && event.timeStamp - nose.startedAt < 270) {
+          pop = 0.58;
+          popEnd = 'nose';
+          popContact = nose.deckContact;
+        }
       }
       nose = null;
     }
@@ -198,8 +218,14 @@ export function createDirectInput({ surface, targets, onInteract, isAirborne, is
     const lean = nose && !nose.catchOnly && !isAirborne() && pop === 0 && load < LOAD_THRESHOLD
       ? nose.offset : 0;
     const steer = Math.sign(lean) * unit((Math.abs(lean) - 5) / 26);
-    const input = { steer, load, pop, flick, catch: catchBoard };
+    const input = {
+      steer, load, pop, flick, catch: catchBoard,
+      ...(popEnd ? { popEnd } : {}),
+      ...(popContact ? { contact: popContact } : {}),
+    };
     pop = 0;
+    popEnd = undefined;
+    popContact = undefined;
     flick = 0;
     catchBoard = false;
     return input;

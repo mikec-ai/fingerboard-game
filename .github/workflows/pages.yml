@@ -26,6 +26,15 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm test
+      - name: Report physics probes
+        run: |
+          report="$(npm run --silent physics:bench)"
+          {
+            echo '### Synthetic physics probes'
+            echo '```json'
+            printf '%s\n' "$report"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
       - run: npm run build
         env:
           VITE_BUILD_ID: ${{ github.sha }}

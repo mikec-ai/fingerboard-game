@@ -1,7 +1,8 @@
 import { BENCH, CURB, RAIL, RIDE_HEIGHT, STEP, WHEEL_SPIN_RADIUS } from './contracts.ts';
-import type { BoardEvent, BoardInput, BoardSnapshot, Trick } from './contracts.ts';
+import type { BoardEvent, BoardInput, BoardSnapshot, Stance } from './contracts.ts';
+import { recognizeLanding } from './trick-recognition.ts';
 
-export const TUNE_ID = 'bench-02';
+export const TUNE_ID = 'bench-05';
 const TWO_PI = Math.PI * 2;
 const GRAVITY = 9.8;
 const TRUCK_X = 0.028;
@@ -29,7 +30,14 @@ export interface BoardTune {
   truckTightness: number;
 }
 
+export interface BoardSetup {
+  surface: 'bench' | 'flatground';
+  stance: Stance;
+  switch: boolean;
+}
+
 export const DEFAULT_BOARD_TUNE: Readonly<BoardTune> = { truckTightness: 0.5 };
+export const DEFAULT_BOARD_SETUP: Readonly<BoardSetup> = { surface: 'bench', stance: 'regular', switch: false };
 export const SPAWN: Readonly<ResetPosition> = { x: -0.29, z: 0, yaw: 0, speed: 0 };
 
 function clamp(value: number, min: number, max: number) {
@@ -57,21 +65,29 @@ export class BoardSimulation {
   private flightTime = 0;
   private catchTime = 0;
   private rotation = 0;
+  private airYaw = 0;
+  private popEnd: BoardInput['popEnd'];
   private flipDirection = 0;
   private caught = false;
   private grindStarted = false;
   private fellOffBench = false;
   private events: BoardEvent[] = [];
   private readonly truckResponse: number;
+  private readonly setup: Readonly<BoardSetup>;
 
-  constructor(position: Readonly<ResetPosition> = SPAWN, tune: Readonly<BoardTune> = DEFAULT_BOARD_TUNE) {
+  constructor(
+    position: Readonly<ResetPosition> = SPAWN,
+    tune: Readonly<BoardTune> = DEFAULT_BOARD_TUNE,
+    setup: Readonly<BoardSetup> = DEFAULT_BOARD_SETUP,
+  ) {
     this.truckResponse = 1.4 - 0.8 * clamp(tune.truckTightness, 0, 1);
+    this.setup = setup;
     this.reset(position);
   }
 
   reset(position: Readonly<ResetPosition> = SPAWN) {
     this.state = {
-      x: position.x, y: RIDE_HEIGHT + surfaceHeight(position.x, position.z), z: position.z,
+      x: position.x, y: RIDE_HEIGHT + this.heightAt(position.x, position.z), z: position.z,
       yaw: position.yaw, pitch: 0, roll: 0, wheelSpin: 0, speed: position.speed, tick: 0,
       phase: 'rolling',
     };
@@ -81,6 +97,8 @@ export class BoardSimulation {
     this.flightTime = 0;
     this.catchTime = 0;
     this.rotation = 0;
+    this.airYaw = 0;
+    this.popEnd = undefined;
     this.flipDirection = 0;
     this.caught = false;
     this.grindStarted = false;
@@ -119,6 +137,14 @@ export class BoardSimulation {
     board.z += Math.sin(board.yaw) * distance;
   }
 
+  private onSurface(x: number, z: number) {
+    return this.setup.surface === 'flatground' || onBench(x, z);
+  }
+
+  private heightAt(x: number, z: number) {
+    return this.setup.surface === 'flatground' ? 0 : surfaceHeight(x, z);
+  }
+
   private ride(input: Readonly<BoardInput>) {
     const board = this.state;
     if (input.pop > 0) {
@@ -131,8 +157,9 @@ export class BoardSimulation {
     this.move(board.speed * STEP);
     board.wheelSpin += board.speed * STEP / WHEEL_SPIN_RADIUS;
     board.pitch += (-input.load * 0.16 - board.pitch) * 0.18;
-    board.roll += (-input.steer * Math.min(board.speed, 0.5) * 0.27 * this.truckResponse - board.roll) * 0.12;
-    if (!onBench(board.x, board.z)) {
+    const leanSpeed = board.speed === 0 ? 0.18 : Math.min(board.speed, 0.5);
+    board.roll += (-input.steer * leanSpeed * 0.27 * this.truckResponse - board.roll) * 0.12;
+    if (!this.onSurface(board.x, board.z)) {
       this.bail('edge');
       return;
     }
@@ -148,6 +175,9 @@ export class BoardSimulation {
       this.verticalSpeed = 0;
       this.caught = true;
       this.flipDirection = 0;
+      this.rotation = 0;
+      this.airYaw = 0;
+      this.popEnd = undefined;
       return;
     }
     board.y += (floor - board.y) * 0.25;
@@ -157,13 +187,18 @@ export class BoardSimulation {
     const board = this.state;
     board.phase = 'airborne';
     board.speed = Math.min(MAX_SPEED, board.speed + input.push * 0.08);
-    this.verticalSpeed = 1.02 + input.pop * 0.64;
-    this.pitchRate = 4.0 + input.pop * 4.5;
+    const leverage = input.contact ? clamp(Math.abs(input.contact.x) / 0.045, 0, 1) : 1;
+    const lift = input.pop * (0.58 + leverage * 0.42);
+    this.verticalSpeed = 1.02 + lift * 0.64;
+    this.popEnd = input.popEnd ?? 'tail';
+    this.pitchRate = (this.popEnd === 'nose' ? -1 : 1) * (4.0 + lift * 4.5) * (0.44 + leverage * 0.56);
     this.flipDirection = 0;
     this.rollRate = 0;
     this.rotation = 0;
+    this.airYaw = 0;
     this.flightTime = 0;
     this.flick(input.flick);
+    if (input.contact) this.rollRate -= clamp(input.contact.z / 0.017, -1, 1) * lift * 2.2;
     this.catchTime = 0;
     this.caught = false;
     this.events.push({ type: 'pop', tick: board.tick });
@@ -173,7 +208,7 @@ export class BoardSimulation {
     const strength = Math.abs(direction);
     if (strength < 0.18) return;
     this.flipDirection = Math.sign(direction);
-    this.rollRate = this.flipDirection * (25 + strength * 10 + this.flightTime * 60);
+    this.rollRate += direction * (37 + this.flightTime * 35);
   }
 
   private fly(input: Readonly<BoardInput>) {
@@ -182,13 +217,16 @@ export class BoardSimulation {
     this.flightTime += STEP;
     if (!this.caught && this.flipDirection === 0 && this.flightTime <= 0.10) this.flick(input.flick);
     if (input.catch) this.catchTime = 0.17;
-    board.yaw = wrap(board.yaw + input.steer * 0.45 * STEP);
+    const beforeYaw = board.yaw;
+    board.yaw = wrap(beforeYaw + input.steer * 0.45 * STEP);
+    this.airYaw += wrap(board.yaw - beforeYaw);
     this.move(board.speed * STEP);
     board.wheelSpin += board.speed * STEP / WHEEL_SPIN_RADIUS;
 
     this.verticalSpeed -= GRAVITY * STEP;
     board.y += this.verticalSpeed * STEP;
-    const pitchTarget = this.verticalSpeed > 0 && !this.caught ? 0.20 : -0.015;
+    const pitchSign = this.popEnd === 'nose' ? -1 : 1;
+    const pitchTarget = pitchSign * (this.verticalSpeed > 0 && !this.caught ? 0.20 : -0.015);
     this.pitchRate += ((pitchTarget - board.pitch) * 145 - this.pitchRate * 15) * STEP;
     board.pitch += this.pitchRate * STEP;
 
@@ -202,21 +240,20 @@ export class BoardSimulation {
     }
     this.catchTime = Math.max(0, this.catchTime - STEP);
 
-    if (this.caught || this.flipDirection === 0) {
+    if (this.caught) {
       this.rollRate += (-roll * 240 - this.rollRate * 18) * STEP;
-    } else if (Math.abs(this.rotation) > TWO_PI - 0.38) {
-      // A slight release of flick torque gives a level deck a readable catch window.
-      this.rollRate *= Math.exp(-9 * STEP);
+    } else {
+      this.rollRate *= Math.exp(-0.8 * STEP);
     }
     const turn = this.rollRate * STEP;
     this.rotation += turn;
     board.roll += turn;
 
-    if (!onBench(board.x, board.z)) {
+    if (!this.onSurface(board.x, board.z)) {
       this.bail('edge');
       return;
     }
-    if (this.verticalSpeed < 0 && this.tryRail(oldY)) return;
+    if (this.setup.surface === 'bench' && this.verticalSpeed < 0 && this.tryRail(oldY)) return;
 
     const support = this.wheelSupport();
     const clearance = Math.max(support, this.deckSupport());
@@ -234,20 +271,15 @@ export class BoardSimulation {
       return;
     }
 
-    const trick = this.completedTrick();
+    const trick = recognizeLanding({
+      popEnd: this.popEnd, stance: this.setup.stance, switch: this.setup.switch, grinded: this.grindStarted,
+      airSeconds: this.flightTime, roll: this.rotation, yaw: this.airYaw,
+    });
     if (!this.caught) board.speed *= 0.9;
     board.phase = 'rolling';
     board.roll = wrap(board.roll);
     this.grindStarted = false;
     this.events.push({ type: 'land', tick: board.tick, impact, trick });
-  }
-
-  private completedTrick(): Trick | undefined {
-    if (this.grindStarted) return '50–50';
-    if (this.flipDirection !== 0 && Math.abs(this.rotation) > TWO_PI - 0.82) {
-      return this.flipDirection > 0 ? 'Kickflip' : 'Heelflip';
-    }
-    return this.flightTime > 0.17 && this.flipDirection === 0 ? 'Ollie' : undefined;
   }
 
   private tryRail(oldY: number) {
@@ -286,6 +318,8 @@ export class BoardSimulation {
       this.pitchRate = -1.2;
       this.rollRate = 0;
       this.rotation = 0;
+      this.airYaw = 0;
+      this.popEnd = undefined;
       this.flightTime = 0;
       this.flipDirection = 0;
       this.caught = true;
@@ -316,8 +350,8 @@ export class BoardSimulation {
       const pitchedY = x * sinPitch + rolledY * cosPitch;
       const worldX = board.x + pitchedX * cosYaw - rolledZ * sinYaw;
       const worldZ = board.z + pitchedX * sinYaw + rolledZ * cosYaw;
-      if (onBench(worldX, worldZ)) {
-        floor = Math.max(floor, surfaceHeight(worldX, worldZ) - pitchedY);
+      if (this.onSurface(worldX, worldZ)) {
+        floor = Math.max(floor, this.heightAt(worldX, worldZ) - pitchedY);
       }
     }
     return floor;
@@ -344,7 +378,7 @@ export class BoardSimulation {
     board.pitch += this.pitchRate * STEP;
     board.roll += this.rollRate * STEP;
 
-    if (!this.fellOffBench && !onBench(board.x, board.z)) this.fellOffBench = true;
+    if (!this.fellOffBench && !this.onSurface(board.x, board.z)) this.fellOffBench = true;
     if (this.fellOffBench) return;
     const floor = Math.max(this.wheelSupport(), this.deckSupport());
     if (board.y < floor) {

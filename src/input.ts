@@ -1,8 +1,8 @@
 import type { BoardInput } from './contracts.ts';
 
 interface InputOptions {
-  travel: HTMLElement;
-  trick: HTMLElement;
+  travel?: HTMLElement;
+  trick?: HTMLElement;
   onInteract: () => void;
   onReset: () => void;
   isAirborne?: () => boolean;
@@ -60,14 +60,14 @@ export function createInput({
     travelGesture = null;
     touchPush = 0;
     touchSteer = 0;
-    deactivate(travel, id);
+    if (travel) deactivate(travel, id);
   }
 
   function resetTrick() {
     const id = trickGesture?.id;
     trickGesture = null;
     load = 0;
-    deactivate(trick, id);
+    if (trick) deactivate(trick, id);
   }
 
   function clear() {
@@ -84,13 +84,13 @@ export function createInput({
     flick = signedUnit(direction);
   }
 
-  travel.addEventListener('pointerdown', (event) => {
+  travel?.addEventListener('pointerdown', (event) => {
     if (!isEnabled() || event.button !== 0 || travelGesture) return;
     travelGesture = { id: event.pointerId, x: event.clientX, y: event.clientY };
-    capture(travel, event);
+    if (travel) capture(travel, event);
   });
 
-  travel.addEventListener('pointermove', (event) => {
+  travel?.addEventListener('pointermove', (event) => {
     if (!travelGesture || travelGesture.id !== event.pointerId) return;
     const dx = event.clientX - travelGesture.x;
     const upward = travelGesture.y - event.clientY;
@@ -102,11 +102,11 @@ export function createInput({
     if (travelGesture?.id === event.pointerId) resetTravel();
   }
 
-  travel.addEventListener('pointerup', endTravel);
-  travel.addEventListener('pointercancel', endTravel);
-  travel.addEventListener('lostpointercapture', endTravel);
+  travel?.addEventListener('pointerup', endTravel);
+  travel?.addEventListener('pointercancel', endTravel);
+  travel?.addEventListener('lostpointercapture', endTravel);
 
-  trick.addEventListener('pointerdown', (event) => {
+  trick?.addEventListener('pointerdown', (event) => {
     if (!isEnabled() || event.button !== 0 || trickGesture) return;
     const airborne = isAirborne();
     trickGesture = {
@@ -119,7 +119,7 @@ export function createInput({
       resolved: airborne,
     };
     if (airborne) catchBoard = true;
-    capture(trick, event);
+    if (trick) capture(trick, event);
   });
 
   function updateTrick(event: PointerEvent, released: boolean) {
@@ -150,8 +150,8 @@ export function createInput({
     load = 0;
   }
 
-  trick.addEventListener('pointermove', (event) => updateTrick(event, false));
-  trick.addEventListener('pointerup', (event) => {
+  trick?.addEventListener('pointermove', (event) => updateTrick(event, false));
+  trick?.addEventListener('pointerup', (event) => {
     if (trickGesture?.id !== event.pointerId) return;
     updateTrick(event, true);
     resetTrick();
@@ -161,8 +161,8 @@ export function createInput({
     if (trickGesture?.id === event.pointerId) resetTrick();
   }
 
-  trick.addEventListener('pointercancel', cancelTrick);
-  trick.addEventListener('lostpointercapture', cancelTrick);
+  trick?.addEventListener('pointercancel', cancelTrick);
+  trick?.addEventListener('lostpointercapture', cancelTrick);
 
   window.addEventListener('keydown', (event) => {
     const { code, target } = event;

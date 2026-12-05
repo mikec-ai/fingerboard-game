@@ -3,78 +3,55 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#151b19" />
+    <meta name="theme-color" content="#191d18" />
     <title>Offcut Bench · Fingerboarding</title>
   </head>
   <body>
-    <main class="game" id="game" aria-label="Offcut Bench fingerboarding game">
-      <canvas id="game-canvas" aria-label="A miniature skate park on a workbench"></canvas>
+    <main class="game" aria-label="Offcut Bench fingerboarding">
+      <canvas id="game-canvas" aria-label="Overhead fingerboard on a plywood surface"></canvas>
       <div class="game-shading" aria-hidden="true"></div>
 
       <header class="hud-header">
-        <div class="brand">
-          <span class="brand-mark" aria-hidden="true"></span>
-          <div>
-            <h1>Offcut Bench</h1>
-            <p>Tabletop fingerboarding</p>
-          </div>
-        </div>
-
-        <div class="hud-tools" aria-label="Game settings">
-          <button class="hud-button" id="setup-button" type="button" aria-haspopup="dialog">Board</button>
-          <button class="hud-button" id="line-button" type="button" aria-haspopup="dialog">Line</button>
-          <button class="hud-button mode-button" id="mode-button" type="button">Auto Line</button>
-          <button class="hud-button sound-button" id="sound-button" type="button" aria-pressed="false">Sound off</button>
-        </div>
-
-        <div class="session-stats" aria-label="Session stats">
-          <div class="stat">
-            <span class="stat-label">Score</span>
-            <span class="stat-value" id="score">0</span>
-          </div>
-          <div class="stat">
-            <span class="stat-label">Time</span>
-            <span class="stat-value" id="timer">—</span>
-          </div>
+        <h1>Offcut Bench</h1>
+        <div class="hud-actions">
+          <label class="stance-control"><span>Stance</span>
+            <select id="stance-select" aria-label="Stance">
+              <option value="regular">Regular</option>
+              <option value="goofy">Goofy</option>
+            </select>
+          </label>
+          <button class="hud-button switch-button" id="switch-button" aria-pressed="false" type="button">Switch</button>
+          <button class="hud-button" id="sound-button" aria-pressed="true" type="button">Sound on</button>
         </div>
       </header>
 
-      <div id="notice" class="notice" role="status" aria-live="polite">Touch the tail to roll in</div>
+      <div id="notice" class="notice" role="status" aria-live="polite">Touch the tail to pop</div>
       <div class="deck-targets" aria-hidden="true">
         <span id="tail-target" class="deck-target"></span>
         <span id="nose-target" class="deck-target"></span>
       </div>
 
-      <div class="thumb-pad travel-pad" id="travel-pad" aria-hidden="true">
-        <span class="pad-symbol drive-symbol"></span>
-        <span class="pad-copy"><strong>Drive</strong><small>Push / steer</small></span>
-      </div>
-      <div class="thumb-pad trick-pad" id="trick-pad" aria-hidden="true">
-        <span class="pad-symbol trick-symbol"></span>
-        <span class="pad-copy"><strong>Trick</strong><small>Flick / catch</small></span>
-      </div>
-
-      <div class="session-controls" aria-label="Session actions">
-        <button class="hud-button reset-button" id="restart-button" type="button">Retry</button>
-        <button class="hud-button export-button" id="replay-button" type="button" disabled>Export last run</button>
+      <div class="session-controls">
+        <div class="speed-control" role="group" aria-label="Practice speed">
+          <span>Speed</span>
+          <button type="button" data-speed="0.25" aria-label="Quarter speed">¼×</button>
+          <button type="button" data-speed="0.5" aria-label="Half speed" aria-pressed="true">½×</button>
+          <button type="button" data-speed="0.75" aria-label="Three-quarter speed">¾×</button>
+          <button type="button" data-speed="1" aria-label="Full speed">1×</button>
+        </div>
+        <button class="hud-button" id="restart-button" type="button">Reset</button>
       </div>
 
       <footer class="hud-footer">
-        <div class="input-help keyboard-help" aria-label="Keyboard controls">
-          <span><kbd>W</kbd><kbd>A</kbd><kbd>D</kbd> Drive</span>
-          <span><kbd>Space</kbd> Pop / catch</span>
-          <span><kbd>Q</kbd><kbd>E</kbd> Flip</span>
-          <span><kbd>R</kbd> Retry</span>
-        </div>
-        <p class="input-help touch-help">Drag Drive to roll. Tap Trick to pop or catch. Flick sideways to flip.</p>
-        <p class="input-help line-help">Touch to roll · Lean at the nose · Pull and release the tail to pop · Tap to catch</p>
+        <p class="touch-help">Tap either end to pop · Flick to flip · Tap in the air to catch</p>
+        <p class="keyboard-help">Space to pop or catch · Q / E to flip · R to reset</p>
+        <button class="trace-button" id="replay-button" type="button" disabled>Export run</button>
         <span class="build-id" id="build-id" aria-label="Build ID"></span>
       </footer>
 
       <div class="rotate-screen">
-        <span class="rotate-phone" aria-hidden="true"></span>
         <h2>Turn to skate</h2>
-        <p>Rotate your phone sideways to play.</p>
+        <p>Rotate your phone sideways.</p>
       </div>
     </main>
     <script type="module" src="/src/main.ts"></script>

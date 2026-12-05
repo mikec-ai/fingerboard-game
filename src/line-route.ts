@@ -8,6 +8,7 @@ export interface LinePoint {
 }
 
 export type ViewDirection = 'right' | 'left';
+export const DEFAULT_LINE_PACE_SCALE = 0.74;
 
 export interface LineRoute {
   id: string;
@@ -37,10 +38,10 @@ export function lineComplete(line: LineRoute, board: Pick<BoardSnapshot, 'x' | '
   return remaining <= 0 && board.phase === 'rolling';
 }
 
-export function linePush(line: LineRoute, speed: number) {
+export function linePush(line: LineRoute, speed: number, paceScale = DEFAULT_LINE_PACE_SCALE) {
   // Match the board's rolling loss at cruising speed. The remaining term
   // lets the model accelerate after a landing costs momentum.
-  return Math.max(0, Math.min(1, 0.12 + (line.pace - speed) * 3.3));
+  return Math.max(0, Math.min(1, 0.12 + (line.pace * paceScale - speed) * 3.3));
 }
 
 export function lineSteer(line: LineRoute, board: BoardSnapshot, lean: number) {
