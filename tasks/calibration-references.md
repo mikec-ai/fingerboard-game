@@ -4,7 +4,7 @@ title: Collect and label real fingerboard reference runs
 superbee_progress_status: in_progress
 generated:
   by: openai/codex
-  at: '2026-12-05T05:16:33.429Z'
+  at: '2026-12-05T05:31:58.706Z'
 superbee_updated_by: openai/codex
 ---
 Find or capture footage with known timebase and scale. Label multiple successful and failed flatground ollies, nollies, kickflips and heelflips. Use side views for height and pitch and overhead views for rotation. Save source, stance, direction, pop end, labeled contact events, measurement uncertainty, and permission status. Hold out a group of runs before fitting. Evaluate the first 360-flip samples separately as a combined-motion reference.
@@ -55,3 +55,14 @@ With FFprobe and FFmpeg available, run `npm run --silent physics:frames -- origi
 The command reproduced the Wikimedia clip's frames 4469–4494 and the two contact sheets matched the report. The source SHA-256 is `69a462537139859707b73750e6a633480f8dcd650702073648aff3b37d4f8f6e`. An irregularly spaced test video also preserved its 33, 34, 66 and 67 ms presentation intervals. The source review reports playback times and the physical corpus needs verified acquisition times.
 
 [Frame review tool and documentation](https://github.com/mikec-ai/fingerboard-game/commit/0a87975)
+
+## Additional source screening
+
+Alexander Röth's 2011 *Fingerboarding YEAH RIGHT* publication identifies Tobias Stoll and 1000 fps, and credits Röth with both filming and editing. Sergio Lucea's 2021 publication identifies 1500 fps in its title and credits The Hype Studios. Neither publication documents the frame mapping from camera acquisition to the public edit or a physical scale. The product documentation reviewed for OctoCNC does give a physical deck length, but its embedded clips show fabrication and surface treatment. Guinness World Records reports 128 ollies in 60 seconds, an aggregate repetition count without individual contact times or scale. These sources add leads, with zero eligible takes for quantitative calibration.
+
+The most direct missing evidence is a single original close side clip filmed at 120 or 240 fps, with measured scale in the plane of the deck and weak attempts included alongside clean ones. That would allow the first independent timing check on the wheel pivot, strike and first clear frame. It would establish one session toward the corpus. A later held-out session and overhead view would still be needed for the full target.
+
+[Alexander Röth's publication](https://www.youtube.com/watch?v=bRJKrI43JPc)
+[Sergio Lucea's publication](https://www.youtube.com/watch?v=Pw72X01hLUc)
+[OctoCNC deck and manufacturing videos](https://www.octocnc.com/fingerboard_F15_Eagle_ollie_octoboard.php)
+[Guinness World Records repetition count](https://www.guinnessworldrecords.com/news/2024/01/eleven-year-old-fingerboarding-pro-can-perform-128-ollies-in-one-minute-763500)
