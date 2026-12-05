@@ -39,6 +39,8 @@ interface TailContact extends BoardContact {
 
 interface NoseContact extends BoardContact {
   across: Point;
+  position: Point;
+  guideOrigin: Point;
   offset: number;
   flickOrigin: number;
   flicked: boolean;
@@ -121,7 +123,9 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     const delta = displacement(event, contact);
     contact.maxTravel = Math.max(contact.maxTravel, Math.hypot(delta.x, delta.y));
     contact.offset = delta.x * contact.across.x + delta.y * contact.across.y;
+    contact.position = { x: event.clientX, y: event.clientY };
     const airborne = isAirborne();
+    if (!airborne) contact.guideOrigin = contact.position;
     if (!airborne && pop === 0 && load < LOAD_THRESHOLD) {
       // Measuring the next flick from the current lean keeps steering from
       // turning into a flip when the tail finger begins its load.
@@ -129,6 +133,10 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
       return;
     }
     if (contact.flicked) return;
+    // Follow the same strip of grip when the rising nose moves under the
+    // finger. Its screen displacement alone can look like a sideways flick.
+    const point = airborne ? locate?.(event.clientX, event.clientY) : undefined;
+    if (point && contact.deckContact && Math.abs(point.z - contact.deckContact.z) < 0.006) return;
 
     const across = contact.offset - contact.flickOrigin;
     if (Math.abs(across) < 14) return;
@@ -178,7 +186,10 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
       tail = { ...contact, along, deepestPull: 0, maxTravel: 0, scoop: 0 };
     } else {
       const across = { x: -along.y, y: along.x };
-      nose = { ...contact, across, offset: 0, flickOrigin: 0, flicked: false, maxTravel: 0 };
+      nose = {
+        ...contact, across, position: contact, guideOrigin: contact,
+        offset: 0, flickOrigin: 0, flicked: false, maxTravel: 0,
+      };
     }
     if (airborne) catchBoard = true;
 
@@ -231,17 +242,30 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
   window.addEventListener('pagehide', clear);
   document.addEventListener('visibilitychange', clear);
 
+  function sampleGuide(contact: NoseContact) {
+    if (contact.catchOnly || contact.flicked || !contact.deckContact) return undefined;
+    const { position, guideOrigin } = contact;
+    if (Math.hypot(position.x - guideOrigin.x, position.y - guideOrigin.y) < 3) return undefined;
+    const point = locate?.(position.x, position.y);
+    if (!point) return undefined;
+    const strength = unit((point.x - contact.deckContact.x - 0.002) / 0.012);
+    if (strength > 0) return { ...point, strength };
+  }
+
   function sample(): DirectIntent {
     if (!isEnabled()) clear();
 
-    const lean = nose && !nose.catchOnly && !isAirborne() && pop === 0 && load < LOAD_THRESHOLD
+    const airborne = isAirborne();
+    const lean = nose && !nose.catchOnly && !airborne && pop === 0 && load < LOAD_THRESHOLD
       ? nose.offset : 0;
+    const guide = nose && airborne ? sampleGuide(nose) : undefined;
     const steer = Math.sign(lean) * unit((Math.abs(lean) - 5) / 26);
     const input = {
       steer, load, pop, flick, catch: catchBoard,
       ...(popEnd ? { popEnd } : {}),
       ...(popContact || tail?.deckContact ? { contact: popContact ?? tail?.deckContact } : {}),
       ...(scoop ? { scoop } : {}),
+      ...(guide ? { guide } : {}),
     };
     pop = 0;
     popEnd = undefined;

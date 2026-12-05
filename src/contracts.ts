@@ -19,11 +19,13 @@ export interface BoardInput {
   contact?: DeckContact;
   // Signed rear-finger sweep along the board's local +Z axis.
   scoop?: number;
+  guide?: DeckGuide;
   flick: number;
   catch: boolean;
 }
 
 export interface DeckContact { x: number; z: number }
+export interface DeckGuide extends DeckContact { strength: number }
 
 export const NEUTRAL_INPUT: Readonly<BoardInput> = {
   push: 0, steer: 0, load: 0, pop: 0, flick: 0, catch: false,
@@ -56,6 +58,7 @@ export type Wheel = 'tail-left' | 'tail-right' | 'nose-left' | 'nose-right';
 export type BoardEvent =
   | { type: 'deck-strike'; tick: number; end: 'tail' | 'nose'; speed: number; impulsePerMass: number }
   | { type: 'pop'; tick: number; fromStrike?: true }
+  | { type: 'guide'; tick: number; contact: DeckContact; impulsePerMass: number }
   | { type: 'catch' | 'grind'; tick: number }
   | { type: 'land'; tick: number; impact: number; wheels?: Wheel[]; trick?: Trick }
   | { type: 'bail'; tick: number; reason: 'edge' | 'curb' | 'angle' };

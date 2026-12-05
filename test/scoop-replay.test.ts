@@ -53,6 +53,32 @@ test('both kick profiles produce a strike before wheel and deck separation', () 
   }
 });
 
+test('guiding at the end of the deck has more leverage than guiding near its center', () => {
+  function attempt(x?: number, z = 0) {
+    const board = new BoardSimulation(undefined, undefined, flatground);
+    const inputs = Array.from({ length: 90 }, (_, tick): BoardInput => ({
+      ...NEUTRAL_INPUT,
+      ...(tick === 0 ? { pop: 0.8 } : {}),
+      ...(x !== undefined && tick >= 5 && tick < 14 ? { guide: { x, z, strength: 0.7 } } : {}),
+    }));
+    return measureAttempts(board, inputs).attempts[0];
+  }
+  const free = attempt();
+  const center = attempt(0.009);
+  const end = attempt(0.036);
+  const heel = attempt(0.036, 0.007);
+  const toe = attempt(0.036, -0.007);
+  assert.deepEqual(end.takeoff, free.takeoff);
+  assert.equal(end.guide?.ticks, 9);
+  assert.equal(end.guide?.impulsePerMass, center.guide?.impulsePerMass);
+  assert.ok(center.peaks.pitchDegrees < free.peaks.pitchDegrees);
+  assert.ok(end.guide && center.guide && end.guide.last.pitchDegrees < center.guide.last.pitchDegrees);
+  assert.ok(end.apex.pitchDegrees < center.apex.pitchDegrees);
+  assert.ok(end.apex.heightMm < free.apex.heightMm);
+  assert.ok(heel.peaks.rollDegrees > 5);
+  assert.equal(heel.peaks.rollDegrees, -toe.peaks.rollDegrees);
+});
+
 test('scoop, flick and catch generate a measured 360 landing in either stance', () => {
   for (const { stance, switchActive, mirror, trick } of [
     { stance: 'regular', switchActive: false, mirror: 1, trick: '360 Flip' },

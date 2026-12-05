@@ -13,12 +13,15 @@ const FLATGROUND_TRICKS: readonly Trick[] = [
   'Switch Kickflip', 'Switch Heelflip', 'Switch 360 Flip',
 ];
 const LANDMARKS = ['strike', 'takeoff', 'apex', 'catch', 'landing'] as const;
+const TIMED_CONTACTS = ['strike', 'guide', 'apex', 'catch', 'landing'] as const;
 const ANGLES = ['pitchDegrees', 'rollDegrees', 'yawDegrees'] as const;
 const WHEELS: readonly Wheel[] = ['tail-left', 'tail-right', 'nose-left', 'nose-right'];
 
 type Interval = readonly [number, number];
-type Landmark = typeof LANDMARKS[number];
+type RequiredLandmark = typeof LANDMARKS[number];
+type Landmark = RequiredLandmark | 'guide';
 type Angle = typeof ANGLES[number];
+type FrameLabel = Interval | 'absent' | 'occluded';
 
 interface Reference {
   id: string;
@@ -34,7 +37,7 @@ interface Reference {
   popEnd: 'nose' | 'tail' | 'absent' | 'occluded';
   intended: Trick;
   recognized: Trick | null;
-  frames: Record<Landmark, Interval | 'absent' | 'occluded'>;
+  frames: Record<RequiredLandmark, FrameLabel> & { guide?: FrameLabel };
   apexPx?: Interval;
   orientation: { at: Landmark; axis: Angle; degrees: Interval }[];
   wheels?: Wheel[];
@@ -88,9 +91,14 @@ function parseCorpus(source: string): Corpus {
       assert(interval(label) && label.every(Number.isSafeInteger) && label[0] >= 0,
         `${row.id}: invalid ${event} frame bounds.`);
     }
-    const { strike, takeoff, apex, catch: caught, landing } = row.frames;
+    const { strike, takeoff, guide, apex, catch: caught, landing } = row.frames;
+    assert(guide === undefined || guide === 'absent' || guide === 'occluded'
+      || (interval(guide) && guide.every(Number.isSafeInteger) && guide[0] >= 0), `${row.id}: invalid guide frame bounds.`);
     // A front finger can catch the board on either side of the apex.
-    for (const [before, after] of [[strike, takeoff], [takeoff, apex], [takeoff, caught], [apex, landing], [caught, landing]]) {
+    for (const [before, after] of [
+      [strike, takeoff], [takeoff, guide], [takeoff, apex], [takeoff, caught],
+      [apex, landing], [caught, landing], [guide, landing],
+    ]) {
       assert(!interval(before) || !interval(after) || before[0] <= after[1], `${row.id}: out-of-order landmarks.`);
     }
     assert(row.apexPx === undefined || (interval(row.apexPx) && row.apexPx[0] > 0 && interval(row.frames.apex)),
@@ -99,7 +107,7 @@ function parseCorpus(source: string): Corpus {
       && row.frames.landing[0] > row.frames.takeoff[1] && row.apexPx !== undefined),
     `${row.id}: recognized landings need measured takeoff, apex height, and landing.`);
     assert(Array.isArray(row.orientation)
-      && row.orientation.every(label => label && LANDMARKS.includes(label.at) && ANGLES.includes(label.axis)
+      && row.orientation.every(label => label && (label.at === 'guide' || LANDMARKS.includes(label.at)) && ANGLES.includes(label.axis)
         && interval(label.degrees) && interval(row.frames[label.at]))
       && new Set(row.orientation.map(({ at, axis }) => `${at}/${axis}`)).size === row.orientation.length,
     `${row.id}: invalid, missing, or duplicate orientation landmark.`);
@@ -143,10 +151,15 @@ function compare(row: Reference, directory: string) {
     [row.apexPx[0] * row.mmPerPixel[0], row.apexPx[1] * row.mmPerPixel[1]],
     attempt?.apex.heightMm, true,
   ) : null;
-  const timing = (['strike', 'apex', 'catch', 'landing'] as const).flatMap(at => {
+  function poseAt(at: Landmark) {
+    if (at === 'guide') return attempt?.guide?.first;
+    if (at === 'strike') return attempt?.strike ?? replay.strikes[0];
+    if (at !== 'landing' || landing) return attempt?.[at];
+  }
+  const timing = TIMED_CONTACTS.flatMap(at => {
     const frames = row.frames[at];
     if (!interval(takeoff) || !interval(frames)) return [];
-    const pose = at === 'landing' && !landing ? undefined : attempt?.[at];
+    const pose = poseAt(at);
     return [{
       at,
       ...measurement([(frames[0] - takeoff[1]) * frameMs, (frames[1] - takeoff[0]) * frameMs],
@@ -154,9 +167,7 @@ function compare(row: Reference, directory: string) {
     }];
   });
   const orientation = row.orientation.map(({ at, axis, degrees }) => {
-    const pose = at === 'strike' ? attempt?.strike ?? replay.strikes[0]
-      : at === 'landing' && !landing ? undefined : attempt?.[at];
-    return { at, axis, ...measurement(degrees, pose?.[axis]) };
+    return { at, axis, ...measurement(degrees, poseAt(at)?.[axis]) };
   });
   const actualWheels = finish?.type === 'land' ? finish.wheels ?? [] : [];
   const wheelAgreement = row.wheels

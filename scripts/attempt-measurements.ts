@@ -19,6 +19,7 @@ interface Attempt {
   apex: Landmark;
   peaks: Pick<Landmark, 'pitchDegrees' | 'rollDegrees' | 'yawDegrees'>;
   catch?: Landmark;
+  guide?: { first: Landmark; last: Landmark; ticks: number; impulsePerMass: number };
   landing?: Landmark & { result: Landing };
 }
 
@@ -84,6 +85,13 @@ export function measureAttempts(board: BoardSimulation, inputs: readonly Readonl
       attempt.peaks.rollDegrees = signedPeak(attempt.peaks.rollDegrees, landmark.rollDegrees);
       attempt.peaks.yawDegrees = signedPeak(attempt.peaks.yawDegrees, landmark.yawDegrees);
       if (tickEvents.some(event => event.type === 'catch')) attempt.catch = landmark;
+      const guide = tickEvents.find(event => event.type === 'guide');
+      if (guide) {
+        attempt.guide ??= { first: landmark, last: landmark, ticks: 0, impulsePerMass: 0 };
+        attempt.guide.last = landmark;
+        attempt.guide.ticks += 1;
+        attempt.guide.impulsePerMass += guide.impulsePerMass;
+      }
       const result = tickEvents.find(event => event.type === 'land' || event.type === 'bail');
       if (result) {
         attempt.landing = { ...landmark, result };

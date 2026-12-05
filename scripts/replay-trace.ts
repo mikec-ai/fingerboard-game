@@ -1,6 +1,6 @@
 import { MAX_TRACE_TICKS, TICK_RATE } from '../src/contracts.ts';
 import type { BoardEvent, BoardInput } from '../src/contracts.ts';
-import { BoardSimulation, DEFAULT_BOARD_SETUP, DEFAULT_BOARD_TUNE, PREVIOUS_TUNE_ID, TUNE_ID } from '../src/simulation.ts';
+import { BoardSimulation, CONTACT_TUNE_ID, DEFAULT_BOARD_SETUP, DEFAULT_BOARD_TUNE, PREVIOUS_TUNE_ID, TUNE_ID } from '../src/simulation.ts';
 import type { ResetPosition } from '../src/simulation.ts';
 import { measureAttempts } from './attempt-measurements.ts';
 
@@ -35,7 +35,10 @@ export function parseTrace(source: string) {
         || (input.scoop !== undefined && (!Number.isFinite(input.scoop) || Math.abs(input.scoop) > 1))
         || (input.popEnd !== undefined && input.popEnd !== 'nose' && input.popEnd !== 'tail')
         || (input.contact !== undefined && (!input.contact
-          || ![input.contact.x, input.contact.z].every(Number.isFinite)))) {
+          || ![input.contact.x, input.contact.z].every(Number.isFinite)))
+        || (input.guide !== undefined && (!input.guide
+          || ![input.guide.x, input.guide.z, input.guide.strength].every(Number.isFinite)
+          || input.guide.strength < 0 || input.guide.strength > 1))) {
       throw new Error('The replay contains an invalid board input.');
     }
   }
@@ -48,7 +51,8 @@ export function parseTrace(source: string) {
 }
 
 export function simulateTrace(trace: ReturnType<typeof parseTrace>, useRecordedTune = true) {
-  const version = useRecordedTune && trace.tune === PREVIOUS_TUNE_ID ? PREVIOUS_TUNE_ID : TUNE_ID;
+  const recorded = trace.tune;
+  const version = useRecordedTune && (recorded === PREVIOUS_TUNE_ID || recorded === CONTACT_TUNE_ID) ? recorded : TUNE_ID;
   return {
     version,
     ...measureAttempts(new BoardSimulation(trace.spawn, trace.tuning, trace.setup, version), trace.inputs),

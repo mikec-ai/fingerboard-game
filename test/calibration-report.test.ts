@@ -45,3 +45,18 @@ test('frame validation permits a catch before apex and rejects a catch before ta
   assert.doesNotThrow(() => score([{ ...reference, frames: { ...reference.frames, catch: [130, 130] } }]));
   assert.throws(() => score([{ ...reference, frames: { ...reference.frames, catch: [96, 97] } }]), /out-of-order/);
 });
+
+test('calibration can compare the start of a front-finger guide', () => {
+  const [attempt] = score([{
+    ...reference,
+    id: 'synthetic-guide',
+    intended: 'Ollie',
+    recognized: 'Ollie',
+    frames: { ...reference.frames, guide: [104, 104], catch: 'absent' },
+    orientation: [{ at: 'guide', axis: 'pitchDegrees', degrees: [59.5, 60.5] }],
+    trace: 'guide-touch-quarter.json',
+  }]).attempts;
+  const guide = attempt.timing.find(item => item.at === 'guide');
+  assert.ok(guide && guide.error === 0);
+  assert.equal(attempt.orientation[0].error, 0);
+});

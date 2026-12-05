@@ -1,0 +1,44 @@
+import assert from 'node:assert/strict';
+import { test } from 'node:test';
+import { createDirectInput } from '../src/direct-input.ts';
+
+test('following the rising nose reuses the deck contact without staging a flick', (context) => {
+  const surface = Object.assign(new EventTarget(), {
+    setPointerCapture() {},
+    hasPointerCapture() { return false; },
+  });
+  const originalWindow = Object.getOwnPropertyDescriptor(globalThis, 'window');
+  const originalDocument = Object.getOwnPropertyDescriptor(globalThis, 'document');
+  Object.defineProperty(globalThis, 'window', { configurable: true, value: new EventTarget() });
+  Object.defineProperty(globalThis, 'document', { configurable: true, value: new EventTarget() });
+  context.after(() => {
+    if (originalWindow) Object.defineProperty(globalThis, 'window', originalWindow);
+    else Reflect.deleteProperty(globalThis, 'window');
+    if (originalDocument) Object.defineProperty(globalThis, 'document', originalDocument);
+    else Reflect.deleteProperty(globalThis, 'document');
+  });
+
+  let airborne = false;
+  const input = createDirectInput({
+    surface: surface as unknown as HTMLElement,
+    targets: () => ({ tail: { x: 100, y: 100 }, nose: { x: 300, y: 100 }, radius: 40 }),
+    locate: (x) => x < 310 ? { x: x === 262 ? 0.025 : 0.032, z: 0.001 } : undefined,
+    isAirborne: () => airborne,
+    isEnabled: () => true,
+    onInteract() {},
+  });
+  function pointer(type: string, x: number, y: number) {
+    surface.dispatchEvent(Object.assign(new Event(type, { cancelable: true }), { pointerId: 1, button: 0, clientX: x, clientY: y }));
+  }
+
+  pointer('pointerdown', 262, 100);
+  airborne = true;
+  pointer('pointermove', 282, 66);
+  const followed = input.sample();
+  assert.equal(followed.flick, 0);
+  assert.equal(followed.guide?.x, 0.032);
+  assert.ok(followed.guide && followed.guide.strength > 0);
+
+  pointer('pointerup', 282, 66);
+  assert.equal(input.sample().guide, undefined);
+});

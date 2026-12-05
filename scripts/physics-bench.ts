@@ -6,12 +6,15 @@ import { measureAttempts } from './attempt-measurements.ts';
 interface Probe {
   name: string;
   pop: Partial<BoardInput>;
+  guide?: BoardInput['guide'];
   catchTick?: number;
   switch?: boolean;
 }
 
 const probes: readonly Probe[] = [
   { name: 'tail-tip', pop: { pop: 0.8, contact: { x: -0.043, z: 0 } } },
+  { name: 'guided-tail-tip', pop: { pop: 0.8, contact: { x: -0.043, z: 0 } },
+    guide: { x: 0.036, z: 0, strength: 0.7 } },
   { name: 'inboard-tail', pop: { pop: 0.8, contact: { x: -0.008, z: 0 } } },
   { name: 'off-center-tail', pop: { pop: 0.8, contact: { x: -0.043, z: 0.012 } } },
   { name: 'nose-pop', pop: { pop: 0.8, popEnd: 'nose', contact: { x: 0.041, z: 0 } } },
@@ -30,6 +33,7 @@ function measure(probe: Probe) {
   const inputs = Array.from({ length: TICK_RATE }, (_, tick) => ({
     ...NEUTRAL_INPUT,
     ...(tick === 0 ? probe.pop : {}),
+    ...(probe.guide && tick >= 5 && tick < 14 ? { guide: probe.guide } : {}),
     catch: tick === probe.catchTick,
   }));
   const { attempts, events, strikes } = measureAttempts(board, inputs);
@@ -40,6 +44,7 @@ function measure(probe: Probe) {
     probe: probe.name,
     strike: strikes[0],
     strikeToTakeoffMs: attempt?.strikeToTakeoffMs,
+    guide: attempt?.guide,
     apexMm: attempt?.apex.heightMm,
     airMs: attempt?.airtimeMs,
     peakPitchDeg: attempt?.peaks.pitchDegrees,

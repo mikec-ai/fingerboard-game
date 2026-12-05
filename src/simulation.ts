@@ -1,15 +1,19 @@
 import { BENCH, CURB, RAIL, RIDE_HEIGHT, STEP, WHEEL_SPIN_RADIUS } from './contracts.ts';
-import type { BoardEvent, BoardInput, BoardSnapshot, Stance, Wheel } from './contracts.ts';
-import { advanceSnap, clearsPopSupport, fingerLever, pivotHeight, snapRate } from './pop-contact.ts';
+import type { BoardEvent, BoardInput, BoardSnapshot, DeckGuide, Stance, Wheel } from './contracts.ts';
+import { advanceSnap, clearsPopSupport, fingerLever, PITCH_INERTIA_PER_MASS, pivotHeight, snapRate } from './pop-contact.ts';
 import { recognizeLanding } from './trick-recognition.ts';
 
-export const TUNE_ID = 'bench-07';
+export const TUNE_ID = 'bench-08';
+export const CONTACT_TUNE_ID = 'bench-07';
 export const PREVIOUS_TUNE_ID = 'bench-06';
+export type TuneId = typeof TUNE_ID | typeof CONTACT_TUNE_ID | typeof PREVIOUS_TUNE_ID;
 const TWO_PI = Math.PI * 2;
 const GRAVITY = 9.8;
 const TRUCK_X = 0.028;
 const WHEEL_Z = 0.0137;
 const MAX_SPEED = 0.74;
+const GUIDE_ACCELERATION = 7;
+const ROLL_INERTIA_PER_MASS = 0.00014;
 const WHEEL_NAMES: readonly Wheel[] = ['tail-left', 'tail-right', 'nose-left', 'nose-right'];
 const WHEEL_CONTACT_TOLERANCE = 0.00025;
 
@@ -88,16 +92,18 @@ export class BoardSimulation {
   private readonly truckResponse: number;
   private readonly setup: Readonly<BoardSetup>;
   private readonly contactPop: boolean;
+  private readonly fingerGuide: boolean;
 
   constructor(
     position: Readonly<ResetPosition> = SPAWN,
     tune: Readonly<BoardTune> = DEFAULT_BOARD_TUNE,
     setup: Readonly<BoardSetup> = DEFAULT_BOARD_SETUP,
-    version: typeof TUNE_ID | typeof PREVIOUS_TUNE_ID = TUNE_ID,
+    version: TuneId = TUNE_ID,
   ) {
     this.truckResponse = 1.4 - 0.8 * clamp(tune.truckTightness, 0, 1);
     this.setup = setup;
-    this.contactPop = setup.surface === 'flatground' && version === TUNE_ID;
+    this.contactPop = setup.surface === 'flatground' && version !== PREVIOUS_TUNE_ID;
+    this.fingerGuide = this.contactPop && version === TUNE_ID;
     this.reset(position);
   }
 
@@ -282,6 +288,23 @@ export class BoardSimulation {
     this.rollRate += direction * (37 + this.flightTime * 35);
   }
 
+  private guide(input: Readonly<DeckGuide>) {
+    const board = this.state;
+    const cosPitch = Math.cos(board.pitch);
+    const cosRoll = Math.cos(board.roll);
+    if (input.strength <= 0 || cosPitch * cosRoll <= 0) return;
+
+    const impulsePerMass = GUIDE_ACCELERATION * Math.min(input.strength, 1) * STEP;
+    // Differentiate the contacted point's height with respect to pitch
+    // and roll to get the moment arms of a downward fingertip impulse.
+    const pitchArm = input.x * cosPitch + input.z * Math.sin(board.roll) * Math.sin(board.pitch);
+    const rollArm = -input.z * cosRoll * cosPitch;
+    this.verticalSpeed -= impulsePerMass;
+    this.pitchRate -= impulsePerMass * pitchArm / PITCH_INERTIA_PER_MASS;
+    this.rollRate -= impulsePerMass * rollArm / ROLL_INERTIA_PER_MASS;
+    this.events.push({ type: 'guide', tick: board.tick, contact: { x: input.x, z: input.z }, impulsePerMass });
+  }
+
   private fly(input: Readonly<BoardInput>) {
     const board = this.state;
     const oldY = board.y;
@@ -294,6 +317,7 @@ export class BoardSimulation {
     this.move(board.speed * STEP);
     board.wheelSpin += board.speed * STEP / WHEEL_SPIN_RADIUS;
 
+    if (this.fingerGuide && !this.caught && input.guide) this.guide(input.guide);
     this.verticalSpeed -= GRAVITY * STEP;
     board.y += this.verticalSpeed * STEP;
     const pitchSign = this.popEnd === 'nose' ? -1 : 1;
