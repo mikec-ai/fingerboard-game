@@ -102,9 +102,9 @@ test('pop uses tap or outward pull and release regardless of screen scale and pr
     isEnabled: () => true,
     onInteract() {},
   });
-  function pointer(type: string, time: number, x = 300, y = 100, pressure = 0.5) {
+  function pointer(type: string, time: number, x = 300, y = 100, pressure = 0.5, pointerId = 1) {
     const event = Object.assign(new Event(type, { cancelable: true }), {
-      pointerId: 1, button: 0, clientX: x, clientY: y, pressure,
+      pointerId, button: 0, clientX: x, clientY: y, pressure,
     });
     Object.defineProperty(event, 'timeStamp', { value: time });
     surface.dispatchEvent(event);
@@ -125,6 +125,17 @@ test('pop uses tap or outward pull and release regardless of screen scale and pr
   pointer('pointerdown', 800);
   pointer('pointermove', 850, 300, 140);
   pointer('pointerup', 900, 300, 140);
+  assert.equal(input.sample().pop, 0);
+
+  // Returning a pull to rest should make it safe to lift either finger.
+  pointer('pointerdown', 910);
+  pointer('pointerdown', 915, 500, 100, 0.5, 2);
+  pointer('pointermove', 920, 275);
+  assert.equal(input.contact().tailLoaded, true);
+  pointer('pointermove', 930, 300);
+  assert.equal(input.contact().tailLoaded, false);
+  pointer('pointerup', 940);
+  pointer('pointerup', 950, 500, 100, 0.5, 2);
   assert.equal(input.sample().pop, 0);
 
   const pulls = [];

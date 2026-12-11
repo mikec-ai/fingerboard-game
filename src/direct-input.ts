@@ -23,6 +23,7 @@ interface DirectInputOptions {
   onInteract: () => void;
   isAirborne: () => boolean;
   isEnabled: () => boolean;
+  onHint?: (text: string) => void;
 }
 
 interface BoardContact extends Point {
@@ -36,7 +37,6 @@ interface BoardContact extends Point {
 interface TailContact extends BoardContact {
   along: Point;
   lastDeckContact: DeckContact;
-  deepestPull: number;
   maxTravel: number;
   sweepOrigin?: number;
   scoop: number;
@@ -50,6 +50,7 @@ interface NoseContact extends BoardContact {
   offset: number;
   flickOrigin: number;
   flicked: boolean;
+  paired: boolean;
   maxTravel: number;
 }
 
@@ -57,17 +58,20 @@ type DirectIntent = Omit<BoardInput, 'push'>;
 type SwipeImpulse = { strength: number; contact: DeckContact };
 
 const LOAD_THRESHOLD = 0.13;
+const FULL_PULL_MM = 10;
+// Keep the full scoop and flick reachable on a large display.
+const SWIPE_PIXELS_PER_MM = 4.4;
 const unit = (value: number) => Math.min(1, Math.max(0, value));
 
 function displacement(event: PointerEvent, origin: Point): Point {
   return { x: event.clientX - origin.x, y: event.clientY - origin.y };
 }
 
-function quickTap(event: PointerEvent, contact: BoardContact, travel: number) {
-  return event.timeStamp - contact.startedAt <= TAP_LIMIT_MS && travel < TAP_TRAVEL_MM;
+function quickTap(time: number, contact: TailContact | NoseContact) {
+  return time - contact.startedAt <= TAP_LIMIT_MS && contact.maxTravel < TAP_TRAVEL_MM;
 }
 
-export function createDirectInput({ surface, targets, locate, onInteract, isAirborne, isEnabled }: DirectInputOptions) {
+export function createDirectInput({ surface, targets, locate, onInteract, isAirborne, isEnabled, onHint }: DirectInputOptions) {
   let tail: TailContact | null = null;
   let nose: NoseContact | null = null;
   let load = 0;
@@ -108,14 +112,20 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     const delta = displacement(event, contact);
     const back = -(delta.x * contact.along.x + delta.y * contact.along.y);
     const across = -delta.x * contact.along.y + delta.y * contact.along.x;
-    load = unit((back * contact.mmPerPixel - 2) / 12);
-    contact.deepestPull = Math.max(contact.deepestPull, load);
+    const pull = back * contact.mmPerPixel;
+    load = unit((pull - 2) / (FULL_PULL_MM - 2));
     contact.maxTravel = Math.max(contact.maxTravel, Math.hypot(delta.x, delta.y) * contact.mmPerPixel);
 
     // Pull outward before measuring the separate sideways scoop.
-    if (back >= 17 && contact.sweepOrigin === undefined) contact.sweepOrigin = across;
+    if (load < LOAD_THRESHOLD) {
+      contact.sweepOrigin = undefined;
+      contact.scoop = 0;
+      stagedFlick = undefined;
+      if (nose) nose.flicked = false;
+    }
+    if (pull >= 5 && contact.sweepOrigin === undefined) contact.sweepOrigin = across;
     if (contact.sweepOrigin !== undefined) {
-      const swept = across - contact.sweepOrigin;
+      const swept = (across - contact.sweepOrigin) * Math.min(1.5, contact.mmPerPixel * SWIPE_PIXELS_PER_MM);
       contact.scoop = Math.sign(swept) * unit((Math.abs(swept) - 5) / 31);
     }
   }
@@ -142,7 +152,7 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     // finger. Its screen displacement alone can look like a sideways flick.
     if (airborne && point && Math.abs(point.z - contact.deckContact.z) < 0.006) return;
 
-    const across = contact.offset - contact.flickOrigin;
+    const across = (contact.offset - contact.flickOrigin) * Math.min(1.5, contact.mmPerPixel * SWIPE_PIXELS_PER_MM);
     if (Math.abs(across) < 14) return;
 
     const strength = Math.sign(across) * (0.72 + 0.28 * unit((Math.abs(across) - 14) / 19));
@@ -182,12 +192,13 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
       mmPerPixel: TARGET_SPAN_MM / Math.max(length, 1),
     };
     if (takeTail) {
-      tail = { ...contact, along, lastDeckContact: deckContact, deepestPull: 0, maxTravel: 0, scoop: 0 };
+      if (nose) nose.paired = true;
+      tail = { ...contact, along, lastDeckContact: deckContact, maxTravel: 0, scoop: 0 };
     } else {
       const across = { x: -along.y, y: along.x };
       nose = {
         ...contact, across, position: contact, guideOrigin: contact, lastDeckContact: deckContact,
-        offset: 0, flickOrigin: 0, flicked: false, maxTravel: 0,
+        offset: 0, flickOrigin: 0, flicked: false, paired: tail !== null, maxTravel: 0,
       };
     }
     if (airborne) catchTouch = { id: event.pointerId, point: deckContact };
@@ -208,15 +219,17 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
     if (tail?.id === event.pointerId) {
       if (!cancelled && !tail.catchOnly && !isAirborne()) {
         updateTail(event, tail);
-        const pulled = tail.deepestPull >= LOAD_THRESHOLD;
-        if (pulled || quickTap(event, tail, tail.maxTravel)) {
+        const pulled = load >= LOAD_THRESHOLD;
+        if (pulled || quickTap(event.timeStamp, tail)) {
           pop = pulled
-            ? TAP_SNAP + (1 - TAP_SNAP) * (tail.deepestPull - LOAD_THRESHOLD) / (1 - LOAD_THRESHOLD)
+            ? TAP_SNAP + (1 - TAP_SNAP) * (load - LOAD_THRESHOLD) / (1 - LOAD_THRESHOLD)
             : TAP_SNAP;
           popEnd = 'tail';
           popContact = tail.deckContact;
           scoop = tail.scoop ? { strength: tail.scoop, contact: tail.lastDeckContact } : undefined;
           flick = stagedFlick;
+        } else if (tail.maxTravel < TAP_TRAVEL_MM) {
+          onHint?.('Try a quicker tap, or pull the tail out');
         }
       }
       tail = null;
@@ -227,11 +240,13 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
         if (nose.flicked) stagedFlick = undefined;
       } else {
         updateNose(event, nose);
-        if (!nose.catchOnly && !isAirborne() && !tail && pop === 0
-            && quickTap(event, nose, nose.maxTravel)) {
+        if (!nose.catchOnly && !nose.paired && !isAirborne() && !tail && pop === 0
+            && quickTap(event.timeStamp, nose)) {
           pop = TAP_SNAP;
           popEnd = 'nose';
           popContact = nose.deckContact;
+        } else if (!nose.catchOnly && !nose.paired && !isAirborne() && !nose.flicked) {
+          onHint?.('Quick-tap the nose for a nollie');
         }
       }
       nose = null;
@@ -283,6 +298,13 @@ export function createDirectInput({ surface, targets, locate, onInteract, isAirb
 
   return {
     sample, clear,
-    contact: () => ({ tail: tail !== null, nose: nose !== null, tailLoaded: (tail?.deepestPull ?? 0) >= LOAD_THRESHOLD }),
+    contact: () => ({
+      tail: tail !== null,
+      nose: nose !== null,
+      tapReady: tail ? quickTap(performance.now(), tail) : nose && !nose.paired && quickTap(performance.now(), nose),
+      tailLoaded: load >= LOAD_THRESHOLD,
+      load,
+      x: tail?.deckContact.x ?? nose?.deckContact.x,
+    }),
   };
 }

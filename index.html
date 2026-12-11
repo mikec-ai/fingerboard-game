@@ -12,7 +12,7 @@
       <div class="game-shading" aria-hidden="true"></div>
 
       <header class="hud-header">
-        <h1>Offcut Bench</h1>
+        <h1>Offcut <span>Bench</span></h1>
         <div class="hud-actions">
           <label class="stance-control"><span>Stance</span>
             <select id="stance-select" aria-label="Stance">
@@ -25,12 +25,13 @@
         </div>
       </header>
 
-      <div id="notice" class="notice" role="status" aria-live="polite">Quick-tap a marked tip to pop</div>
+      <div id="notice" class="notice" role="status" aria-live="polite">Tap the tail and lift to pop</div>
       <div class="deck-targets" aria-hidden="true">
-        <span id="tail-target" class="deck-target"></span>
-        <span id="nose-target" class="deck-target"></span>
+        <span id="tail-target" class="deck-target"><span>Tail</span></span>
+        <span id="nose-target" class="deck-target"><span>Nose</span></span>
       </div>
 
+      <div id="power" aria-hidden="true"><div></div></div>
       <div class="session-controls">
         <div class="speed-control" role="group" aria-label="Practice speed">
           <span>Speed</span>
@@ -39,12 +40,13 @@
           <button type="button" data-speed="0.75" aria-label="Three-quarter speed">¾×</button>
           <button type="button" data-speed="1" aria-label="Full speed">1×</button>
         </div>
-        <button class="hud-button" id="restart-button" type="button">Reset</button>
+
       </div>
 
       <footer class="hud-footer">
-        <p class="touch-help">Quick-tap a tip · Pull the tail until its ring lights, then lift · Tap the grip to catch</p>
-        <p class="keyboard-help">Space to pop or catch · Q / E to flip · R to reset</p>
+        <button class="hud-button" id="restart-button" type="button">Reset</button>
+        <button class="hud-button" id="guide-button" type="button" aria-pressed="true">Guide</button>
+
         <button class="trace-button" id="replay-button" type="button" disabled>Export run</button>
         <span class="build-id" id="build-id" aria-label="Build ID"></span>
       </footer>

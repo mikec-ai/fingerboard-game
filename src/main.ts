@@ -1,7 +1,7 @@
 import './style.css';
 import { createAudio } from './audio.ts';
 import { TEAK_34 } from './board-catalog.ts';
-import { TICK_RATE } from './contracts.ts';
+import { AXLE_OFFSET } from './flatground-contact.ts';
 import type { BoardEvent, BoardPose, Stance } from './contracts.ts';
 import { createDirectInput } from './direct-input.ts';
 import { FixedStepClock } from './fixed-step-clock.ts';
@@ -14,7 +14,7 @@ declare const __BUILD_ID__: string;
 
 const SPEED_KEY = 'offcut-bench.practice-speed';
 const STANCE_KEY = 'offcut-bench.stance';
-const BAIL_TEXT = { edge: 'Off the surface', curb: 'Wheel clip', angle: 'Missed the landing' };
+const GUIDE_KEY = 'offcut-bench.guide';
 
 function element<T extends HTMLElement>(id: string): T {
   const node = document.getElementById(id);
@@ -53,6 +53,8 @@ function startGame() {
   const canvas = element<HTMLCanvasElement>('game-canvas');
   const notice = element('notice');
   const restart = element<HTMLButtonElement>('restart-button');
+  const guide = element<HTMLButtonElement>('guide-button');
+  const power = element('power');
   const sound = element<HTMLButtonElement>('sound-button');
   const stanceMenu = element<HTMLSelectElement>('stance-select');
   const switchButton = element<HTMLButtonElement>('switch-button');
@@ -69,7 +71,7 @@ function startGame() {
   } catch (error) {
     console.error(error);
     notice.textContent = 'WebGL is unavailable in this browser.';
-    for (const control of [restart, sound, stanceMenu, switchButton, exportRun, ...speedButtons]) control.disabled = true;
+    for (const control of [restart, guide, sound, stanceMenu, switchButton, exportRun, ...speedButtons]) control.disabled = true;
     return;
   }
 
@@ -85,7 +87,15 @@ function startGame() {
   const savedSpeed = preference(SPEED_KEY);
   let speed = Number(speedButtons.find(button => button.dataset.speed === savedSpeed)?.dataset.speed ?? '0.5');
   let startRequested = false;
+  let guideEnabled = preference(GUIDE_KEY) !== 'off';
+  let result = '';
   let noticeUntil = 0;
+  let retryAt = 0;
+  let pendingSnap = 0;
+  let landed = false;
+  let pulled = false;
+  let flipped = false;
+  let caught = false;
   const clock = new FixedStepClock();
   let lastFrame = performance.now();
 
@@ -96,6 +106,7 @@ function startGame() {
   });
   const fingers = createDirectInput({
     surface: canvas,
+    onHint: text => { if (guideEnabled) message(text, 1.7); },
     targets: scene.boardTargets,
     locate: scene.deckContact,
     onInteract() {
@@ -107,8 +118,8 @@ function startGame() {
   });
 
   function message(text: string, seconds = 0) {
-    notice.textContent = text;
-    noticeUntil = seconds > 0 ? session.current.tick + Math.ceil(seconds * TICK_RATE) : 0;
+    result = text;
+    noticeUntil = performance.now() + seconds * 1000;
   }
 
   function reset() {
@@ -118,7 +129,11 @@ function startGame() {
     fingers.clear();
     clock.reset();
     startRequested = false;
-    message('Quick-tap a marked tip to pop');
+    retryAt = 0;
+    pendingSnap = 0;
+    flipped = false;
+    caught = false;
+    message('');
   }
 
   function speedLabels() {
@@ -144,6 +159,17 @@ function startGame() {
     switchButton.setAttribute('aria-pressed', String(switchActive));
     reset();
   });
+  function showGuide() {
+    document.body.dataset.guide = String(guideEnabled);
+    guide.setAttribute('aria-pressed', String(guideEnabled));
+  }
+  showGuide();
+  guide.addEventListener('click', () => {
+    guideEnabled = !guideEnabled;
+    remember(GUIDE_KEY, guideEnabled ? 'on' : 'off');
+    showGuide();
+    message('');
+  });
   restart.addEventListener('click', reset);
   sound.addEventListener('click', () => {
     const enabled = audio.toggle();
@@ -163,27 +189,84 @@ function startGame() {
 
   function processEvent(event: BoardEvent) {
     audio.play(event);
-    if (event.type === 'pop') message('');
-    if (event.type === 'catch') message('Caught', 0.55);
-    if (event.type === 'land') message(event.trick ?? 'Landed', 1.25);
-    if (event.type === 'bail') message(`${BAIL_TEXT[event.reason]} · Reset or touch the board`);
+    if (event.type === 'pop') {
+      pendingSnap = 0;
+      flipped = false;
+      caught = false;
+      message('');
+    }
+    if (event.type === 'flick') flipped = true;
+    if (event.type === 'catch') {
+      caught = true;
+      message('Caught', 0.5);
+    }
+    if (event.type === 'land') {
+      landed = true;
+      message(event.trick ?? 'Landed', 1.35);
+    }
+    if (event.type === 'bail') {
+      retryAt = performance.now() + 900;
+      message(flipped && !caught && guideEnabled ? 'Tap the grip as it comes around' : 'Missed the landing', 1.5);
+    }
   }
 
   function tick() {
-    const { events } = session.step(keyboard.sample(), fingers.sample(), startRequested);
+    const touch = fingers.sample();
+    if (touch.pop && session.current.phase === 'rolling') {
+      if (touch.pop > 0.67) pulled = true;
+      pendingSnap = session.current.tick + 22;
+      message('');
+    }
+    const { events } = session.step(keyboard.sample(), touch, startRequested);
     startRequested = false;
     for (const event of events) processEvent(event);
-    if (noticeUntil && session.current.tick >= noticeUntil) message('');
+    if (pendingSnap && session.current.tick >= pendingSnap) {
+      pendingSnap = 0;
+      if (guideEnabled) message('Try closer to the tip for more leverage', 1.6);
+    }
+  }
+
+  function updateGuide(now: number, held: ReturnType<typeof fingers.contact>) {
+    const rolling = session.current.phase === 'rolling';
+    const pulling = guideEnabled && rolling && held.tail;
+    power.hidden = !pulling;
+    if (pulling) power.style.setProperty('--load', String(held.load));
+    let text = now < noticeUntil ? result : '';
+    if (guideEnabled && !retryAt && !pendingSnap) {
+      if (rolling && held.x !== undefined) {
+        if (Math.abs(held.x) <= AXLE_OFFSET) text = 'Start closer to the tip';
+        else if (held.tailLoaded) text = 'Lift to pop';
+        else if (held.tail) text = held.tapReady ? 'Lift to pop' : 'Pull away from the center';
+        else text = held.tapReady ? 'Lift for a nollie' : 'Tap the tail with your other finger';
+      } else if (!text && rolling) {
+        if (!landed) text = 'Tap the tail and lift to pop';
+        else if (!pulled) text = 'Pull the tail outward, then lift for more pop';
+        else if (!flipped) text = 'Flick the nose sideways as you pop';
+      } else if (!rolling && flipped && !caught) {
+        text = 'Tap the grip to catch';
+      }
+    }
+    if (notice.textContent !== text) notice.textContent = text;
   }
 
   function frame(now: number) {
     const elapsed = Math.max(0, (now - lastFrame) / 1000);
     lastFrame = now;
+    if (retryAt && now >= retryAt) {
+      const feedback = result;
+      reset();
+      message(feedback, 0.65);
+    }
     session.recordFrame(elapsed, speed);
     const interpolation = clock.advance(elapsed, speed, tick);
     scene.render(interpolate(session.previous, session.current, interpolation));
     const targets = scene.boardTargets();
     const held = fingers.contact();
+    const direction = targets.tail.x < targets.nose.x ? 'right' : 'left';
+    if (document.body.dataset.direction !== direction) document.body.dataset.direction = direction;
+    const angled = Math.abs(targets.tail.y - targets.nose.y) > 45;
+    document.body.classList.toggle('angled', angled);
+    updateGuide(now, held);
     tailTarget.dataset.loaded = String(held.tailLoaded);
     for (const [element, point, active] of [
       [tailTarget, targets.tail, held.tail], [noseTarget, targets.nose, held.nose],
