@@ -3,7 +3,7 @@ type: Project Plan
 title: Find your feet · Hourvale controls
 generated:
   by: openai/codex
-  at: '2026-12-13T04:24:33.081Z'
+  at: '2026-12-13T04:28:53.483Z'
 superbee_updated_by: openai/codex
 ---
 # Find your feet
@@ -37,3 +37,7 @@ The production build and 133 unit tests passed. The route replay now includes th
 A separate replay emulated a 390 × 844 high-density display with 100 ms frame steps. An unassisted press on the top arrow reached the square. The drawing buffer width dropped from 780 to 546 pixels after sustained slow frames and returned to 780 on exit. The CSS width stayed at 390 and the stick stayed in place. This confirms the response to slow frames. It does not measure the frame rate on a real phone.
 
 When reviewing by hand, first try a walk without reading the guide. Then press and release halfway down the ramp. The player should stop, look around without starting another walk and recover via a path, landmark or map. Review touch latency, aim accuracy, thermal behavior and camera comfort on hardware.
+
+## Live check
+
+GitHub Pages published [ca9f680](https://github.com/mikec-ai/fingerboard-game/commit/ca9f6802ed3b49827ed5a3f010562a758a8bcc0b) on 13 December 2026. Ten public scripts, stylesheets and textures matched the tested build byte for byte. A Chromium touch replay of the [public game](https://mikec-ai.github.io/fingerboard-game/watch/#walk) passed both quick routes, stick takeover and tap to stop. It also entered rooms, completed all three repairs, reached all thirteen bells from two sides of the moon, saved the discovery and returned. A separate review of rendered landscape frames on the compiled build checked the bridge, turns and arrival actions going to the square and back to the mainspring. Hardware feel still needs a phone check.
