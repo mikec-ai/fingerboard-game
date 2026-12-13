@@ -185,15 +185,47 @@ async function run(width, height) {
   check('stop following drift', delta((await pose()).view, outside.view), 0.01);
   await tap('#reset');
   check('explicit reset drift', delta((await pose()).view, home.view), 0.01);
+  // Probe the actual hardware as it appears in the opening shot. The
+  // left edge of the bell used to activate the house behind the tower.
+  if (width === 390) {
+    const points = [
+      ['Mainspring', 216, 507],
+      ['Wheel train', 279, 476],
+      ['Escapement', 139, 509],
+      ['Time dial', 75, 450],
+      ['Hour bell', 197, 377],
+    ];
+    for (const [label, x, y] of points) {
+      for (const delta of [0, -8, 8]) {
+        await page.touchscreen.tap(x + delta, y);
+        assert.equal((await page.textContent('#return')).split('  ×')[0], label, label + ' offset ' + delta);
+        await tap('#return');
+        await pose();
+      }
+    }
+    console.log('15 direct taps selected the intended mechanisms');
+  }
   // Small phones previously clipped the stop control and the second
   // choice. Hit-test both targets at their actual screen coordinates.
   await page.setViewportSize(width < height ? { width: 320, height: 568 } : { width: 568, height: 320 });
   await tap('#residents');
   await tap('#registry button:nth-child(2)');
   await tap('#stop');
-  await tap('#begin');
-  await tap('#choices button:nth-child(2)');
-  await tap('#bookmark');
+  assert.ok(await page.isHidden('#begin'));
+  await tap('#trace');
+  assert.equal(await page.getAttribute('body', 'data-paused'), null);
+  await page.waitForFunction(() => /7[5-9]%/.test(document.getElementById('wind').textContent), null, {
+    timeout: 8000,
+  });
+  await tap('#wind');
+  assert.match(await page.textContent('#wind'), /Wind/);
+  await tap('#tourNext');
+  assert.match(await page.textContent('#return'), /Wheel train/);
+  await tap('#keeper');
+  assert.ok(await page.isVisible('#person'));
+  await tap('#activity');
+  await tap('#return');
+  await tap('#stop');
   await page.close();
 }
 

@@ -71,6 +71,7 @@ export function villagers(count: number) {
   let previousTime = 0;
   let updateOverview: ReturnType<typeof overview> | undefined;
   function update(people: readonly Person[], seconds: number, camera?: T.Camera) {
+    material.clock.value = seconds;
     if (people.length !== count) throw new Error('Town roster and figure count differ');
     const stage = count <= 2;
     if (!stage && !updateOverview) updateOverview = overview(people);

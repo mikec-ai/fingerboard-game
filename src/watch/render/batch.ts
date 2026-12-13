@@ -1,3 +1,4 @@
+import { Chime } from '../mechanism/chime.ts';
 import { dressBoard } from './timber.ts';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
@@ -8,11 +9,14 @@ export function batch(root: T.Group) {
   const out = new T.Group();
   root.updateMatrixWorld(true);
   const pivots: T.Object3D[] = [];
+  const chimes: Chime[] = [];
   const smoke: T.Vector3[] = [];
   root.traverse((obj) => {
+    if (obj instanceof Chime) chimes.push(obj);
     if (['sails', 'hour', 'minute'].includes(obj.name)) pivots.push(obj);
     if (obj.name === 'smoke') smoke.push(obj.getWorldPosition(new T.Vector3()));
   });
+  for (const chime of chimes) out.attach(chime);
   for (const p of pivots) out.attach(p);
   const batches = new Map<T.Material, T.BufferGeometry[]>();
   const solids = [0.44, 0.77].map(
@@ -66,6 +70,7 @@ export function batch(root: T.Group) {
   // Compose in local space rather than replacing the original Euler angles.
   const drives = pivots.map((part) => ({ part, rest: part.quaternion.clone() }));
   function animate(minutes: number, seconds: number) {
+    for (const chime of chimes) chime.update(minutes);
     for (const { part, rest } of drives) {
       const angle =
         part.name === 'sails'

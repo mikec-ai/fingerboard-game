@@ -1,3 +1,6 @@
+import { service, type Power } from './mechanism/service.ts';
+import { visibility } from './render/visibility.ts';
+import { traffic } from './people/traffic.ts';
 import { illuminate, sunPosition } from './render/daylight.ts';
 import { clockwork } from './movement.ts';
 import type { WorldPlan, RoomPlan } from './world/blueprint.ts';
@@ -58,18 +61,21 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
   const shell = new T.Group();
   shell.add(casing, pedestal, mechanism.group, train.group);
   metal.clear();
-  function mount(sim: Village, plan: WorldPlan) {
+  function mount(sim: Village, plan: WorldPlan, power: Power, nested: boolean) {
+    const crew = service(sim.people, nested, power);
     const scene = new T.Scene();
     scene.environment = reflections;
     const village = plan.buildTown(grass, stone, plan.buildings);
     surface(village.group, plaster);
-    const people = villagers(sim.pedestrians.length);
+    const pedestrians = traffic(sim.pedestrians, crew.roster);
+    const people = villagers(pedestrians.actors.length);
     people.group.position.y = village.walkHeight ?? village.group.position.y;
     scene.add(shell, village.group, people.group);
     const story = plan.buildStory?.();
     if (story) scene.add(story.outdoors);
     const weather = air(scene, village.lamps, village.smoke);
     const lighting = illuminate(scene, 'village');
+    const cull = visibility(village.group, scene);
     type Room = ReturnType<typeof import('./rooms/interior.ts').interior>;
     const rooms = new Map<RoomPlan, Room>();
     let active: Room | undefined;
@@ -102,8 +108,12 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       rooms.delete(plan);
       rooms.set(plan, active);
     }
-    let poseTime = 0;
+    let poseTime: number | undefined;
     function update(seconds: number, dt: number) {
+      const elapsed = poseTime === undefined ? 0 : seconds - poseTime;
+      crew.advance(elapsed);
+      pedestrians.advance(elapsed);
+      poseTime = seconds;
       story?.update(seconds, dt);
       const sun = sunPosition(sim.minutes);
       if (active) {
@@ -112,9 +122,8 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       }
       lighting(sun);
       village.update(sim.minutes, seconds, sun.daylight);
-      mechanism.update(seconds);
+      mechanism.update(seconds, sim.minutes, power.wind, power.reserve);
       weather(seconds, sun.daylight);
-      poseTime = seconds;
       train.update(seconds, !!story?.extraStop);
       return sun.daylight;
     }
@@ -133,13 +142,18 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
         return story?.extraStop;
       },
       camera,
+      crew,
+      actors: pedestrians.actors,
       facing: (index: number) => people.facing(index),
       train: train.engine,
       centers: train.centers,
       update,
       room,
       draw() {
-        if (!active) people.update(sim.pedestrians, poseTime, camera);
+        if (!active) {
+          people.update(pedestrians.actors, poseTime ?? 0, camera);
+          cull(camera);
+        }
         lens.draw(active?.scene ?? scene);
       },
       get roomRoot() {

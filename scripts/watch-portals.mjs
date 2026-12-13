@@ -53,7 +53,7 @@ try {
       });
     };
   });
-  await p.goto(process.env.WATCH_URL || 'http://localhost:3015/watch/');
+  await p.goto((process.env.WATCH_URL || 'http://localhost:3015/watch/') + '#book');
   const ready = async (path) => {
     await p.waitForFunction((x) => document.body?.dataset.ready === 'true' && location.search === x, path, {
       polling: 200,
@@ -118,8 +118,17 @@ try {
   await person();
   await ready('?w=1');
   await tap('#journal');
-  assert.match(await p.textContent('#stores'), /Hemp/);
-  await tap('#close');
+  assert.match(await p.textContent('#stores'), /power reserve/);
+  assert.equal(await p.locator('#events button').count(), 5);
+  await tap('#events button:last-child');
+  assert.match(await p.textContent('#return'), /Island bell/);
+  await tap('#keeper');
+  const keeper = await p.textContent('#name');
+  await tap('#activity');
+  assert.match(await p.textContent('#return'), /Island bell/);
+  await tap('#return');
+  assert.equal(await p.textContent('#name'), keeper);
+  await tap('#stop');
   await person();
   await ready('?w=1.1');
   await tap('#begin');

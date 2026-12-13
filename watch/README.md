@@ -1,6 +1,8 @@
 # Hourvale
 
-The village is a working miniature on the forty-tooth wheel of a pocket watch. A day lasts twelve minutes at normal speed. Follow a person, ride the railway, step inside a home or open any resident’s watch. Each new community has residents who carry watches of their own.
+The village is a working miniature on the forty-tooth wheel of a pocket watch. A day lasts one hour at normal speed. Use 5× for a twelve-minute day and 30× for two minutes. Follow a person, ride the railway, step inside a home or open any resident’s watch. Each new community has residents who carry watches of their own.
+
+Choose **Wind the watch** to turn the winding arbor. The arrows visit the wheel train, escapement, time dial and bell in sequence. Each part has a keeper to meet. Their profile can take you back to the mechanism. The watch log shows the reserve and the crews at work. The optional book and its railway changes live at `#story` and the closed archive at `#book`. A normal visit ignores saved story decisions.
 
 Drag one finger to orbit. Pinch to zoom or move two fingers together to pan. A roof opens its room. Homes lists the same rooms, including the homes in an inner watch. A household name follows that person outside. Their profile offers both the house and the smaller watch. Close a room or stop following to return to the previous view. The crosshair explicitly resets the view.
 
@@ -10,6 +12,10 @@ Use Node 24. From the repository root run `npm ci`, then `npm run dev`. Open `/w
 
 | View | URL suffix after `/watch/` | Check |
 | --- | --- | --- |
+| Winding | `#spring` | Wind and watch the arbor, ratchet and ribbon move |
+| Transmission | `#gears` | Check that teeth engage under the blued bridge |
+| Display | `#dial` | Compare the hands with the time in the player |
+| Strike | `#chime` or `?w=1#chime` | Compare the tower bell and the island strike train |
 | Movement | `#balance` | The hairspring opens and closes as the pallet rocks |
 | Orrery | `#stars` | Sun, moon and moving gears in the foreground |
 | Street | `#follow-alma` | Check the load, grip and foot contact by the mill |
@@ -23,13 +29,29 @@ Use Node 24. From the repository root run `npm ci`, then `npm run dev`. Open `/w
 | Greta | `?w=3#village` | Glasshouses, flowers and lily pads |
 | Sula in Alma’s watch | `?w=1.1` | Use Back twice to reach Hourvale |
 
+### Parallel visual work
+
+Use the [fixed camera gallery](SHOTS.md) for visual review. Give each contributor a separate output directory. A change to a shared finish needs at least one close-up and one wide view. A change to a keeper needs the street and room views. Capture the integration build once more after merging.
+
+| Change | Edit under `src/watch/` | Reuse |
+| --- | --- | --- |
+| Metal, reflections and skyscape | `render/finishes.ts`, `render/patina.ts`, `render/studio.ts`, `render/daylight.ts` | One lighting model for all towns |
+| Moving metal parts | `mechanism/` | `machining.ts` turns profiles, bevels plates, colors and joins geometry per moving pivot |
+| Part placement and camera | `world/instrument.ts` | Shaft, label, zoom, touch target and tour across all watches |
+| Job, tool and mechanism | `world/duties.ts` | A keeper's assignments feed their profile, hand pose, Watch log and service contribution |
+| Face, clothes and hand pose | `people/face/`, `people/costumes/`, `people/work.ts` | One skeleton serves the close-up and street meshes |
+| Walk and spacing | `people/traffic.ts`, `people/rig.ts` | The camera and the renderer follow the same actor |
+| Paving, flowers and street visibility | `render/ground.ts`, `render/herbarium.ts`, `render/visibility.ts` | Indexed batches trim unseen triangles without moving tap targets |
+
+To move the register to a different bearing, change the existing wheel angle in the dial entry in `world/instrument.ts`. Recheck track and wheel clearance in `test/watch-bridge.test.ts`. A new mechanism also needs geometry, an update in `movement.ts` and a department in `world/duties.ts`. Keep the tap target and close-up attached to that same bearing. A new tool needs one entry in `people/work.ts` for geometry, grip and pose. Existing tools can be reassigned in the roster alone.
+
 ### Playtest before publishing
 
 After `npm ci` and `npm run build`, run `npx playwright install chromium` once or supply `CHROMIUM_PATH` to use an existing Chrome. Then run `npm run test:watch`. It serves the built files on a private port. The Pages workflow runs the same check before uploading. Use `WATCH_URL=https://mikec-ai.github.io/fingerboard-game/watch/ npm run test:watch` for the public build.
 
 1. `test/watch-gestures.test.ts` sends out-of-order lifts, extra fingers and lost input. A seeded test varies 300 camera poses and compares the picked point to the live midpoint at seven samples per gesture.
-2. `scripts/watch-continuity.mjs` drives Chromium contacts and checks the matrices sent to WebGL at portrait and landscape sizes. It omits rasterization, accelerates settling and separately hit-tests controls on short screens.
-3. `scripts/watch-portals.mjs` renders the first frame of each world using software WebGL and checks pixel coverage and contrast. It taps through two generations, a nested home, the journal and both endings. Request failures, page errors, missed controls, stale ending notices and missing state fail the run.
+2. `scripts/watch-continuity.mjs` drives Chromium contacts and checks the matrices sent to WebGL at portrait and landscape sizes. It omits rasterization, accelerates settling and separately hit-tests controls on short screens. It checks all five direct hardware targets at the center and eight pixels either side, including the bell above a roof.
+3. `scripts/watch-portals.mjs` renders the first frame of each world using software WebGL and checks pixel coverage and contrast. It taps through two generations, a nested home, the island bell, the journal and both endings. Request failures, page errors, missed controls, stale ending notices and missing state fail the run.
 4. For a longer rendered motion check run `node scripts/watch-touch.mjs` against the port 3015 preview or a supplied `WATCH_URL`. Compare the views above and the ending shots by eye. Check Safari and Android hardware for sustained frame rate, heat, touch latency, audio and comfort.
 
 When a tester finds a bug, record the route, viewport, time, actions, expected result and actual result in the Superbee review. Replay the sequence on the failing revision. Keep a small assertion at the first layer that can detect the failure, then recheck the browser journey.
@@ -40,6 +62,7 @@ Files below live in `src/watch/`. Keep the pure modules usable in Node.
 
 - **Movement and rendering.** `scene.ts` creates one renderer, lens pass, environment, loaded models, watch movement and train per page. Entering a watch mounts its town and removes the previous town and rooms. `render/release.ts` disposes outgoing graphics resources after detaching the reusable assembly. Keep shared textures separate from disposable materials. `render/` owns surface finishes, aging, static batching, reflected light, daylight, atmosphere and optics. One solar function drives rooms and outdoor lighting. There is a direct rendering fallback on devices without floating point color attachments.
 - **World definitions.** `world/blueprint.ts` defines the inputs. `world/hourvale.ts` supplies the root plan and reusable room layouts. Keep paths in `map.ts` aligned with the physical streets. At boot the root plan selects the chassis shared by the entire tree. `world/movement.ts` computes the ten engaged gear transforms from pitch and tooth counts. Secondary buried wheels are decorative. The regulator and train use kinematics.
+- **Power and time.** `mechanism/service.ts` winds from on-duty workers, reduces losses for the other four teams and applies manual winding even after a pause. It drives the spring shape and ratchet. `mechanism/beat.ts` gives the chimes and their sound one phase. Time drives the hands, escape wheel and train. The watch illustrates a working movement with analytic motion, an illustrative reserve and a slipping clutch. It does not solve elastic forces or collisions between teeth. The story adapter in `story/archive.ts` puts the original stock and events behind the book link.
 - **Daily life.** `sim.ts` advances independent Village instances over immutable SocietyPlans. Minute boundaries settle arrivals deterministically. The display reads `sim.pedestrians`. An extra spacing pass anticipates a close crossing without changing deliveries. The camera picks and tracks these displayed positions. `people/` shares a skeleton palette, clothing, head models and a small set of animated work props. Up to four nearby figures receive higher detail. Street route caches are scoped to each graph. `world/society.ts` defines Hourvale’s people, trades and stores. `realms/society.ts` supplies smaller shift economies.
 - **Rooms.** Give a building an `interior` pointing to a lookout ID. Its RoomPlan lists dimensions and furniture tuples in local space. The tuple fields are kind, X, Z, optional heading in radians and optional height. Add new furniture in `rooms/furniture.ts`. Rooms load on the first visit. The two most recently used scenes are retained. Story props outlive a cache eviction. `world/homes.ts` holds the twelve household plans, reusable camera framing and three families of island variants. The bakery is a separate room with an additional camera for the ending.
 - **Story.** Edit `world/second-fare.ts` for the words, shots, branches and discoveries. A page’s `reveal` adds a fact. `story/book.ts` replays choice indices and `story/reader.ts` saves them in local storage when available. Change the book ID when existing choices would change meaning. `world/second-fare-effects.ts` turns facts into props and railway service. A lookout’s `requires` field can unlock a destination. Exercise every branch in `test/watch-world.test.ts`.

@@ -1,3 +1,4 @@
+import { instrument } from './world/instrument.ts';
 import * as T from 'three';
 import { bindContacts, type Pixel } from './camera/gestures.ts';
 import {
@@ -14,7 +15,6 @@ import {
 import { streetView } from './camera/sight.ts';
 import type { WorldPlan, Lookout, CameraPose } from './world/blueprint.ts';
 import type { Stage } from './scene.ts';
-import type { Village } from './sim.ts';
 
 const clamp = T.MathUtils.clamp;
 const portrait = () => innerWidth < innerHeight * 0.91;
@@ -23,7 +23,6 @@ const reading = () => document.body.hasAttribute('data-reading');
 export function lens(
   canvas: HTMLCanvasElement,
   scene: Stage,
-  sim: Village,
   world: WorldPlan,
   onFollow: (id: number | null) => void,
   onVisit: (place?: Lookout) => void,
@@ -59,7 +58,13 @@ export function lens(
     if (snap) approach(view, goal, 1);
   }
   function compose(next: CameraPose, snap: boolean, inside = false) {
-    const framing = inside ? 0.86 : next === world.opening ? 1.14 : 1.53;
+    const framing = inside
+      ? 0.86
+      : instrument((next as Lookout).id)
+        ? 1.025
+        : next === world.opening
+          ? 1.14
+          : 1.53;
     const aspect = inside || portrait() ? Math.min(1, camera.aspect * framing) : 1;
     const distance = reading()
       ? next.distance *
@@ -91,7 +96,12 @@ export function lens(
     }
     saveOutside();
     const swap = !!place?.room !== !!next.room;
-    if (next.room && !place?.room && !reading() && (place || following !== null)) {
+    if (
+      !doorstep &&
+      !reading() &&
+      ((next.room && !place?.room && (place || following !== null)) ||
+        (instrument(next.id) && following !== null))
+    ) {
       doorstep = { pose: copyPose(view), place, following };
     }
     if (following !== null) clearModes();
@@ -114,14 +124,14 @@ export function lens(
     focus.hidden = false;
     trainYaw = train.rotation.y;
     onFollow(id);
-    const person = sim.pedestrians[id];
+    const person = scene.actors[id];
     const sleeping = person?.activity === 'Sleeping';
-    goal.distance = id < 0 ? (portrait() ? 10 : 7.9) : sleeping ? 6.3 : portrait() ? 3.05 : 2.62;
-    baseTilt = id < 0 ? 0.36 : sleeping ? 0.67 : 0.29;
+    goal.distance = id < 0 ? (portrait() ? 10 : 7.9) : sleeping ? 6.3 : portrait() ? 2.34 : 1.63;
+    baseTilt = id < 0 ? 0.36 : sleeping ? 0.67 : 0.206;
     goal.tilt = baseTilt;
     if (id < 0) goal.yaw = nearestTurn(view.yaw, trainYaw + 0.56);
     else if (!sleeping) {
-      streets ??= streetView(scene.buildings, sim.pedestrians);
+      streets ??= streetView(scene.buildings, scene.actors);
       const subject = new T.Vector3(person.x, 0.23 + scene.buildings.position.y, person.z);
       goal.yaw = nearestTurn(view.yaw, streets.angle(subject, scene.facing(id), goal.distance));
     }
@@ -136,7 +146,7 @@ export function lens(
       trainYaw = train.rotation.y;
       return;
     }
-    const p = sim.pedestrians[following];
+    const p = scene.actors[following];
     const home = p.activity === 'Sleeping' ? world.buildings.find((b) => b.id === p.home) : undefined;
     if (home) goal.center.set(home.pose[0], 1, home.pose[1]);
     else {
@@ -212,6 +222,29 @@ export function lens(
       visible: Math.abs(point.z) < 1,
     };
   }
+  const tower = world.lookouts.find((p) => p.id === 'chime' && !p.pickRadius);
+  const mounted = world.lookouts.filter((p) => p.pickRadius);
+  function partAt(pixel: Pixel, hit?: T.Vector3) {
+    // A tiny projected bell rises above a roof that also opens a room.
+    // At overview scale give the bell a fingertip-sized target.
+    if (tower && hit) {
+      const [x, y, z] = tower.target;
+      const p = project(x, y * 0.73, z);
+      if (
+        (hit.y > y * 0.46 && Math.hypot(hit.x - x, hit.z - z) < 1.3) ||
+        (view.distance > 35 && p.visible && Math.hypot(pixel.x - p.x, pixel.y - p.y) < 14)
+      )
+        return tower;
+    }
+    for (const part of mounted) {
+      const [x, y, z] = part.target;
+      if (hit && Math.hypot(hit.x - x, hit.z - z) < part.pickRadius!) return part;
+      if (hit) continue;
+      // hitAt already projected this tap through the live camera.
+      const at = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), -y), new T.Vector3());
+      if (at && Math.hypot(at.x - x, at.z - z) < part.pickRadius!) return part;
+    }
+  }
   function tap(pixel: Pixel) {
     if (place?.room || reading()) return;
     const hit = hitAt(pixel);
@@ -228,7 +261,7 @@ export function lens(
       }
     }
     if (!hit || hit.y < 0.37)
-      sim.pedestrians.forEach((p, i) => {
+      scene.actors.forEach((p, i) => {
         if (p.activity !== 'Sleeping') check(i, p.x, 0.215, p.z);
       });
     for (const car of scene.centers) check(-1, car.x, car.y + 0.46, car.z);
@@ -237,6 +270,11 @@ export function lens(
       return;
     }
     if (following !== null) return;
+    const part = partAt(pixel, hit);
+    if (part) {
+      if (place !== part) lookAtPlace(part);
+      return;
+    }
     if (hit && hit.y > 0.14) {
       const building = world.buildings.find(
         (b) => b.interior && Math.hypot(b.pose[0] - hit.x, b.pose[1] - hit.z) < 0.94 * b.scale,

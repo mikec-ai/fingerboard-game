@@ -83,7 +83,7 @@ async function run(layout) {
 
     await tap('#journal');
     await wait('dialog[open] #log:not([hidden])');
-    assert.match(await text('#stores'), /loaves/);
+    assert.match(await text('#stores'), /power reserve/);
     assert.ok(await text('#events'));
     await tap('#close');
     await wait('dialog:not([open])');

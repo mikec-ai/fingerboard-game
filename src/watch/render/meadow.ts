@@ -1,97 +1,81 @@
 import * as T from 'three';
+import { herbarium, florets, type Wildflower } from './herbarium.ts';
 
-// The pale tips of leaves share a soft sky normal on both sides, so they
-// remain luminous when the sun drops behind them. One indexed mesh per town.
+// Several strips lean out from each root. Arch the top away from the crown
+// and taper the lower edge so a clump also reads from the overhead view.
 export function meadow(random: () => number) {
   const points: number[] = [],
     normals: number[] = [],
     colors: number[] = [],
+    uv: number[] = [],
     index: number[] = [];
-  const stem = new T.Color(0x678039),
-    pollen = new T.Color(0xffae28);
-  const green = [0x6b8238, 0x8d8637, 0x547331, 0x496938, 0x657432, 0x998a47].map((hex) => new T.Color(hex));
-  const blooms = [0xffcc50, 0xe96442, 0xffeed1, 0x9279c4, 0xf4e5c3].map((hex) => new T.Color(hex));
-  function vertex(x: number, y: number, z: number, c: T.Color, k: number, dx = 0, dz = 0) {
-    points.push(x, y, z);
-    colors.push(c.r * k, c.g * k, c.b * k);
-    normals.push(dx, 0.86, dz);
-    return points.length / 3 - 1;
-  }
-  function flower(x: number, z: number, h: number, tint: T.Color) {
-    const a = random() * Math.PI * 2;
-    const u = 0.027 * Math.sin(a),
-      v = 0.027 * Math.cos(a);
-    const i = vertex(x - 0.003, 0, z, stem, 0.35);
-    vertex(x + 0.003, 0, z, stem, 0.35);
-    x += u;
-    z += v;
-    vertex(x, h, z, stem, 1);
-    vertex(x + 0.004, h, z, stem, 1);
-    index.push(i, i + 2, i + 1, i + 1, i + 2, i + 3);
-    const r = 0.018 + random() * 0.017;
-    const center = vertex(x, h, z, pollen, 1.38);
-    for (let p = 0; p < 6; p++) {
-      const q = a + (p * Math.PI) / 3,
-        dx = Math.cos(q) * r,
-        dz = Math.sin(q) * r;
-      const s = vertex(x + dx * 0.79 - dz * 0.38, h + 0.006, z + dz * 0.79 + dx * 0.38, tint, 0.82);
-      vertex(x + dx, h + 0.013 + random() * 0.012, z + dz, tint, 1.5);
-      vertex(x + dx * 0.79 + dz * 0.38, h + 0.01, z + dz * 0.79 - dx * 0.38, tint, 1.2);
-      index.push(center, s, s + 1, center, s + 1, s + 2);
+  function litter(x: number, z: number, angle: number) {
+    const dx = Math.cos(angle),
+      dz = Math.sin(angle);
+    const r = 0.012 + random() * 0.015;
+    const tint = 0.46 + random() * 0.55;
+    const i = points.length / 3;
+    for (let j = 0; j < 3; j++) {
+      for (let k = 0; k < 2; k++) {
+        const u = (j - 1) * r,
+          v = (2 * k - 1) * r;
+        points.push(x + dx * u + dz * v, j === 1 ? 0.003 : 0.004 + random() * 0.009, z + dz * u - dx * v);
+        normals.push((j - 1) * -0.36 * dx, 0.94, (j - 1) * -0.36 * dz);
+        colors.push(tint, tint * (0.76 + random() * 0.35), tint * 0.85);
+        uv.push((3 + j / 2) / 4, k / 4);
+      }
     }
+    for (let j = 0; j <= 2; j += 2) index.push(i + j, i + j + 1, i + j + 2, i + j + 2, i + j + 1, i + j + 3);
   }
-  function clump(x: number, z: number, r: number, flowers = false) {
-    const tint = green[Math.floor(random() * green.length)];
-    const count = Math.floor(6 + 94 * r);
-    for (let j = 0; j < count; j++) {
-      const a = j * 2.4 + random() * 0.4,
-        dx = Math.sin(a),
-        dz = Math.cos(a);
-      const extent = r * (0.28 + 0.94 * random());
-      const h = r * (0.57 + random() * 0.6) - extent * 0.32;
-      const w = Math.min(0.02, r * 0.142) * (0.38 + 0.74 * random());
-      const u = x + dx * extent * 0.54,
-        v = z + dz * extent * 0.54;
-      const i = vertex(u - w * dz, 0, v + w * dx, tint, 0.32);
-      vertex(u + w * dz, 0, v - w * dx, tint, 0.32);
-      vertex(
-        u + dx * extent * 0.19 - w * dz,
-        0.68 * h,
-        v + dz * extent * 0.19 + w * dx,
-        tint,
-        0.88,
-        0.51 * dx,
-        0.51 * dz,
-      );
-      vertex(
-        u + dx * extent * 0.19 + w * dz,
-        0.68 * h,
-        v + dz * extent * 0.19 - w * dx,
-        tint,
-        0.96,
-        0.51 * dx,
-        0.51 * dz,
-      );
-      vertex(x + dx * extent, h, z + dz * extent, tint, 1.07 + random() * 0.32, 0.15 * dx, 0.15 * dz);
-      index.push(i, i + 1, i + 2, i + 2, i + 1, i + 3, i + 2, i + 3, i + 4);
+  function clump(x: number, z: number, r: number, flowers = false, kind?: Wildflower) {
+    const halfWidth = r * 0.68;
+    const phase = random() * Math.PI * 2;
+    const count = r < 0.085 ? 3 : 5;
+    const bloom = (kind ? florets.indexOf(kind) : Math.floor(random() * florets.length)) + 8;
+    const olive = random();
+    for (let i = 0; i < count; i++) {
+      const phi = phase + i * 2.4;
+      const dx = Math.cos(phi),
+        dz = Math.sin(phi);
+      const bloomStem = flowers && i === 1;
+      const tile = bloomStem ? bloom : Math.floor(8 * random());
+      const height = (bloomStem ? 1.54 : 0.66 + 0.62 * random()) * r;
+      const shade = 0.8 + random() * 0.34;
+      const offset = points.length / 3;
+      function pair(t: number, radius: number, width: number, light: number) {
+        for (let j = 0; j < 2; j++) {
+          const side = (j * 2 - 1) * halfWidth * width;
+          const lift = r * radius;
+          points.push(x + dx * lift + dz * side, t * height, z + dz * lift - dx * side);
+          normals.push(dx * 0.44 + dz * side, 0.8, dz * 0.44 - dx * side);
+          const value = shade * light;
+          colors.push(value * (0.79 + olive * 0.35), value, value * (0.95 + random() * 0.08));
+          uv.push(((tile % 4) + j) / 4, 1 - (Math.floor(tile / 4) + 1 - t) / 4);
+        }
+      }
+      pair(0, 0.12, 0.72, 0.35);
+      pair(0.54, 0.29, 0.98, 0.94);
+      pair(1, bloomStem ? 0.33 : 0.85, 1.17, 1.16);
+      for (let j = 0; j < 4; j += 2) {
+        const v = offset + j;
+        index.push(v, v + 1, v + 2, v + 2, v + 1, v + 3);
+      }
     }
-    if (!flowers) return;
-    const bloom = blooms[Math.floor(random() * blooms.length)];
-    for (let i = 0; i < 3; i++)
-      flower(
-        x + Math.sin(i * 2.4) * r * 0.51,
-        z + Math.cos(i * 2.4) * r * 0.51,
-        Math.max(0.09, r * 1.1) + random() * 0.072,
-        bloom,
-      );
   }
   function build() {
     const geometry = new T.BufferGeometry();
     geometry.setAttribute('position', new T.Float32BufferAttribute(points, 3));
-    geometry.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
     geometry.setAttribute('normal', new T.Float32BufferAttribute(normals, 3));
+    geometry.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
+    geometry.setAttribute('uv', new T.Float32BufferAttribute(uv, 2));
     geometry.setIndex(index);
-    const material = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.87, side: T.DoubleSide });
+    const material = new T.MeshStandardMaterial({
+      map: herbarium(),
+      side: T.DoubleSide,
+      alphaTest: 0.32,
+      vertexColors: true,
+      roughness: 0.92,
+    });
     material.onBeforeCompile = (shader) => {
       shader.fragmentShader = shader.fragmentShader.replace(
         '#include <normal_fragment_begin>',
@@ -103,5 +87,5 @@ export function meadow(random: () => number) {
     field.receiveShadow = true;
     return field;
   }
-  return { clump, build };
+  return { clump, litter, build };
 }

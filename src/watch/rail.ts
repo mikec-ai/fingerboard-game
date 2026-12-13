@@ -20,7 +20,7 @@ class Route extends THREE.Curve<THREE.Vector3> {
   override getPoint(t: number, target = new THREE.Vector3()) {
     const a = t * TAU,
       s = Math.sin(a);
-    const r = 9.15 + 5.7 * s * s;
+    const r = 9.15 + 5.7 * s ** 10;
     return target.set(r * s, 0.16 + 0.65 * s * s, r * Math.cos(a));
   }
 
@@ -29,8 +29,8 @@ class Route extends THREE.Curve<THREE.Vector3> {
     const a = t * TAU,
       s = Math.sin(a),
       c = Math.cos(a);
-    const r = 9.15 + 5.7 * s * s,
-      dr = 11.4 * s * c;
+    const r = 9.15 + 5.7 * s ** 10,
+      dr = 57 * s ** 9 * c;
     this.getPoint(t, node.position);
     // Heading around world Y, then grade around local Z. The train faces +X.
     node.rotation.set(0, a - Math.atan2(dr, r), Math.atan2(1.3 * s * c, Math.hypot(r, dr)), 'YXZ');

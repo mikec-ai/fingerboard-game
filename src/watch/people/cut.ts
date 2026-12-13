@@ -1,3 +1,4 @@
+import { surface, type Surface } from './surface.ts';
 import * as T from 'three';
 
 type Section = readonly [
@@ -14,13 +15,76 @@ type Cut = {
   pleat?: number;
   arc?: number;
   angle?: number;
+  warp?: (
+    x: number,
+    y: number,
+    z: number,
+    angle: number,
+    row: number,
+  ) => [x: number, y: number, z: number, tone: number];
 };
+
+// Soft form shadows that fit through the seams between garments, where
+// a whole-watch shadow texel can cover an entire arm. Bake once on the
+// close portrait. Integrate projected areas of the main body volumes
+// against each vertex normal in the resting pose.
+const volumes = [
+  [0, 352, 0, 20],
+  [0, 306, 0, 19],
+  [0, 271, 0, 33],
+  [0, 211, 0, 30],
+  [0, 164, 0, 31],
+  [-48, 275, 0, 18],
+  [48, 275, 0, 18],
+  [-50, 239, 0, 15],
+  [50, 239, 0, 15],
+];
+function occlude(geometry: T.BufferGeometry) {
+  const { position, normal, color } = geometry.attributes;
+  for (let i = 0; i < position.count; i++) {
+    const y = position.getY(i);
+    if (y < 100) continue;
+    const x = position.getX(i),
+      z = position.getZ(i);
+    const nx = normal.getX(i),
+      ny = normal.getY(i),
+      nz = normal.getZ(i);
+    let projected = 0;
+    for (let j = 0; j < volumes.length; j++) {
+      const sphere = volumes[j];
+      const dx = sphere[0] - x,
+        dy = sphere[1] - y,
+        dz = sphere[2] - z;
+      const facing = dx * nx + dy * ny + dz * nz;
+      if (facing <= 0) continue;
+      const r2 = sphere[3] * sphere[3];
+      const d2 = dx * dx + dy * dy + dz * dz + r2 * 0.56;
+      projected += (facing * r2) / (d2 * Math.sqrt(d2));
+    }
+    const factor = 1 / (1 + 0.89 * projected * T.MathUtils.smoothstep(y, 100, 167));
+    color.setXYZ(i, color.getX(i) * factor, color.getY(i) * factor, color.getZ(i) * factor);
+  }
+}
 
 // Tailoring uses horizontal cross sections. A partial angular sweep makes
 // an apron. A full sweep makes a closed garment with softly shaded pleats.
 export class Tailor {
   private positions: number[] = [];
   private colors: number[] = [];
+  private surfaces: number[] = [];
+  private blinks: number[] = [];
+  private finishes = new Map<number, Surface>();
+  private finishId: number = surface.wool;
+  finishFor(color: number, id: Surface) {
+    this.finishes.set(color, id);
+  }
+  resetFinishes() {
+    this.finishes.clear();
+  }
+  private dye(color: number) {
+    this.shade.setHex(color);
+    this.finishId = this.finishes.get(color) ?? surface.wool;
+  }
   private joints: number[] = [];
   private weights: number[] = [];
   private triangles: number[] = [];
@@ -34,9 +98,11 @@ export class Tailor {
     return this.triangles.length;
   }
 
-  private vertex(x: number, y: number, z: number, skin: Skin, light: number) {
+  private vertex(x: number, y: number, z: number, skin: Skin, light: number, lidY = 0, lidZ = 0) {
     const i = this.positions.length / 3;
     this.positions.push(x, y, z);
+    this.surfaces.push(this.finishId);
+    this.blinks.push(lidY, lidZ);
     const c = this.shade;
     this.colors.push(c.r * light, c.g * light, c.b * light);
     if (typeof skin === 'number') {
@@ -52,7 +118,7 @@ export class Tailor {
   }
 
   loft(skin: Skin, color: number, rings: readonly Section[], cut: Cut = {}) {
-    this.shade.setHex(color);
+    this.dye(color);
     const arc = cut.arc ?? Math.PI;
     const sides = cut.sections ?? (this.detailed ? 14 : 7);
     const open = arc < Math.PI;
@@ -67,7 +133,12 @@ export class Tailor {
         const fold = cut.folds ? Math.cos(cut.folds * angle + (0.38 * row) / last) : 0;
         const r = 1 + fold * (cut.pleat ?? 0.03);
         const shade = 0.94 + fold * 0.15 - 0.15 * Number(row === 0) - 0.07 * Number(row === last);
-        this.vertex(x + w * r * Math.sin(angle), y, z + d * r * Math.cos(angle), skin, shade);
+        const px = x + w * r * Math.sin(angle),
+          pz = z + d * r * Math.cos(angle);
+        if (cut.warp) {
+          const [u, v, t, tone] = cut.warp(px, y, pz, angle, row);
+          this.vertex(u, v, t, skin, shade * tone);
+        } else this.vertex(px, y, pz, skin, shade);
         if (row === 0 || j === sides) continue;
         const a = base + j,
           b = base + ((j + 1) % count);
@@ -101,22 +172,25 @@ export class Tailor {
   line(joint: number, color: number, width: number, ...points: [number, number, number][]) {
     const curve = new T.CatmullRomCurve3(points.map(([x, y, z]) => new T.Vector3(x, y, z)));
     const geometry = new T.TubeGeometry(curve, points.length * 2, width, 5, false);
-    this.shade.setHex(color);
+    this.dye(color);
     this.append(joint, geometry, 1, 0, false);
   }
 
   append(joint: number, geometry: T.BufferGeometry, scale: number, chin: number, face = true) {
-    const { position, normal, color } = geometry.attributes;
+    const { position, normal, color, surface: region, blink } = geometry.attributes;
     const base = this.positions.length / 3;
     if (face) this.faceNormals.push({ first: base, normal });
     for (let i = 0; i < position.count; i++) {
       if (color) this.shade.fromBufferAttribute(color, i);
+      if (face) this.finishId = region?.getX(i) ?? surface.skin;
       this.vertex(
         position.getX(i) * scale,
         position.getY(i) * scale + chin,
         position.getZ(i) * scale,
         joint,
         1,
+        blink ? blink.getX(i) * scale : 0,
+        blink ? blink.getY(i) * scale : 0,
       );
     }
     const index = geometry.getIndex();
@@ -131,6 +205,8 @@ export class Tailor {
     const g = new T.BufferGeometry();
     g.setAttribute('position', new T.Float32BufferAttribute(this.positions, 3));
     g.setAttribute('color', new T.Float32BufferAttribute(this.colors, 3));
+    g.setAttribute('surface', new T.Uint8BufferAttribute(this.surfaces, 1));
+    g.setAttribute('blink', new T.Float32BufferAttribute(this.blinks, 2));
     g.setAttribute('skinIndex', new T.Uint16BufferAttribute(this.joints, 4));
     g.setAttribute('skinWeight', new T.Float32BufferAttribute(this.weights, 4));
     g.setIndex(this.triangles);
@@ -140,6 +216,7 @@ export class Tailor {
       for (let i = 0; i < normal.count; i++)
         normals.setXYZ(first + i, normal.getX(i), normal.getY(i), normal.getZ(i));
     }
+    if (this.detailed) occlude(g);
     return g;
   }
 }

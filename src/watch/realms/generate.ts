@@ -1,3 +1,5 @@
+import { duty } from '../world/duties.ts';
+import { mechanicalViews } from '../world/instrument.ts';
 export { residentsFor } from './society.ts';
 import type { Realm } from './path.ts';
 import { islandMap } from './path.ts';
@@ -36,14 +38,15 @@ export async function generate(base: WorldPlan, spec: Realm): Promise<WorldPlan>
       yaw: 0.32,
       elevation: 0.37,
     },
-    ...base.lookouts.filter((p) => p.id === 'balance'),
+    ...mechanicalViews(base.movement, 'island'),
   ];
   const buildings = ring.map(({ at, radius, angle }, i) => {
     const [x, z] = at(radius);
+    const keeper = duty(plan.residents[i].name, i, true);
     lookouts.push({
       id: 'h' + i,
       label: plan.residents[i].name + '’s island',
-      description: plan.residents[i].job,
+      description: keeper.title,
       target: [x, 0.86, z],
       distance: 8.1,
       yaw: angle + Math.PI + 0.3,
@@ -55,7 +58,7 @@ export async function generate(base: WorldPlan, spec: Realm): Promise<WorldPlan>
       id: interior,
       room,
       label: plan.residents[i].name + '’s home',
-      description: plan.residents[i].job,
+      description: keeper.title,
       ...roomView(room, 0.38, 0.45),
     });
     return { id: 'h' + i, interior, pose: [x, z, angle + Math.PI] as const, scale: 1, style: i };
@@ -70,6 +73,6 @@ export async function generate(base: WorldPlan, spec: Realm): Promise<WorldPlan>
     buildings,
     name: spec.name,
     society: plan,
-    buildTown: () => islands(spec, ring, kit),
+    buildTown: () => islands(spec, ring, kit, base.movement),
   };
 }

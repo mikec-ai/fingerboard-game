@@ -1,3 +1,5 @@
+import { bellBeat } from './mechanism/beat.ts';
+
 // Bake the four little instruments once, on the first sound gesture.
 // Using a short sample bank keeps synthesis and decoding out of the frame loop.
 function instruments(ctx: AudioContext) {
@@ -92,7 +94,7 @@ function movement(ctx: AudioContext) {
     notes.clear();
   }
 
-  function update(minutes: number, paused: boolean) {
+  function update(minutes: number, paused: boolean, atBell = false) {
     if (paused || document.hidden || ctx.state !== 'running') return hush();
     const now = ctx.currentTime;
     if (previous === undefined || minutes < previous) {
@@ -107,7 +109,7 @@ function movement(ctx: AudioContext) {
     // fast-forward into a faster escapement without transposing the village.
     if (now + 0.07 >= nextTick) {
       const speed = (minutes - beatMinutes) / Math.max(0.001, now - lastBeat);
-      const interval = speed > 30 ? 0.25 : speed > 5 ? 1 / 3 : 0.5;
+      const interval = speed > 6 ? 0.25 : speed > 1 ? 1 / 3 : 0.5;
       tick = !tick;
       nextTick = Math.max(nextTick, now);
       play(sounds.tick, nextTick, tick ? 1.07 : 0.91, 0.075 * Math.sqrt(interval));
@@ -117,20 +119,14 @@ function movement(ctx: AudioContext) {
     }
 
     const hour = Math.floor(minutes / 60);
-    if (hour !== Math.floor(previous / 60) && now >= nextBell) {
-      // Rosa rings a tiny fourth bell for her sister across the pass.
-      const tune = hour % 2 ? [7, 4, 2, 12] : [0, 7, 4, 14];
-      tune.forEach((step, i) =>
-        play(
-          sounds.bell,
-          now + [0, 0.46, 0.78, 1.48][i],
-          2 ** (step / 12),
-          [0.078, 0.051, 0.046, 0.027][i],
-          -0.16,
-        ),
-      );
-      nextBell = now + 11.5;
-      nextCall = now + 3.6;
+    // The mechanical hammer tests once a minute and sounds three times at
+    // the quarter. Let the complete sequence be heard beside the tower.
+    const { minute, quarter, index } = bellBeat(minutes);
+    const struck = previous < minute || bellBeat(previous).index !== index;
+    if ((atBell || quarter) && struck && now >= nextBell) {
+      play(sounds.bell, now, quarter ? [1, 1.25, 1.5][index] : 1, atBell ? 0.075 : 0.037, -0.16);
+      nextBell = now + 0.13;
+      nextCall = now + 1.5;
     }
     previous = minutes;
 
@@ -149,7 +145,11 @@ function movement(ctx: AudioContext) {
     }
   }
 
-  return { update, hush };
+  function wind() {
+    for (let i = 0; i < 8; i++)
+      play(sounds.tick, ctx.currentTime + i * 0.1, 1.58 - (i % 2) * 0.31, 0.083, 0.25);
+  }
+  return { update, hush, wind };
 }
 
 export function soundscape() {
@@ -181,8 +181,14 @@ export function soundscape() {
     if (document.hidden) watch?.hush();
     else if (enabled) wake();
   });
-  function update(minutes: number, paused: boolean) {
-    if (enabled) watch?.update(minutes, paused);
+  function update(minutes: number, paused: boolean, atBell = false) {
+    if (enabled) watch?.update(minutes, paused, atBell);
   }
-  return { toggle, update };
+  return {
+    toggle,
+    update,
+    wind: () => {
+      if (enabled) watch?.wind();
+    },
+  };
 }

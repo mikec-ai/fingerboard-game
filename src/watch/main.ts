@@ -1,6 +1,10 @@
+import { mainspring, type Power } from './mechanism/service.ts';
+import { guide } from './mechanism/guide.ts';
+import { minutesPerSecond } from './people/traffic.ts';
 import './style.css';
-import { reader } from './story/reader.ts';
-import type { WorldPlan } from './world/blueprint.ts';
+import { openBook } from './story/archive.ts';
+import { el, click, entry } from './ui.ts';
+import type { WorldPlan, Lookout } from './world/blueprint.ts';
 import { resolvePath } from './realms/path.ts';
 import { hourvale } from './world/hourvale.ts';
 import { createWatch } from './scene.ts';
@@ -9,10 +13,6 @@ import type { Pose } from './camera/orbit.ts';
 import { lens } from './lens.ts';
 import { soundscape } from './sound.ts';
 
-const el = (id: string) => document.getElementById(id)!;
-const click = (id: string, fn: () => void) => {
-  el(id).onclick = fn;
-};
 const canvas = el('world') as HTMLCanvasElement;
 const dialog = document.querySelector('dialog')!;
 const body = document.body;
@@ -21,7 +21,7 @@ type Engine = Awaited<ReturnType<typeof createWatch>>;
 const audio = soundscape();
 let speed = 1,
   paused = false;
-const visits = new Map<string, { minutes: number; pose: Pose }>();
+const visits = new Map<string, { minutes: number; pose: Pose; power: Power }>();
 
 function mount(
   watch: Engine,
@@ -38,25 +38,31 @@ function mount(
   if (saved) sim.advance(saved.minutes - sim.minutes);
   else if (startHour >= 0 && startHour < 24)
     sim.advance((startHour * 60 - (sim.minutes % 1440) + 1440) % 1440);
-  const scene = watch.mount(sim, world);
+  const archive = !path && (location.hash === '#book' || location.hash === '#story');
+  // Old reading state lives behind an explicit link. An ordinary visit
+  // to the movement should never inherit a story prop or station.
+  const power = saved?.power ?? mainspring();
+  const scene = watch.mount(sim, archive ? world : { ...world, buildStory: undefined }, power, !!path);
+  body.toggleAttribute('data-archive', archive);
+  el('begin').hidden = !(archive || path);
+  el('trace').hidden = archive || !!path;
   const address = path ? path.split('.') : [];
   let selected: number | null = null;
   document.title = world.name + ' · A clockwork civilization';
   document.querySelector('h1')!.textContent = world.name;
-  el('subtitle').textContent = path ? owner + '’s watch · ' + address.length : 'A clockwork civilization';
+  el('subtitle').textContent = path ? owner + '’s watch · ' + address.length : 'A living pocket watch';
   dialog.querySelector('small')!.textContent = world.name;
   el('roomsHelp').hidden = !world.lookouts.some((lookout) => lookout.room);
   el('world').setAttribute('aria-label', world.name + ' · Drag to orbit. Pinch or scroll to zoom.');
   body.dataset.world = world.name;
   body.toggleAttribute('data-nested', !!path);
-  el('tour').hidden = el('person').hidden = el('focus').hidden = el('dispatch').hidden = true;
+  el('tour').hidden = el('person').hidden = el('focus').hidden = true;
   el('registry').replaceChildren();
   el('doors').replaceChildren();
   el('household').hidden = true;
   el('household').replaceChildren();
   el('places').replaceChildren();
   el('events').replaceChildren();
-  delete el('events').dataset.last;
   el('begin').onclick = null;
   if (path) {
     el('begin').textContent = '‹  Back to ' + parent;
@@ -74,16 +80,19 @@ function mount(
     stamp = -1,
     ready = false;
   let loading = Promise.resolve();
+  function visit(place: Lookout) {
+    dialog.close();
+    camera.lookAtPlace(place);
+  }
+  const explorer = guide(world, scene, sim, track, visit);
   const camera: ReturnType<typeof lens> = lens(
     canvas,
     scene,
-    sim,
     world,
     (id) => {
       selected = id;
       stamp = -1;
       el('person').hidden = id === null;
-      el('dispatch').hidden = id !== null || locationIndex >= 0;
       if (id === null) return;
       const p = sim.people[id];
       const home = p && homes.find((view) => view.id === roomOf(p.home));
@@ -93,14 +102,13 @@ function mount(
       el('descend').hidden = !p;
       el('descend').textContent = p ? 'Open ' + p.name + '’s watch' : '';
       el('name').textContent = p?.name ?? 'The Express';
-      el('job').textContent = p?.job ?? 'Steam railway';
-      el('story').textContent = p?.story ?? 'Three carriages make a full turn along the rim of the watch.';
+      explorer.follow(id);
     },
     (place) => {
+      explorer.focus(place);
       locationIndex = place ? world.lookouts.indexOf(place) : -1;
       el('tour').hidden = !place;
       el('return').textContent = place ? place.label + '  ×' : '';
-      el('dispatch').hidden = !!place;
       const household = el('household');
       household.replaceChildren();
       household.hidden = !place?.room;
@@ -134,71 +142,27 @@ function mount(
     camera.follow(id);
   }
   const registry = el('registry');
-  function entry(label: string, extra: string, index: number) {
-    const button = document.createElement('button');
-    for (const text of [label, extra]) {
-      const span = document.createElement('span');
-      span.textContent = text;
-      button.append(span);
-    }
-    button.onclick = () => track(index);
-    return button;
-  }
-  registry.append(entry('The Express', 'Railway', -1));
-  sim.people.forEach((p, i) => registry.append(entry(p.name, p.job, i)));
+  registry.append(entry('The Express', 'Railway', () => track(-1)));
+  sim.people.forEach((p, i) => registry.append(entry(p.name, scene.crew.roster[i].title, () => track(i))));
   function tour(step: number) {
     const current = world.lookouts[locationIndex];
     const views = current?.room ? homes : sights;
     const i = views.indexOf(current);
     camera.lookAtPlace(views[(i + step + views.length) % views.length]);
   }
-  for (const view of world.lookouts) {
-    const item = entry(view.label, view.description, 0);
+  function placeButton(view: Lookout) {
+    const item = entry(view.label, view.description, () => visit(view));
     item.dataset.lookout = view.id;
-    item.onclick = () => {
-      dialog.close();
-      camera.lookAtPlace(view);
-    };
-    el(view.room ? 'doors' : 'places').append(item);
+    return item;
   }
-  el('places').append(entry('The Express', 'Ride the railway', -1));
+  for (const view of world.lookouts) el(view.room ? 'doors' : 'places').append(placeButton(view));
+  el('places').append(entry('The Express', 'Ride the railway', () => track(-1)));
   click('tourBack', () => tour(-1));
   click('tourNext', () => tour(1));
   click('return', camera.close);
-  click('dispatch', () => openPage('log', 'Village journal'));
-  const views = new Map([...world.lookouts, ...world.shots].map((view) => [view.id, view]));
-  const unlocked = world.shots
-    .filter((shot) => shot.requires)
-    .map((shot) => {
-      const button = entry(shot.label, shot.description, 0);
-      button.id = shot.id;
-      button.hidden = true;
-      button.onclick = () => {
-        dialog.close();
-        camera.lookAtPlace(shot);
-      };
-      el('places').prepend(button);
-      return { button, requirement: shot.requires! };
-    });
-  const tale = world.book
-    ? reader(world.book, {
-        apply: (facts) => {
-          scene.apply?.(facts);
-          for (const { button, requirement } of unlocked) button.hidden = !facts.has(requirement);
-          // A replay replaces the previous ending in the world and in the
-          // journal. Preserve unrelated events, including their timestamps.
-          const stale = Object.entries(world.book?.notices ?? {})
-            .filter(([fact]) => !facts.has(fact))
-            .map(([, notice]) => notice);
-          sim.events = sim.events.filter((line) => !stale.some((text) => line.endsWith(' · ' + text)));
-          for (const fact of facts) {
-            const notice = world.book?.notices?.[fact];
-            if (notice && !sim.events.some((line) => line.endsWith(' · ' + notice))) sim.note(notice);
-          }
-          stamp = -1;
-        },
-        show: (id) => camera.lookAtPlace(views.get(id), true),
-        leave: camera.close,
+  const tale = archive
+    ? openBook(world, scene, sim, camera, placeButton, track, () => {
+        stamp = -1;
       })
     : undefined;
   if (saved) camera.restore(saved.pose);
@@ -219,42 +183,9 @@ function mount(
       minutes = stamp % 60;
     time.textContent = [hours, minutes].map((v) => String(v).padStart(2, '0')).join(':');
     body.toggleAttribute('data-night', hours < 6 || hours >= 18);
-    el('dispatch').hidden = selected !== null || locationIndex >= 0;
-    el('dispatch').textContent = sim.events[0] ?? '';
     el('day').textContent = 'Day ' + sim.day;
-    if (selected !== null) {
-      const p = sim.people[selected];
-      el('activity').textContent = p?.activity ?? 'Circling ' + world.name;
-      el('upcoming').textContent = p
-        ? 'Next · ' + p.next
-        : scene.extraStop
-          ? 'Calling at ' + scene.extraStop
-          : 'One lap every 65 seconds at 1×';
-    }
-    if (dialog.open && !el('log').hidden) {
-      el('stores').textContent = path
-        ? Object.entries(sim.stock)
-            .map(([name, n]) => n + ' ' + name)
-            .join(' · ')
-        : sim.grain + ' rye sacks  ·  ' + sim.flour + ' flour sacks  ·  ' + sim.bread + ' loaves';
-      const events = el('events');
-      if (events.dataset.last !== sim.events[0]) {
-        events.dataset.last = sim.events[0];
-        events.replaceChildren(
-          ...sim.events.map((line) => {
-            const [at, message] = line.split(' · ');
-            const button = document.createElement('button');
-            const label = document.createElement('b');
-            label.textContent = at;
-            button.append(label, message);
-            const i = sim.people.findIndex((p) => message.startsWith(p.name + ' '));
-            if (i >= 0) button.onclick = () => track(i);
-            else button.disabled = true;
-            return button;
-          }),
-        );
-      }
-    }
+    if (selected !== null) explorer.status(selected);
+    if (dialog.open && !el('log').hidden) (tale ?? explorer).log();
   }
   function openPage(page: string, title: string) {
     el('pageTitle').textContent = title;
@@ -264,10 +195,21 @@ function mount(
     stamp = -1;
     refresh();
   }
+  function wind() {
+    scene.crew.wind();
+    audio.wind();
+    if (paused) pause(false);
+    explorer.update();
+  }
+  click('trace', () => {
+    camera.lookAtPlace(world.lookouts.find((p) => p.id === 'spring'));
+    wind();
+  });
+  click('wind', wind);
   click('homes', () => openPage('doors', 'Step inside'));
   click('explore', () => openPage('places', 'Explore the watch'));
-  click('residents', () => openPage('registry', 'Villagers'));
-  click('journal', () => openPage('log', 'Village journal'));
+  click('residents', () => openPage('registry', 'Keepers'));
+  click('journal', () => openPage('log', 'Watch log'));
   click('help', () => openPage('guide', 'Explore the gear'));
   click('ride', () => track(-1));
   click('close', () => dialog.close());
@@ -329,20 +271,24 @@ function mount(
     { signal: session.signal },
   );
   let last = 0,
-    animationTime = (sim.minutes - world.society.startMinute) / 2;
+    animationTime = (sim.minutes - world.society.startMinute) / minutesPerSecond;
   function frame(now: number) {
     if (session.signal.aborted) return;
     const dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
     last = now;
     if (!paused && !document.hidden) {
       const rate = tale?.active ? 0.6 : speed;
-      sim.advance(dt * rate * 2);
-      animationTime += dt * rate;
+      // Don't repay a loading stall with a sprint. The camera uses real
+      // frame time and the village clock only consumes the visible step.
+      const elapsed = Math.min(dt, 1 / 12) * rate;
+      sim.advance(elapsed * minutesPerSecond);
+      animationTime += elapsed;
     }
-    audio.update(sim.minutes, paused);
+    audio.update(sim.minutes, paused, world.lookouts[locationIndex]?.id === 'chime');
     const light = scene.update(animationTime, dt);
     el('haze').style.opacity = String(0.2 + 0.75 * light);
     camera.update(dt);
+    explorer.update();
     scene.draw();
     refresh();
     if (!ready) {
@@ -353,7 +299,7 @@ function mount(
   }
   loading.then(() => requestAnimationFrame(frame)).catch(failed);
   return () => {
-    visits.set(path, { minutes: sim.minutes, pose: camera.bookmark() });
+    visits.set(path, { minutes: sim.minutes, pose: camera.bookmark(), power });
     session.abort();
     if (tale?.active) tale.close();
     el('bookmark').onclick = null;

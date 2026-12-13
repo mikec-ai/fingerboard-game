@@ -1,3 +1,5 @@
+import { belfry } from '../mechanism/belfry.ts';
+import type { MovementPlan } from '../world/movement.ts';
 import { shoreline } from './shore.ts';
 import * as T from 'three';
 import { batch } from '../render/batch.ts';
@@ -13,7 +15,12 @@ type Assets = {
   dwelling: (seed: number) => T.Group;
 };
 const tau = 2 * Math.PI;
-export function islands(spec: Realm, ring: ReturnType<typeof islandMap>['ring'], kit: Assets) {
+export function islands(
+  spec: Realm,
+  ring: ReturnType<typeof islandMap>['ring'],
+  kit: Assets,
+  movement: MovementPlan,
+) {
   const root = new T.Group(),
     random = seed(spec.seed + 17);
   const lamps: T.Vector3[] = [];
@@ -117,13 +124,15 @@ export function islands(spec: Realm, ring: ReturnType<typeof islandMap>['ring'],
       ]);
     }
   });
+  const deck = 0.065;
+  root.add(belfry(movement, deck, brass, steel));
   const { out, animate, smoke } = batch(root);
   forest(out, trees);
-  out.position.y = 0.065;
+  out.position.y = deck;
   const beacon = kit.beacon?.();
   if (beacon) out.add(beacon.group);
   const water = sea(spec.theme, spec.seed);
-  water.group.position.y = -0.065;
+  water.group.position.y = -deck;
   out.add(water.group);
   return {
     group: out,

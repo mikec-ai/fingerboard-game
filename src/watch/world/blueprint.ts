@@ -31,6 +31,7 @@ export interface CameraPose {
   readonly elevation: number;
 }
 export interface Lookout extends CameraPose {
+  readonly pickRadius?: number;
   readonly requires?: string;
   readonly id: string;
   readonly label: string;

@@ -1,5 +1,9 @@
+import { barrel } from './mechanism/barrel.ts';
+import { bridge } from './mechanism/bridge.ts';
+import { register } from './mechanism/register.ts';
+import { balanceMount, type Spindle, shaft } from './world/instrument.ts';
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { join, lathe, type Profile } from './mechanism/machining.ts';
 import { balance } from './balance.ts';
 import { engagement, type MovementPlan } from './world/movement.ts';
 
@@ -23,7 +27,7 @@ function assembly() {
     parts.get(m)!.push((g.index ? g.toNonIndexed() : g).translate(x, y, z));
   }
   function rim(m: T.Material, r: number, depth: number, y: number, w: number) {
-    const points = [
+    const points: Profile = [
       [r - w, -depth],
       [r - 0.035, -depth],
       [r, -depth + 0.035],
@@ -32,22 +36,12 @@ function assembly() {
       [r - w, 0],
       [r - w, -depth],
     ];
-    add(
-      m,
-      new T.LatheGeometry(
-        points.map(([u, v]) => new T.Vector2(u, v)),
-        48,
-      ),
-      0,
-      y,
-    );
+    add(m, lathe(points, 48), 0, y);
   }
   function build() {
     const g = new T.Group();
     for (const [m, all] of parts) {
-      const mesh = new T.Mesh(mergeGeometries(all), m);
-      mesh.castShadow = mesh.receiveShadow = true;
-      g.add(mesh);
+      g.add(join(all, m));
     }
     return g;
   }
@@ -164,10 +158,22 @@ function dial() {
 export function clockwork(driver: T.Group, plan: MovementPlan) {
   const group = new T.Group();
   const regulator = balance();
-  const a = (plan.balanceAngle * Math.PI) / 180;
-  regulator.group.position.set(13.91 * Math.sin(a), 0, 13.91 * Math.cos(a));
-  regulator.group.rotation.y = a;
+  const bearing = balanceMount(plan);
+  regulator.group.position.set(bearing.x, 0, bearing.z);
+  regulator.group.rotation.y = bearing.angle;
   group.add(regulator.group, dial());
+  const spring = barrel(),
+    transmission = bridge(),
+    hands = register();
+  function install(unit: T.Group, part: Spindle) {
+    const mount = shaft(plan, part);
+    unit.position.set(mount.x, 0, mount.z);
+    group.add(unit);
+  }
+  install(spring.group, 'spring');
+  install(transmission.group, 'gears');
+  install(hands.group, 'dial');
+  const input = shaft(plan, 'gears');
   const shafts = assembly();
   const wheels = plan.wheels.map(([degrees, teeth, spokes], index) => {
     const info = engagement(plan, degrees, teeth);
@@ -179,16 +185,33 @@ export function clockwork(driver: T.Group, plan: MovementPlan) {
     return { wheel, info };
   });
   // A recessed train of finer wheels is visible through the spoke openings.
-  const low: T.Group[] = [];
-  const template = cog(22, 2.88, 8, blued);
+  // A single instance buffer moves all finishes of the buried wheels.
+  // They receive light through the spokes. Their shadows fall inside the case.
+  const low: T.Matrix4[] = [];
   for (let i = 0; i < 12; i++) {
-    const a = ((i + 0.1) * tau) / 12,
-      r = 14.01;
-    const wheel = template.clone();
-    wheel.position.set(r * Math.sin(a), -2.41, r * Math.cos(a));
-    if (wheel.position.distanceTo(regulator.group.position) < 6) continue;
-    low.push(wheel);
-    group.add(wheel);
+    const a = ((i + 0.1) * tau) / 12;
+    const at = new T.Vector3(14.01 * Math.sin(a), -2.41, 14.01 * Math.cos(a));
+    if (at.distanceTo(regulator.group.position) >= 6) low.push(new T.Matrix4().setPosition(at));
+  }
+  const transforms = new T.InstancedBufferAttribute(new Float32Array(16 * low.length), 16).setUsage(
+    T.DynamicDrawUsage,
+  );
+  const turn = new T.Matrix4();
+  function recess(angle: number) {
+    low.forEach((base, i) =>
+      turn
+        .makeRotationY(angle * (i % 2 ? 1.8 : -1.8))
+        .copyPosition(base)
+        .toArray(transforms.array, i * 16),
+    );
+    transforms.needsUpdate = true;
+  }
+  recess(0);
+  for (const mesh of cog(22, 2.88, 8, blued).children as T.Mesh[]) {
+    const layer = new T.InstancedMesh(mesh.geometry, mesh.material, low.length);
+    layer.instanceMatrix = transforms;
+    layer.receiveShadow = true;
+    group.add(layer);
   }
   shafts.rim(blued, 16.99, 0.73, -2.67, 0.38);
   shafts.rim(burnish, 16.88, 0.15, -2.57, 0.13);
@@ -197,13 +220,14 @@ export function clockwork(driver: T.Group, plan: MovementPlan) {
   return {
     group,
     balance: regulator.group.position,
-    update(seconds: number) {
+    update(seconds: number, minutes: number, wind: number, reserve: number) {
       const angle = (seconds * tau) / plan.secondsPerTurn;
       driver.rotation.y = angle;
+      spring.update(seconds, wind, reserve);
+      transmission.update(input.rotation(angle));
+      hands.update(minutes);
       for (const { wheel, info } of wheels) wheel.rotation.y = info.rotation(angle);
-      low.forEach((wheel, index) => {
-        wheel.rotation.y = angle * (index % 2 ? 1.8 : -1.8);
-      });
+      recess(angle);
       regulator.update(seconds);
     },
   };

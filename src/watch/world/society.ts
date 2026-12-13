@@ -1,9 +1,17 @@
+import { addRounds } from './errands.ts';
 import { edges, nodes } from '../map.ts';
 import type { Arrival, Errand, Point, SocietyPlan } from '../sim.ts';
 
 const FIRST_BELL = 16 * 60;
 
 const places: Record<string, string> = {
+  west: 'the mill race',
+  east: 'the arcades',
+  north: 'the upper lane',
+  lane: 'the orchard lane',
+  fork: 'the railway crossing',
+  bend: 'the garden gate',
+  ridge: 'the ridge',
   square: 'the square',
   tower: 'the clock tower',
   bakery: 'the bakery',
@@ -207,6 +215,36 @@ function routine(index: number, home: string): Errand[] {
     // Five rounds. Each of three farmers delivers two sacks. Two millers
     // and two bakers process three apiece. Daily output feeds all 30.
     for (const start of [335, 465, 595, 725, 855]) {
+      if (start < 855) {
+        const cycle = (start - 335) / 130;
+        if (job === 'Farmer') {
+          go(start + 58 + index * 6, 'farm', task);
+          go(
+            start + 96 + index * 5,
+            ['lane', 'west', 'market', 'north'][(cycle + index) % 4],
+            [
+              'Stacking straw',
+              'Sharpening a scythe',
+              'Checking the price of rye',
+              'Inspecting the grain store',
+            ][(cycle + index) % 4],
+          );
+        } else if (job === 'Miller') {
+          go(start + 105 + (index - 3) * 8, 'mill', task);
+          go(
+            start + 144 + (index - 3) * 6,
+            cycle % 2 ? 'west' : 'north',
+            cycle % 2 ? 'Checking the sluice' : 'Collecting empty sacks',
+          );
+        } else {
+          go(
+            start + 133 + (index - 5) * 8,
+            cycle % 2 ? 'station' : 'square',
+            cycle % 2 ? 'Delivering bread for the train' : 'Selling warm loaves',
+          );
+          go(start + 164 + (index - 5) * 9, 'bakery', 'Feeding the starter');
+        }
+      }
       if (job === 'Farmer') {
         go(start + index * 4, 'farm', task);
         go(start + 36 + index * 4, 'mill', 'Unloading rye', harvest);
@@ -215,7 +253,7 @@ function routine(index: number, home: string): Errand[] {
         go(start + 78 + (index - 3) * 5, 'bakery', 'Delivering flour', mill);
       } else {
         go(start + 67 + (index - 5) * 8, 'market', 'Collecting firewood');
-        go(start + 100 + (index - 5) * 8, 'bakery', task, bake);
+        go(start + 100 + (index - 5) * (start === 855 ? 9 : 8), 'bakery', task, bake);
       }
     }
     go(990 + shift, visit, 'Visiting friends');
@@ -226,20 +264,20 @@ function routine(index: number, home: string): Errand[] {
     go(711 + shift, home, 'Having lunch');
     go(808 + shift, workplace, task);
     if (name === 'Flora') go(962, 'station', 'Leaving a gentian on the steps', flowers);
-    else if (name === 'Jakob') go(972, 'tower', 'Showing Lina a new atlas', atlas);
+    else if (name === 'Jakob') go(974, 'tower', 'Showing Lina a new atlas', atlas);
     else if (name === 'Lina') go(960, 'tower', 'Waiting for Jakob');
     else if (name === 'Rosa') go(976, 'square', 'Listening for the echo');
     else go(923 + ((index * 17) % 85) + Math.floor(index / 5), visit, 'Making the afternoon rounds');
     go(1020 + shift, workplace, 'Finishing work');
   }
-  go(1080 + index * 3, home, 'Sharing supper', supper);
+  go(1080 + index * 3 + Number(name === 'Dora'), home, 'Sharing supper', supper);
   if (name === 'Vera') go(1194, 'square', 'Playing a waltz', music);
   else {
     const stroll = ['garden', 'square', 'market', 'well', 'tower', 'bakery', 'square', 'mill', 'farm'];
     go(1194 + shift, stroll[index % stroll.length], 'Taking an evening stroll');
   }
   go(1280 + shift * 2, home, 'Sleeping');
-  return plan;
+  return addRounds(name, plan);
 }
 
 // Standing room in the clearings around each junction. Leave the platform
@@ -247,6 +285,47 @@ function routine(index: number, home: string): Errand[] {
 // cutting a corner through a stall when approaching from the far side.
 const stationEntrance: Point = [0, 7.08];
 const stops: Record<string, Point[]> = {
+  west: [
+    [-2.89, -0.91],
+    [-2.4, -0.94],
+    [-2.92, -0.36],
+    [-2.34, -0.36],
+  ],
+  east: [
+    [2.1, -0.77],
+    [2.65, -0.82],
+    [2.13, -0.22],
+    [2.71, -0.26],
+  ],
+  north: [
+    [-2.67, -4.45],
+    [-2.15, -4.47],
+    [-2.68, -3.94],
+    [-2.2, -3.87],
+  ],
+  lane: [
+    [-1.45, 3.09],
+    [-0.93, 3.08],
+    [-1.45, 3.63],
+    [-0.93, 3.65],
+  ],
+  fork: [
+    [-0.73, 5.43],
+    [-0.21, 5.41],
+    [-0.75, 5.96],
+    [-0.22, 5.99],
+  ],
+  bend: [
+    [4.95, -0.25],
+    [5.34, 0.1],
+    [4.87, 0.32],
+  ],
+  ridge: [
+    [3.7, -3.86],
+    [4.25, -3.9],
+    [3.7, -3.34],
+    [4.27, -3.31],
+  ],
   station: [
     [-0.53, 6.9],
     [0.51, 7.07],

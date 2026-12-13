@@ -1,3 +1,4 @@
+import { mechanicalViews } from './instrument.ts';
 import { secondFareEffects } from './second-fare-effects.ts';
 import { secondFare } from './second-fare.ts';
 import { homeViews, roomView } from './homes.ts';
@@ -34,6 +35,7 @@ const bakery: RoomPlan = {
   ],
 };
 const lookouts: Lookout[] = [
+  ...mechanicalViews(movement),
   {
     id: 'village',
     label: 'Market square',
@@ -42,15 +44,6 @@ const lookouts: Lookout[] = [
     distance: 27,
     yaw: 0.25,
     elevation: 0.54,
-  },
-  {
-    id: 'balance',
-    label: 'The escapement',
-    description: 'Watch the hairspring breathe',
-    target: [-3.13, -0.46, 13.56],
-    distance: 13.2,
-    yaw: -0.11,
-    elevation: 1.12,
   },
   {
     id: 'stars',

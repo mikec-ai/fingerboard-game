@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { join, lathe, type Profile, tintGeometry } from './mechanism/machining.ts';
 
 const tau = 2 * Math.PI;
 const gold = 0xeab258,
@@ -184,18 +184,13 @@ export function orrery() {
     const shape = g.index ? g.toNonIndexed() : g.clone();
     shape.applyMatrix4(matrix.premultiply(frame));
     if (material !== enamel) shape.deleteAttribute('uv');
-    const colors = new Float32Array(shape.getAttribute('position').count * 3);
-    const color = new T.Color(tint);
-    for (let i = 0; i < colors.length; i += 3) color.toArray(colors, i);
-    shape.setAttribute('color', new T.BufferAttribute(colors, 3));
+    tintGeometry(shape, tint);
     if (!parts.has(material)) parts.set(material, []);
     parts.get(material)!.push(shape);
   }
   function assemble(parent: T.Group) {
     for (const [material, geos] of parts) {
-      const mesh = new T.Mesh(mergeGeometries(geos), material);
-      mesh.castShadow = mesh.receiveShadow = true;
-      parent.add(mesh);
+      parent.add(join(geos, material));
     }
     frame.identity();
     parts.clear();
@@ -207,18 +202,8 @@ export function orrery() {
     parent.add(part);
     return part;
   }
-  function turn(tint: number, points: number[][], count = 32, material = brass) {
-    piece(
-      new T.LatheGeometry(
-        points.map(([r, y]) => new T.Vector2(r, y)),
-        count,
-      ),
-      tint,
-      0,
-      0,
-      0,
-      material,
-    );
+  function turn(tint: number, points: Profile, count = 32, material = brass) {
+    piece(lathe(points, count), tint, 0, 0, 0, material);
   }
   function shaft(tint: number, from: number[], to: number[], radius: number, segments = 10) {
     const a = new T.Vector3(...from),

@@ -1,4 +1,6 @@
-import { heldLoad, hold } from './work.ts';
+import type { Tool } from '../world/duties.ts';
+import { business } from './business.ts';
+import { heldLoad, hold, present } from './work.ts';
 import { Bone, Group } from 'three';
 
 export interface Person {
@@ -7,6 +9,8 @@ export interface Person {
   walking: boolean;
   job: string;
   name?: string;
+  tool?: Tool;
+  carrying?: boolean;
   activity?: string;
   destination?: string;
   yaw?: number;
@@ -42,7 +46,7 @@ export function rig(group: Group, palette: Bone[], index: number) {
   let lastX = NaN,
     lastZ = NaN,
     yaw = Math.sin(index * 3.57) * 1.4;
-  let phase = index * 2.3,
+  let phase = (index * 0.37) % 1,
     motion = 0;
   let skirted = false;
   // Project both leg segments onto the vertical. The bind pose puts a
@@ -52,79 +56,112 @@ export function rig(group: Group, palette: Bone[], index: number) {
     return 164 * Math.cos(flex) - 6 * Math.sin(flex);
   }
   const standing = legHeight(restBend);
+  const femur = Math.hypot(83, 3),
+    shin = Math.hypot(81, 3);
+  const thighOffset = Math.atan2(3, 83),
+    calfOffset = Math.atan2(3, 81);
   function move(person: Person, time: number, dt: number) {
     const { x, z, walking } = person;
     const dx = x - lastX,
       dz = z - lastZ;
-    if (person.yaw !== undefined) yaw = person.yaw;
-    if (walking && dx * dx + dz * dz > 1e-12) {
-      const delta = Math.atan2(dx, dz) - yaw;
-      yaw += Math.atan2(Math.sin(delta), Math.cos(delta)) * (1 - Math.exp(-dt * 22));
-      // Ground travel drives the stride. Bound the change at high time scales
-      // to avoid strobing when an entire street passes between frames.
-      phase += Math.min(((Math.hypot(dx, dz) / scale) * Math.PI) / 170, Math.PI * 0.68);
+    const distance = Number.isFinite(lastX) ? Math.hypot(dx, dz) : 0;
+    const speed = dt > 0 ? distance / dt : 0;
+    const locomotion = speed > 0.004;
+    // Lengths in bind units. A foot advances one full stride per cycle.
+    // Shorter strides keep the knees below the drape of a long skirt.
+    const length = skirted ? 253 : 298;
+    const targetYaw = locomotion ? Math.atan2(dx, dz) : person.yaw;
+    if (targetYaw !== undefined) {
+      if (!Number.isFinite(lastX)) yaw = targetYaw;
+      else {
+        const delta = targetYaw - yaw;
+        yaw += Math.atan2(Math.sin(delta), Math.cos(delta)) * (1 - Math.exp(-dt * (locomotion ? 22 : 6)));
+      }
     }
+    if (locomotion) phase = (phase + Math.min(distance / (length * scale), 0.34)) % 1;
     lastX = x;
     lastZ = z;
-    motion += (Number(walking) - motion) * (1 - Math.exp(-dt * 17));
-    const stride = Math.sin(phase) * motion;
-    const swing = Math.cos(phase) * motion;
+    motion += (Math.min(1, speed / 0.11) - motion) * (1 - Math.exp(-dt * 21));
+    const stride = Math.cos(phase * Math.PI * 2) * motion;
+    const swing = Math.sin(phase * Math.PI * 2) * motion;
     const breath = Math.sin(time * 2.05 + index * 1.23);
     const rest = Math.sin(index * 3.5 + time * 0.72) * (1 - motion);
     const weightShift = Math.cos(index * 2.4) * 0.029 * (1 - motion);
     const goods = heldLoad(person);
-    // Stagger work cycles across the group. Keep an upright carrying
-    // posture while crossing the square. Ease into the knees to unload.
-    const arc = 0.5 - 0.5 * Math.cos(time * 1.13 + index * 1.97);
-    const lower = goods && !walking ? (1 - motion) * Math.pow(arc, 4) : 0;
-    load.node.scale.setScalar(goods ? 1 : 0);
-    load.node.position.set(0, -17 - 15 * lower + breath * 1.5, 72 + 2 * lower);
-    load.node.rotation.set(-0.13 + 0.1 * lower, 0, 0.022 * breath);
+    // Keep the worker's glance and weight shift while their forearms are
+    // occupied. Reduce the upper-body amplitude under a load.
+    const task = !walking ? business(person, time, index) : undefined;
+    const restBlend = 1 - motion;
+    const attention = restBlend * (goods ? 0.46 : 1);
+    const bow = (task?.bow ?? 0) * attention;
+    const turn = (task?.turn ?? 0) * attention;
+    const lean = (task?.lean ?? 0) * attention;
+    const nod = (task?.nod ?? 0) * attention;
+    const look = (task?.look ?? 0) * attention;
+    const lower = present(load.node, goods, time, index, walking ? 0 : restBlend, breath);
+    const inspect = goods ? Math.max(0, load.node.position.y + 17) / 24 : 0;
     const crouch = (skirted ? 0.36 : 0.59) * lower;
-    const amplitude = skirted ? 0.307 : 0.435;
-    const drop = standing - Math.cos(amplitude * stride) * legHeight(crouch + restBend);
+    // The pelvis drops into double support and rises over the planted
+    // foot. Reserve a few degrees of knee bend even at full extension.
+    const rise = (skirted ? 10 : 13) + (skirted ? 5 : 7) * Math.cos(phase * 4 * Math.PI);
+    const drop = standing - legHeight(crouch + restBend) + rise * motion;
     root.node.scale.setScalar(scale);
     root.node.position.set(x, scale * (181 - drop), z);
-    root.node.rotation.set(0, yaw + 0.079 * stride, weightShift - 0.032 * swing, 'YXZ');
+    root.node.rotation.set(0, yaw, weightShift, 'YXZ');
     chest.node.rotation.set(
-      0.017 + 0.082 * motion + 0.009 * breath + lower * 0.53,
-      -0.168 * stride + 0.04 * rest,
-      -weightShift + 0.028 * swing,
+      0.025 + 0.065 * motion + 0.014 * breath + lower * 0.53 + bow,
+      -0.118 * stride + 0.073 * rest + turn,
+      -weightShift + 0.045 * swing + lean,
     );
     head.node.rotation.set(
-      -0.027 - 0.04 * motion + 0.018 * breath + (goods ? 0.09 : 0) + 0.085 * lower,
-      0.125 * stride + 0.21 * rest,
+      -0.027 - 0.04 * motion + 0.018 * breath + (goods ? 0.09 : 0) + 0.085 * lower + nod + 0.19 * inspect,
+      0.085 * stride + 0.21 * rest + look,
       weightShift * 0.38 - 0.02 * rest,
     );
+    hem.node.position.z = 7 * motion;
     hem.node.rotation.set(
-      -0.077 * lower - 0.019 * motion + 0.03 * Math.sin(phase * 2) * motion,
+      -0.077 * lower - 0.019 * motion + 0.03 * Math.sin(phase * Math.PI * 4) * motion,
       0.08 * swing,
       0.019 * stride,
     );
     for (const { side, shoulder, elbow, hip, knee, ankle } of limbs) {
       const forward = side * stride;
-      // A thigh swings forward as the opposite arm moves forward. Knee
-      // flexion shortens the swinging leg, then the boot settles onto its sole.
-      const lift = Math.max(0, side * swing);
-      const bend = 2 * (restBend + crouch) + (skirted ? 0.58 : 0.78) * lift;
-      const step = crouch + amplitude * forward + (skirted ? 0.25 : 0.38) * lift;
-      hip.node.rotation.set(-step - restBend, 0, 0.022 * side);
+      // In stance, subtract world travel exactly. In swing, a smooth
+      // polynomial returns the boot with matching velocity at both ends.
+      const cycle = (phase + (side < 0 ? 0.5 : 0)) % 1;
+      const t = Math.max(0, 2 * cycle - 1);
+      const lift = Math.sin(t * Math.PI) ** 2 * motion;
+      const reach = length * (0.25 - cycle + t * t * (3 - 2 * t)) * motion;
+      const toe = 0.39 * lift * (1.6 - 2 * t);
+      const vertical = 163.4 - drop + 0.6 * motion - (skirted ? 18 : 23) * lift;
+      // Solve both leg segments in the sagittal plane. Bind offsets
+      // place the knees slightly forward of the hips and ankles.
+      const extension = Math.min(femur + shin - 0.1, Math.hypot(vertical, reach));
+      const thigh =
+        Math.atan2(reach, vertical) +
+        Math.acos((femur * femur + extension * extension - shin * shin) / (2 * femur * extension));
+      const flexion = Math.acos((extension * extension - femur * femur - shin * shin) / (2 * femur * shin));
+      const step = thigh - thighOffset;
+      const bend = flexion - thighOffset - calfOffset;
+      hip.node.rotation.set(-step, 0, 0.022 * side);
       knee.node.rotation.x = bend;
-      ankle.node.rotation.set(step + restBend - bend + 0.39 * lift, side * 0.085, -0.022 * side);
+      ankle.node.rotation.set(step - bend + toe, side * 0.085, -0.022 * side);
       if (goods) {
         hold(shoulder.node, elbow.node, side, skirted, load.node, goods);
         continue;
       }
+      const reachArm = (task ? (side > 0 ? task.reach : task.otherReach) : 0) * restBlend;
+      const bendArm = (task ? (side > 0 ? task.bend : task.otherBend) : 0) * restBlend;
       const raised =
         (1 - motion) * (0.13 + 0.11 * Math.cos(index + side * 2)) * Number(index % 3 === 1 || skirted);
       shoulder.node.rotation.set(
-        0.075 + 0.3 * forward + 0.022 * rest - raised * 0.32,
-        -0.17 * side,
+        0.086 + 0.34 * forward + 0.038 * rest - raised * 0.32 - reachArm,
+        (-0.18 - 0.19 * bendArm) * side,
         side * (0.008 + 0.02 * motion + 0.009 * breath),
       );
 
       elbow.node.rotation.set(
-        -0.235 - raised - 0.12 * motion + 0.095 * forward,
+        -0.265 - raised - 0.16 * motion + 0.13 * forward - bendArm,
         0,
         -side * (raised * 0.38 + 0.018),
       );

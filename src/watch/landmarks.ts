@@ -1,3 +1,4 @@
+import { Chime } from './mechanism/chime.ts';
 import {
   BoxGeometry,
   CylinderGeometry,
@@ -333,21 +334,44 @@ export function clockTower(): Group {
     drum(pillar, ivory, 4.093, 0.12, 0.09, 0.74, 8);
     for (const y of [3.8, 4.373]) block(pillar, limestone, 0, y, 0, 0.29, 0.127, 0.29);
     for (const y of [3.901, 4.25]) drum(pillar, limestone, y, 0.134, 0.13, 0.055, 12);
-    for (const y of [3.766, 3.948]) block(side, slate, 0, y, 0.758, 1.36, 0.029, 0.047);
-    block(side, brass, 0, 3.97, 0.758, 1.371, 0.019, 0.043);
+    for (const y of [3.766, 3.863]) block(side, slate, 0, y, 0.758, 1.36, 0.029, 0.047);
+    block(side, brass, 0, 3.883, 0.758, 1.371, 0.019, 0.043);
     for (let i = -4; i <= 4; i++) {
-      block(side, slate, i * 0.122, 3.845, 0.754, 0.021, 0.21, 0.022);
-      block(side, brass, i * 0.122, 3.851, 0.764, 0.044, 0.044, 0.024).rotation.z = pi / 4;
+      block(side, slate, i * 0.122, 3.811, 0.754, 0.021, 0.107, 0.022);
+      block(side, brass, i * 0.122, 3.814, 0.764, 0.044, 0.044, 0.024).rotation.z = pi / 4;
     }
     const archway = place(side, ivory, new TorusGeometry(0.567, 0.106, 6, 14, pi), 0, 4.035, 0.622);
     archway.scale.y = 0.74;
+    const archivolt = place(side, gold, new TorusGeometry(0.565, 0.012, 6, 24, pi), 0, 4.035, 0.729);
+    archivolt.scale.y = 0.74;
+    for (const sign of [-1, 1]) {
+      for (let i = 1; i <= 3; i++) {
+        const a = (i * pi) / 8;
+        const seam = block(
+          side,
+          limestone,
+          sign * 0.56 * Math.sin(a),
+          4.035 + 0.419 * Math.cos(a),
+          0.63,
+          0.022,
+          0.179,
+          0.209,
+        );
+        seam.rotation.z = -sign * a;
+      }
+      block(side, gold, sign * 0.618, 4.238, 0.624, 0.224, 0.014, 0.221);
+    }
     block(side, sandstone, 0, 4.4, 0.637, 0.168, 0.22, 0.22);
+    const crest = pivot(side, 0, 4.352, 0.744);
+    disc(crest, brass, 0.008, 0.053, 0.017, 20);
+    disc(crest, slate, 0.018, 0.041, 0.009, 20);
+    for (let i = 0; i < 4; i++) {
+      const ray = block(crest, gold, 0, 0, 0.023, 0.009, i % 2 ? 0.047 : 0.074, 0.006);
+      ray.rotation.z = (i * pi) / 4;
+    }
+    disc(crest, gold, 0.027, 0.012, 0.008, 12);
   });
-  drum(tower, brass, 3.99, 0.367, 0.319, 0.039, 20);
-  drum(tower, gold, 4.216, 0.241, 0.233, 0.044, 20);
-  drum(tower, brass, 4.176, 0.292, 0.17, 0.435, 20);
-  drum(tower, gold, 3.973, 0.371, 0.275, 0.12, 20);
-  ball(tower, brass, 3.91, 0.092);
+  tower.add(new Chime());
   course(gold, 4.557, 1.869, 0.028);
   course(shadow, 4.477, 1.631, 0.105);
   course(slate, 4.55, 1.845, 0.093);

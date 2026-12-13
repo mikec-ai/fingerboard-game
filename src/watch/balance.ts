@@ -1,5 +1,5 @@
 import * as T from 'three';
-import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
+import { join, lathe, type Profile, tintGeometry } from './mechanism/machining.ts';
 
 const tau = Math.PI * 2;
 const gilt = 0xedbf70,
@@ -29,10 +29,7 @@ class Parts {
     g.deleteAttribute('uv');
     g.rotateY(-angle);
     g.translate(x, y, z);
-    const tint = new T.Color(color);
-    const colors = new Float32Array(g.attributes.position.count * 3);
-    for (let i = 0; i < colors.length; i += 3) tint.toArray(colors, i);
-    g.setAttribute('color', new T.BufferAttribute(colors, 3));
+    tintGeometry(g, color);
     const list = this.pieces.get(material) ?? [];
     list.push(g);
     this.pieces.set(material, list);
@@ -41,9 +38,8 @@ class Parts {
     this.add(m, color, new T.BoxGeometry(w, h, d), x, y, z, a);
   }
   // Turn a section on the lathe. All coordinates are [radius, height] pairs.
-  turn(m: Surface, color: number, profile: number[][], x = 0, z = 0, segments = 64) {
-    const points = profile.map(([r, h]) => new T.Vector2(r, h));
-    this.add(m, color, new T.LatheGeometry(points, segments), x, 0, z);
+  turn(m: Surface, color: number, profile: Profile, x = 0, z = 0, segments = 64) {
+    this.add(m, color, lathe(profile, segments), x, 0, z);
   }
   disc(m: Surface, color: number, x: number, y: number, z: number, r: number, h: number, n = 32) {
     this.add(m, color, new T.CylinderGeometry(r, r, h, n), x, y, z);
@@ -64,9 +60,7 @@ class Parts {
     const group = new T.Group();
     group.name = name;
     for (const [material, pieces] of this.pieces) {
-      const mesh = new T.Mesh(mergeGeometries(pieces), material);
-      mesh.castShadow = mesh.receiveShadow = true;
-      group.add(mesh);
+      group.add(join(pieces, material));
     }
     parent.add(group);
     return group;

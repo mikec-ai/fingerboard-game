@@ -6,9 +6,9 @@
     <meta name="theme-color" content="#08131d" />
     <meta
       name="description"
-      content="Explore a tiny Alpine civilization living on a brass watch gear. Follow any of its thirty inhabitants from first light to the evening bells."
+      content="Wind a living pocket watch. Follow its gears and meet the thirty keepers of Hourvale."
     />
-    <title>Hourvale · A clockwork civilization</title>
+    <title>Hourvale · A living pocket watch</title>
     <link rel="icon" href="./seal.svg" />
   </head>
   <body>
@@ -24,7 +24,7 @@
         <img src="./seal.svg" alt="" />
         <div>
           <h1>Hourvale</h1>
-          <small id="subtitle">A clockwork civilization</small>
+          <small id="subtitle">A living pocket watch</small>
         </div>
       </div>
       <div class="row tools">
@@ -57,8 +57,12 @@
       ><button id="tourNext" aria-label="Next view">›</button>
     </div>
     <div id="household" hidden></div>
-    <button id="dispatch" hidden></button>
-    <button id="begin" aria-label="Read The Second Fare">The Second Fare</button>
+    <button id="trace" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a9 9 0 1 0 2.5 9M18 1v5h-5M12 8v5l3 1.5"/></svg>Wind the watch</button>
+    <div id="operation" hidden>
+      <span id="purpose"></span>
+      <div class="row"><button id="wind">Wind</button><button id="keeper"></button></div>
+    </div>
+    <button hidden id="begin" aria-label="Read The Second Fare">The Second Fare</button>
     <article id="reading" hidden tabindex="-1" aria-live="polite">
       <button id="bookmark" aria-label="Save and close">×</button><small id="edition"></small>
       <h2 id="headline"></h2>
@@ -71,22 +75,22 @@
         ><button id="next" aria-label="Next resident">›</button>
       </div>
       <h2 id="name"></h2>
-      <p id="activity"></p>
+      <button id="activity"></button>
       <p id="story"></p>
       <p id="upcoming"></p>
       <button id="visit"></button><button id="descend"></button><button id="stop">Stop following</button>
     </aside>
     <div id="links" class="row">
-      <button id="residents" aria-label="Villagers">
+      <button id="residents" aria-label="Keepers">
         <svg viewBox="0 0 24 24">
           <circle cx="9" cy="7" r="3.4" />
           <path d="M2 20v-2a7 6 0 0 1 14 0v2ZM15 4a3 3 0 0 1 0 6m3 3q4 1 4 6h-3" /></svg
-        ><span>Villagers</span>
+        ><span>Keepers</span>
       </button>
-      <button id="journal" aria-label="Journal">
+      <button id="journal" aria-label="Watch log">
         <svg viewBox="0 0 24 24">
           <path d="M12 6Q8 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14M5 9q2-.8 4 .1M5 12q2-.7 4 .1" /></svg
-        ><span>Journal</span>
+        ><span>Watch log</span>
       </button>
     </div>
     <section id="transport" class="row" aria-label="Village time">
@@ -134,20 +138,19 @@
       <h2 id="pageTitle"></h2>
       <div id="guide" hidden>
         <p>
-          Every villager carries a world of their own. Choose a name under Villagers and open their watch. You
-          can keep going, one watch at a time.
+          Start at the mainspring. Wind the steel ribbon, then use the arrows to follow its power to the hands. Each keeper has a smaller watch of their own.
         </p>
         <p>
           <b>Look around</b> · Drag to orbit and tilt. Pinch to zoom. Slide two fingers together to pan.
           <span id="roomsHelp">Tap a roof to step inside, or choose a room from Homes.</span>
         </p>
         <p>
-          <b>Follow</b> · Tap a villager or the train. Open Villagers to find someone by name. Use the
+          <b>Follow</b> · Tap a gear, a keeper or the train. Open Keepers to find someone by name. Use the
           crosshair to return.
         </p>
         <p>
-          <b>Time</b> · One day takes twelve minutes at 1×. Pause to explore a moment or choose 30× to see a
-          day in 24 seconds.
+          <b>Time</b> · Walk at 1×. A day lasts one hour. Pause to explore a moment or choose 30× to see a
+          day in two minutes.
         </p>
         <p class="keys">Space pauses time. Arrow keys orbit. + and − zoom. R returns to the village.</p>
         <button id="ride">Follow the train</button>
