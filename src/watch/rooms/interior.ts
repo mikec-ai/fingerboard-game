@@ -5,7 +5,7 @@ import { illuminate, type sunPosition } from '../render/daylight.ts';
 import { batch } from '../render/batch.ts';
 import type { RoomPlan } from '../world/blueprint.ts';
 import { furniture } from './furniture.ts';
-import { shell } from './shell.ts';
+import { shell, enclosure } from './shell.ts';
 import { weather } from '../render/patina.ts';
 
 export function interior(room: RoomPlan, plaster: HTMLImageElement) {
@@ -36,8 +36,17 @@ export function interior(room: RoomPlan, plaster: HTMLImageElement) {
   scene.add(out, bounce, grounding(root, room));
   const lighting = illuminate(scene, 'room');
   const rays = windowLight(scene, room.width, room.depth);
+  let walls: T.Group | undefined;
   return {
     scene,
+    enclose(value: boolean) {
+      if (value && !walls) {
+        walls = batch(enclosure(room.width, room.depth)).out;
+        weather(walls, plaster);
+        scene.add(walls);
+      }
+      if (walls) walls.visible = value;
+    },
     update: (t: number, minutes: number, sun: ReturnType<typeof sunPosition>) => {
       lighting(sun);
       rays(t, sun);

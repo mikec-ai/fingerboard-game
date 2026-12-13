@@ -220,7 +220,7 @@ export function clockwork(driver: T.Group, plan: MovementPlan) {
   return {
     group,
     balance: regulator.group.position,
-    update(seconds: number, minutes: number, wind: number, reserve: number) {
+    update(seconds: number, minutes: number, wind: number, reserve: number, error = 0) {
       const angle = (seconds * tau) / plan.secondsPerTurn;
       driver.rotation.y = angle;
       spring.update(seconds, wind, reserve);
@@ -228,7 +228,7 @@ export function clockwork(driver: T.Group, plan: MovementPlan) {
       hands.update(minutes);
       for (const { wheel, info } of wheels) wheel.rotation.y = info.rotation(angle);
       recess(angle);
-      regulator.update(seconds);
+      regulator.update(seconds, error);
     },
   };
 }

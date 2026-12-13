@@ -89,7 +89,7 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
     const rooms = new Map<RoomPlan, Room>();
     let active: Room | undefined;
     let revision = 0;
-    async function room(plan?: RoomPlan) {
+    async function room(plan?: RoomPlan, onFoot = false) {
       const request = ++revision;
       if (!plan) {
         active = undefined;
@@ -114,11 +114,12 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
         rooms.set(plan, build);
       }
       active = rooms.get(plan)!;
+      active.enclose(onFoot);
       rooms.delete(plan);
       rooms.set(plan, active);
     }
     let poseTime: number | undefined;
-    function update(seconds: number, dt: number, sequence?: number, chamber = false) {
+    function update(seconds: number, dt: number, sequence?: number, chamber = false, error = 0) {
       const elapsed = poseTime === undefined ? 0 : seconds - poseTime;
       crew.advance(elapsed);
       pedestrians.advance(elapsed);
@@ -140,7 +141,7 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       }
       lighting(sun, sequence);
       village.update(sim.minutes, seconds, sun.daylight);
-      mechanism.update(seconds, sim.minutes, power.wind, power.reserve);
+      mechanism.update(seconds, sim.minutes, power.wind, power.reserve, error);
       weather(seconds, sun.daylight, echo);
       train.update(seconds, !!story?.extraStop);
       return sun.daylight;
@@ -168,8 +169,9 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       update,
       room,
       openHeart,
-      draw(interior?: T.Scene, exterior = false) {
-        if (interior) return lens.draw(interior, true);
+      exterior: scene,
+      draw(interior?: T.Scene, exterior = false, wide = false) {
+        if (interior) return lens.draw(interior, !wide);
         if (!active || exterior) {
           people.update(pedestrians.actors, poseTime ?? 0, camera);
           cull(camera);

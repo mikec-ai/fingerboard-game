@@ -2,6 +2,10 @@
 
 Use the same Chromium version for both builds. The script records a fixed view at 1× pixel density, sends real draw calls to software WebGL and freezes the first complete game frame. Each shot starts in an isolated browser context. The story finale uses a saved reading in that context.
 
+## Street-level review
+
+Run `node scripts/watch-shots.mjs capture /tmp/hv-walk walk stroll horizon street threshold crown` after building. Check the bridge forks and clocktower silhouette in both orientations, the brass seal at the square, the bakery door under the striped awning and the sightline to the winding station. The capture shows the initial frame of each approach. Follow up by playing from the bridge without a place override to review the turns and the route itself.
+
 ## Compare two builds
 
 From the repository root, use Node 24 and `npm ci`. Install the browser with `npx playwright install chromium` or set `CHROMIUM_PATH` to an existing Chrome or Chromium executable.

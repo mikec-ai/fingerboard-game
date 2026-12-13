@@ -137,7 +137,7 @@ function spring(parent: T.Group) {
   };
 }
 
-export function balance(): { group: T.Group; update: (seconds: number) => void } {
+export function balance(): { group: T.Group; update: (seconds: number, error?: number) => void } {
   const group = new T.Group();
   group.name = 'Balance and lever escapement';
   const finish = (metalness: number, roughness: number) =>
@@ -537,11 +537,14 @@ export function balance(): { group: T.Group; update: (seconds: number) => void }
   }
   bridge.build(group, 'Balance cock').rotation.y = 2.428;
 
-  const update = (seconds: number) => {
-    const halfBeats = seconds * 1.625;
+  const update = (seconds: number, error = 0) => {
+    // A regulator off beat loses amplitude and the two halves of its
+    // swing take different amounts of time. A tuned wheel is unchanged.
+    const beat = seconds * 1.625;
+    const halfBeats = beat + 0.16 * error * Math.cos(Math.PI * beat);
     const nearest = Math.round(halfBeats);
     const t = T.MathUtils.smoothstep(halfBeats - nearest, -0.063, 0.063);
-    const angle = 2.57 * Math.sin(Math.PI * halfBeats);
+    const angle = 2.57 * (1 - 0.52 * error) * Math.sin(Math.PI * halfBeats);
     wheel.rotation.y = angle;
     wind(angle);
     lever.rotation.y = (nearest % 2 ? 1 : -1) * (t * 2 - 1) * 0.173;

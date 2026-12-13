@@ -12,6 +12,8 @@ try {
   console.log('Playing', process.env.WATCH_URL);
   await import('./watch-continuity.mjs');
   await import('./watch-portals.mjs');
+  await import('./watch-ramble.mjs');
+  if (server) await import('./watch-reach.mjs');
 } finally {
   await server?.close();
 }

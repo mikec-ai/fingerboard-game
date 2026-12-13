@@ -28,6 +28,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       nearFar: { value: new T.Vector2(camera.near, camera.far) },
       focusDistance: { value: 30 },
       macro: { value: 0 },
+      aperture: { value: 1 },
     },
     depthTest: false,
     depthWrite: false,
@@ -37,7 +38,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
  varying vec2 vUv;
  uniform sampler2D image,depthMap;
  uniform vec2 nearFar,pixel;
- uniform float focusDistance,macro;
+ uniform float focusDistance,macro,aperture;
  float at(vec2 coord){
    float d=texture2D(depthMap,coord).x;
    return nearFar.x*nearFar.y/(nearFar.y-d*(nearFar.y-nearFar.x));
@@ -67,7 +68,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       dir=turn*dir;
     }
     float blur=smoothstep(.044,.445,abs(1.-focusDistance/z));
-    float coc=blur*min(mix(.003,.007,macro)/pixel.y,6.);
+    float coc=aperture*blur*min(mix(.003,.007,macro)/pixel.y,6.);
     vec3 glare=vec3(0.);
     float total=1.;
     for(int i=1;i<=14;i++){
@@ -112,6 +113,8 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     },
     draw(scene: T.Scene, macro = false) {
       shader.uniforms.macro.value = Number(macro);
+      // Street level needs depth of field all the way to the next corner.
+      shader.uniforms.aperture.value = camera.fov >= 55 ? 0.23 : 1;
       shader.uniforms.nearFar.value.set(camera.near, camera.far);
       shader.uniforms.focusDistance.value = camera.focus;
       renderer.setRenderTarget(target);

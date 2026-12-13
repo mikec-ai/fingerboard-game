@@ -58,9 +58,48 @@
     </div>
     <div id="household" hidden></div>
     <div id="actions" class="row">
-      <button id="enterHeart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8Z" fill="currentColor"/></svg>The heart of the watch</button>
+      <button id="goWalk" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M17 6l-3 8-7 4 3-8z"/></svg>Walk the watch</button>
+      <button id="enterHeart" aria-label="The heart of the watch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8Z" fill="currentColor"/></svg>Heart</button>
       <button id="trace" aria-label="Wind the watch" title="Wind the watch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a9 9 0 1 0 2.5 9M18 1v5h-5M12 8v5l3 1.5"/></svg>Wind</button>
     </div>
+    <section id="ramble" aria-label="Walk through Hourvale" hidden>
+      <div id="walkPad" tabindex="-1" aria-label="Use the left stick to walk. Drag to look. Tap a doorway or the ground to walk there."></div>
+      <div id="walkLoading" role="status" hidden>Opening…</div>
+      <div id="walkHUD">
+        <div class="walkHeading">
+          <small id="walkCount"></small>
+          <span id="walkTitle"></span>
+        </div>
+        <div class="row walkKeys">
+          <button id="walkMap" aria-label="Map"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5l7-3 6 3 7-3v17l-7 3-6-3-7 3zM9 2v17m6-14v17"/></svg><span>Map</span></button>
+          <button id="walkSound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path d="M16 9l6 6m0-6-6 6"/></svg></button>
+          <button id="walkExit" aria-label="Return to overview">×</button>
+        </div>
+        <div id="walkHint" role="status"></div>
+        <button id="walkAction" hidden></button>
+      </div>
+      <div id="walkChart" hidden>
+        <div class="chartCard">
+          <div class="chartText">
+            <small>Hourvale · Keeper’s map</small>
+            <h2>The thirteenth hour</h2>
+            <p id="chartClue"></p>
+            <div id="chartChecks"></div>
+            <p class="chartHelp">Tap a place to walk there. Move or look around to take over.</p>
+            <div class="chartTools">
+              <button id="chartToggle" aria-controls="chartList" aria-expanded="false">All places</button>
+              <span id="chartHomes"></span>
+            </div>
+          </div>
+          <div class="chartPanel">
+            <div class="chartFace"><svg viewBox="0 0 300 256" aria-hidden="true"></svg><i id="chartYou"></i></div>
+            <div id="chartList" role="group" aria-label="Walk to a destination" hidden></div>
+          </div>
+          <button id="chartBack" aria-label="Close map">×</button>
+        </div>
+      </div>
+      <section id="benchWork" aria-label="Work on the watch" hidden></section>
+    </section>
     <section id="heart" aria-labelledby="heartTitle" hidden>
       <div id="glass" tabindex="-1" aria-label="Drag to orbit the keeper. Pinch to zoom. Tap the ruby to operate the watch."></div>
       <div id="glint"></div>
@@ -160,7 +199,9 @@
       <h2 id="pageTitle"></h2>
       <div id="guide" hidden>
         <p>
-          Open <b>The heart of the watch</b> to meet the ruby keeper. Tap the stone to set it. Drag inside the chamber to take over the camera.
+          <b>Walk the watch</b> opens at street level. Move with the left thumb and drag on the right to look. Tap a path or choose a place on the map. On a keyboard, use WASD to walk, IJKL to look, M for the map and E to interact.
+        </p>
+        <p>Open <b>Heart</b> to meet the ruby keeper. Tap the stone to set it. Drag inside the chamber to take over the camera.
         </p>
         <p>Start at the mainspring. Wind the steel ribbon, then use the arrows to follow its power to the hands. Each keeper has a smaller watch of their own.
         </p>

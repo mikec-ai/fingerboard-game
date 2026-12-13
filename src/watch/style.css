@@ -207,7 +207,7 @@ time { font: 500 20px/1.15 system-ui; font-variant-numeric: tabular-nums; displa
   padding-inline: 16px;
 }
 #begin { height: 38px; letter-spacing: 0.01em; }
-#enterHeart, #operate {
+#goWalk, #operate {
   color: #291906;
   background: linear-gradient(110deg, #f3d99d, #ffedc2 39%, #d6a75e);
   border-color: #ffeac1;
@@ -215,7 +215,7 @@ time { font: 500 20px/1.15 system-ui; font-variant-numeric: tabular-nums; displa
   font-weight: 700;
   padding-inline: 21px;
 }
-#enterHeart svg { width: 15px; color: #64350c; }
+#goWalk svg { width: 15px; color: #64350c; }
 body:has(#tour:not([hidden]), #person:not([hidden])) :is(#begin, #actions) { display: none; }
 #tour { top: max(var(--top), 4.5vh); gap: 4px; }
 #tour button { font: 28px var(--serif); }

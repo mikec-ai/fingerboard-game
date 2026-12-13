@@ -70,6 +70,10 @@ const styles = [
   { plaster: sage, roof: slate, shutter: ochre, width: 1.18, eave: 1.32, rise: 0.64 },
 ];
 
+export function doorOffset(style: number) {
+  return (styles[style] ?? styles[0]).width * 0.26 * (style % 3 === 1 ? 1 : -1);
+}
+
 export function house(style: number): THREE.Group {
   const group = new THREE.Group();
   const variant = styles[style] ?? styles[0];
@@ -245,8 +249,7 @@ export function house(style: number): THREE.Group {
   casement(0, eave + rise * 0.185, 0.115, 0.134, false, -1);
   casement(0, 0.394, 0.278, 0.231, false, -1);
 
-  const entrySide = style % 3 === 1 ? 1 : -1;
-  const door = width * 0.26 * entrySide;
+  const door = doorOffset(style);
   const doorHeight = belt - 0.16;
   box(shadow, door, 0.081 + doorHeight / 2, front + 0.02, 0.322, doorHeight + 0.06, 0.054);
   box(shutter, door, 0.081 + doorHeight / 2, front + 0.054, 0.26, doorHeight, 0.026);

@@ -94,7 +94,7 @@ function movement(ctx: AudioContext) {
     notes.clear();
   }
 
-  function update(minutes: number, paused: boolean, atBell = false) {
+  function update(minutes: number, paused: boolean, atBell = false, error = 0) {
     if (paused || document.hidden || ctx.state !== 'running') return hush();
     const now = ctx.currentTime;
     if (previous === undefined || minutes < previous) {
@@ -113,7 +113,7 @@ function movement(ctx: AudioContext) {
       tick = !tick;
       nextTick = Math.max(nextTick, now);
       play(sounds.tick, nextTick, tick ? 1.07 : 0.91, 0.075 * Math.sqrt(interval));
-      nextTick += interval;
+      nextTick += interval * (1 + (tick ? 0.32 : -0.32) * error);
       lastBeat = now;
       beatMinutes = minutes;
     }
@@ -155,7 +155,12 @@ function movement(ctx: AudioContext) {
     play(sounds.bell, now + 0.018, 0.56, 0.105, 0.08);
     play(sounds.tick, now + 0.3, 1.2, 0.075, -0.3);
   }
-  return { update, hush, wind, strike };
+  function chime(index: number) {
+    const scale = [0, 2, 4, 7, 9, 12, 14, 16, 19, 21, 24, 26, 28];
+    const tone = 0.45 * 2 ** (scale[index % scale.length] / 12);
+    play(sounds.bell, ctx.currentTime, tone, 0.14);
+  }
+  return { update, hush, wind, strike, chime };
 }
 
 export function soundscape() {
@@ -187,12 +192,15 @@ export function soundscape() {
     if (document.hidden) watch?.hush();
     else if (enabled) wake();
   });
-  function update(minutes: number, paused: boolean, atBell = false) {
-    if (enabled) watch?.update(minutes, paused, atBell);
+  function update(minutes: number, paused: boolean, atBell = false, error = 0) {
+    if (enabled) watch?.update(minutes, paused, atBell, error);
   }
   return {
     toggle,
     update,
+    chime: (index: number) => {
+      if (enabled) watch?.chime(index);
+    },
     strike: () => {
       if (enabled) watch?.strike();
     },

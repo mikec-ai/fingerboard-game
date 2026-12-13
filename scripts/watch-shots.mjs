@@ -8,6 +8,12 @@ import { build, preview } from 'vite';
 // Keep the framing and time of each review fixed across builds. A shot is
 // [title, address, width, height, optional saved story decisions].
 const shots = {
+  walk: ['The service bridge', '#walk', 844, 390],
+  stroll: ['First steps', '#walk', 390, 844],
+  threshold: ['Bakery threshold', '?place=bakery#walk', 840, 480],
+  street: ['Beneath the tower', '?place=square#walk', 1080, 640],
+  crown: ['Winding station', '?place=spring#walk', 844, 390],
+  horizon: ['The railway crossing', '?place=junction#walk', 1120, 690],
   heart: ['The heart of the watch', '#heart', 1100, 700],
   arrival: ['Over the bridge', '?at=3.83#heart', 1100, 700],
   closeup: ['Inside the ruby', '?at=5.38#heart', 1100, 700],

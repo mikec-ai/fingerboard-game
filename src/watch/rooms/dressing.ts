@@ -1,3 +1,4 @@
+import { workLinen } from './needlework.ts';
 import * as T from 'three';
 import type { RoomPlan } from '../world/blueprint.ts';
 import { seed } from '../land.ts';
@@ -69,6 +70,7 @@ function print(kind: Textile) {
 }
 
 export function dress(root: T.Group, room: RoomPlan) {
+  workLinen(root, room);
   const [paper, cloth, crimson, teal] = swatches(room);
   const wall = new T.MeshStandardMaterial({ color: paper, roughness: 0.86, map: print('paper') });
   wall.name = 'Block print';

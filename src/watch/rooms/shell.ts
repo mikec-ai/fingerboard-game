@@ -311,3 +311,21 @@ function wallLamp(g: T.Group) {
   for (const s of [-1, 1]) box(g, brass, s * 0.054, 0.102, 0.196, 0.011, 0.174, 0.011).rotation.z = s * 0.116;
   button(g, brass, 0, 0.226, 0.196, 0.023);
 }
+
+// The diorama leaves these walls open for the overhead view. When the
+// visitor walks through the doorway, finish the other half of the shell.
+export function enclosure(width: number, depth: number) {
+  const root = new T.Group();
+  function wall(w: T.Group, span: number, seed: number) {
+    box(w, plaster, 0, 1.4, 0, span, 2.8, 0.164);
+    header(w, span);
+    paneling(w, -span / 2, span / 2);
+    landscape(frame(w, 0, 1.76, 0.1), seed);
+    for (const side of [-1, 1]) wallLamp(frame(w, side * span * 0.325, 1.97, 0.17));
+  }
+  wall(frame(root, 0, 0, depth / 2, Math.PI), width, Math.round(width * 128));
+  wall(frame(root, width / 2, 0, 0, -Math.PI / 2), depth, Math.round(depth * 205));
+  box(root, chestnut, 0, 2.85, 0, width, 0.11, depth);
+  for (let i = -2; i <= 2; i++) box(root, oak, 0, 2.76, i * depth * 0.18, width, 0.16, 0.13);
+  return root;
+}

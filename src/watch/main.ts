@@ -2,6 +2,7 @@ import { mainspring, type Power } from './mechanism/service.ts';
 import { guide } from './mechanism/guide.ts';
 import { minutesPerSecond } from './people/traffic.ts';
 import './style.css';
+import './ramble/ramble.css';
 import { player } from './heart/player.ts';
 import { openBook } from './story/archive.ts';
 import { el, click, entry } from './ui.ts';
@@ -168,8 +169,9 @@ function mount(
     : undefined;
   function toggleSound() {
     const enabled = String(audio.toggle());
-    for (const id of ['hearHeart', 'sound']) el(id).setAttribute('aria-pressed', enabled);
+    for (const id of ['hearHeart', 'sound', 'walkSound']) el(id).setAttribute('aria-pressed', enabled);
   }
+  let walk: ReturnType<typeof import('./ramble/explore.ts').explore> | undefined;
   const feature =
     !path && !archive
       ? player(
@@ -178,19 +180,36 @@ function mount(
           () => {
             scene.crew.wind();
             audio.strike();
+            if (walk?.atRuby) walk.solve('ruby');
           },
           toggleSound,
           session.signal,
         )
       : undefined;
-  el('enterHeart').hidden = !feature;
+  el('goWalk').hidden = el('enterHeart').hidden = !feature;
+  async function startWalk(place?: string) {
+    if (!feature || walk?.active || el('goWalk').hasAttribute('aria-busy')) return;
+    el('goWalk').setAttribute('aria-busy', 'true');
+    try {
+      const { explore } = await import('./ramble/explore.ts');
+      if (session.signal.aborted || feature.active || dialog.open || selected !== null || locationIndex >= 0)
+        return;
+      walk ??= explore(scene, world, audio, toggleSound, () => feature.open(true), session.signal, failed);
+      walk.open(place);
+    } finally {
+      el('goWalk').removeAttribute('aria-busy');
+    }
+  }
+  click('goWalk', () => void startWalk().catch(failed));
   click('enterHeart', () => {
     dialog.close();
     void feature?.open().catch(failed);
   });
   if (feature) el('places').prepend(feature.control);
   if (saved) camera.restore(saved.pose);
-  if (feature && ['#heart', '#ruby'].includes(location.hash)) {
+  if (feature && location.hash === '#walk')
+    loading = startWalk(new URLSearchParams(location.search).get('place') ?? undefined);
+  else if (feature && ['#heart', '#ruby'].includes(location.hash)) {
     const at = new URLSearchParams(location.search).get('at');
     loading = feature.open(location.hash === '#ruby', at !== null && Number.isFinite(+at) ? +at : undefined);
   } else if (location.hash === '#story') tale?.render();
@@ -292,6 +311,10 @@ function mount(
         if (!e.repeat || e.key.startsWith('Arrow')) feature.key(e.key);
         return;
       }
+      if (walk?.active) {
+        walk.key(e);
+        return;
+      }
       if (tale?.active) {
         if (e.key === 'Escape') tale.close();
         return;
@@ -310,22 +333,24 @@ function mount(
     if (session.signal.aborted) return;
     const dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
     last = now;
-    const stopped = feature?.active ? feature.frozen : paused;
+    const stopped = feature?.active ? feature.frozen : walk?.active ? false : paused;
     if (!stopped && !document.hidden) {
-      const rate = feature?.active ? 1 : tale?.active ? 0.6 : speed;
+      const rate = feature?.active || walk?.active ? 1 : tale?.active ? 0.6 : speed;
       // Don't repay a loading stall with a sprint. The camera uses real
       // frame time and the village clock only consumes the visible step.
       const elapsed = Math.min(dt, 1 / 12) * rate;
       sim.advance(elapsed * minutesPerSecond);
       animationTime += elapsed;
     }
-    audio.update(sim.minutes, stopped, world.lookouts[locationIndex]?.id === 'chime');
+    audio.update(sim.minutes, stopped, world.lookouts[locationIndex]?.id === 'chime', walk?.error);
     const show = feature?.render(document.hidden ? 0 : dt);
-    const light = scene.update(animationTime, dt, show?.time, !!show?.interior);
+    const sky =
+      !show && walk?.active ? walk.render(document.hidden ? 0 : dt, animationTime, sim.minutes) : undefined;
+    const light = scene.update(animationTime, dt, show?.time, !!(show?.interior || sky), walk?.error);
     el('haze').style.opacity = String(0.2 + 0.75 * light);
-    if (!show) camera.update(dt);
+    if (!show && !walk?.active) camera.update(dt);
     explorer.update();
-    scene.draw(show?.interior, !!show);
+    scene.draw(show?.interior ?? sky, !!show, !!sky);
     refresh();
     if (!ready) {
       ready = true;

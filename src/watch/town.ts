@@ -104,7 +104,7 @@ export function town(grass: HTMLImageElement, paving: HTMLImageElement, building
   const lamps: T.Vector3[] = [];
   for (const [x, z] of [
     [-1, 6.95],
-    [0.74, 6.32],
+    [0.3, 6.32],
     [-1.7, 3.68],
     [-1.24, 0.3],
     [0.58, 1.89],
