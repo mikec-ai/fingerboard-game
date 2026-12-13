@@ -3,7 +3,7 @@ type: Project Plan
 title: The keepers of Hourvale
 generated:
   by: openai/codex
-  at: '2026-12-13T14:57:56.329Z'
+  at: '2026-12-13T15:00:59.255Z'
 superbee_updated_by: openai/codex
 ---
 # The keepers of Hourvale
@@ -24,7 +24,7 @@ The release gate includes a visual comparison against ca9f680, the complete outd
 
 Mask and livery artists are unifying the cast. The movement pass owns collision handling and camera motion. The rendering pass owns visibility. An independent reviewer is reproducing interrupted touch gestures. Integration owns controls, street encounters, frame cost, end-to-end play and release evidence.
 
-## Release candidate
+## Published on 13 December 2026
 
 [Source 82600f9](https://github.com/mikec-ai/fingerboard-game/commit/82600f9b05f7b51dbe762a05e98fd8278694cb75) · [Pages checks](https://github.com/mikec-ai/fingerboard-game/actions/runs/49124505404) · [Masks](faces.md) · [Livery](costume.md) · [Surfaces](actor-shading.md)
 
@@ -66,3 +66,26 @@ Chromium software WebGL also rendered the four views above before and after chan
 ## Frame budget
 
 On the wide walking lens, the projected height of a keeper determines when to switch to a portrait. The loupe can promote the keeper. Build at most one new portrait per walking frame. Distance variants move on the same skinned skeleton. Slow frames also switch the lens to three occlusion pairs and five highlight samples from seven and fourteen, while preserving colour grading. This works even when the display density is already low or frame times reach the engine cap.
+
+## Release measurements
+
+The final [GitHub Pages run](https://github.com/mikec-ai/fingerboard-game/actions/runs/49124505404) passed the 148 unit tests, portrait and landscape interaction suite, all three repairs, all thirteen bells and saved return. Its 490 walks crossed the actual exterior, thirteen rooms and observatory in 203,580 simulated frames.
+
+Matched Chromium frames at 16:00 compare the full builds, including the new keeper, camera composition and rendering changes. These are WebGL submissions with shadows and lens work. They do not measure phone frame rate.
+
+| Frame | Earlier triangles | Release triangles | Earlier draws | Release draws |
+| --- | ---: | ---: | ---: | ---: |
+| Bridge, landscape | 1,276,561 | 1,056,548 | 432 | 386 |
+| Bridge, portrait | 1,130,823 | 801,847 | 363 | 285 |
+| Alma | 614,558 | 299,396 | 244 | 108 |
+| Marta | 701,070 | 452,543 | 251 | 152 |
+| Tower square | 967,199 | 555,999 | 320 | 202 |
+| Kitchen reunion | 186,652 | 186,112 | 55 | 55 |
+
+The release build stopped on the approach to the market. A tap on Bruno identified him as an arbor maker and offered a walk to the mainspring. Accepting his route arrived at **Wind spring**. A separate render showed [Sula](https://mikec-ai.github.io/fingerboard-game/watch/?w=1#follow-sula) in Auriwater with her winding wheel. The loupe kept a constant heading during a symmetrical pinch. The bakery double tap left the visitor outside at the same doorway. Holding Stop for 400 ms on the ramp left horizontal displacement under 0.000001 scene units with no change in heading. Height settles on the slope.
+
+A 390 × 844 high density simulation held the forward arrow into the square, retained the same CSS controls as the drawing buffer changed from 780 to 546 pixels wide and restored 780 on exit. The map controls responded in eight layouts, including 320 × 568. Some house pins are only 28 pixels wide there. The **All places** list remains the larger alternative.
+
+## Public playthrough
+
+Ten JavaScript, CSS and texture files on Pages matched the local production build byte for byte. The public replay met Pip in both orientations, took over and stopped walks, entered the bakery, made all three repairs, restored progress, reached all thirteen bells and returned. The tests used simulated touchscreens. A hardware session should assess the first turn, the path past the mill, smaller touch targets, thermal load and whether a new player finds the loupe without instruction.

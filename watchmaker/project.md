@@ -3,7 +3,7 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T14:57:57.451Z'
+  at: '2026-12-13T15:00:59.756Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
@@ -15,6 +15,12 @@ superbee_updated_by: openai/codex
 [Enter the watch](https://mikec-ai.github.io/fingerboard-game/watch/) · [Read The Second Fare](https://mikec-ai.github.io/fingerboard-game/watch/#story) · [Code and extension guide](https://github.com/mikec-ai/fingerboard-game/blob/main/watch/README.md)
 
 A visitor should spot some movement through a loupe, follow it, discover why it happened and wonder what will happen tomorrow. Hourvale is the visual standard for the smaller watches its inhabitants carry. Polish the first world before enlarging the catalog.
+
+## Current release
+
+[Walk the watch](https://mikec-ai.github.io/fingerboard-game/watch/#walk) · [Meet Alma](https://mikec-ai.github.io/fingerboard-game/watch/#follow-alma) · [Release checks](https://github.com/mikec-ai/fingerboard-game/actions/runs/49124505404)
+
+On 13 December 2026, [82600f9](https://github.com/mikec-ai/fingerboard-game/commit/82600f9b05f7b51dbe762a05e98fd8278694cb75) replaced the village cast with five trades of automata and introduced Pip on the service bridge. Each keeper offers a walking route. Spread two fingers to inspect a mechanism. The [release notebook](keepers.md) records the interrupted gesture fixes, camera and rendering measurements, complete public replay and remaining phone checks.
 
 ## The first walking release
 
