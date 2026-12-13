@@ -3,7 +3,7 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T02:32:46.569Z'
+  at: '2026-12-13T03:00:01.312Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
@@ -11,6 +11,14 @@ superbee_updated_by: openai/codex
 [Enter the watch](https://mikec-ai.github.io/fingerboard-game/watch/) · [Read The Second Fare](https://mikec-ai.github.io/fingerboard-game/watch/#story) · [Code and extension guide](https://github.com/mikec-ai/fingerboard-game/blob/main/watch/README.md)
 
 A visitor should spot some movement through a loupe, follow it, discover why it happened and wonder what will happen tomorrow. Hourvale is the visual standard for the smaller watches its inhabitants carry. Polish the first world before enlarging the catalog.
+
+## Current release
+
+[Revision 41c1dd0](https://github.com/mikec-ai/fingerboard-game/commit/41c1dd08e5f9d26faa1e0087efa48ab12151a8d2) · [Pages workflow](https://github.com/mikec-ai/fingerboard-game/actions/runs/49059003302) · [Review evidence](review.md) · [Independent critique](mechanism-review.md)
+
+Start by winding the watch. Follow the [mainspring](barrel.md), [wheel train](bridge.md), [escapement](https://mikec-ai.github.io/fingerboard-game/watch/#balance), [dial](register.md) and [bell](chime.md). The watch log shows the reserve and the people working on each part. All thirty [keepers](duties.md) have a trade and a corresponding tool. Every island has a freestanding bell driven by the tower’s strike mechanism. The story is available separately. No book choices or story unlocks appear during a normal visit.
+
+The [parallel art guide](visuals.md) connects [shared machining](machining.md), [street surfaces](ground.md), [culling](visibility.md), [portrait anatomy](faces.md), [clothes and gestures](costume.md) and [material response](actor-shading.md). Use the [repeatable gallery](https://github.com/mikec-ai/fingerboard-game/blob/main/watch/SHOTS.md) to compare the same time and camera. Keep the next review centered on the visible connection between one worker and one moving part.
 
 ## Decisions and iterations · 13 December 2026
 
@@ -34,7 +42,7 @@ Every resident now has [a watch with another community](worlds.md). Compare [Alm
 | Society and schedules | Physics | [Society](society.md) |
 | Composition, navigation, integration, story, controls and delivery | Codex | [Worlds](worlds.md) and [story](story.md) |
 
-## Current release
+## Touch and homes release
 
 [Revision c1d2456](https://github.com/mikec-ai/fingerboard-game/commit/c1d2456d832c4ead397b74d798e5165dc52d3ce7) passed the [Pages playtest and deployment](https://github.com/mikec-ai/fingerboard-game/actions/runs/49056531275) and a repeat of both scripts on the live game. Test pinch, pan, roof taps, the Homes directory and the journey from [Alma’s profile](https://mikec-ai.github.io/fingerboard-game/watch/#follow-alma) to [her household](https://mikec-ai.github.io/fingerboard-game/watch/#cottage) and [Sula’s home](https://mikec-ai.github.io/fingerboard-game/watch/?w=1#home-1). Each Hourvale household has its own interior. Street portraits use articulated figures and visible loads.
 

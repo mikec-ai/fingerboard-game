@@ -3,12 +3,12 @@ type: Design Decision
 title: Miniature townsfolk and movement
 generated:
   by: openai/codex
-  at: '2026-12-13T02:27:55.881Z'
+  at: '2026-12-13T02:59:59.874Z'
 superbee_updated_by: openai/codex
 ---
 # Miniature townsfolk
 
-Use [Follow Alma](https://mikec-ai.github.io/fingerboard-game/watch/#follow-alma) to check detail at the mill. At 16:00 the farmer handles a sack of rye. The workers’ loads appear during relevant errands. The sack disappears at the end of an errand. Following a single object all the way from field to table is still a design goal.
+Use [Follow Alma](https://mikec-ai.github.io/fingerboard-game/watch/#follow-alma) to check detail at the mill. At 16:00 the winder handles a toothed wheel. The [duty roster](duties.md) now assigns the tool to each figure in the town and every inner watch. The same entry picks its geometry, grip and gesture. The tools are stowed on breaks and at home. A future close-up should make it possible to recognise a particular component moving from a bench to the actual mechanism.
 
 ## Making a figure
 
@@ -16,7 +16,11 @@ The simulation retains a resident’s name, job and schedule. A separate array o
 
 The artist can edit head, clothing, cloth shading, rig, carried goods and contact functions separately under `src/watch/people/`. Give a new load an activity, a destination and left and right grip points. Dress a crowd once and animate the bones. Keep all portraits in the same coordinate frame as the cheap crowd.
 
-## Evidence and outstanding work
+## Movement release
+
+One watch day lasts an hour at normal speed. The [costume and pose notes](costume.md) explain how to animate the legs over a measured distance. A single set of visible coordinates drives the lens, picking, contact shadows and figure. The [surface](actor-shading.md) and [portrait](faces.md) systems share the same skeleton. Verify a walking figure and an idle handoff as well as a paused portrait. See [current measurements](review.md).
+
+## Earlier measurements at c1d2456
 
 At 16:00 the overview geometry in the worker check contained 53,622 triangles. Alma’s nearby portrait used 15,218. The test sampled 2,520 palm positions across seven people. The hand solve reached its specified target within floating point precision. Clothing and finger contact still need a visual review. The software-rendered figures are stylized hand-painted miniatures.
 

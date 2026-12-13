@@ -2,11 +2,15 @@
 type: Design Decision
 title: The village at four o’clock
 generated:
-  by: openai/physics
-  at: '2026-12-13T01:14:45.556Z'
-superbee_updated_by: openai/physics
+  by: openai/codex
+  at: '2026-12-13T03:00:00.331Z'
+superbee_updated_by: openai/codex
 ---
-At 16:00, Rosa rings the bells. Follow Nico to see the last flour become supper. Follow Flora to find a gentian on the station steps or Lina to see which map Jakob brings to the tower. Vera plays after supper. These encounters appear in the village log and residents’ activity text.
+The watch log shows crews at work and the power reserve. The [keepers](duties.md) use the town's shelter, food and delivery routines as their street routes. An off-duty keeper contributes no winding or maintenance. At 1× the clock runs at 0.4 village minutes per second. Use 5× for a twelve-minute day or 30× for a two-minute day. Read the [review](review.md) for movement and power checks.
+
+## Underlying routines and optional archive
+
+At 16:00, Rosa rings the bells. Follow Nico to see the last flour become supper. Follow Flora to find a gentian on the station steps or Lina to see which map Jakob brings to the tower. Vera plays after supper. Some of the encounters appear in the archive log at #book.
 
 The simulation in src/watch/sim.ts owns the lives of thirty people in twelve households. A resident has a stable identity, a personal story, a next appointment and a walking pace. The street graph in map.ts supplies shortest paths. Fractional minutes interpolate positions, and whole minutes settle deliveries in resident order. The view controls the passage of time through Village.advance(minutes).
 

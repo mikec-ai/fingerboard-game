@@ -4,15 +4,28 @@
 # Design Decision
 
 * [A watch for every inhabitant](worlds.md)
+* [An articulated bronze hour bell](chime.md)
 * [Campanile and windmill](landmarks.md)
+* [Fewer triangles at street level](visibility.md)
+* [Footpaths and the cottage gardens](ground.md)
 * [Handcrafted cottages around the clockwork](houses.md)
+* [Hourvale working clothes, grips and planted steps](costume.md)
 * [Independent play review · The first minute must earn the second](critique.md) - Ranked touch failures, retests, visual and narrative priorities, workload measurements and acceptance criteria for the next Hourvale milestone.
+* [Independent review · Let a player feel the watch answer](mechanism-review.md) - Touch accuracy, keeper duties and artistic direction for the mechanical watch.
 * [Miniature townsfolk and movement](people.md)
-* [Rosa’s fourth bell and the watch escapement](sound.md)
+* [One movement, thirty keepers](duties.md)
+* [Parallel art direction and engineering](visuals.md)
+* [Portrait anatomy, aging and blinking](faces.md)
+* [Reading the enamel time dial](register.md)
+* [Seven materials in a single actor draw](actor-shading.md)
+* [Shared machining for watch mechanisms](machining.md)
 * [The Second Fare](story.md)
+* [The audible escapement and strike train](sound.md)
 * [The machined watch pedestal](gear.md)
 * [The miniature steam railway](railway.md)
 * [The village at four o’clock](society.md)
+* [The wheel train and its two indicators](bridge.md)
+* [The winding barrel and mainspring](barrel.md)
 * [What to look for in a watch](review.md)
 
 # Project Plan
