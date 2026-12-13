@@ -86,7 +86,7 @@ export function hud(stops: Stop[], found: Set<string>) {
     if (!notice) {
       if (walker.moving) notice = 'Tap to stop';
       else if (place?.id === 'junction' && !count)
-        notice = 'Press the stick to move · Drag elsewhere to look';
+        notice = 'Hold the stick to walk · Spread two fingers to inspect';
       else if (!room && ready(found) && !found.has('dial')) notice = 'XIII is open at the dial';
       else if (active && jobs.some((job) => job === active.id) && found.has(active.id)) notice = 'Restored';
     }

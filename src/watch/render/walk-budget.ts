@@ -6,6 +6,9 @@ export function walkBudget() {
   let slow = 0,
     limited = false;
   return {
+    get limited() {
+      return limited;
+    },
     sample(dt?: number) {
       if (dt === undefined) {
         const previous = limited;
@@ -13,7 +16,7 @@ export function walkBudget() {
         limited = false;
         return previous;
       }
-      if (limited || dt <= 0 || dt >= 0.25) return false;
+      if (limited || dt <= 0 || !Number.isFinite(dt)) return false;
       slow = Math.max(0, slow + (dt > 1 / 25 ? 1 : -2));
       if (slow < 22) return false;
       limited = true;

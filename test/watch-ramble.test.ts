@@ -183,3 +183,13 @@ test('A dense display gets one lighter drawing buffer after sustained slow frame
   assert.equal(ratio(), 2);
   assert.ok(!budget.sample());
 });
+
+test('Slow frames at the engine time cap can still engage the lighter lens', async () => {
+  const { walkBudget } = await import('../src/watch/render/walk-budget.ts');
+  const budget = walkBudget();
+  assert.equal(budget.limited, false);
+  for (let i = 0; i < 22; i++) budget.sample(0.25);
+  assert.equal(budget.limited, true);
+  budget.sample();
+  assert.equal(budget.limited, false);
+});

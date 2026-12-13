@@ -65,7 +65,8 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
   window.addEventListener('resize', resize);
 
   const shell = new T.Group();
-  shell.add(await desk, casing, pedestal, mechanism.group, train.group);
+  const table = await desk;
+  shell.add(table, casing, pedestal, mechanism.group, train.group);
   metal.clear();
   let heart: Promise<ReturnType<typeof import('./heart/chamber.ts').chamber>> | undefined;
   function openHeart() {
@@ -86,7 +87,7 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
     const axle = nested ? undefined : shaft(plan.movement, 'gears');
     const weather = air(scene, village.lamps, village.smoke, axle && new T.Vector3(axle.x, 0.85, axle.z));
     const lighting = illuminate(scene, 'village');
-    const cull = visibility(village.group, scene);
+    const cull = visibility(scene, table.position.y);
     type Room = ReturnType<typeof import('./rooms/interior.ts').interior>;
     const rooms = new Map<RoomPlan, Room>();
     let active: Room | undefined;
@@ -173,11 +174,9 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       openHeart,
       exterior: scene,
       walkFrame(dt?: number) {
-        if (
-          budget.sample(dt) &&
-          budget.ratio(innerWidth, innerHeight, devicePixelRatio) !== renderer.getPixelRatio()
-        )
-          resize();
+        if (!budget.sample(dt)) return;
+        lens.economy(budget.limited);
+        if (budget.ratio(innerWidth, innerHeight, devicePixelRatio) !== renderer.getPixelRatio()) resize();
       },
       draw(interior?: T.Scene, exterior = false, wide = false) {
         if (interior) return lens.draw(interior, !wide);

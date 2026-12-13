@@ -50,6 +50,7 @@ export function pick(
     stops: Stop[];
     buildings: readonly BuildingPlan[];
     bridge: T.Group;
+    meet?: (ray: T.Ray, depth: number) => boolean;
   },
 ): Pick | undefined {
   const surface = ray
@@ -62,6 +63,7 @@ export function pick(
   const { stops, buildings, bridge } = street;
   const hardware = ray.intersectObject(bridge)[0];
   const limit = surface?.distance ?? Infinity;
+  if (street.meet?.(ray.ray, Math.min(limit, hardware?.distance ?? Infinity))) return;
   const path = bridgeHit(ray.ray, limit);
   if (hardware && hardware.distance < limit) {
     const hit = hardware.point;

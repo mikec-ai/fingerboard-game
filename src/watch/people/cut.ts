@@ -14,6 +14,7 @@ type Cut = {
   folds?: number;
   pleat?: number;
   arc?: number;
+  caps?: boolean;
   angle?: number;
   warp?: (
     x: number,
@@ -72,7 +73,6 @@ export class Tailor {
   private positions: number[] = [];
   private colors: number[] = [];
   private surfaces: number[] = [];
-  private blinks: number[] = [];
   private finishes = new Map<number, Surface>();
   private finishId: number = surface.wool;
   finishFor(color: number, id: Surface) {
@@ -98,11 +98,10 @@ export class Tailor {
     return this.triangles.length;
   }
 
-  private vertex(x: number, y: number, z: number, skin: Skin, light: number, lidY = 0, lidZ = 0) {
+  private vertex(x: number, y: number, z: number, skin: Skin, light: number) {
     const i = this.positions.length / 3;
     this.positions.push(x, y, z);
     this.surfaces.push(this.finishId);
-    this.blinks.push(lidY, lidZ);
     const c = this.shade;
     this.colors.push(c.r * light, c.g * light, c.b * light);
     if (typeof skin === 'number') {
@@ -145,12 +144,51 @@ export class Tailor {
         this.triangles.push(a - count, b - count, a, a, b - count, b);
       }
     }
-    if (!open) {
+    if (!open && cut.caps !== false) {
       const top = start + last * count;
       for (let j = 1; j < sides - 1; j++) {
         this.triangles.push(start, start + j + 1, start + j, top, top + j, top + j + 1);
       }
     }
+  }
+
+  // Turn one profile directly into the shared mesh. Depth increases out
+  // from a shoulder, breast or back. A change of metal starts a new ring
+  // so a sharp lip retains both its highlight and its own material ID.
+  bezel(
+    joint: number,
+    center: [number, number, number],
+    axis: 'front' | 'back' | number,
+    sides: number,
+    rings: readonly [radius: number, depth: number, color: number][],
+  ) {
+    const [x, y, z] = center;
+    const side = typeof axis === 'number' ? axis : axis === 'front' ? 1 : -1;
+    let first = this.positions.length / 3;
+    const ring = (radius: number, depth: number) => {
+      const start = this.positions.length / 3;
+      for (let i = 0; i < sides; i++) {
+        const a = (i * 2 * Math.PI) / sides;
+        const u = radius * Math.cos(a),
+          v = radius * Math.sin(a);
+        if (typeof axis === 'number') this.vertex(x + side * depth, y + v, z - side * u, joint, 1);
+        else this.vertex(x + side * u, y + v, z + side * depth, joint, 1);
+      }
+      return start;
+    };
+    for (let k = 0; k < rings.length; k++) {
+      const [radius, depth, paint] = rings[k];
+      this.dye(paint);
+      if (k && paint !== rings[k - 1][2]) first = ring(rings[k - 1][0], rings[k - 1][1]);
+      const next = ring(radius, depth);
+      if (k)
+        for (let i = 0; i < sides; i++) {
+          const j = (i + 1) % sides;
+          this.triangles.push(first + i, first + j, next + i, next + i, first + j, next + j);
+        }
+      first = next;
+    }
+    for (let i = 1; i < sides - 1; i++) this.triangles.push(first, first + i, first + i + 1);
   }
 
   // Small domed details like brass buttons, thumbs and gathered knots.
@@ -171,26 +209,27 @@ export class Tailor {
 
   line(joint: number, color: number, width: number, ...points: [number, number, number][]) {
     const curve = new T.CatmullRomCurve3(points.map(([x, y, z]) => new T.Vector3(x, y, z)));
+    // Most seams span just three control points. Limit the arc-length
+    // table in proportion to the number of samples that will use it.
+    curve.arcLengthDivisions = Math.min(200, points.length * 8);
     const geometry = new T.TubeGeometry(curve, points.length * 2, width, 5, false);
     this.dye(color);
     this.append(joint, geometry, 1, 0, false);
   }
 
   append(joint: number, geometry: T.BufferGeometry, scale: number, chin: number, face = true) {
-    const { position, normal, color, surface: region, blink } = geometry.attributes;
+    const { position, normal, color, surface: region } = geometry.attributes;
     const base = this.positions.length / 3;
     if (face) this.faceNormals.push({ first: base, normal });
     for (let i = 0; i < position.count; i++) {
       if (color) this.shade.fromBufferAttribute(color, i);
-      if (face) this.finishId = region?.getX(i) ?? surface.skin;
+      if (face) this.finishId = region?.getX(i) ?? surface.enamel;
       this.vertex(
         position.getX(i) * scale,
         position.getY(i) * scale + chin,
         position.getZ(i) * scale,
         joint,
         1,
-        blink ? blink.getX(i) * scale : 0,
-        blink ? blink.getY(i) * scale : 0,
       );
     }
     const index = geometry.getIndex();
@@ -206,7 +245,6 @@ export class Tailor {
     g.setAttribute('position', new T.Float32BufferAttribute(this.positions, 3));
     g.setAttribute('color', new T.Float32BufferAttribute(this.colors, 3));
     g.setAttribute('surface', new T.Uint8BufferAttribute(this.surfaces, 1));
-    g.setAttribute('blink', new T.Float32BufferAttribute(this.blinks, 2));
     g.setAttribute('skinIndex', new T.Uint16BufferAttribute(this.joints, 4));
     g.setAttribute('skinWeight', new T.Float32BufferAttribute(this.weights, 4));
     g.setIndex(this.triangles);

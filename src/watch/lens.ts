@@ -126,7 +126,7 @@ export function lens(
     onFollow(id);
     const person = scene.actors[id];
     const sleeping = person?.activity === 'Sleeping';
-    goal.distance = id < 0 ? (portrait() ? 10 : 7.9) : sleeping ? 6.3 : portrait() ? 2.34 : 1.63;
+    goal.distance = id < 0 ? (portrait() ? 10 : 7.9) : sleeping ? 6.3 : portrait() ? 1.91 : 1.38;
     baseTilt = id < 0 ? 0.36 : sleeping ? 0.67 : 0.206;
     goal.tilt = baseTilt;
     if (id < 0) goal.yaw = nearestTurn(view.yaw, trainYaw + 0.56);
@@ -302,10 +302,10 @@ export function lens(
     {
       tap,
       orbit(dx, dy) {
-        if (!manual) {
-          approach(goal, view, 1);
-          manual = true;
-        }
+        // Orbit what is actually on screen. A pending zoom or trip can
+        // have a different target even after the player takes control.
+        approach(goal, view, 1);
+        manual = true;
         goal.yaw -= dx * 0.0065;
         goal.tilt = clamp(goal.tilt + dy * 0.005, 0.14, 1.47);
         if (place?.room) {

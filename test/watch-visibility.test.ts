@@ -41,7 +41,7 @@ function streetCase(indexed: boolean) {
 for (const indexed of [false, true])
   test('Spatial batches keep complete topology during picks and trim both passes, indexed=' + indexed, () => {
     const { blocks, street, sun, camera, scene, count, patchSize } = streetCase(indexed);
-    const cull = visibility(street, scene);
+    const cull = visibility(scene);
     cull(camera);
     assert.equal(count(false), patchSize);
     assert.equal(count(true), 2 * patchSize);
@@ -68,14 +68,16 @@ for (const indexed of [false, true])
   });
 
 test('Shared and custom geometry retain original buffers and callbacks', () => {
-  for (const kind of ['clone', 'hook', 'transparent', 'groups']) {
-    const { blocks, street, scene, camera } = streetCase(false);
+  for (const kind of ['clone', 'hook', 'customPick', 'dynamic', 'transparent', 'groups']) {
+    const { blocks, scene, camera } = streetCase(false);
     if (kind === 'clone') scene.add(blocks.clone());
     if (kind === 'hook') blocks.onBeforeRender = () => {};
+    if (kind === 'customPick') blocks.raycast = () => {};
+    if (kind === 'dynamic') blocks.geometry.getAttribute('position').setUsage(T.DynamicDrawUsage);
     if (kind === 'transparent') blocks.material.transparent = true;
     if (kind === 'groups') blocks.geometry.addGroup(0, 300, 0);
     const original = blocks.onBeforeRender;
-    visibility(street, scene)(camera);
+    visibility(scene)(camera);
     assert.equal(blocks.onBeforeRender, original);
     assert.equal(blocks.geometry.index, null);
   }
@@ -104,7 +106,7 @@ test('A second shadow source keeps all offscreen casters and transformed scenes 
   const fill = new T.PointLight();
   fill.castShadow = true;
   scene.add(fill);
-  const cull = visibility(street, scene);
+  const cull = visibility(scene);
   cull(camera);
   assert.equal(count(false), patchSize);
   assert.equal(count(true), 3 * patchSize);
@@ -117,4 +119,82 @@ test('A second shadow source keeps all offscreen casters and transformed scenes 
   cull(camera);
   assert.equal(count(false), patchSize);
   assert.equal(blocks.geometry.drawRange.count, Infinity);
+});
+
+test('Raycasts skip unrelated triangles while reaching offscreen batches through a moving parent', () => {
+  const { blocks, street, camera, scene } = streetCase(true);
+  const cull = visibility(scene);
+  cull(camera);
+  const get = blocks.getVertexPosition.bind(blocks);
+  let visits = 0;
+  blocks.getVertexPosition = (i, p) => {
+    visits++;
+    return get(i, p);
+  };
+  for (const move of [-4, 4, 0]) {
+    street.position.set(move, 0, 1);
+    street.rotation.y = move / 8;
+    cull(camera);
+    for (const x of [4, 0, -4]) {
+      const target = new T.Vector3(x + 0.123, 0.073, 0).applyMatrix4(street.matrixWorld);
+      const origin = new T.Vector3().copy(target).add(new T.Vector3(0, 0, 3));
+      const ray = new T.Raycaster(origin, new T.Vector3(0, 0, -1));
+      const expected: T.Intersection[] = [];
+      T.Mesh.prototype.raycast.call(blocks, ray, expected);
+      const full = visits;
+      visits = 0;
+      const hits = ray.intersectObject(blocks);
+      assert.equal(hits.length, 1);
+      assert.deepEqual(hits[0].point, expected[0].point);
+      assert.equal(hits[0].faceIndex, expected[0].faceIndex);
+      assert.ok(visits <= full / 3);
+      assert.deepEqual(blocks.geometry.drawRange, { start: 0, count: Infinity });
+      visits = 0;
+    }
+  }
+});
+
+test('A shadow must reach the view before it passes below the bench', () => {
+  const { camera } = streetCase(false);
+  const view = new T.Frustum().setFromProjectionMatrix(
+    new T.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+  );
+  const box = new T.Box3().setFromCenterAndSize(new T.Vector3(-8, 0, 0), new T.Vector3(0.3, 0.3, 0.3));
+  const ray = new T.Vector3(1, -0.14, 0).normalize();
+  assert.equal(reachesView(box, view, ray), true);
+  assert.equal(reachesView(box, view, ray, -2), true);
+  assert.equal(reachesView(box, view, ray, -0.1), false);
+});
+
+test('Late gallery parts track their pivot and the shell can travel to a nested watch', () => {
+  const { blocks, scene, street, camera, sun, count, patchSize } = streetCase(true);
+  const cull = visibility(scene);
+  cull(camera);
+  const partition = blocks.geometry.index;
+  const gear = new T.Mesh(new T.PlaneGeometry(0.2, 0.2));
+  gear.castShadow = true;
+  const pivot = new T.Group().add(gear);
+  const shadowLens = new T.OrthographicCamera(-10, 10, 10, -10, 0.1, 20);
+  shadowLens.position.z = 4;
+  shadowLens.updateMatrixWorld();
+  const shadow = new T.Frustum().setFromProjectionMatrix(
+    new T.Matrix4().multiplyMatrices(shadowLens.projectionMatrix, shadowLens.matrixWorldInverse),
+  );
+  scene.add(pivot);
+  pivot.position.x = 4;
+  cull(camera);
+  assert.equal(gear.intersectsFrustum(shadow), false);
+  pivot.position.x = -4;
+  cull(camera);
+  assert.equal(gear.intersectsFrustum(shadow), true);
+  const next = new T.Scene().add(street, sun);
+  camera.position.x = 12;
+  camera.updateMatrixWorld();
+  visibility(next)(camera);
+  assert.equal(count(false), 0);
+  assert.equal(blocks.geometry.index, partition);
+  camera.position.x = 0;
+  camera.updateMatrixWorld();
+  visibility(next)(camera);
+  assert.equal(count(false), patchSize);
 });

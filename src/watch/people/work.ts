@@ -239,7 +239,7 @@ function casket({ bar, bolt, fine, c, joint }: Bench, porter = false) {
 function dial({ rim, bar, disc, bolt, fine, c, joint }: Bench, watch = false) {
   const y = 39;
   disc(blue, 0, y, 0, 37, 9, fine ? 36 : 14);
-  disc(paper, 0, y, 5, 34, 2, fine ? 36 : 14, surface.eye);
+  disc(paper, 0, y, 5, 34, 2, fine ? 36 : 14, surface.enamel);
   rim(brass, y, 38, 5, 5, 5);
   if (!fine) return;
   rim(gilt, y, 34.6, 1, 1, 7.6);
@@ -497,13 +497,13 @@ export function hold(
   shoulder: T.Bone,
   elbow: T.Bone,
   side: number,
-  skirted: boolean,
+  longCoat: boolean,
   load: T.Bone,
   goods: Load,
 ) {
   const [grip, height, depth] = goods.grip;
   upper.copy(elbow.position);
-  lower.set(skirted ? 9 * side : 0, -74, 9);
+  lower.set(longCoat ? 9 * side : 0, -74, 9);
   const a = upper.length(),
     b = lower.length();
   toHand

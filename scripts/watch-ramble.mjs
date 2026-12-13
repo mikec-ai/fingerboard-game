@@ -85,6 +85,27 @@ try {
     page.evaluate(async (n) => {
       for (let i = 0; i < n; i++) await new Promise(requestAnimationFrame);
     }, n);
+  // Meet the winder through the actual scene at both aspect ratios.
+  for (const [width, height, x, y] of [
+    [844, 390, 322, 135],
+    [390, 844, 66, 324],
+  ]) {
+    await page.setViewportSize({ width, height });
+    await frames();
+    await page.touchscreen.tap(x, y);
+    await page.waitForSelector('#walkKeeper', { state: 'visible', timeout: 8000 });
+    assert.equal(await page.textContent('#keeperName'), 'Pip');
+    assert.equal(await page.textContent('#keeperPath'), 'Walk to Mainspring');
+    assert.equal(await page.getAttribute('#ramble', 'data-moving'), null);
+    if (width === 844) await tap('#keeperClose');
+  }
+  await tap('#keeperPath');
+  await moving();
+  assert.equal(await page.textContent('#walkTitle'), 'Mainspring');
+  await page.touchscreen.tap(190, 340);
+  await frames();
+  assert.equal(await page.getAttribute('#ramble', 'data-moving'), null);
+  console.log('The bridge winder offered a route in both orientations');
   await tap('#walkTown');
   await moving();
   assert.equal(await page.textContent('#walkTitle'), 'Town square');
@@ -138,7 +159,7 @@ try {
   await tap('#walkExit');
   await mode('roam');
   assert.equal(await page.getAttribute('#ramble', 'data-place'), 'bakery');
-  // Holding Stop across arrival cannot activate the new action.
+  // The brakes must apply on contact, even if the thumb stays down.
   await tap('#walkMap');
   await tap('[data-walk-to="balance"]');
   await page.waitForFunction(() => document.querySelector('#walkAction').textContent === 'Stop', null, {
@@ -146,10 +167,12 @@ try {
   });
   const stop = await page.locator('#walkAction').boundingBox();
   await touch('touchStart', [[1, stop.x + stop.width / 2, stop.y + stop.height / 2]]);
-  await idle();
+  await frames(4);
+  assert.equal(await page.getAttribute('#ramble', 'data-moving'), null);
+  assert.notEqual(await page.getAttribute('#ramble', 'data-place'), 'balance');
   await touch('touchEnd');
   assert.equal(await page.getAttribute('#ramble', 'data-mode'), 'roam');
-  assert.equal(await page.getAttribute('#ramble', 'data-place'), 'balance');
+  await visit('balance');
   await tap('#walkAction');
   await mode('bench');
   const slider = await page.locator('#benchWork input').boundingBox();
@@ -263,6 +286,9 @@ try {
 
   await tap('#walkExit');
   await mode('roam');
+  // Give the room-exit guard its deliberate double-tap interval before
+  // using the same corner to leave the walk itself.
+  await page.waitForTimeout(360);
   await tap('#walkExit');
   await mode('closed');
   assert.ok(await page.isVisible('#goWalk'));

@@ -7,6 +7,7 @@ import { age } from '../render/patina.ts';
 import { release } from '../render/release.ts';
 import { setCamera } from '../heart/camera.ts';
 import { pick } from './pick.ts';
+import { keepers } from './keepers.ts';
 import { trail } from './trail.ts';
 import { hud } from './hud.ts';
 import { controls } from './input.ts';
@@ -62,6 +63,8 @@ export function explore(
     found = progress(stops);
   const display = hud(stops, found);
   const at = (id: string) => stops.find((s) => s.id === id)!;
+  const guides = keepers(stage, found, at, go);
+  extras.add(guides.post.group);
   let mode: Mode = 'closed',
     room: Stop | undefined,
     sky: Sky | undefined;
@@ -76,6 +79,7 @@ export function explore(
 
   function setMode(next: Mode) {
     padInput.clear();
+    guides.dismiss();
     mode = next;
     panel.hidden = next === 'closed';
     extras.visible = !panel.hidden && next !== 'bench' && next !== 'ruby';
@@ -136,6 +140,7 @@ export function explore(
     }
   }
   function back() {
+    if (guides.open) return guides.dismiss();
     if (mode === 'map') {
       setMode('roam');
       return;
@@ -152,6 +157,7 @@ export function explore(
     } else if (mode === 'roam') close();
   }
   function go(stop: Stop) {
+    padInput.clear();
     walker.go(stop, stop);
     life = 0;
     pad.focus({ preventScroll: true });
@@ -242,6 +248,7 @@ export function explore(
     );
   }
   function tap(x: number, y: number) {
+    if (guides.open) return guides.dismiss();
     if (walker.moving) {
       walker.cancel();
       life = 0;
@@ -279,7 +286,13 @@ export function explore(
     }
     const target = room
       ? pick(ray, walker.floor, stage.roomRoot!)
-      : pick(ray, walker.floor, stage.buildings, { stops, buildings: plan.buildings, bridge });
+      : pick(ray, walker.floor, stage.buildings, {
+          stops,
+          buildings: plan.buildings,
+          bridge,
+          meet: guides.meet,
+        });
+    if (guides.open) return;
     if (!target) {
       message(room ? 'Tap the floor to walk.' : 'Tap a path or use the map.', 2);
       return;
@@ -296,6 +309,7 @@ export function explore(
     pad,
     signal,
     (dx, dy) => {
+      guides.dismiss();
       walker.look(dx, dy);
       life = 0;
     },
@@ -309,7 +323,16 @@ export function explore(
       return moving;
     },
   );
-  click('walkExit', back);
+  // A quick second tap at the same exit should never close the entire
+  // walk or step straight back through the doorway.
+  let leftRoom = -Infinity;
+  function exitRoom() {
+    if (room) leftRoom = performance.now();
+    back();
+  }
+  el('walkExit').onclick = (e) => {
+    if (!e.detail || performance.now() - leftRoom > 330) exitRoom();
+  };
   click('walkSound', sound);
   click('walkMap', showChart);
   click('chartBack', back);
@@ -321,6 +344,10 @@ export function explore(
     'pointerdown',
     () => {
       pressed = intent();
+      if (pressed === 'stop') {
+        walker.cancel();
+        life = 0;
+      }
     },
     { signal },
   );
@@ -330,7 +357,8 @@ export function explore(
       walker.cancel();
       return;
     }
-    if (room) back();
+    if (guides.open || (e.detail && performance.now() - leftRoom <= 330)) return;
+    if (room) exitRoom();
     else if (active) void enter(active).catch(failed);
   };
 
@@ -358,7 +386,7 @@ export function explore(
     walker = outside;
     walker.cancel();
     setMode('roam');
-    message('Tap a path to walk · Drag to look', 8);
+    message('Tap a keeper or path · Drag to look', 8);
   }
   function render(dt: number, seconds: number, minutes: number) {
     if (mode === 'ruby') setMode('roam');
@@ -383,15 +411,19 @@ export function explore(
       return;
     }
     if (mode === 'roam' || mode === 'room') {
-      const { forward, right } = padInput.axes();
-      if (forward || right) life = 0;
-      else life -= dt;
+      const { forward, right } = padInput.axes(dt);
+      if (forward || right) {
+        life = 0;
+        guides.dismiss();
+      } else life -= dt;
       walker.advance(dt, forward, right, reduced.matches, !!room);
       active = display(walker, room, life > 0 ? notice : '', rung.size, !!(forward || right));
       way.update(walker, mode === 'roam');
     }
     const secret = room?.id === 'dial';
     walker.camera(camera, secret ? 1.35 : room ? 1.48 : 0.69, reduced.matches);
+    padInput.magnify(camera, dt, reduced.matches);
+    if (!room) guides.post.update(seconds, camera);
     if (secret && sky) {
       skyTime += dt;
       sky.update(skyTime);

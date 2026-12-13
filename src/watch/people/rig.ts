@@ -1,4 +1,4 @@
-import type { Tool } from '../world/duties.ts';
+import type { Department, Tool } from '../world/duties.ts';
 import { business } from './business.ts';
 import { heldLoad, hold, present } from './work.ts';
 import { Bone, Group } from 'three';
@@ -10,12 +10,13 @@ export interface Person {
   job: string;
   name?: string;
   tool?: Tool;
+  section?: Department;
   carrying?: boolean;
   activity?: string;
   destination?: string;
   yaw?: number;
   // Optional art direction for story figures and authored populations.
-  costume?: { palette?: number; feminine?: boolean; skin?: number; hair?: number };
+  costume?: { palette?: number; longCoat?: boolean };
 }
 
 // Bind positions are in thousandths of one scene unit, with forward along +Z.
@@ -33,7 +34,7 @@ export function rig(group: Group, palette: Bone[], index: number) {
   const chest = joint('Spine', root, 0, 214);
   const head = joint('Neck', chest, 0, 322, -3);
   const load = joint('Load', chest, 0, 0);
-  const hem = joint('Skirt', root, 0, 200);
+  const hem = joint('Coat tails', root, 0, 200);
   const limbs = [-1, 1].map((side) => {
     const shoulder = joint('Shoulder', chest, side * 44, 298);
     const elbow = joint('Elbow', shoulder, side * 52, 232, -5);
@@ -48,7 +49,7 @@ export function rig(group: Group, palette: Bone[], index: number) {
     yaw = Math.sin(index * 3.57) * 1.4;
   let phase = (index * 0.37) % 1,
     motion = 0;
-  let skirted = false;
+  let longCoat = false;
   // Project both leg segments onto the vertical. The bind pose puts a
   // knee 3 units forward of its hip and ankle and leaves a slight bend.
   const restBend = 0.055;
@@ -68,8 +69,8 @@ export function rig(group: Group, palette: Bone[], index: number) {
     const speed = dt > 0 ? distance / dt : 0;
     const locomotion = speed > 0.004;
     // Lengths in bind units. A foot advances one full stride per cycle.
-    // Shorter strides keep the knees below the drape of a long skirt.
-    const length = skirted ? 253 : 298;
+    // Shorter strides keep the knees below the drape of a long coat.
+    const length = longCoat ? 253 : 298;
     const targetYaw = locomotion ? Math.atan2(dx, dz) : person.yaw;
     if (targetYaw !== undefined) {
       if (!Number.isFinite(lastX)) yaw = targetYaw;
@@ -100,10 +101,10 @@ export function rig(group: Group, palette: Bone[], index: number) {
     const look = (task?.look ?? 0) * attention;
     const lower = present(load.node, goods, time, index, walking ? 0 : restBlend, breath);
     const inspect = goods ? Math.max(0, load.node.position.y + 17) / 24 : 0;
-    const crouch = (skirted ? 0.36 : 0.59) * lower;
+    const crouch = (longCoat ? 0.36 : 0.59) * lower;
     // The pelvis drops into double support and rises over the planted
     // foot. Reserve a few degrees of knee bend even at full extension.
-    const rise = (skirted ? 10 : 13) + (skirted ? 5 : 7) * Math.cos(phase * 4 * Math.PI);
+    const rise = (longCoat ? 10 : 13) + (longCoat ? 5 : 7) * Math.cos(phase * 4 * Math.PI);
     const drop = standing - legHeight(crouch + restBend) + rise * motion;
     root.node.scale.setScalar(scale);
     root.node.position.set(x, scale * (181 - drop), z);
@@ -133,7 +134,7 @@ export function rig(group: Group, palette: Bone[], index: number) {
       const lift = Math.sin(t * Math.PI) ** 2 * motion;
       const reach = length * (0.25 - cycle + t * t * (3 - 2 * t)) * motion;
       const toe = 0.39 * lift * (1.6 - 2 * t);
-      const vertical = 163.4 - drop + 0.6 * motion - (skirted ? 18 : 23) * lift;
+      const vertical = 163.4 - drop + 0.6 * motion - (longCoat ? 18 : 23) * lift;
       // Solve both leg segments in the sagittal plane. Bind offsets
       // place the knees slightly forward of the hips and ankles.
       const extension = Math.min(femur + shin - 0.1, Math.hypot(vertical, reach));
@@ -147,13 +148,13 @@ export function rig(group: Group, palette: Bone[], index: number) {
       knee.node.rotation.x = bend;
       ankle.node.rotation.set(step - bend + toe, side * 0.085, -0.022 * side);
       if (goods) {
-        hold(shoulder.node, elbow.node, side, skirted, load.node, goods);
+        hold(shoulder.node, elbow.node, side, longCoat, load.node, goods);
         continue;
       }
       const reachArm = (task ? (side > 0 ? task.reach : task.otherReach) : 0) * restBlend;
       const bendArm = (task ? (side > 0 ? task.bend : task.otherBend) : 0) * restBlend;
       const raised =
-        (1 - motion) * (0.13 + 0.11 * Math.cos(index + side * 2)) * Number(index % 3 === 1 || skirted);
+        (1 - motion) * (0.13 + 0.11 * Math.cos(index + side * 2)) * Number(index % 3 === 1 || longCoat);
       shoulder.node.rotation.set(
         0.086 + 0.34 * forward + 0.038 * rest - raised * 0.32 - reachArm,
         (-0.18 - 0.19 * bendArm) * side,
@@ -175,8 +176,8 @@ export function rig(group: Group, palette: Bone[], index: number) {
     hem,
     limbs,
     move,
-    set skirted(value: boolean) {
-      skirted = value;
+    set longCoat(value: boolean) {
+      longCoat = value;
     },
     get yaw() {
       return yaw;

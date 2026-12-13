@@ -1,3 +1,4 @@
+import { PerspectiveCamera } from 'three';
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { controls } from '../src/watch/ramble/input.ts';
@@ -261,6 +262,7 @@ test('Interruption releases both captures and keys. Late events cannot restart m
     pointer('pointerdown', 2, 702, 300);
     pointer('pointermove', 1, 130, 275);
     assert.equal(captured.size, 2);
+    if (event === 'resize') view.innerWidth = 390;
     if (event === 'clear') clear();
     else if (event === 'abort') controller.abort();
     else (event === 'visibilitychange' ? doc : view).dispatchEvent(new Event(event));
@@ -286,4 +288,56 @@ test('A contact used to stop travel can still look around, but never selects a n
   pointer('pointerup', 2, 510, 300, 150);
   assert.deepEqual(taps, []);
   assert.equal(turns.length, 1);
+});
+
+test('Browser chrome changing height preserves steering and a simultaneous look', () => {
+  const { pointer, captured, view, axes, turns } = pad();
+  pointer('pointerdown', 1, 65, 285);
+  pointer('pointerdown', 2, 600, 180);
+  view.innerHeight -= 44;
+  view.dispatchEvent(new Event('resize'));
+  pointer('pointermove', 2, 630, 180);
+  assert.equal(captured.size, 2);
+  assert.equal(axes().forward, 1);
+  assert.equal(turns.length, 1);
+});
+
+test('An arrow tap between frames contributes one step, never a sticky direction', () => {
+  const { pointer, axes } = pad();
+  const press = (type: string) => {
+    pointer('pointerdown', 1, 65, 285, 0);
+    pointer(type, 1, 65, 285, 65);
+  };
+  press('pointerup');
+  close(axes(0.1).forward, 0.65);
+  assert.deepEqual(axes(0.1), still);
+  press('pointercancel');
+  assert.deepEqual(axes(0.1), still);
+  pointer('pointerdown', 1, 65, 285);
+  assert.equal(axes(0.1).forward, 1);
+  pointer('pointerup', 1, 65, 285, 90);
+  assert.deepEqual(axes(0.1), still);
+});
+
+test('Spreading two fingers magnifies a detail without turning, walking or tapping', () => {
+  for (const first of [1, 2]) {
+    const { pointer, magnify, turns, taps, axes } = pad();
+    const camera = new PerspectiveCamera();
+    pointer('pointerdown', 1, 320, 150);
+    pointer('pointerdown', 2, 520, 150);
+    pointer('pointermove', 1, 220, 150);
+    pointer('pointermove', 2, 620, 150);
+    magnify(camera, 0.05, false);
+    assert.equal(camera.view?.width, 420);
+    assert.equal(camera.view?.offsetX, 210);
+    assert.equal(camera.view?.offsetY, 75);
+    pointer('pointerup', first, first === 1 ? 220 : 620, 150);
+    pointer('pointerup', 3 - first, first === 1 ? 640 : 200, 150);
+    camera.clearViewOffset();
+    magnify(camera, 0.05, true);
+    assert.equal(camera.view?.enabled, false);
+    assert.deepEqual(turns, []);
+    assert.deepEqual(taps, []);
+    assert.deepEqual(axes(), still);
+  }
 });

@@ -1,3 +1,5 @@
+import type { PerspectiveCamera } from 'three';
+
 type Contact = {
   x: number;
   y: number;
@@ -35,11 +37,19 @@ export function controls(
   const keys = new Set<string>();
   const contacts = new Map<number, Contact>();
   let stick: Contact | undefined, gaze: Contact | undefined;
+  // A pair over the scenery borrows the watchmaker's loupe. Its optical
+  // centre stays over the original subject, independent of finger order.
+  let loupe: { a: Contact; b: Contact; span: number; x: number; y: number } | undefined;
+  let scale = 1;
+  let ox = 0;
+  let oy = 0;
   let forward = 0,
     right = 0,
     radius = 0,
     gain = 0,
     single = false;
+  let sampled = false;
+  let impulse: { forward: number; right: number; seconds: number } | undefined;
 
   function center() {
     stick = undefined;
@@ -50,6 +60,10 @@ export function controls(
 
   function clear() {
     keys.clear();
+    loupe = undefined;
+    scale = 1;
+    ox = oy = 0;
+    impulse = undefined;
     center();
     gaze = undefined;
     single = false;
@@ -70,9 +84,9 @@ export function controls(
     const trim = (v: number) => Math.sign(v) * Math.max(0, Math.abs(v) - length * 0.13);
     const x = trim(dx),
       y = trim(-dy);
-    const scale = speed / (Math.hypot(x, y) || 1);
-    right = x * scale || 0;
-    forward = y * scale || 0;
+    const amplitude = speed / (Math.hypot(x, y) || 1);
+    right = x * amplitude || 0;
+    forward = y * amplitude || 0;
     const throwRadius = radius * 0.61;
     knob.style.transform = `translate(${right * throwRadius}px, ${-forward * throwRadius}px)`;
   }
@@ -97,6 +111,8 @@ export function controls(
       single = false;
       if (stick) return;
       stick = finger;
+      impulse = undefined;
+      sampled = false;
       radius = width / 2;
       stick.x = left + radius;
       stick.y = top + radius;
@@ -106,6 +122,11 @@ export function controls(
       gaze = finger;
       const span = Math.max(320, Math.min(520, view.innerWidth, view.innerHeight));
       gain = 1.85 / span;
+    } else if (!stick && contacts.size === 2) {
+      const a = gaze;
+      const span = Math.max(36, Math.hypot(a.x - x, a.y - y));
+      loupe = { a, b: finger, span, x: (a.x + x) / 2, y: (a.y + y) / 2 };
+      single = false;
     }
   }
 
@@ -116,6 +137,12 @@ export function controls(
     if (e.type === 'pointermove' && e.pointerType === 'mouse' && !(e.buttons & 1)) return release(e);
     const dx = e.clientX - finger.x,
       dy = e.clientY - finger.y;
+    if (loupe && (finger === loupe.a || finger === loupe.b)) {
+      finger.x = e.clientX;
+      finger.y = e.clientY;
+      finger.dragging = true;
+      return;
+    }
     if (finger === stick) {
       steer(dx, dy);
     } else if (finger === gaze) {
@@ -134,10 +161,26 @@ export function controls(
     const finger = contacts.get(e.pointerId);
     if (!finger) return;
     // Quick swipes can deliver their last displacement only on release.
-    if (finger === gaze && e.type === 'pointerup' && live()) move(e);
+    if (finger === gaze && e.type === 'pointerup' && (single || finger.dragging) && live()) move(e);
     contacts.delete(e.pointerId);
-    if (finger === stick) center();
+    if (finger === stick) {
+      // Both edges of a tap can arrive between two rendered frames. Account
+      // for that press once. Never coast after a hold, blur or cancellation.
+      if (!sampled && e.type === 'pointerup' && live() && (forward || right)) {
+        const seconds = Math.min(0.09, Math.max(0.04, (e.timeStamp - finger.began) / 1000));
+        impulse = { forward, right, seconds };
+      }
+      center();
+    }
     if (finger === gaze) gaze = undefined;
+    if (loupe && (finger === loupe.a || finger === loupe.b)) {
+      // A staggered lift must not turn the camera on the last pointerup.
+      // Re-arm the remaining finger only on fresh movement.
+      const survivor = finger === loupe.a ? loupe.b : loupe.a;
+      gaze = e.type === 'pointerup' ? survivor : undefined;
+      survivor.dragging = false;
+      loupe = undefined;
+    }
     if (
       e.type === 'pointerup' &&
       single &&
@@ -151,8 +194,17 @@ export function controls(
   }
 
   const held = (key: string, arrow: string) => Number(keys.has(key) || keys.has(arrow));
-  function axes() {
+  function axes(dt?: number) {
     if (!live()) return { forward: 0, right: 0 };
+    if (stick) sampled = true;
+    if (dt && impulse) {
+      const press = impulse;
+      impulse = undefined;
+      if (!keys.size) {
+        const fraction = Math.min(1, press.seconds / dt);
+        return { forward: press.forward * fraction, right: press.right * fraction };
+      }
+    }
     const f = forward + held('KeyW', 'ArrowUp') - held('KeyS', 'ArrowDown');
     const r = right + held('KeyD', 'ArrowRight') - held('KeyA', 'ArrowLeft');
     const length = Math.max(1, Math.hypot(f, r));
@@ -178,8 +230,19 @@ export function controls(
     { signal },
   );
   view.addEventListener('keyup', (e) => keys.delete(e.code), { signal });
-  for (const event of ['blur', 'resize', 'pagehide']) view.addEventListener(event, clear, { signal });
-  view.visualViewport?.addEventListener('resize', clear, { signal });
+  for (const event of ['blur', 'pagehide']) view.addEventListener(event, clear, { signal });
+  // The phone browser's toolbar changes the viewport height mid-gesture.
+  // Preserve both contact origins until release. A rotation invalidates them.
+  let width = view.innerWidth;
+  view.addEventListener(
+    'resize',
+    () => {
+      if (width !== view.innerWidth) clear();
+      width = view.innerWidth;
+    },
+    { signal },
+  );
+  view.screen?.orientation?.addEventListener('change', clear, { signal });
   doc.addEventListener('visibilitychange', clear, { signal });
   signal.addEventListener(
     'abort',
@@ -189,5 +252,25 @@ export function controls(
     },
     { once: true },
   );
-  return { axes, clear };
+  // Called after the walker's usual projection, so releasing the glass
+  // cannot change the walking direction, position or the next tap target.
+  function magnify(camera: PerspectiveCamera, dt: number, reduced: boolean) {
+    if (loupe) {
+      const { a, b, x, y, span } = loupe;
+      scale = Math.min(3, Math.max(1, Math.hypot(a.x - b.x, a.y - b.y) / span));
+      ox = x - (a.x + b.x) / (2 * scale);
+      oy = y - (a.y + b.y) / (2 * scale);
+    } else {
+      const decay = reduced ? 0 : Math.exp(-dt * 19);
+      scale = 1 + (scale - 1) * decay;
+      ox *= decay;
+      oy *= decay;
+    }
+    if (scale < 1.002) return;
+    const w = view.innerWidth,
+      h = view.innerHeight;
+    const limit = (n: number, size: number) => Math.max(0, Math.min(n, size - size / scale));
+    camera.setViewOffset(w, h, limit(ox, w), limit(oy, h), w / scale, h / scale);
+  }
+  return { axes, clear, magnify };
 }

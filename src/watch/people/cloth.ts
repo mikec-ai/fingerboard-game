@@ -8,7 +8,7 @@ import {
 import { surface } from './surface.ts';
 
 // A single mip chain stores the weave of herringbone wool, plain linen,
-// irregular grain and longitudinal fibres. The geometry needs no UV seams.
+// irregular grain and brushed metal. The geometry needs no UV seams.
 function loom() {
   const n = 128;
   const data = new Uint8Array(n * n * 4);
@@ -51,21 +51,14 @@ const varying = `
 const opticalResponse = `
   #include <lights_physical_pars_fragment>
 
-  // Extend the standard lighting function after shadows have attenuated
-  // the incident light. Keep the skin terminator warm and the far rim
-  // translucent. This is a local approximation of subsurface scattering.
+  // Preserve the wool edge under the same light and shadows as the metal.
   void actorDirect(const in IncidentLight source, const in vec3 pos,
       const in vec3 N, const in vec3 V, const in vec3 coatNormal,
       const in PhysicalMaterial mat, inout ReflectedLight light) {
     RE_Direct_Physical(source,pos,N,V,coatNormal,mat,light);
     float cosine=dot(N,source.direction);
     float edge=1.-saturate(dot(N,V));
-    if (region==${surface.skin}.) {
-      float wrap=pow2(saturate(1.-1.35*abs(cosine)));
-      float through=pow2(saturate(-dot(V,source.direction)))*edge;
-      vec3 tint=vec3(.21,.098,.056)*wrap+vec3(.19,.057,.029)*through;
-      light.directDiffuse+=RECIPROCAL_PI*source.color*mat.diffuseColor*tint;
-    } else if(region<=${surface.linen}. || region==${surface.hair}.) {
+    if (region<=${surface.linen}.) {
       float fuzz=pow2(edge)*saturate(cosine+.24);
       vec3 fibre=mix(vec3(.028),sqrt(max(mat.diffuseColor,vec3(0.))),.68);
       light.directSpecular+=RECIPROCAL_PI*source.color*fibre*fuzz*.24;
@@ -100,16 +93,17 @@ const weave = `
     relief=yarn.b*.1;
     roughnessFactor=.49+.28*yarn.b;
   } else if(region==${surface.brass}.) {
-    roughnessFactor=.29+.13*yarn.b;
-  } else if(region==${surface.skin}.) {
-    diffuseColor.rgb*=1.+.18*yarn.b;
-    roughnessFactor=.61+.12*yarn.b;
-  } else if(region==${surface.hair}.) {
-    diffuseColor.rgb*=1.+1.05*yarn.a;
-    relief=yarn.a*.18;
-    roughnessFactor=.52+.16*yarn.a;
+    diffuseColor.rgb*=1.+.15*yarn.a;
+    relief=.035*yarn.a;
+    roughnessFactor=.29+.09*yarn.a;
+  } else if(region==${surface.enamel}.) {
+    roughnessFactor=.24+.045*yarn.b;
   } else {
-    roughnessFactor=.33;
+    // Reflection sits over the inner lens. Its fine reticle is a light
+    // source, so the keeper stays legible at dusk without a point light.
+    roughnessFactor=.13;
+    float pulse=.92+.08*cos(2.4*actorTime);
+    totalEmissiveRadiance+=diffuseColor.rgb*(region==${surface.reticle}. ? 2.8*pulse : .2);
   }
 `;
 
@@ -139,8 +133,6 @@ export function cloth() {
       varying +
       `
       attribute float surface;
-      attribute vec2 blink;
-      uniform float actorTime;
     ` +
       shader.vertexShader.replace(
         '#include <begin_vertex>',
@@ -149,20 +141,11 @@ export function cloth() {
         restPoint=position;
         restNormal=normal;
         region=surface;
-        // The eyelids and iris share the same head joint. One local morph
-        // closes both lids. Vary each person's rhythm in simulation time.
-        if (blink.x != 0. || blink.y != 0.) {
-          float phase=fract((skinIndex.x-2.)*.17291);
-          float period=4.98+phase*2.9;
-          float beat=mod(actorTime+period-(1.11+phase*3.31),period);
-          float closeLid=smoothstep(0.,.075,beat)*(1.-smoothstep(.101,.225,beat));
-          transformed.yz+=blink*closeLid;
-        }
       `,
       );
     shader.fragmentShader =
       varying +
-      'uniform sampler2D swatch;\n' +
+      'uniform float actorTime;\nuniform sampler2D swatch;\n' +
       shader.fragmentShader
         .replace('#include <roughnessmap_fragment>', weave)
         .replace(

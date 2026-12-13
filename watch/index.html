@@ -76,6 +76,13 @@
           <button id="walkSound" aria-label="Sound" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path d="M16 9l6 6m0-6-6 6"/></svg></button>
           <button id="walkExit" aria-label="Return to overview">×</button>
         </div>
+        <aside id="walkKeeper" aria-live="polite" hidden>
+          <button id="keeperClose" aria-label="Dismiss keeper">×</button>
+          <small id="keeperTrade"></small>
+          <span id="keeperName"></span>
+          <p id="keeperLine"></p>
+          <button id="keeperPath"></button>
+        </aside>
         <div id="walkHint" role="status"></div>
         <div id="walkChoices">
           <nav id="walkQuick" aria-label="Walk to a landmark" hidden>

@@ -7,6 +7,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
   const gl = renderer.getContext() as WebGL2RenderingContext;
   if (!renderer.extensions.has('EXT_color_buffer_float')) {
     return {
+      economy(_limited: boolean) {},
       resize() {},
       draw(scene: T.Scene) {
         renderer.render(scene, camera);
@@ -29,6 +30,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       focusDistance: { value: 30 },
       macro: { value: 0 },
       aperture: { value: 1 },
+      economy: { value: false },
     },
     depthTest: false,
     depthWrite: false,
@@ -39,6 +41,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
  uniform sampler2D image,depthMap;
  uniform vec2 nearFar,pixel;
  uniform float focusDistance,macro,aperture;
+ uniform bool economy;
  float at(vec2 coord){
    float d=texture2D(depthMap,coord).x;
    return nearFar.x*nearFar.y/(nearFar.y-d*(nearFar.y-nearFar.x));
@@ -61,8 +64,11 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     vec2 dir=vec2(cos(angle),sin(angle));
     mat2 turn=mat2(-.73737,.67549,-.67549,-.73737);
     float occ=0.;
-    for(int i=1;i<=7;++i){
-      float f=float(i)/7.;
+    // Under sustained load preserve the same radius, brightness and
+    // tone curve with a shorter spiral through the colour and depth maps.
+    int pairs=economy ? 3 : 7;
+    for(int i=1;i<=pairs;++i){
+      float f=float(i)/float(pairs);
       vec2 v=dir*pixel*(1.+rad*f);
       occ+=occlusion(z,at(vUv+v),at(vUv-v),(.04+f*.22)*mix(1.,.33,macro));
       dir=turn*dir;
@@ -71,8 +77,9 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     float coc=aperture*blur*min(mix(.003,.007,macro)/pixel.y,6.);
     vec3 glare=vec3(0.);
     float total=1.;
-    for(int i=1;i<=14;i++){
-      float f=sqrt(float(i)/14.);
+    int taps=economy ? 5 : 14;
+    for(int i=1;i<=taps;i++){
+      float f=sqrt(float(i)/float(taps));
       dir=turn*dir;
       vec2 offset=dir*f*pixel;
       vec4 src=min(texture2D(image,vUv+offset*coc),vec4(5.));
@@ -83,8 +90,8 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       glare+=max(vec3(0.),min(shine,vec3(6.))-.83);
     }
     color/=total;
-    color.rgb*=1.-min(.72,occ*.093);
-    color.rgb+=glare*.011;
+    color.rgb*=1.-min(.72,occ*(.651/float(pairs)));
+    color.rgb+=glare*(.154/float(taps));
     // Keep the rear plates in shade. The focus plane and the stone
     // retain the full range of the studio reflections.
     color.rgb*=1.-macro*.56*smoothstep(.85,2.45,z-focusDistance);
@@ -106,6 +113,9 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
   });
   post.add(new T.Mesh(new T.PlaneGeometry(2, 2), shader));
   return {
+    economy(limited: boolean) {
+      shader.uniforms.economy.value = limited;
+    },
     resize() {
       const size = renderer.getDrawingBufferSize(new T.Vector2());
       target.setSize(size.x, size.y);

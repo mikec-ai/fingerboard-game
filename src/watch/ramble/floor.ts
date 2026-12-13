@@ -93,6 +93,25 @@ export class Floor {
   level(p: Location) {
     return this.height[this.index(p.x, p.z)] ?? -1;
   }
+  // The raster is the hard collision boundary. For the camera sample a
+  // footprint on the tread, so crossing a cell seam never becomes a step.
+  elevation(p: Location) {
+    const u = p.x / this.step,
+      v = p.z / this.step;
+    const cx = Math.round(u),
+      cz = Math.round(v);
+    let height = 0,
+      weight = 0;
+    for (let z = cz - 3; z <= cz + 3; z++)
+      for (let x = cx - 3; x <= cx + 3; x++) {
+        const h = this.height[(z + this.origin) * this.width + x + this.origin];
+        if (!(h >= 0)) continue;
+        const w = Math.max(0, 1 - ((x - u) ** 2 + (z - v) ** 2) / 3.5 ** 2) ** 2;
+        height += h * w;
+        weight += w;
+      }
+    return weight ? height / weight : this.level(p);
+  }
   // Sweep every triangle in narrow horizontal sections. Sampling just
   // vertices misses long walls and sampling at one height misses tables.
   private obstacles(root: T.Object3D, eye: number, margin: number) {
@@ -154,12 +173,49 @@ export class Floor {
         }
     });
   }
+  // A diagonal wall is a staircase in the collision grid. Estimate its
+  // continuous normal from the surrounding blocked cells, then remove only
+  // the inward component over the final two cells. The sweep below is still
+  // authoritative at sharp corners, small openings and along the bridge.
+  private glide(p: Location, dx: number, dz: number) {
+    const x = p.x / this.step,
+      z = p.z / this.step;
+    let nx = 0,
+      nz = 0,
+      nearest = 9;
+    for (let j = Math.round(z) - 3; j <= Math.round(z) + 3; j++)
+      for (let i = Math.round(x) - 3; i <= Math.round(x) + 3; i++) {
+        if (this.height[(j + this.origin) * this.width + i + this.origin] >= 0) continue;
+        const r2 = (i - x) ** 2 + (j - z) ** 2;
+        const w = Math.max(0, 9 - r2) ** 2;
+        nearest = Math.min(nearest, r2);
+        nx += w * (i - x);
+        nz += w * (j - z);
+      }
+    // Suppress sub-cell normal noise along an axis-aligned wall.
+    if (Math.abs(nx) < Math.abs(nz) * 0.006) nx = 0;
+    if (Math.abs(nz) < Math.abs(nx) * 0.006) nz = 0;
+    const into = dx * nx + dz * nz;
+    if (into <= 0 || nearest >= 5) return { x: dx, z: dz };
+    const fraction = 1 - T.MathUtils.smoothstep(nearest, 1.2, 5);
+    if (fraction === 1 && (!nx || !nz)) return { x: nx ? 0 : dx, z: nz ? 0 : dz };
+    const amount = (fraction * into) / (nx * nx + nz * nz);
+    return { x: dx - amount * nx, z: dz - amount * nz };
+  }
+
   // Limit each stride to part of one cell. At a wall retain the component
   // along it, so even a shallow angle can keep sliding instead of jamming.
   move(p: Location, dx: number, dz: number) {
     const n = Math.ceil(Math.hypot(dx, dz) / (this.step * 0.42));
     for (let k = 0; k < n; k++) {
-      const step = this.steer && this.level(p) > 0 ? this.steer(p, dx / n, dz / n) : { x: dx / n, z: dz / n };
+      let step: Location;
+      if (this.steer && this.level(p) > 0) {
+        const aided = this.steer(p, dx / n, dz / n);
+        step = this.glide(p, aided.x, aided.z);
+        // Steering and a nearby rail can pull in opposite directions.
+        // Fall back to the original input before allowing a reversal.
+        if (step.x * dx + step.z * dz < 0) step = this.glide(p, dx / n, dz / n);
+      } else step = this.glide(p, dx / n, dz / n);
       const x = p.x + step.x,
         z = p.z + step.z;
       if (this.visible(p, { x, z })) {
@@ -167,8 +223,16 @@ export class Floor {
         p.z = z;
         continue;
       }
-      const slideX = this.height[this.index(x, p.z)] >= 0 && step.x !== 0;
-      const slideZ = this.height[this.index(p.x, z)] >= 0 && step.z !== 0;
+      // A nearly centred stick can still slide across the tiny side
+      // offset needed to clear the very next cell of an angled wall.
+      const slideX =
+        this.height[this.index(x, p.z)] >= 0 &&
+        step.x !== 0 &&
+        (step.x * dx > 0 || Math.abs(dx) < Math.abs(dz) * 0.04);
+      const slideZ =
+        this.height[this.index(p.x, z)] >= 0 &&
+        step.z !== 0 &&
+        (step.z * dz > 0 || Math.abs(dz) < Math.abs(dx) * 0.04);
       if (slideX && (!slideZ || Math.abs(step.x) >= Math.abs(step.z))) p.x = x;
       else if (slideZ) p.z = z;
       else break;
@@ -207,6 +271,40 @@ export class Floor {
     }
     return true;
   }
+  // Round each bend with a short quadratic arc. Shrink the corner cut
+  // until every chord stays on the walkable surface. A tight doorway can
+  // always fall back to its exact original vertex.
+  private round(start: Location, points: Location[]) {
+    const arc: Location[] = [];
+    for (let i = 0; i < points.length - 1; i++) {
+      const a = points[i - 1] ?? start,
+        b = points[i],
+        c = points[i + 1];
+      const u = distance(a, b),
+        v = distance(b, c);
+      const mark = arc.length;
+      for (let radius = Math.min(0.46, u * 0.49, v * 0.49); radius > 0.025; radius *= 0.5) {
+        for (let j = 0; j <= 8; j++) {
+          const t = j / 8;
+          const f = ((1 - t) ** 2 * radius) / u,
+            g = (t ** 2 * radius) / v;
+          const point = {
+            x: b.x + f * (a.x - b.x) + g * (c.x - b.x),
+            z: b.z + f * (a.z - b.z) + g * (c.z - b.z),
+          };
+          if (j && !this.visible(arc.at(-1)!, point)) {
+            arc.length = mark;
+            break;
+          }
+          arc.push(point);
+        }
+        if (arc.length > mark) break;
+      }
+      if (arc.length === mark) arc.push(b);
+    }
+    arc.push(points.at(-1)!);
+    return arc;
+  }
   // Reverse flood, then remove intermediate points with line of sight.
   route(start: Location, target: Location) {
     const dest = this.nearest(target),
@@ -241,7 +339,7 @@ export class Floor {
       result.push(prev);
       k = j + 1;
     }
-    return result;
+    return this.round(start, result);
   }
 }
 
@@ -287,8 +385,8 @@ function bridgeStride(p: Location, dx: number, dz: number) {
   const tx = target.x - p.x,
     tz = target.z - p.z;
   const norm = Math.hypot(tx, tz);
-  if (norm < 0.01 || tx * dx + tz * dz <= 0) return { x: dx, z: dz };
-  const weight = 0.86;
+  if (norm < 0.01) return { x: dx, z: dz };
+  const weight = 0.86 * T.MathUtils.smoothstep((tx * dx + tz * dz) / (norm * length), 0, 0.32);
   return {
     x: tx * ((weight * length) / norm) + dx * (1 - weight),
     z: tz * ((weight * length) / norm) + dz * (1 - weight),

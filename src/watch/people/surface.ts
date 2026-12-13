@@ -5,8 +5,8 @@ export const surface = {
   linen: 1,
   leather: 2,
   brass: 3,
-  skin: 4,
-  hair: 5,
-  eye: 6,
+  enamel: 4,
+  glass: 5,
+  reticle: 6,
 } as const;
 export type Surface = (typeof surface)[keyof typeof surface];

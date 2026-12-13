@@ -1,444 +1,431 @@
-import * as T from 'three';
-import { locks } from './face/locks.ts';
-import { features } from './face/features.ts';
-import { surface, type Surface } from './surface.ts';
-import { anatomy, section } from './face/planes.ts';
+import * as pigment from '../heart/keeper/palette.ts';
+import type { Tool } from '../world/duties.ts';
+import { Lathe, type Finish } from './face/lathe.ts';
+import { surface } from './surface.ts';
 
 export interface Portrait {
   id: number;
   job: string;
-  name?: string;
-  skin: number;
-  hair: number;
-  feminine: boolean;
   hat: number;
   trim: number;
+  tool?: Tool;
 }
 
-const { sin, cos, PI, sqrt, abs } = Math;
-const turn = 2 * PI;
-const smooth = T.MathUtils.smoothstep;
-const tint = (color: T.Color, amount: number) => color.clone().multiplyScalar(amount);
-const mix = (color: T.Color, toward: T.Color, amount: number) => color.clone().lerp(toward, amount);
-type Vertex = [x: number, y: number, z: number, color: T.Color, blinkY?: number, blinkZ?: number];
+const gold: Finish = [surface.brass, pigment.gold],
+  brass: Finish = [surface.brass, pigment.brass],
+  bronze: Finish = [surface.brass, pigment.bronze],
+  blue: Finish = [surface.brass, pigment.blued],
+  ivory: Finish = [surface.enamel, 0xd6c399],
+  petrol: Finish = [surface.enamel, pigment.navy],
+  black: Finish = [surface.enamel, 0x09151b],
+  lens: Finish = [surface.glass, 0x075354],
+  light: Finish = [surface.reticle, 0x8bffda];
+const origin = [0, 0, 0] as const;
+
+// Echo the jewel setter's unequal loupes. Every scale has a metal
+// barrel, dark glass and a bright centre, even in the one-draw crowd.
+function loupe(lathe: Lathe, side: -1 | 1, large: boolean, reach: number, r: number, detailed: boolean) {
+  const x = side * 210,
+    y = 468,
+    z = large ? reach : 463;
+  const eye = [x, y, 0] as const;
+
+  if (!detailed) {
+    lathe.turn(petrol, 'front', eye, 8, [
+      [144, 0],
+      [251, r],
+      [z - 37, r],
+    ]);
+    lathe.turn(gold, 'front', eye, 8, [
+      [z - 37, r],
+      [z, r],
+      [z + 16, r * 0.74],
+    ]);
+    lathe.turn(lens, 'front', eye, 8, [
+      [z + 16, r * 0.74],
+      [z + 42, r * 0.39],
+    ]);
+    if (large) {
+      lathe.turn(light, 'front', eye, 8, [
+        [z + 42, r * 0.39],
+        [z + 47, r * 0.25],
+      ]);
+      lathe.turn(lens, 'front', eye, 8, [
+        [z + 47, r * 0.25],
+        [z + 51, 0],
+      ]);
+    } else
+      lathe.turn(light, 'front', eye, 8, [
+        [z + 42, r * 0.39],
+        [z + 48, 0],
+      ]);
+    return;
+  }
+  lathe.turn(blue, 'front', eye, 18, [
+    [127, 0],
+    [196, r * 0.72],
+    [252, r * 0.91],
+    [333, r + 2],
+    [367, r + 4],
+    [380, r - 8],
+  ]);
+  lathe.turn(brass, 'front', eye, 20, [
+    [353, r - 7],
+    [374, r + 7],
+    [405, r + 7],
+    [417, r - 4],
+  ]);
+  lathe.turn(
+    petrol,
+    'front',
+    eye,
+    32,
+    [
+      [404, r - 4],
+      [412, r + 2],
+      [z - 32, r + 2],
+      [z - 26, r - 6],
+    ],
+    large ? 0.06 : 0,
+  );
+  if (large) {
+    lathe.inlay(gold, 'front', eye, 16, [
+      [423, r + 4, r + 4, 0, 0.017],
+      [z - 101, r + 4, r + 4, 0, 0.017],
+    ]);
+    lathe.inlay(gold, 'front', eye, 24, [
+      [z - 63, r + 4, r + 4, 0, 0.025],
+      [z - 35, r + 4, r + 4, 0, 0.025],
+    ]);
+  }
+  if (large)
+    lathe.turn(brass, 'front', eye, 20, [
+      [z - 90, r - 3],
+      [z - 85, r + 8],
+      [z - 69, r + 8],
+      [z - 64, r - 3],
+    ]);
+  lathe.turn(gold, 'front', eye, 24, [
+    [z - 39, r - 7],
+    [z - 31, r + 5],
+    [z - 6, r + 5],
+    [z + 8, r - 10],
+    [z + 8, r * 0.81],
+  ]);
+  lathe.turn(blue, 'front', eye, 24, [
+    [z + 6, r * 0.87],
+    [z + 16, r * 0.82],
+    [z + 16, r * 0.7],
+  ]);
+  lathe.turn(lens, 'front', eye, 24, [
+    [z + 13, r * 0.75],
+    [z + 29, r * 0.61],
+    [z + 43, r * 0.36],
+    [z + 49, 0],
+  ]);
+  // A luminous hairline sits just above the curved surface. The offset
+  // glint and central pin recall the reticle inside the workshop.
+  if (large) {
+    lathe.turn(light, 'front', eye, 20, [
+      [z + 42, r * 0.45],
+      [z + 47, r * 0.39],
+    ]);
+    lathe.inlay(gold, 'front', eye, 12, [
+      [z + 21, r * 0.8, r * 0.8, 0, 0.023],
+      [z + 29, r * 0.68, r * 0.68, 0, 0.021],
+    ]);
+  } else {
+    lathe.turn(brass, 'front', eye, 12, [
+      [z + 34, r * 0.56],
+      [z + 44, r * 0.42],
+    ]);
+    lathe.turn(light, 'front', eye, 12, [
+      [z + 44, r * 0.42],
+      [z + 51, r * 0.31],
+    ]);
+    lathe.turn(lens, 'front', eye, 12, [
+      [z + 51, r * 0.31],
+      [z + 52, r * 0.11],
+    ]);
+  }
+  lathe.turn(light, 'front', eye, 10, [
+    [z + (large ? 48 : 52), r * 0.11],
+    [z + 54, 0],
+  ]);
+  if (large)
+    lathe.turn(light, 'front', [x - r * 0.32, y + r * 0.38, z], 8, [
+      [30, 21, 14],
+      [44, 16, 11],
+      [47, 0],
+    ]);
+}
+
+function pivot(lathe: Lathe, side: -1 | 1, detailed: boolean, accent: Finish) {
+  const temple = [0, 442, -39] as const;
+  if (!detailed) {
+    lathe.turn(brass, side, temple, 6, [
+      [327, 174],
+      [453, 172],
+      [484, 98],
+    ]);
+    lathe.turn(blue, side, temple, 6, [
+      [484, 98],
+      [510, 0],
+    ]);
+    return;
+  }
+  lathe.turn(blue, side, temple, 16, [
+    [323, 187],
+    [400, 191],
+    [424, 173],
+  ]);
+  lathe.turn(gold, side, temple, 20, [
+    [396, 186],
+    [409, 195],
+    [444, 193],
+    [457, 177],
+    [457, 140],
+  ]);
+  lathe.turn(accent, side, temple, 20, [
+    [446, 149],
+    [457, 150],
+    [461, 0],
+  ]);
+  lathe.turn(
+    brass,
+    side,
+    temple,
+    20,
+    [
+      [455, 113],
+      [482, 114],
+      [495, 78],
+      [495, 34],
+    ],
+    0.17,
+  );
+  lathe.turn(blue, side, temple, 12, [
+    [486, 54],
+    [505, 47],
+    [516, 0],
+  ]);
+}
+
+// Shape identifies a trade from behind. A winder wears a fluted barrel,
+// a bell keeper a flared bell, and a dial maker a pale porcelain dome.
+function crown(lathe: Lathe, profile: Portrait, detailed: boolean) {
+  const { tool, id, job } = profile;
+  const bell = tool === 'bell' || tool === 'hammers' || tool === 'fork' || /bell/i.test(job);
+  const barrel = tool === 'wheel' || tool === 'coil';
+  const porcelain = tool === 'blank' || tool === 'drawing' || /baker/i.test(job);
+  const paint: Finish = porcelain ? ivory : [surface.wool, profile.hat];
+  const peak = (bell ? 1145 : barrel ? 974 : 1045) + (id % 4) * 19;
+  const width = bell ? 490 : barrel ? 425 : 397;
+  const base = [0, 0, -42] as const;
+  const n = detailed ? 24 : 8;
+  lathe.turn(
+    gold,
+    'up',
+    base,
+    n,
+    detailed
+      ? [
+          [603, 333, 380],
+          [657, width + 8, width + 48],
+          [683, width + 8, width + 48],
+          [697, width, width + 40],
+        ]
+      : [
+          [608, 358, 407],
+          [686, width, width + 40],
+        ],
+  );
+  lathe.turn(
+    paint,
+    'up',
+    base,
+    detailed && barrel ? 32 : n,
+    [
+      [686, width, width + 40],
+      [752, bell ? 381 : width, bell ? 423 : width + 39],
+      [peak - 84, bell ? 282 : barrel ? 410 : 310, bell ? 315 : barrel ? 446 : 353],
+      [peak - 17, barrel ? 371 : 189, barrel ? 413 : 216],
+      [peak, 69],
+    ],
+    detailed && barrel ? 0.065 : 0,
+  );
+  if (detailed) {
+    lathe.turn(gold, 'up', base, n, [
+      [744, bell ? 388 : width, bell ? 430 : width + 38],
+      [750, bell ? 393 : width + 6, bell ? 435 : width + 46],
+      [761, bell ? 388 : width + 4, bell ? 430 : width + 42],
+      [765, bell ? 375 : width - 3, bell ? 418 : width + 37],
+    ]);
+    if (!bell) {
+      lathe.turn([surface.leather, pigment.leather], 'up', base, 24, [
+        [683, width + 2, width + 42],
+        [750, width + 1, width + 41],
+      ]);
+      lathe.inlay(brass, 'up', base, 32, [
+        [706, width + 5, width + 45, 0, 0.035],
+        [722, width + 5, width + 45, 0.025, 0.035],
+      ]);
+    }
+    // Each onion dome is chased with fine rays from its winding crown.
+    const a = bell ? 381 : width,
+      b = bell ? 282 : barrel ? 410 : 310,
+      c = barrel ? 371 : 189;
+    lathe.inlay(brass, 'up', base, 8, [
+      [750, a + 7, a + 46, 0, 0.018],
+      [peak - 84, b + 4, b + (bell ? 37 : barrel ? 40 : 47), 0, 0.019],
+      [peak - 17, c + 4, c + (barrel ? 46 : 31), 0, 0.027],
+      [peak + 1, 94, 94, 0, 0.04],
+    ]);
+    const crest = [0, 765, bell ? 383 : width - 3] as const;
+    lathe.turn(gold, 'front', crest, 12, [
+      [-60, 73],
+      [23, 75],
+      [32, 65],
+      [32, 40],
+    ]);
+    lathe.turn([surface.enamel, profile.trim], 'front', crest, 8, [
+      [21, 52],
+      [43, 37],
+      [51, 0],
+    ]);
+  }
+  const knob = [0, peak, -42] as const;
+  lathe.turn(
+    brass,
+    'up',
+    knob,
+    detailed ? 16 : 6,
+    detailed
+      ? [
+          [-23, 103],
+          [18, 116],
+          [61, 92],
+          [68, 0],
+        ]
+      : [
+          [-17, 116],
+          [60, 90],
+          [68, 0],
+        ],
+    detailed ? 0.1 : 0,
+  );
+  if (detailed)
+    lathe.turn(blue, 'up', knob, 12, [
+      [60, 67],
+      [74, 61],
+      [81, 0],
+    ]);
+}
 
 export function head(profile: Portrait, detailed = true) {
-  const { id, job, feminine } = profile;
-  const skin = new T.Color(profile.skin),
-    hair = new T.Color(profile.hair);
-  const trim = new T.Color(profile.trim);
-  const ink = new T.Color(0x241c1a),
-    lip = new T.Color(0x963a32);
-  const brow = mix(hair, ink, 0.47);
-  const skull = anatomy(id, feminine, detailed);
-  const { age, width, jawScale, eye, face, smileFold, planes } = skull;
-  const regions: number[] = [],
-    blink: number[] = [];
-  let dy = 0,
-    dz = 0;
-  let material: Surface = surface.skin;
-  const positions: number[] = [],
-    colors: number[] = [],
-    indices: number[] = [];
-
-  // Closed strips share vertices around the seam, so smooth normals
-  // continue over the temples and around the crown of the hat.
-  function strip(n: number, steps: number, vertex: (u: number, j: number) => Vertex, loop = true) {
-    const start = positions.length / 3,
-      stride = loop ? n : n + 1;
-    for (let j = 0; j <= steps; j++)
-      for (let i = 0; i < stride; i++) {
-        const [x, y, z, c, by = dy, bz = dz] = vertex(i / n, j);
-        blink.push(by, bz);
-        positions.push(x * width, y, z);
-        colors.push(c.r, c.g, c.b);
-        regions.push(material);
-        if (j === steps || i === n) continue;
-        const a = start + j * stride + i,
-          b = start + j * stride + ((i + 1) % stride);
-        indices.push(a, b, a + stride, b, b + stride, a + stride);
-      }
-  }
-
-  function oval(
-    color: T.Color,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d: number,
-    tilt = 0,
-    segments = 8,
-  ) {
-    const n = detailed ? segments : 6,
-      rows = detailed ? (segments > 6 ? 5 : 3) : 3;
-    strip(n, rows, (u, j) => {
-      const v = (j / rows - 0.5) * 3.125;
-      const dx = sin(turn * u) * w * cos(v),
-        dy = sin(v) * h;
-      return [
-        x + dx * cos(tilt) - dy * sin(tilt),
-        y + dy * cos(tilt) + dx * sin(tilt),
-        z + d * cos(turn * u) * cos(v),
-        tint(color, 0.82 + (0.23 * j) / rows),
-      ];
-    });
-  }
-
-  // Denser toward the centre of the face. The hair hides much of the
-  // cranium, so three broad panels suffice around the back.
-  const angles = [
-    0,
-    0.057,
-    0.114,
-    0.17,
-    0.225,
-    0.298,
-    0.377,
-    0.462,
-    0.55,
-    0.649,
-    0.762,
-    0.913,
-    1.127,
-    1.382,
-    1.73,
-    2.45,
-    PI,
-  ];
-  const n = detailed ? 32 : 10;
-  strip(n, planes.length - 1, (u, j) => {
-    const [y, w, rear, front] = planes[j];
-    const a = detailed ? (u > 0.5 ? -1 : 1) * angles[Math.round(n * Math.min(u, 1 - u))] : turn * u,
-      x = w * jawScale(y) * sin(a);
-    const z = cos(a) >= 0 ? face(x, y, [w, rear, front]) : (rear + front) / 2 + ((front - rear) * cos(a)) / 2;
-    const light = smooth(cos(a), 0.061, 0.61);
-    const zone = (xx: number, yy: number, rx: number, ry: number) =>
-      light * Math.exp(-(((abs(x) - xx) / rx) ** 2 + ((y - yy) / ry) ** 2));
-    const blush = zone(0.182, 0.382, 0.096, 0.069);
-    const orbital = zone(eye, 0.478, 0.102, 0.045);
-    const wing = zone(0.047, 0.299, 0.016, 0.013);
-    const nostril = zone(0.041, 0.291, 0.022, 0.009);
-    const smile = smileFold(x, y) * light;
-    const fold = zone(eye, 0.435, 0.082, 0.017);
-    const crest = zone(0.028, 0.337, 0.044, 0.029);
-    const sun = zone(0.211, 0.46, 0.047, 0.21);
-    // Bake the lateral canthus into the cheek so a fine crease shares the
-    // surrounding normals instead of catching a distracting specular line.
-    const crease = zone(0.223, 0.471 - 0.32 * (abs(x) - 0.21), 0.033, 0.008);
-    const shade =
-      -0.16 * age * crease +
-      1 -
-      0.26 * orbital -
-      0.1 * wing -
-      0.45 * nostril -
-      0.19 * smile * age -
-      0.116 * fold * age +
-      0.081 * crest -
-      0.08 * sun -
-      0.15 * (1 - smooth(y, 0.003, 0.083)) -
-      0.161 * zone(0.001, 0.15, 0.063, 0.016) -
-      0.06 * zone(0.11, 0.211, 0.021, 0.027) +
-      0.06 * zone(0.158, 0.413, 0.071, 0.02);
-    const pigment = 0.265 * blush + 0.08 * fold + 0.17 * crest + 0.19 * wing + 0.045 * orbital + 0.084 * sun;
-    return [x, y, z, tint(mix(skin, lip, pigment), shade)];
-  });
-
-  const pen = {
-    strip,
-    oval,
-    use: (s: Surface) => (material = s),
-    eyeClosure: (y: number, z: number) => {
-      dy = y;
-      dz = z;
-    },
-  };
-  if (detailed) features(pen, skull, { skin, lip, brow, ink }, id, feminine);
-  if (!detailed) {
-    // At street scale the orbit and lips are subpixel. Keep a slight
-    // suggestion of the brow line to preserve expression on LOD changes.
-    for (const side of [-1, 1])
-      strip(
-        4,
-        1,
-        (u, j) => {
-          const a = u * 2 - 1,
-            x = side * eye + a * 0.072;
-          const y = 0.464 + 0.038 * j * (1 - a * a);
-          return [x, y, face(x, y) + 0.012, tint(skin, 0.31)];
-        },
-        false,
-      );
-  }
-
-  const crown = (color: T.Color, rings: number[][], wave = 0, pleats = 0) => {
-    strip(detailed ? 26 : 10, rings.length - 1, (u, j) => {
-      const a = u * turn,
-        [y, w, d, z = 0, l = 1] = rings[j];
-      const fold = pleats * cos(11 * a);
-      return [
-        sin(a) * w * (1 + fold),
-        y +
-          wave * w * (0.72 * sin(2 * a) + 0.43 * cos(3 * a)) +
-          (straw ? 0.068 * Math.max(0, cos(a)) ** 2 * Math.min(1, w / 0.6) : 0),
-        cos(a) * d * (1 + fold) + z,
-        tint(color, l * (1 + 2 * fold)),
-      ];
-    });
-  };
-  const straw = /farmer|gardener|herbalist|florist|beekeeper|orchardist|botanist/i.test(job);
-  const railway = /postwoman|porter|stationmaster|lightkeeper|pilot|navigator/i.test(job);
-  const spectacles = /clockmaker|optician|astronomer|bookseller|teacher/i.test(job);
-  const linen = /baker|miller|innkeeper/i.test(job);
-  const atelier =
-    /weaver|tailor|joiner|carpenter|painter|potter|glassblower|engraver|shipwright|shepherd|ropemaker/i.test(
-      job,
-    );
-  material = surface.hair;
-  locks(pen, skull, hair, id, feminine, detailed, straw || railway || linen || atelier);
-  if (feminine) {
-    // Low coiled chignon wrapped with a length of ribbon.
-    const knot = mix(hair, new T.Color(0xafa598), 0.39 * smooth(age, 0.82, 0.998));
-    oval(knot, 0, 0.391, -0.452, 0.175, 0.152, 0.155, 0.02, 12);
-    if (detailed) {
-      for (const side of [-1, 1]) {
-        oval(tint(knot, 1.16), 0.071 * side, 0.392, -0.531, 0.092, 0.133, 0.063, side * 0.32);
-      }
-      oval(trim, 0, 0.507, -0.498, 0.122, 0.025, 0.044, 0.09);
-    }
-  }
-  const felt = new T.Color(profile.hat);
-  const gilt = new T.Color(0xd4af64);
-  material = surface.wool;
-  if (straw) {
-    material = surface.linen;
-    const raffia = new T.Color(id % 3 ? 0xae8147 : 0xd0a568);
-    // Lift the front of the brim so the eyes remain visible on approach.
-    crown(
-      raffia,
-      [
-        [0.703, 0.375, 0.49, -0.039, 0.6],
-        [0.663, 0.641, 0.688, -0.04, 0.87],
-        [0.686, 0.648, 0.691, -0.04, 1.12],
-        [0.732, 0.382, 0.503, -0.04],
-        [0.745, 0.381, 0.501, -0.04],
-        [0.999, 0.315, 0.398, -0.057],
-        [1.078, 0.264, 0.304, -0.054],
-        [1.099, 0.005, 0.005, -0.048],
-      ],
-      0.045,
-    );
-    if (detailed) {
-      material = surface.wool;
-      crown(
-        trim,
-        [
-          [0.752, 0.389, 0.507, -0.04, 0.69],
-          [0.809, 0.375, 0.483, -0.043],
-          [0.821, 0.371, 0.48, -0.044, 1.16],
-        ],
-        0.045,
-      );
-      material = surface.linen;
-      crown(
-        tint(raffia, 0.8),
-        [
-          [0.665, 0.647, 0.696, -0.04],
-          [0.678, 0.648, 0.696, -0.04],
-        ],
-        0.045,
-      );
-    }
-  } else if (railway) {
-    // Enamel button, piping, stitched band and a leather peak.
-    crown(
-      felt,
-      [
-        [0.621, 0.325, 0.43, -0.036, 0.56],
-        [0.654, 0.376, 0.471, -0.038, 0.65],
-        [0.839, 0.379, 0.49, -0.04],
-        [0.937, 0.454, 0.552, -0.017],
-        [1.004, 0.444, 0.541, -0.018],
-        [1.053, 0.33, 0.389, -0.032],
-        [1.09, 0.003, 0.003, -0.045],
-      ],
-      0.022,
-    );
-    crown(
-      ink,
-      [
-        [0.672, 0.311, 0.361, 0.013, 0.64],
-        [0.631, 0.338, 0.386, 0.185, 0.8],
-        [0.65, 0.338, 0.386, 0.185],
-        [0.68, 0.312, 0.361, 0.013],
-      ],
-      0.054,
-    );
-    if (detailed) {
-      crown(tint(felt, 0.47), [
-        [0.684, 0.381, 0.483, -0.04],
-        [0.79, 0.388, 0.496, -0.04],
-      ]);
-      material = surface.brass;
-      crown(gilt, [
-        [0.721, 0.389, 0.495, -0.04],
-        [0.74, 0.393, 0.495, -0.04],
-      ]);
-      oval(gilt, 0, 0.87, 0.49, 0.052, 0.056, 0.015);
-      oval(tint(felt, 0.44), 0, 0.873, 0.505, 0.031, 0.035, 0.008);
-    }
-  } else if (linen || (feminine && atelier)) {
-    material = surface.linen;
-    const fabric = linen ? felt : trim;
-    const folds = linen ? 0.087 : 0.038;
-    // A gathered linen coif or a patterned kerchief. The cloth wraps
-    // around the back of the skull and gathers just above the chignon.
-    strip(detailed ? 36 : 10, 6, (u, j) => {
-      const a = turn * u,
-        base = cos(a);
-      const drop = 0.423 * smooth(-base, -0.5, 0.79) + 0.064 * sin(a);
-      const [y, w, d, c, l] = [
-        [0.736, 0.302, 0.4, -0.037, 0.66],
-        [0.705, 0.361, 0.495, -0.049, 0.8],
-        [0.754, 0.379, 0.516, -0.052, 1.02],
-        [0.914, 0.391, 0.518, -0.075, 0.83],
-        [1.062, 0.355, 0.455, -0.093, 1.05],
-        [1.134, 0.247, 0.276, -0.1, 1],
-        [1.16, 0.003, 0.004, -0.113, 0.86],
-      ][j];
-      const corrugation = folds * cos(a * 12 + j * 0.17) * (j > 2 ? 1 : 0.07);
-      const gather = 0.056 * smooth(-base, 0.24, 0.98) * (1 - j / 6);
-      return [
-        sin(a) * w * (1 + corrugation),
-        y - drop * (1 - j / 6),
-        c + base * d * (1 + corrugation) - gather,
-        tint(fabric, l + 3 * corrugation),
-      ];
-    });
-    if (detailed) {
-      strip(32, 2, (u, j) => {
-        const a = turn * u,
-          c = cos(a),
-          drop = 0.423 * smooth(-c, -0.5, 0.79) + 0.064 * sin(a);
-        const f = 0.003 * cos(14 * a);
-        return [
-          sin(a) * (0.377 + 0.003 * j + f),
-          0.731 + j * 0.012 - drop * (1 - (1.44 + j * 0.2) / 6),
-          -0.052 + c * (0.508 + j * 0.005 + f),
-          tint(fabric, [0.59, 1.21, 0.88][j]),
-        ];
-      });
-      for (const s of [-1, 1]) oval(fabric, 0.076 * s, 0.311, -0.575, 0.068, 0.167, 0.042, s * 0.43);
-      oval(tint(fabric, 0.78), 0, 0.449, -0.595, 0.07, 0.062, 0.074);
-    }
-  } else if (atelier) {
-    crown(
-      tint(felt, 0.89),
-      [
-        [0.626, 0.319, 0.436, -0.033, 0.6],
-        [0.665, 0.362, 0.481, -0.031],
-        [0.752, 0.377, 0.488, -0.041],
-        [0.812, 0.424, 0.534, -0.031],
-        [0.968, 0.379, 0.466, -0.067],
-        [1.073, 0.241, 0.312, -0.06],
-        [1.106, 0.003, 0.003, -0.07],
-      ],
-      0.07,
-      0.021,
-    );
-    crown(
-      tint(felt, 0.61),
-      [
-        [0.689, 0.313, 0.43, -0.04],
-        [0.672, 0.341, 0.431, 0.116],
-        [0.693, 0.341, 0.431, 0.116],
-        [0.709, 0.318, 0.43, -0.04],
-      ],
-      0.038,
-    );
-    if (detailed) oval(trim, 0, 1.097, -0.069, 0.044, 0.026, 0.041);
-  }
-  material = surface.hair;
-  if (
-    !feminine &&
-    (/miller|carpenter|clockmaker|merchant|shepherd|stationmaster|pilot/i.test(job) || id % 6 === 5)
-  ) {
-    if (!railway) {
-      const length = 0.058 + 0.053 * (0.5 + 0.5 * cos(id * 5));
-      const height = detailed ? 7 : 3;
-      strip(
-        detailed ? 26 : 9,
-        height + 2,
-        (u, j) => {
-          const t = u * 2 - 1,
-            a = t * 1.54;
-          if (j === 0)
-            return [0.183 * sin(a), 0.122 + 0.051 * t * t, 0.032 - 0.135 * t * t, tint(hair, 0.47)];
-          if (j === 1)
-            return [
-              (0.209 - 0.034 * t * t) * sin(a),
-              0.127 * t * t - length * (1 - t * t),
-              0.208 - 0.219 * t * t,
-              tint(hair, 0.67),
-            ];
-          const v = (j - 2) / height;
-          const y0 = 0.045 + 0.115 * t * t;
-          const y1 = 0.167 + 0.141 * abs(t) + 0.155 * t ** 6 - 0.01 * cos(2 * PI * t);
-          const y = y0 + (y1 - y0) * v;
-          const [w] = section(y);
-          const x = sin(a) * w * jawScale(y);
-          const tuft = 0.88 + 0.19 * cos(u * 79 + v * 3);
-          const r = v === 1 ? -0.011 : (0.027 + 0.044 * sin(PI * v) + 0.021 * (1 - v)) * tuft;
-          const shade = 0.87 + 0.27 * sin(PI * v) + 0.23 * sin(u * 61 + v * 3);
-          const px = x + sin(a) * r,
-            py = y - 0.053 * (1 - v) * (1 - t * t),
-            pz = face(x, y) + cos(a) * r - 0.066 * t * t * (1 - v);
-          const inset = smooth(abs(t), 0.89, 1);
-          return [px * (1 - 0.11 * inset), py, pz - 0.052 * inset, tint(hair, shade)];
-        },
-        false,
-      );
-    }
-    if (detailed) {
-      for (const s of [-1, 1]) {
-        strip(
-          9,
-          3,
-          (u, j) => {
-            const t = s === 1 ? u : 1 - u,
-              x = s * (0.005 + t * 0.126);
-            const y = 0.246 - 0.027 * t - 0.035 * t * t + (j / 3 - 0.5) * 0.051 * sqrt(1 - t * t);
-            const z = face(x, y) + 0.009 + 0.019 * Math.sin((j * PI) / 3);
-            return [x, y, z, tint(hair, 0.58 + (0.41 * j) / 3 + 0.22 * sin(t * 21))];
-          },
-          false,
-        );
-      }
-    }
-  }
-  if (spectacles && detailed) {
-    material = surface.brass;
-    const rim = mix(gilt, ink, 0.63);
+  const lathe = new Lathe();
+  const { id, tool } = profile;
+  const enamel =
+    tool === 'blank' || tool === 'drawing' ? petrol : [bronze, ivory, petrol, blue, ivory][id % 5];
+  const accent: Finish = [surface.enamel, profile.hat];
+  // A narrower chin clears the high collar. The dark brow disappears
+  // under the crown while the loupes seat against the cheek plates.
+  lathe.turn(enamel, 'up', origin, detailed ? 18 : 8, [
+    [-35, 102, 108, 91, 0.56],
+    [26, 194, 211, 94, 0.82],
+    [144, 288, 314, 51],
+    [269, 355, 378, 1],
+    [454, 383, 425, -35],
+    [655, 373, 422, -42, 0.84],
+  ]);
+  if (detailed) {
+    // Side plates lock the asymmetric optics together at the brow.
+    lathe.turn(blue, 'front', [0, 464, 0], 16, [
+      [263, 322, 155],
+      [381, 253, 121],
+      [420, 161, 93],
+      [439, 0],
+    ]);
+    lathe.turn(brass, 'front', [0, 507, 0], 10, [
+      [399, 135, 36],
+      [462, 116, 29],
+      [471, 0],
+    ]);
+    lathe.turn(gold, 'front', [0, 507, 0], 8, [
+      [462, 23],
+      [478, 16],
+      [481, 0],
+    ]);
+    lathe.turn(blue, 'up', origin, 18, [
+      [364, 377, 384, -36],
+      [390, 386, 419, -36],
+      [470, 390, 432, -36],
+      [485, 379, 412, -36],
+    ]);
+    // Adjustable ear hooks follow the chin and the rear bearing race.
+    lathe.turn(bronze, 'up', origin, 18, [
+      [-10, 119, 184, 72],
+      [21, 195, 217, 95],
+      [41, 206, 228, 93],
+    ]);
+    lathe.turn(brass, 'up', origin, 18, [
+      [184, 311, 341, 39],
+      [201, 327, 357, 33],
+      [224, 338, 367, 22],
+    ]);
     for (const s of [-1, 1]) {
-      strip(16, 4, (u, j) => {
-        const a = turn * u,
-          r = 0.091 + 0.007 * cos((j * PI) / 2);
-        return [s * eye + r * cos(a), 0.46 + r * sin(a) * 0.93, 0.399 + 0.007 * sin((j * PI) / 2), rim];
-      });
-      oval(rim, s * 0.258, 0.468, 0.394, 0.04, 0.009, 0.012, s * 0.024);
-      oval(rim, s * 0.285, 0.474, 0.199, 0.009, 0.009, 0.206);
+      lathe.inlay(gold, 'up', origin, 1, [
+        [24, 200, 311, s * 0.3, 0.117],
+        [124, 280, 356, s * 0.67, 0.068],
+        [206, 331, 389, s * 1.02, 0.056],
+        [309, 370, 402, s * 1.36, 0.05],
+        [413, 387, 422, s * 1.61, 0.048],
+      ]);
     }
-    oval(rim, 0, 0.484, 0.399, 0.053, 0.008, 0.009);
+    // Recessed speaking grille and a pair of captured cheek screws.
+    for (let i = 0; i < 4; i++) {
+      const z = 346 + i * 14,
+        w = 81 + i * 15;
+      const center = [0, 97 + i * 36, z] as const;
+      lathe.turn(black, 'front', center, 10, [
+        [-49, w, 19],
+        [13, w, 17],
+        [14, 0],
+      ]);
+      lathe.turn(brass, 'front', [0, center[1] + 9, z + 13], 8, [
+        [-3, w, 7],
+        [7, 0],
+      ]);
+    }
+    for (const s of [-1, 1]) {
+      lathe.turn(bronze, 'front', [s * 225, 187, 236], 10, [
+        [-71, 37],
+        [21, 37],
+        [26, 22],
+      ]);
+      lathe.turn(gold, 'front', [s * 225, 187, 236], 10, [
+        [24, 25],
+        [35, 0],
+      ]);
+    }
+  } else {
+    lathe.turn(blue, 'up', origin, 8, [
+      [408, 394, 438, -36],
+      [467, 396, 440, -36],
+    ]);
+    lathe.turn(black, 'front', [0, 150, 365], 6, [
+      [0, 105, 58],
+      [30, 0],
+    ]);
   }
-  const geometry = new T.BufferGeometry();
-  geometry.setAttribute('position', new T.Float32BufferAttribute(positions, 3));
-  geometry.setAttribute('color', new T.Float32BufferAttribute(colors, 3));
-  geometry.setAttribute('surface', new T.Uint8BufferAttribute(regions, 1));
-  geometry.setAttribute('blink', new T.Float32BufferAttribute(blink, 2));
-  geometry.setIndex(indices);
-  geometry.computeVertexNormals();
-  const group = new T.Group();
-  group.add(new T.Mesh(geometry, new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.78 })));
-  return group;
+  const precision = tool === 'watch' || tool === 'oil';
+  const reach = (precision ? 678 : 564) + (id % 3) * 23;
+  const aperture = (precision ? 236 : 206) + (id % 3) * 5;
+  for (const side of [-1, 1] as const) {
+    pivot(lathe, side, detailed, accent);
+    const large = side === (id % 2 ? 1 : -1);
+    loupe(lathe, side, large, reach, large ? aperture : 388 - aperture, detailed);
+  }
+  crown(lathe, profile, detailed);
+  return lathe.finish();
 }

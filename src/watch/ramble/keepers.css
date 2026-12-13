@@ -1,0 +1,66 @@
+#walkKeeper {
+  position: absolute;
+  pointer-events: auto;
+  bottom: var(--bottom);
+  right: var(--right);
+  width: min(315px, calc(100vw - 160px));
+  padding: 16px;
+  background: linear-gradient(118deg, #173038f5, #05151cfa);
+  border: 1px solid #d5ae71a3;
+  box-shadow:
+    inset 0 0 0 4px #0a161da8,
+    0 8px 35px #02070a75;
+  border-radius: 16px;
+}
+#keeperName {
+  font: 28px var(--serif);
+}
+#keeperTrade {
+  display: block;
+  margin: 0 30px 4px 0;
+}
+#keeperLine {
+  font: 15px/1.32 var(--serif);
+  color: #ffeecd;
+  margin: 8px 0 14px;
+}
+#walkKeeper #keeperClose {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  background: transparent;
+  border: 0;
+  font: 25px var(--serif);
+}
+#walkKeeper #keeperPath {
+  font: 16px var(--serif);
+  min-height: 44px;
+  height: auto;
+  padding: 8px 13px;
+  background: #f3cf93;
+  border-color: #faddad;
+  color: #181206;
+}
+#walkKeeper:not([hidden]) ~ :is(#walkChoices, #walkHint) {
+  display: none;
+}
+@media (orientation: portrait) {
+  #walkKeeper {
+    left: var(--left);
+    width: auto;
+    bottom: calc(var(--bottom) + 135px);
+  }
+}
+@media (orientation: landscape) and (max-height: 420px) {
+  #walkKeeper {
+    width: min(254px, 45vw);
+    padding: 12px 14px;
+  }
+  #keeperName {
+    font-size: 23px;
+  }
+  #keeperLine {
+    font-size: 14px;
+    margin: 5px 0 10px;
+  }
+}

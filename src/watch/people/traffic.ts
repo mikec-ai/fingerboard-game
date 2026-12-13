@@ -11,6 +11,7 @@ function player(source: Pedestrian, duty?: Duty) {
   return {
     ...source,
     tool: duty?.tool,
+    section: duty?.section,
     get carrying() {
       return onShift(source);
     },

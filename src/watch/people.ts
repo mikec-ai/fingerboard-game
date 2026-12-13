@@ -74,6 +74,11 @@ export function villagers(count: number) {
     material.clock.value = seconds;
     if (people.length !== count) throw new Error('Town roster and figure count differ');
     const stage = count <= 2;
+    // The wide walking lens can see a great many tiny keepers. Spend
+    // machining detail where a figure fills at least 6% of the height.
+    // A loupe magnifies projection[5], so it promotes its subject too.
+    const walking = camera instanceof T.PerspectiveCamera && camera.fov >= 55;
+    const reach2 = walking ? ((camera.projectionMatrix.elements[5] * 0.2) / 0.06) ** 2 : 134;
     if (!stage && !updateOverview) updateOverview = overview(people);
     const dt = Math.max(0, seconds - previousTime);
     previousTime = seconds;
@@ -92,7 +97,7 @@ export function villagers(count: number) {
       projected.set(person.x, 0.214 + group.position.y, person.z);
       const d2 = projected.distanceToSquared(camera.position);
       const retained = near.get(i)?.visible;
-      if (d2 > (retained ? 166 : 134)) continue;
+      if (d2 > reach2 * (retained ? 1.24 : 1)) continue;
       projected.project(camera);
       if (Math.abs(projected.x) < 1.13 && Math.abs(projected.y) < 1.23 && Math.abs(projected.z) <= 1) {
         // Follow mode frames a resident at the centre. Keep them detailed
@@ -106,6 +111,14 @@ export function villagers(count: number) {
     if (candidates.length > 4) {
       candidates.sort((a, b) => priority[a] - priority[b]);
       candidates.length = 4;
+    }
+    // First encounters used to construct four complete skinned portraits
+    // in a single turn. Keep their low-detail twins moving while queued.
+    if (walking && !stage) {
+      let next = -1;
+      for (const i of candidates) if (!near.has(i) && (next < 0 || priority[i] < priority[next])) next = i;
+      for (let i = candidates.length - 1; i >= 0; i--)
+        if (candidates[i] !== next && !near.has(candidates[i])) candidates.splice(i, 1);
     }
     let dirty = false;
     for (let i = 0; i < count; i++) {

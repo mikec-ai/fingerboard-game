@@ -76,6 +76,14 @@ const yawTo = (p: Location, aim: Location) => Math.atan2(aim.x - p.x, p.z - aim.
 const angle = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
 const bounded = (change: number, limit: number) => T.MathUtils.clamp(change, -limit, limit);
 
+type Waypoint = Location & { limit: number };
+
+// v² = u² + 2as. Keep one unit of acceleration in reserve for a turn
+// that starts between two simulation steps.
+const acceleration = 7;
+const brakingSpeed = (from: Location, to: Waypoint) =>
+  Math.sqrt(to.limit ** 2 + 2 * (acceleration - 1) * distance(from, to));
+
 // Position belongs to the visitor. A walk requested on the chart is a
 // sequence of real steps through this same space. Either thumb can take over.
 export class Walker {
@@ -84,7 +92,10 @@ export class Walker {
   pitch: number;
   yaw: number;
   private height: number;
-  private route: Location[] = [];
+  private route: Waypoint[] = [];
+  private speed = 0;
+  private yawRate = 0;
+  private pitchRate = 0;
   private arrival?: Stop;
   private total = 0;
   private remaining = 0;
@@ -93,7 +104,7 @@ export class Walker {
   constructor(floor: Floor, at: Location, aim: Location, pitch = 0) {
     this.floor = floor;
     this.pos = floor.snap(at);
-    this.height = floor.level(this.pos);
+    this.height = floor.elevation(this.pos);
     this.yaw = yawTo(this.pos, aim);
     this.pitch = pitch;
   }
@@ -130,9 +141,21 @@ export class Walker {
     for (const next of this.floor.route(this.pos, p)) {
       const length = distance(next, last);
       if (length < 1e-6) continue;
-      this.route.push(next);
+      this.route.push({ ...next, limit: 0 });
       this.total += length;
       last = next;
+    }
+    // Brake before a sharp bend. Each waypoint stores the fastest safe
+    // speed through that point, accounting for tighter turns that follow.
+    for (let i = this.route.length - 2; i >= 0; i--) {
+      const a = this.route[i - 1] ?? this.pos,
+        b = this.route[i],
+        c = this.route[i + 1];
+      const turn = Math.max(0.001, Math.abs(angle(yawTo(a, b), yawTo(b, c))));
+      const radius = (distance(b, c) + distance(a, b)) / (2 * turn);
+      // Limit centripetal acceleration on curves and the instantaneous
+      // change in velocity at a corner too tight to round.
+      b.limit = Math.min(Math.sqrt(acceleration * radius), brakingSpeed(b, c), 0.4 / turn);
     }
     this.remaining = this.total;
     // Same-place taps and a second choice of an already-framed stop
@@ -153,9 +176,10 @@ export class Walker {
     this.route.length = 0;
     this.total = this.remaining = 0;
     this.arrival = undefined;
+    this.yawRate = this.pitchRate = this.speed = 0;
   }
   look(dx: number, dy: number) {
-    this.cancel();
+    if (this.moving) this.cancel();
     this.yaw += dx;
     this.pitch = T.MathUtils.clamp(this.pitch + dy, -1.33, 1.31);
   }
@@ -164,30 +188,50 @@ export class Walker {
     const goal = this.arrival;
     const walking = this.route.length > 0;
     const aim = walking ? this.ahead(0.88) : goal!.aim;
-    const turn = distance(p, aim) > 0.0001 ? angle(this.yaw, yawTo(p, aim)) : 0;
-    // One turn budget per rendered frame, including the frame of arrival.
-    // Finish the turn before exposing the action at a named destination.
+    let turn = distance(p, aim) > 0.0001 ? angle(this.yaw, yawTo(p, aim)) : 0;
+    let aligned = T.MathUtils.clamp(Math.cos(turn) * 1.5, 0, 1);
+    // Turn towards the point of interest as we slow down at its feet.
+    let pitch = !goal ? this.pitch : walking ? (this.floor.level(p) > 0.01 ? -0.27 : -0.105) : goal.pitch;
+    if (walking && goal && this.remaining < 0.74) {
+      const blend = 1 - T.MathUtils.smoothstep(this.remaining, 0, 0.74);
+      const correction = angle(this.yaw + turn, yawTo(goal, goal.aim));
+      turn = angle(0, turn + correction * blend);
+      // Allow the final step to be sideways or backwards while turning.
+      aligned = Math.max(aligned, blend);
+      pitch += (goal.pitch - pitch) * blend;
+    }
+    // Limit angular acceleration as well as speed, including on arrival
+    // and when the next segment of a walk doubles back.
     const rate = reduced ? 1.16 : 1.92;
-    const ease = 1 - Math.exp(-h * 6.5);
-    this.yaw += bounded(turn * ease, rate * h);
-    // A tap on nearby paving is a short step. Keep the chosen head tilt.
-    const pitch = !goal ? this.pitch : walking ? (this.floor.level(p) > 0.01 ? -0.27 : -0.105) : goal.pitch;
-    this.pitch += bounded((pitch - this.pitch) * ease, rate * h * 0.5);
+    const steer = (error: number, velocity: number, scale: number) => {
+      const target = bounded(error * 5.2, rate * scale);
+      return velocity + bounded(target - velocity, h * 11 * scale);
+    };
+    this.yawRate = steer(turn, this.yawRate, 1);
+    this.pitchRate = steer(pitch - this.pitch, this.pitchRate, 0.5);
+    this.yaw += this.yawRate * h;
+    this.pitch += this.pitchRate * h;
     if (!walking) {
-      if (Math.abs(turn) < 0.012 && Math.abs(pitch - this.pitch) < 0.012) this.cancel();
+      if (
+        Math.abs(turn) < 0.012 &&
+        Math.abs(pitch - this.pitch) < 0.012 &&
+        Math.abs(this.yawRate) < 0.07 &&
+        Math.abs(this.pitchRate) < 0.07
+      )
+        this.cancel();
       return;
     }
-    // Ease into the final stop. Face large reversals before striding.
-    const aligned = T.MathUtils.clamp(Math.cos(turn) * 1.5, 0, 1);
-    const approach = T.MathUtils.clamp(this.remaining / 0.72, 0.28, 1);
-    let stride = h * speed * 1.18 * aligned * approach;
+    const desired = Math.min(speed * 1.18 * aligned, brakingSpeed(p, this.route[0]));
+    this.speed += bounded(desired - this.speed, acceleration * h);
+    let stride = h * this.speed;
     while (stride > 0 && this.route.length) {
       const next = this.route[0],
         length = distance(p, next);
       const travel = Math.min(length, stride);
       this.remaining = Math.max(0, this.remaining - travel);
       if (length <= stride) {
-        Object.assign(p, next);
+        p.x = next.x;
+        p.z = next.z;
         this.route.shift();
         stride -= length;
       } else {
@@ -198,21 +242,33 @@ export class Walker {
     }
   }
   advance(dt: number, forward: number, right: number, reduced = false, indoors = false) {
-    const p = this.pos,
-      h = Math.min(0.1, dt),
-      speed = indoors ? 2.08 : 1.82;
-    const start = { ...p };
-    if (forward || right) {
-      this.cancel();
-      const s = Math.sin(this.yaw),
-        c = Math.cos(this.yaw);
-      this.floor.move(p, (s * forward + c * right) * speed * h, (-c * forward + s * right) * speed * h);
-    } else if (this.moving) this.guide(h, speed, reduced);
-    const blend = 1 - Math.exp(-h * 6);
-    const stride = distance(p, start);
-    this.gait += stride * (indoors ? 7.5 : 9);
-    this.bob += (Math.min(1, stride / Math.max(h * speed, 0.001)) - this.bob) * blend;
-    this.height += (this.floor.level(p) - this.height) * (1 - Math.exp(-h * 19));
+    const elapsed = T.MathUtils.clamp(dt, 0, 0.1);
+    if (!elapsed) return;
+    const steps = Math.ceil(elapsed * 120);
+    const h = elapsed / steps;
+    const speed = indoors ? 2.08 : 1.82;
+    const p = this.pos;
+    if ((forward || right) && this.moving) this.cancel();
+    const bobEase = 1 - Math.exp(-h * 6),
+      heightEase = 1 - Math.exp(-h * 15);
+    // Keep the same braking distance, slope response and turn-in on a
+    // missed frame as on a 120 Hz screen. A released thumb stops now.
+    for (let i = 0; i < steps; i++) {
+      const x = p.x,
+        z = p.z;
+      if (forward || right) {
+        const s = Math.sin(this.yaw),
+          c = Math.cos(this.yaw);
+        this.speed = Math.min(speed, Math.max(this.speed, speed * 0.55) + h * 11);
+        const stride = this.speed * h;
+        this.floor.move(p, (s * forward + c * right) * stride, (-c * forward + s * right) * stride);
+      } else if (this.moving) this.guide(h, speed, reduced);
+      else this.speed = 0;
+      const stride = Math.hypot(p.x - x, p.z - z);
+      this.gait += stride * (indoors ? 7.5 : 9);
+      this.bob += (Math.min(1, stride / (h * speed)) - this.bob) * bobEase;
+      this.height += (this.floor.elevation(p) - this.height) * heightEase;
+    }
   }
   camera(camera: T.PerspectiveCamera, eye: number, reduced = false) {
     const { x, z } = this.pos;

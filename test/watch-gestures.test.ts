@@ -126,3 +126,12 @@ test('An address bar resize during a drag cannot turn the lift into a tap', () =
   hand.up(1, at(85, 250), 240);
   assert.deepEqual(calls, ['orbit 85 100']);
 });
+
+test('A swipe delivered entirely on release orbits from the latest pose, cancellation has no effect', () => {
+  const { hand, calls } = recorder();
+  hand.down(1, at(66), 0);
+  hand.up(1, at(42), 60);
+  hand.down(2, at(66), 120);
+  hand.up(2, at(100), 180, true);
+  assert.deepEqual(calls, ['orbit -24 0']);
+});

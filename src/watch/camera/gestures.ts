@@ -48,6 +48,12 @@ export class Contacts {
     }
   }
   up(id: number, p: Pixel, t: number, cancelled = false) {
+    // Some short swipes arrive entirely on the up event. Only consume
+    // displacement for a lone contact, never a cancelled touch or pinch.
+    if (!cancelled && this.points.size === 1 && this.points.has(id)) {
+      const last = this.points.get(id)!;
+      if (gap(last, p)) this.move(id, p);
+    }
     if (!this.points.delete(id)) return;
     const tap = !cancelled && this.single && !this.drag && t - this.start < 480 && gap(p, this.origin) < 7;
     this.single = false;
