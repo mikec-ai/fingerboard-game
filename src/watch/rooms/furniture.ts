@@ -1,28 +1,36 @@
 import * as T from 'three';
 
-export type FurnitureKind =
-  'oven' | 'table' | 'bed' | 'shelf' | 'chair' | 'barrel' | 'rug' | 'bench' | 'bread' | 'clock';
-
-import { paint as finish, metal } from '../render/finishes.ts';
+import { paint as finish } from '../render/finishes.ts';
+import { studio } from './studio.ts';
+import {
+  mesh,
+  panel,
+  block,
+  ball,
+  round,
+  lathe,
+  ring,
+  diamond,
+  oak,
+  pine,
+  walnut,
+  endGrain,
+  bark,
+  espresso,
+  brass,
+  iron,
+  linen,
+  flax,
+  madder,
+  indigo,
+  blue,
+  glaze,
+  clay,
+  soot,
+} from './joinery.ts';
 type Material = T.MeshStandardMaterial;
 const { PI, sin, cos } = Math;
 const sides = [-1, 1];
-const oak = finish(0x8c4c28),
-  pine = finish(0xb36c36),
-  walnut = finish(0x5b301e);
-const endGrain = finish(0xd19055),
-  bark = finish(0x45291e),
-  espresso = finish(0x2b1815);
-const brass = finish(0xe7ad51, 0.26, 0.77),
-  iron = finish(0x473f38, 0.43, 0.66);
-const linen = finish(0xf5e2bd),
-  flax = finish(0xd4b082),
-  madder = finish(0xa13526);
-const indigo = finish(0x1d3f48),
-  blue = finish(0x185564, 0.21),
-  glaze = finish(0xe2cb9d, 0.24);
-const clay = finish(0xb56036, 0.44),
-  soot = finish(0x271511);
 const bricks = [0x984129, 0xbc6238, 0x9f5034, 0x843e28, 0xba5531, 0xb97247].map((c) => finish(c));
 const brick = (i: number) => bricks[i % bricks.length];
 const ember = finish(0xed3a0b, 0.81, 0, 0xf52c04);
@@ -30,107 +38,6 @@ const orange = finish(0xff8828, 0.65, 0, 0xff5307);
 const flame = finish(0xffdc6f, 0.68, 0, 0xffa010);
 flame.emissiveIntensity = 3;
 orange.emissiveIntensity = 1.8;
-
-function mesh(parent: T.Group, mat: Material, geometry: T.BufferGeometry, x: number, y: number, z: number) {
-  const m = new T.Mesh(geometry, mat);
-  m.position.set(x, y, z);
-  m.receiveShadow = m.castShadow = mat.emissive.getHex() === 0;
-  parent.add(m);
-  return m;
-}
-
-// A single bevel around the perimeter and end faces picks up raking light.
-function panel(
-  p: T.Group,
-  m: Material,
-  points: number[][],
-  x: number,
-  y: number,
-  z: number,
-  d: number,
-  b = 0,
-) {
-  const outline = new T.Shape(points.map(([a, c]) => new T.Vector2(a, c)));
-  const geo = new T.ExtrudeGeometry(outline, {
-    depth: d - 2 * b,
-    bevelEnabled: b > 0,
-    bevelThickness: b,
-    bevelSize: b,
-    bevelSegments: 1,
-  });
-  geo.translate(0, 0, b - d / 2);
-  return mesh(p, m, geo, x, y, z);
-}
-function block(
-  p: T.Group,
-  m: Material,
-  x: number,
-  y: number,
-  z: number,
-  w: number,
-  h: number,
-  d: number,
-  b = 0,
-) {
-  if (!b) return mesh(p, m, new T.BoxGeometry(w, h, d), x, y, z);
-  const a = w / 2 - b,
-    c = h / 2 - b;
-  return panel(
-    p,
-    m,
-    [
-      [-a, -c],
-      [a, -c],
-      [a, c],
-      [-a, c],
-    ],
-    x,
-    y,
-    z,
-    d,
-    b,
-  );
-}
-function ball(p: T.Group, m: Material, x: number, y: number, z: number, w: number, h = w, d = w, n = 10) {
-  const shape = mesh(p, m, new T.SphereGeometry(1, n, 6), x, y, z);
-  shape.scale.set(w, h, d);
-  return shape;
-}
-function round(p: T.Group, m: Material, x: number, y: number, z: number, r: number, h: number, n = 12) {
-  return mesh(p, m, new T.CylinderGeometry(r, r, h, n), x, y, z);
-}
-function lathe(p: T.Group, m: Material, x: number, y: number, z: number, profile: number[][], n = 10) {
-  return mesh(
-    p,
-    m,
-    new T.LatheGeometry(
-      profile.map(([r, h]) => new T.Vector2(r, h)),
-      n,
-    ),
-    x,
-    y,
-    z,
-  );
-}
-function ring(p: T.Group, m: Material, x: number, y: number, z: number, r: number, t: number, n = 20) {
-  return mesh(p, m, new T.TorusGeometry(r, t, 5, n), x, y, z);
-}
-function diamond(p: T.Group, m: Material, x: number, y: number, z: number, w: number, h: number, d = 0.007) {
-  return panel(
-    p,
-    m,
-    [
-      [0, -h],
-      [w, 0],
-      [0, h],
-      [-w, 0],
-    ],
-    x,
-    y,
-    z,
-    d,
-  );
-}
 
 function oven(p: T.Group) {
   const mortar = finish(0x71422d),
@@ -700,22 +607,25 @@ function clock(p: T.Group) {
   );
 }
 
+const build = {
+  ...studio,
+  oven,
+  table: worktop,
+  bed,
+  shelf,
+  chair,
+  barrel,
+  rug,
+  bench: (p: T.Group) => worktop(p, true),
+  bread,
+  clock,
+};
+export type FurnitureKind = keyof typeof build;
+
 /** Dimensions are metres. The floor is Y=0 and the front faces +Z. */
 export function furniture(kind: FurnitureKind): T.Group {
   const group = new T.Group();
   group.name = kind;
-  const build: Record<FurnitureKind, (p: T.Group) => void> = {
-    oven,
-    table: worktop,
-    bed,
-    shelf,
-    chair,
-    barrel,
-    rug,
-    bench: (p) => worktop(p, true),
-    bread,
-    clock,
-  };
   build[kind](group);
   return group;
 }

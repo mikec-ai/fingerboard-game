@@ -1,11 +1,12 @@
+import { finishMetal } from './patina.ts';
 import * as T from 'three';
 
-const sunset = new T.Color(0xffac55),
-  noon = new T.Color(0xffedca),
+const sunset = new T.Color(0xffb26f),
+  noon = new T.Color(0xffeed7),
   moon = new T.Color(0x94bfff);
 const duskSky = new T.Color(0x7697fa),
-  daySky = new T.Color(0x7799ff);
-const fire = new T.Color(0xffae50),
+  daySky = new T.Color(0x92b7ff);
+const skyRim = new T.Color(0xbbdaff),
   blue = new T.Color(0x608bff);
 
 export function sunPosition(minutes: number) {
@@ -19,7 +20,7 @@ export function sunPosition(minutes: number) {
 export function illuminate(scene: T.Scene, space: 'village' | 'room') {
   const inside = space === 'room',
     radius = inside ? 5 : 21;
-  const sky = new T.HemisphereLight(0xffefdc, 0x9a7282);
+  const sky = new T.HemisphereLight(0xffefdc, 0x624846);
   const key = new T.DirectionalLight();
   key.castShadow = true;
   Object.assign(key.shadow.camera, {
@@ -33,8 +34,8 @@ export function illuminate(scene: T.Scene, space: 'village' | 'room') {
   key.shadow.camera.updateProjectionMatrix();
   key.shadow.mapSize.setScalar(inside ? 1024 : innerWidth < 660 ? 1536 : 2048);
   key.shadow.bias = -0.00022;
-  key.shadow.normalBias = 0.016;
-  key.shadow.radius = 2;
+  key.shadow.normalBias = 0.011;
+  key.shadow.radius = 1.7;
   const rim = new T.DirectionalLight();
   rim.position.set(1, 2, 6);
   scene.add(sky, key, rim);
@@ -42,23 +43,24 @@ export function illuminate(scene: T.Scene, space: 'village' | 'room') {
     windows = new Set<T.MeshStandardMaterial>();
   scene.traverse((o) => {
     if (!(o instanceof T.Mesh)) return;
+    finishMetal(o);
     if (o.material.name === 'light') lights.add(o.material);
     if (o.material.name === 'Sunlit panes') windows.add(o.material);
   });
   return ({ daylight, altitude, warm }: ReturnType<typeof sunPosition>) => {
     sky.color.copy(duskSky).lerp(daySky, daylight);
-    sky.intensity = 0.48 + daylight * 0.4;
+    sky.intensity = 0.36 + daylight * 0.16;
     key.color
       .copy(noon)
       .lerp(sunset, warm)
       .lerp(moon, 1 - daylight);
     if (inside) key.position.set(6, 7 + 4 * Math.max(0, altitude), 2);
-    else key.position.set(-23, 11 + 18 * Math.max(0, altitude), -13);
-    key.intensity = inside ? 0.85 + daylight * 2.25 : 1.38 + daylight * (5.35 - warm * 0.9);
-    rim.color.copy(blue).lerp(fire, daylight);
-    rim.intensity = inside ? 0.18 : 0.47 + daylight * 0.16;
-    scene.environmentIntensity = (0.085 + daylight * 0.16) * (inside ? 1.09 : 1);
-    lights.forEach((m) => (m.emissiveIntensity = 0.84 + (1 - daylight) * 3.2));
+    else key.position.set(-23, 6 + 16 * Math.max(0, altitude), -10);
+    key.intensity = inside ? 0.85 + daylight * 2.25 : 1.18 + daylight * (6.4 - warm * 0.62);
+    rim.color.copy(blue).lerp(skyRim, daylight);
+    rim.intensity = inside ? 0.18 : 0.37 + daylight * 0.12;
+    scene.environmentIntensity = (0.082 + daylight * 0.135) * (inside ? 1.09 : 1);
+    lights.forEach((m) => (m.emissiveIntensity = 0.52 + (1 - daylight) * 3.5));
     windows.forEach((m) => {
       m.emissive.copy(key.color);
       m.emissiveIntensity = 0.17 + 1.66 * daylight;

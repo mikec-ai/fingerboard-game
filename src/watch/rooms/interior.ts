@@ -1,3 +1,5 @@
+import { dress, alignPrints, grounding } from './dressing.ts';
+import { windowLight } from './window.ts';
 import * as T from 'three';
 import { illuminate, type sunPosition } from '../render/daylight.ts';
 import { batch } from '../render/batch.ts';
@@ -25,16 +27,20 @@ export function interior(room: RoomPlan, plaster: HTMLImageElement) {
       scene.add(flame);
     }
   }
+  dress(root, room);
   const { out, animate } = batch(root);
+  alignPrints(out);
   weather(out, plaster);
   const bounce = new T.PointLight(0xffcc77, 7.5, 5);
-  bounce.position.set(0, 1.73, -1.86);
-  scene.add(out, bounce);
+  bounce.position.set(0, 1.73, -room.depth / 2 + 0.64);
+  scene.add(out, bounce, grounding(root, room));
   const lighting = illuminate(scene, 'room');
+  const rays = windowLight(scene, room.width, room.depth);
   return {
     scene,
     update: (t: number, minutes: number, sun: ReturnType<typeof sunPosition>) => {
       lighting(sun);
+      rays(t, sun);
       animate(minutes, t);
       bounce.intensity = 1.6 + 5.9 * sun.daylight;
       bounce.color.setHex(sun.daylight < 0.1 ? 0x8eb7ff : 0xffcc77);

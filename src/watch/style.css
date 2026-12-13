@@ -25,6 +25,7 @@ body {
   margin: 0;
   height: 100dvh;
   overflow: hidden;
+  overscroll-behavior: none;
   user-select: none;
   -webkit-user-select: none;
   background: radial-gradient(ellipse at 55% 53%, #264657, #0c1e2b 53%, #040a12 87%);
@@ -375,7 +376,7 @@ b {
     transform: rotate(8deg);
   }
 }
-[data-ready='true'] #loading {
+[data-ready='true']:not([data-load-failed]) #loading {
   opacity: 0;
   pointer-events: none;
 }
@@ -583,7 +584,7 @@ b {
   font: 18px Hour;
   white-space: nowrap;
 }
-#places button {
+:is(#places, #doors) button {
   justify-content: space-between;
   border-radius: 0;
   border: none;
@@ -596,10 +597,10 @@ b {
   height: auto;
   padding: 10px 0;
 }
-#places button:hover {
+:is(#places, #doors) button:hover {
   color: var(--gold);
 }
-#places button span + span {
+:is(#places, #doors) button span + span {
   font-size: 12px;
   color: #dfc594;
   text-align: right;
@@ -773,7 +774,7 @@ body:has(#tour:not([hidden]), #person:not([hidden])) #begin {
   background: linear-gradient(#ffe5b1, #deb069);
   font-weight: 600;
 }
-[data-reading] :is(header, #dispatch, #transport, #links, #view, #begin, #tour, #person) {
+[data-reading] :is(#household, header, #dispatch, #transport, #links, #view, #begin, #tour, #person) {
   display: none !important;
 }
 @media (max-width: 1010px), (max-height: 610px) {
@@ -885,4 +886,251 @@ body:has(#tour:not([hidden]), #person:not([hidden])) #begin {
     font-size: 18px;
     padding: 8px 17px;
   }
+}
+#homes {
+  color: var(--gold);
+  padding-inline: 15px;
+  gap: 7px;
+}
+#homes svg {
+  width: 18px;
+}
+#visit {
+  width: 100%;
+  border: 1px solid #c39d60b5;
+  color: var(--gold);
+  font-size: 13px;
+}
+#household {
+  position: fixed;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  bottom: calc(var(--bottom) + 80px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 2px 4px 2px 15px;
+  border: 1px solid var(--rule);
+  border-radius: 30px;
+  background: #091721e8;
+  box-shadow: 0 3px 12px #03101788;
+}
+#household button {
+  border: 0;
+  height: 40px;
+  font-size: 14px;
+  color: var(--ivory);
+  padding: 0 10px;
+  background: none;
+}
+#household button:hover {
+  background: #504239;
+}
+#household small {
+  font-size: 9px;
+}
+#focus {
+  filter: drop-shadow(0 1px 3px #180c00);
+  opacity: 0.86;
+}
+#focus::before {
+  content: '';
+  display: block;
+  width: 7px;
+  height: 7px;
+  transform: rotate(45deg);
+  background: var(--gold);
+  box-shadow: 0 0 9px #fff3a5b8;
+}
+#person {
+  max-height: calc(100dvh - 235px);
+  overflow: auto;
+  scrollbar-width: thin;
+}
+#doors button span:first-child {
+  font:
+    21px Hour,
+    serif;
+}
+@media (max-width: 1200px) and (min-width: 1061px) {
+  #tour {
+    left: 45%;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  #household {
+    bottom: calc(var(--bottom) + 54px);
+    padding-left: 10px;
+  }
+  #household button {
+    height: 32px;
+    font-size: 13px;
+  }
+  #person {
+    top: 58px;
+    max-height: calc(100dvh - 70px);
+    width: 185px;
+  }
+  body:has(#person:not([hidden])) #links {
+    display: none;
+  }
+  #person #visit,
+  #person #descend {
+    height: 34px;
+    margin-top: 4px;
+    font-size: 12px;
+    min-height: 32px;
+    padding: 0 5px;
+  }
+  #person #stop {
+    height: 30px;
+    font-size: 12px;
+  }
+  #person .between {
+    height: 32px;
+  }
+  #person #upcoming {
+    display: none;
+  }
+}
+@media (max-width: 620px) and (orientation: portrait) {
+  .tools #explore,
+  .tools #homes {
+    font-size: 13px;
+    min-width: 0;
+    padding: 0 11px;
+  }
+  #explore svg,
+  #homes svg {
+    display: none;
+  }
+  #title img {
+    display: none;
+  }
+  #title h1 {
+    font-size: clamp(22px, 6.7vw, 30px);
+  }
+  #title small {
+    font-size: 6px;
+    letter-spacing: 0.13em;
+  }
+  #person {
+    top: 78px;
+    max-height: 31dvh;
+  }
+  #person #visit,
+  #person #descend {
+    font-size: 12px;
+    padding: 0 9px;
+    width: auto;
+    height: 35px;
+    margin: 4px 2px;
+  }
+  #person #stop {
+    display: block;
+    margin: 3px auto 0;
+    border: none;
+    height: 30px;
+    font-size: 13px;
+  }
+  #household {
+    bottom: calc(var(--bottom) + 147px);
+    max-width: 96vw;
+  }
+  #household button {
+    height: 35px;
+    font-size: 13px;
+    padding-inline: 6px;
+  }
+  #household small {
+    display: none;
+  }
+  #household {
+    padding-left: 4px;
+  }
+  #tour #return {
+    max-width: calc(100vw - 125px);
+    font-size: 17px;
+    text-overflow: ellipsis;
+    overflow: hidden;
+  }
+}
+@media (max-width: 384px) {
+  :root {
+    --gap: 10px;
+  }
+  #title small {
+    display: none;
+  }
+  #title h1 {
+    font-size: 21px;
+  }
+  .tools #explore,
+  .tools #homes {
+    padding-inline: 8px;
+  }
+  .tools #help,
+  .tools #sound {
+    min-width: 33px;
+    width: 33px;
+    height: 34px;
+  }
+}
+@media (max-width: 690px) and (orientation: landscape) {
+  .tools #explore,
+  .tools #homes {
+    padding: 0 10px;
+  }
+  #explore svg,
+  #homes svg {
+    display: none;
+  }
+  #tour #return {
+    font-size: 16px;
+    padding-inline: 8px;
+    max-width: calc(100vw - 360px);
+  }
+}
+@media (max-width: 359px) and (orientation: portrait) {
+  #person {
+    top: 58px;
+    max-height: 39dvh;
+    padding-inline: 8px;
+  }
+  #person #visit,
+  #person #descend {
+    font-size: 11px;
+    padding-inline: 5px;
+  }
+  #reading {
+    max-height: 52dvh;
+  }
+}
+@media (max-height: 342px) and (orientation: landscape), (max-width: 359px) and (orientation: portrait) {
+  #reading {
+    padding: 12px 15px;
+  }
+  #reading #headline {
+    font-size: 22px;
+    margin: 7px 0;
+  }
+  #reading #passage {
+    font-size: 17px;
+    line-height: 1.13;
+    margin: 8px 0;
+  }
+  #choices {
+    gap: 5px;
+  }
+  #choices button {
+    padding: 6px 8px;
+  }
+}
+
+[data-load-failed] #loading {
+  padding: 36px;
+  line-height: 1.2;
+}
+#loading button {
+  margin: 10px auto;
 }

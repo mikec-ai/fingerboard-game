@@ -2,6 +2,8 @@
 
 The village is a working miniature on the forty-tooth wheel of a pocket watch. A day lasts twelve minutes at normal speed. Follow a person, ride the railway, step inside a home or open any resident’s watch. Each new community has residents who carry watches of their own.
 
+Drag one finger to orbit. Pinch to zoom or move two fingers together to pan. A roof opens its room. Homes lists the same rooms, including the homes in an inner watch. A household name follows that person outside. Their profile offers both the house and the smaller watch. Close a room or stop following to return to the previous view. The crosshair explicitly resets the view.
+
 ## Run and review
 
 Use Node 24. From the repository root run `npm ci`, then `npm run dev`. Open `/watch/` on the Vite server. For a production check run `npm test`, `npm run build` and `npm run preview -- --port 3015`. The host needs WebGL 2. The other entry points remain at `/` and `/factory/`.
@@ -10,6 +12,9 @@ Use Node 24. From the repository root run `npm ci`, then `npm run dev`. Open `/w
 | --- | --- | --- |
 | Movement | `#balance` | The hairspring opens and closes as the pallet rocks |
 | Orrery | `#stars` | Sun, moon and moving gears in the foreground |
+| Street | `#follow-alma` | Check the load, grip and foot contact by the mill |
+| Room | `#cottage-9` | Rosa’s hearth, table, teapot and household links |
+| Inner home | `?w=1#home-1` | Sula’s room, follow action and return |
 | Bakery | `#bakery` | Shadows, oven and ingredients on the table |
 | Dusk | `?hour=19` | Window light, lanterns and cool metal |
 | The Second Fare | `#story` | Both choices on the first page lead to the bakery |
@@ -18,7 +23,16 @@ Use Node 24. From the repository root run `npm ci`, then `npm run dev`. Open `/w
 | Greta | `?w=3#village` | Glasshouses, flowers and lily pads |
 | Sula in Alma’s watch | `?w=1.1` | Use Back twice to reach Hourvale |
 
-For the optional browser checks, install Playwright locally using `npm install --no-save --package-lock=false playwright` and `npx playwright install chromium`. Run `node scripts/watch-touch.mjs` and `node scripts/watch-portals.mjs` against the preview. Set `WATCH_URL` to test another deployment, including its trailing slash. `CHROMIUM_PATH` selects an existing browser. The touch suite uses moving frames. The portal suite draws each new world once to isolate history, tap targets, story choices and asset loading. Both use Chromium with software WebGL. Check Safari on hardware for heat, audio, sharpness and gesture response.
+### Playtest before publishing
+
+After `npm ci` and `npm run build`, run `npx playwright install chromium` once or supply `CHROMIUM_PATH` to use an existing Chrome. Then run `npm run test:watch`. It serves the built files on a private port. The Pages workflow runs the same check before uploading. Use `WATCH_URL=https://mikec-ai.github.io/fingerboard-game/watch/ npm run test:watch` for the public build.
+
+1. `test/watch-gestures.test.ts` sends out-of-order lifts, extra fingers and lost input. A seeded test varies 300 camera poses and compares the picked point to the live midpoint at seven samples per gesture.
+2. `scripts/watch-continuity.mjs` drives Chromium contacts and checks the matrices sent to WebGL at portrait and landscape sizes. It omits rasterization, accelerates settling and separately hit-tests controls on short screens.
+3. `scripts/watch-portals.mjs` renders the first frame of each world using software WebGL and checks pixel coverage and contrast. It taps through two generations, a nested home, the journal and both endings. Request failures, page errors, missed controls, stale ending notices and missing state fail the run.
+4. For a longer rendered motion check run `node scripts/watch-touch.mjs` against the port 3015 preview or a supplied `WATCH_URL`. Compare the views above and the ending shots by eye. Check Safari and Android hardware for sustained frame rate, heat, touch latency, audio and comfort.
+
+When a tester finds a bug, record the route, viewport, time, actions, expected result and actual result in the Superbee review. Replay the sequence on the failing revision. Keep a small assertion at the first layer that can detect the failure, then recheck the browser journey.
 
 ## Boundaries
 
@@ -26,10 +40,10 @@ Files below live in `src/watch/`. Keep the pure modules usable in Node.
 
 - **Movement and rendering.** `scene.ts` creates one renderer, lens pass, environment, loaded models, watch movement and train per page. Entering a watch mounts its town and removes the previous town and rooms. `render/release.ts` disposes outgoing graphics resources after detaching the reusable assembly. Keep shared textures separate from disposable materials. `render/` owns surface finishes, aging, static batching, reflected light, daylight, atmosphere and optics. One solar function drives rooms and outdoor lighting. There is a direct rendering fallback on devices without floating point color attachments.
 - **World definitions.** `world/blueprint.ts` defines the inputs. `world/hourvale.ts` supplies the root plan and reusable room layouts. Keep paths in `map.ts` aligned with the physical streets. At boot the root plan selects the chassis shared by the entire tree. `world/movement.ts` computes the ten engaged gear transforms from pitch and tooth counts. Secondary buried wheels are decorative. The regulator and train use kinematics.
-- **Daily life.** `sim.ts` advances independent Village instances over immutable SocietyPlans. Minute boundaries settle arrivals deterministically. The display interpolates positions. Street route caches are scoped to each graph. `world/society.ts` defines Hourvale’s people, trades and stores. `realms/society.ts` supplies smaller shift economies.
-- **Rooms.** Give a building an `interior` pointing to a lookout ID. Its RoomPlan lists dimensions and furniture tuples in local space. The tuple fields are kind, X, Z, optional heading in radians and optional height. Add new furniture in `rooms/furniture.ts`. Rooms load on the first visit and share a cached scene per distinct plan. Current cottages share a layout. The bakery has a separate one.
+- **Daily life.** `sim.ts` advances independent Village instances over immutable SocietyPlans. Minute boundaries settle arrivals deterministically. The display reads `sim.pedestrians`. An extra spacing pass anticipates a close crossing without changing deliveries. The camera picks and tracks these displayed positions. `people/` shares a skeleton palette, clothing, head models and a small set of animated work props. Up to four nearby figures receive higher detail. Street route caches are scoped to each graph. `world/society.ts` defines Hourvale’s people, trades and stores. `realms/society.ts` supplies smaller shift economies.
+- **Rooms.** Give a building an `interior` pointing to a lookout ID. Its RoomPlan lists dimensions and furniture tuples in local space. The tuple fields are kind, X, Z, optional heading in radians and optional height. Add new furniture in `rooms/furniture.ts`. Rooms load on the first visit. The two most recently used scenes are retained. Story props outlive a cache eviction. `world/homes.ts` holds the twelve household plans, reusable camera framing and three families of island variants. The bakery is a separate room with an additional camera for the ending.
 - **Story.** Edit `world/second-fare.ts` for the words, shots, branches and discoveries. A page’s `reveal` adds a fact. `story/book.ts` replays choice indices and `story/reader.ts` saves them in local storage when available. Change the book ID when existing choices would change meaning. `world/second-fare-effects.ts` turns facts into props and railway service. A lookout’s `requires` field can unlock a destination. Exercise every branch in `test/watch-world.test.ts`.
-- **Navigation.** `main.ts` owns the browser session. `lens.ts` owns the camera, tracking, picking and touch gestures. Only the visited watch advances. Returning in the same tab reconstructs the simulation from its saved minute. A fresh link recreates the layout and inhabitants. Story progress is local to the reading browser.
+- **Navigation.** `main.ts` owns the browser session. `lens.ts` composes authored views and tracks the selected subject. `camera/gestures.ts` owns contact lifetimes, `camera/orbit.ts` owns perspective and anchoring, and `camera/sight.ts` checks nearby people and roof heights. Only the visited watch advances. Returning in the same tab reconstructs the simulation from its saved minute and restores the outdoor camera bookmark. A fresh link recreates the layout and inhabitants. Story progress is local to the reading browser.
 
 ## Growing the tree
 

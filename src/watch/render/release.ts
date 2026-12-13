@@ -6,6 +6,7 @@ export function release(scene: T.Scene) {
   const resources = new Set<{ dispose(): void }>();
   scene.traverse((obj) => {
     if (obj instanceof T.Light) resources.add(obj);
+    if (obj instanceof T.SkinnedMesh) resources.add(obj.skeleton);
     if (obj instanceof T.InstancedMesh) resources.add(obj);
     if (!(obj instanceof T.Mesh || obj instanceof T.Points || obj instanceof T.Sprite)) return;
     resources.add(obj.geometry);

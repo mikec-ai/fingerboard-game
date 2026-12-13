@@ -28,6 +28,10 @@
         </div>
       </div>
       <div class="row tools">
+        <button id="homes" aria-label="Homes">
+          <svg viewBox="0 0 24 24"><path d="M2 11 12 3l10 8m-17-2v12h5v-7h4v7h5V9" /></svg>
+          Homes
+        </button>
         <button id="explore">
           <svg viewBox="0 0 24 24">
             <path d="M12 1q1 10 11 11-10 1-11 11Q11 13 1 12 11 11 12 1Z" fill="currentColor" />
@@ -49,9 +53,10 @@
     </header>
     <div class="row" id="tour" hidden>
       <button id="tourBack" aria-label="Previous view">‹</button
-      ><button id="return" title="Back to watch"></button
+      ><button id="return" title="Leave this view"></button
       ><button id="tourNext" aria-label="Next view">›</button>
     </div>
+    <div id="household" hidden></div>
     <button id="dispatch" hidden></button>
     <button id="begin" aria-label="Read The Second Fare">The Second Fare</button>
     <article id="reading" hidden tabindex="-1" aria-live="polite">
@@ -69,7 +74,7 @@
       <p id="activity"></p>
       <p id="story"></p>
       <p id="upcoming"></p>
-      <button id="descend"></button><button id="stop">Back to watch</button>
+      <button id="visit"></button><button id="descend"></button><button id="stop">Stop following</button>
     </aside>
     <div id="links" class="row">
       <button id="residents" aria-label="Villagers">
@@ -133,8 +138,8 @@
           can keep going, one watch at a time.
         </p>
         <p>
-          <b>Look around</b> · Drag to orbit and tilt. Pinch or scroll to zoom. Tap to move closer.
-          <span id="roomsHelp">Tap a cottage or the bakery again to step inside.</span>
+          <b>Look around</b> · Drag to orbit and tilt. Pinch to zoom. Slide two fingers together to pan.
+          <span id="roomsHelp">Tap a roof to step inside, or choose a room from Homes.</span>
         </p>
         <p>
           <b>Follow</b> · Tap a villager or the train. Open Villagers to find someone by name. Use the
@@ -148,6 +153,7 @@
         <button id="ride">Follow the train</button>
       </div>
       <div id="places" hidden></div>
+      <div id="doors" hidden></div>
       <div id="registry" hidden></div>
       <div id="log" hidden>
         <div id="stores"></div>

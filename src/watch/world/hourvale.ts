@@ -1,5 +1,6 @@
 import { secondFareEffects } from './second-fare-effects.ts';
 import { secondFare } from './second-fare.ts';
+import { homeViews, roomView } from './homes.ts';
 import { homes } from '../map.ts';
 import { town } from '../town.ts';
 import { railway } from '../rail.ts';
@@ -12,10 +13,10 @@ const bakery: RoomPlan = {
   width: 6.6,
   depth: 5,
   contents: [
-    ['oven', -2.09, -1.8],
-    ['shelf', 2.27, -2.21],
-    ['barrel', -2.89, -0.4],
-    ['barrel', -2.32, 0.02],
+    ['oven', -2.035, -1.66],
+    ['shelf', 2.27, -2.03],
+    ['barrel', -2.23, -0.74],
+    ['wheat', -2.23, -0.08],
     ['rug', -0.35, 0.65],
     ['table', 0.12, 0.67, 0.09],
     ['bench', 0.16, 1.65, 0.09],
@@ -25,30 +26,13 @@ const bakery: RoomPlan = {
     ['bread', 0.02, 0.57, 0.4, 0.82],
     ['bread', 0.49, 0.48, -0.4, 0.82],
     ['bread', 0.52, 0.856, -0.47, 0.82],
-    ['clock', -3, 0.6, Math.PI / 2],
+    ['clock', -2.84, -0.36, Math.PI / 2],
     ['barrel', 2.7, 1.84],
-    ['barrel', 2.14, 2.01],
-    ['table', 0.16, -1.92],
-    ['bread', 0.57, -1.82, 0, 0.82],
+    ['barrel', 2.03, 2.01],
+    ['table', 0.16, -1.59],
+    ['bread', 0.57, -1.62, 0, 0.82],
   ],
 };
-const cottage: RoomPlan = {
-  width: 5.9,
-  depth: 5.1,
-  contents: [
-    ['bed', -1.98, -1.32],
-    ['shelf', 1.79, -2.32],
-    ['clock', -0.83, -2.27],
-    ['rug', 0.12, 0.58],
-    ['table', 0.82, 0.38, -0.12],
-    ['bread', 0.24, 0.35, 0.09, 0.82],
-    ['chair', 0.47, 1.35, 2.85],
-    ['chair', 2.24, 0.66, -1.7],
-    ['bench', 0.1, -1.79],
-    ['barrel', -2.5, 0.33],
-  ],
-};
-const roomView = { target: [0, 0.73, 0], distance: 16.6, yaw: 0.46, elevation: 0.49 } as const;
 const lookouts: Lookout[] = [
   {
     id: 'village',
@@ -99,10 +83,10 @@ const lookouts: Lookout[] = [
     id: 'bakery',
     label: 'Inside the bakery',
     description: 'Marta and Nico’s hearth',
-    ...roomView,
+    ...roomView(bakery, 0.46, 0.49),
     room: bakery,
   },
-  { id: 'cottage', label: 'Inside a cottage', description: 'A home on the gear', ...roomView, room: cottage },
+  ...homeViews,
 ];
 const styles = [5, 6, 4, 3, 5, 2, 1, 4, 5, 3, 5, 2];
 const cottages: BuildingPlan[] = homes.map(([x, z, yaw], i) => ({
@@ -110,12 +94,22 @@ const cottages: BuildingPlan[] = homes.map(([x, z, yaw], i) => ({
   style: styles[i],
   pose: [x, z, yaw],
   scale: 0.91 + ((4 * i) % 7) * 0.025,
-  interior: 'cottage',
+  interior: homeViews[i].id,
 }));
 export const hourvale: WorldPlan = {
   buildStory: secondFareEffects,
   book: secondFare,
   shots: [
+    {
+      id: 'reunion',
+      label: 'The sisters',
+      description: '',
+      target: [-1.59, 0.84, 0.69],
+      distance: 4.28,
+      yaw: 0.68,
+      elevation: 0.19,
+      room: bakery,
+    },
     {
       id: 'station',
       label: 'Station',

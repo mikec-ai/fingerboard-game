@@ -3,6 +3,7 @@ import type { Realm } from './path.ts';
 import { islandMap } from './path.ts';
 import { society } from './society.ts';
 import { islands } from './islands.ts';
+import { islandRoom, roomView } from '../world/homes.ts';
 import { seed } from '../land.ts';
 import type { WorldPlan, Lookout } from '../world/blueprint.ts';
 
@@ -48,7 +49,16 @@ export async function generate(base: WorldPlan, spec: Realm): Promise<WorldPlan>
       yaw: angle + Math.PI + 0.3,
       elevation: 0.51,
     });
-    return { id: 'h' + i, pose: [x, z, angle + Math.PI] as const, scale: 1, style: i };
+    const interior = 'home-' + (i + 1);
+    const room = islandRoom(spec.theme, i);
+    lookouts.push({
+      id: interior,
+      room,
+      label: plan.residents[i].name + '’s home',
+      description: plan.residents[i].job,
+      ...roomView(room, 0.38, 0.45),
+    });
+    return { id: 'h' + i, interior, pose: [x, z, angle + Math.PI] as const, scale: 1, style: i };
   });
   return {
     ...base,

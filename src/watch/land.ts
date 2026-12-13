@@ -1,3 +1,4 @@
+import { meadow } from './render/meadow.ts';
 import { forest } from './trees.ts';
 import * as T from 'three';
 import { edges, homes, nodes } from './map.ts';
@@ -26,6 +27,9 @@ function streetDistance(u: number, v: number) {
 
 export function landscape(group: T.Group, grass: HTMLImageElement, stone: HTMLImageElement) {
   const random = seed(628);
+  const cover = meadow(seed(651));
+  // Preserve clearance for the station and for the folding stop opposite it.
+  const platform = (x: number, z: number) => Math.abs(x) < 1.58 && Math.abs(z) > 6.99;
   const size = 2048,
     r = 8.55,
     px = size / (2 * r);
@@ -57,7 +61,8 @@ export function landscape(group: T.Group, grass: HTMLImageElement, stone: HTMLIm
       0.24 + random() * 0.87,
       random() < 0.45 ? '#b2993377' : '#143c2277',
     );
-  const paving = pattern(stone, 1.77);
+  const tileWidth = 1.42;
+  const paving = pattern(stone, tileWidth);
   ctx.lineCap = 'round';
   for (const [width, color] of [
     [0.76, '#503f1b55'],
@@ -82,32 +87,10 @@ export function landscape(group: T.Group, grass: HTMLImageElement, stone: HTMLIm
       z = random() * 15.7 - 7.85;
     if (Math.abs(streetDistance(x, z) - 0.31) > 0.086 || Math.hypot(x - 0.22, z - 0.75) < 1.49) continue;
     spot(x, z, 0.04 + random() * 0.09, random() > 0.4 ? '#82672991' : '#3b5028bd');
+    if (i % 2 === 0 && !platform(x, z)) cover.clump(x, z, 0.03 + random() * 0.042);
   }
   for (const [x, z] of [...homes, [0, -1.92], [-4.6, -2.55], [-2.9, 1.15], [0, 7.6], [3.22, 1.1]])
     spot(x, z, 1.53, '#211e13fe');
-  const materials = new Map<number, T.MeshStandardMaterial>();
-  const material = (color: number) => {
-    if (!materials.has(color)) materials.set(color, new T.MeshStandardMaterial({ color, roughness: 0.81 }));
-    return materials.get(color)!;
-  };
-
-  const leaf = new T.IcosahedronGeometry(1, 0);
-  function put(
-    geometry: T.BufferGeometry,
-    color: number,
-    x: number,
-    y: number,
-    z: number,
-    w: number,
-    h: number,
-    d = w,
-  ) {
-    const m = new T.Mesh(geometry, material(color));
-    m.position.set(x, y, z);
-    m.scale.set(w, h, d);
-    group.add(m);
-    return m;
-  }
   const trees = [
     [-7.55, -1.33, 1.85],
     [-6.62, -2.17, 2.6],
@@ -156,7 +139,7 @@ export function landscape(group: T.Group, grass: HTMLImageElement, stone: HTMLIm
   forest(grove, trees);
   for (const [x, z, h] of trees) spot(x, z, h * 0.52, '#17210dea');
   // Ground cover leaves the paths and market square clear.
-  for (let i = 0; i < 670; i++) {
+  for (let i = 0; i < 1120; i++) {
     const x = random() * 16.9 - 8.45,
       z = random() * 16.9 - 8.45;
     if (
@@ -169,27 +152,37 @@ export function landscape(group: T.Group, grass: HTMLImageElement, stone: HTMLIm
       continue;
     const w = 0.045 + random() ** 3 * 0.185;
     spot(x, z, w * 1.65, '#08250abf');
-    put(leaf, [0x829f39, 0x556b27, 0x538134, 0x295834, 0xb5b834][i % 5], x, w * 0.36, z, w, w * 0.85);
-    if (i % 3 === 0) {
-      for (let j = 0; j < 4; j++)
-        put(
-          leaf,
-          [0xffc027, 0xff7042, 0xffe9b2][(i % 7) % 3],
-          x + Math.sin(j * 2) * w * 0.58,
-          w * (0.96 + random() * 0.33),
-          z + Math.cos(j * 2) * w * 0.56,
-          0.034,
-          0.038,
-        );
-    }
+    if (platform(x, z)) continue;
+    cover.clump(x, z, w, i % 4 === 0);
   }
+  grove.add(cover.build());
   const texture = new T.CanvasTexture(c);
   texture.colorSpace = T.SRGBColorSpace;
   texture.anisotropy = 4;
-  const disk = new T.Mesh(
-    new T.CircleGeometry(r, 192),
-    new T.MeshStandardMaterial({ map: texture, bumpMap: texture, bumpScale: 0.022, roughness: 0.86 }),
-  );
+  // The painted shadows and paths fit on one canvas. Sample the paving scan
+  // again in world units to recover its fine grain at shoe height.
+  const grain = new T.Texture(stone);
+  grain.wrapS = grain.wrapT = T.RepeatWrapping;
+  grain.repeat.setScalar((2 * r) / tileWidth);
+  grain.offset.setScalar(-r / tileWidth);
+  grain.anisotropy = 4;
+  grain.needsUpdate = true;
+  const surface = new T.MeshStandardMaterial({
+    map: texture,
+    bumpMap: grain,
+    bumpScale: 0.0033,
+    roughness: 0.86,
+  });
+  surface.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <map_fragment>',
+      `#include <map_fragment>
+      float fine = texture2D(bumpMap, vBumpMapUv).g;
+      float coarse = texture2D(bumpMap, vBumpMapUv, 2.1).g;
+      diffuseColor.rgb *= clamp(1. + (fine-coarse)*1.6, .64, 1.36);`,
+    );
+  };
+  const disk = new T.Mesh(new T.CircleGeometry(r, 192), surface);
   disk.rotation.x = -Math.PI / 2;
   disk.receiveShadow = true;
   grove.add(disk);

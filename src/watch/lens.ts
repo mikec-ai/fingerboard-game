@@ -1,10 +1,25 @@
 import * as T from 'three';
+import { bindContacts, type Pixel } from './camera/gestures.ts';
+import {
+  approach,
+  copyPose,
+  confine,
+  grip,
+  nearestTurn,
+  orbitPosition,
+  pixelRay,
+  surfacePoint,
+  type Pose,
+} from './camera/orbit.ts';
+import { streetView } from './camera/sight.ts';
 import type { WorldPlan, Lookout, CameraPose } from './world/blueprint.ts';
 import type { Stage } from './scene.ts';
 import type { Village } from './sim.ts';
 
 const clamp = T.MathUtils.clamp;
-const homeAngle = 0.215;
+const portrait = () => innerWidth < innerHeight * 0.91;
+const reading = () => document.body.hasAttribute('data-reading');
+
 export function lens(
   canvas: HTMLCanvasElement,
   scene: Stage,
@@ -15,258 +30,328 @@ export function lens(
   signal: AbortSignal,
 ) {
   const { camera, train } = scene;
+  const focus = document.getElementById('focus')!;
+  const ray = new T.Raycaster(),
+    point = new T.Vector3();
   let place: Lookout | undefined;
-  let trainYaw = 0;
-  function lookAtPlace(next?: Lookout, snap = false) {
-    const swap = !!place?.room !== !!next?.room;
-    place = next;
-    onVisit(next);
-    follow(null);
-    if (next) compose(next, swap || snap || !!next.room, !!next.room);
+  let following: number | null = null,
+    trainYaw = 0;
+  let streets: ReturnType<typeof streetView> | undefined;
+  let manual = false;
+  let previous: Pose | undefined;
+  let doorstep: { pose: Pose; place?: Lookout; following: number | null } | undefined;
+  let baseTilt = 0;
+  const overview = () =>
+    20.1 /
+    Math.min(innerHeight < 540 ? 0.96 : 1.066, camera.aspect * (portrait() ? 0.961 : 0.908)) /
+    Math.tan((camera.fov * Math.PI) / 360);
+  const home = (): Pose => ({
+    center: new T.Vector3(0, portrait() ? -2.8 : -3.73, 0),
+    yaw: 0.215,
+    tilt: portrait() ? 0.88 : 0.58,
+    distance: overview(),
+  });
+  const view = home(),
+    goal = copyPose(view);
+  function apply(pose: Pose, snap = false) {
+    approach(goal, pose, 1);
+    goal.yaw = nearestTurn(view.yaw, pose.yaw);
+    if (snap) approach(view, goal, 1);
   }
   function compose(next: CameraPose, snap: boolean, inside = false) {
-    target.fromArray(next.target);
-    targetTilt = next.elevation;
-    targetYaw = next.yaw + Math.round((yaw - next.yaw) / (2 * Math.PI)) * Math.PI * 2;
-    const framing = inside ? 1.02 : next === world.opening ? 1.14 : 1.53;
-    const aspect = portrait() ? Math.min(1, camera.aspect * framing) : 1;
-    targetDistance = next.distance / aspect;
-    if (reading())
-      targetDistance =
-        next.distance *
-        (portrait() ? Math.max(1.75, 0.95 / camera.aspect) : Math.max(1, 1.42 / camera.aspect));
-    if (snap) {
-      center.copy(target);
-      tilt = targetTilt;
-      yaw = targetYaw;
-      distance = targetDistance;
-    }
+    const framing = inside ? 0.86 : next === world.opening ? 1.14 : 1.53;
+    const aspect = inside || portrait() ? Math.min(1, camera.aspect * framing) : 1;
+    const distance = reading()
+      ? next.distance *
+        (portrait() ? Math.max(1.75, 0.95 / camera.aspect) : Math.max(1, 1.42 / camera.aspect))
+      : next.distance / aspect;
+    apply({ center: new T.Vector3(...next.target), tilt: next.elevation, yaw: next.yaw, distance }, snap);
   }
-  const reading = () => document.body.hasAttribute('data-reading');
-  const focus = document.getElementById('focus')!;
-  const portrait = () => innerWidth < innerHeight * 0.91;
-  const elevation = () => (portrait() ? 0.88 : 0.58);
-  const overview = () => {
-    const extent = innerHeight < 540 ? 0.96 : 1.066;
-    return (
-      20.1 /
-      Math.min(extent, camera.aspect * (portrait() ? 0.961 : 0.908)) /
-      Math.tan((camera.fov * Math.PI) / 360)
-    );
-  };
-  let yaw = homeAngle,
-    tilt = elevation(),
-    distance = overview();
-  let targetYaw = yaw,
-    targetTilt = tilt,
-    targetDistance = distance;
-  const center = new T.Vector3(0, portrait() ? -2.8 : -3.73, 0);
-  const target = center.clone();
   if (world.opening) compose(world.opening, true);
-  let following: number | null = null;
-  const point = new T.Vector3();
-  const ray = new T.Raycaster();
-  const floor = new T.Plane(new T.Vector3(0, 1, 0), 0);
-  const ground = (x: number, y: number) => {
-    ray.setFromCamera(new T.Vector2((2 * x) / innerWidth - 1, 1 - (2 * y) / innerHeight), camera);
-    return ray.ray.intersectPlane(floor, new T.Vector3());
-  };
-  function project(x: number, y: number, z: number) {
-    point.set(x, y, z).project(camera);
-    return { x: ((point.x + 1) * innerWidth) / 2, y: ((1 - point.y) * innerHeight) / 2 };
+  // Only explicit navigation changes modes. Closing a room, a story or a
+  // tracking shot returns to the outdoor pose from which it was opened.
+  function saveOutside() {
+    if (!previous) previous = copyPose(view);
   }
-  function follow(id: number | null) {
-    following = id;
-    focus.hidden = id === null;
-    if (id !== null) {
-      if (place) {
-        place = undefined;
-        onVisit();
-      }
-      trainYaw = train.rotation.y;
-
-      targetDistance = portrait() ? 10 : 7.9;
-      targetTilt = id < 0 ? 0.36 : 0.94;
-      targetYaw = id < 0 ? trainYaw + 0.56 : yaw;
+  function clearModes() {
+    if (place) {
+      place = undefined;
+      onVisit();
     }
+    if (following !== null) {
+      following = null;
+      focus.hidden = true;
+      onFollow(null);
+    }
+  }
+  function lookAtPlace(next?: Lookout, snap = false) {
+    if (!next) {
+      clearModes();
+      return;
+    }
+    saveOutside();
+    const swap = !!place?.room !== !!next.room;
+    if (next.room && !place?.room && !reading() && (place || following !== null)) {
+      doorstep = { pose: copyPose(view), place, following };
+    }
+    if (following !== null) clearModes();
+    place = next;
+    manual = false;
+    onVisit(next);
+    compose(next, swap || snap || !!next.room, !!next.room);
+  }
+  function follow(id: number | null, snap = false) {
+    if (id === null) {
+      close();
+      return;
+    }
+    saveOutside();
+    const swap = !!place?.room;
+    doorstep = undefined;
+    if (place) clearModes();
+    manual = false;
+    following = id;
+    focus.hidden = false;
+    trainYaw = train.rotation.y;
     onFollow(id);
+    const person = sim.pedestrians[id];
+    const sleeping = person?.activity === 'Sleeping';
+    goal.distance = id < 0 ? (portrait() ? 10 : 7.9) : sleeping ? 6.3 : portrait() ? 3.05 : 2.62;
+    baseTilt = id < 0 ? 0.36 : sleeping ? 0.67 : 0.29;
+    goal.tilt = baseTilt;
+    if (id < 0) goal.yaw = nearestTurn(view.yaw, trainYaw + 0.56);
+    else if (!sleeping) {
+      streets ??= streetView(scene.buildings, sim.pedestrians);
+      const subject = new T.Vector3(person.x, 0.23 + scene.buildings.position.y, person.z);
+      goal.yaw = nearestTurn(view.yaw, streets.angle(subject, scene.facing(id), goal.distance));
+    }
+    track();
+    if (swap || snap) approach(view, goal, 1);
+  }
+  function track() {
+    if (following === null) return;
+    if (following < 0) {
+      goal.center.copy(train.position).setY(train.position.y + 0.52);
+      goal.yaw += nearestTurn(trainYaw, train.rotation.y) - trainYaw;
+      trainYaw = train.rotation.y;
+      return;
+    }
+    const p = sim.pedestrians[following];
+    const home = p.activity === 'Sleeping' ? world.buildings.find((b) => b.id === p.home) : undefined;
+    if (home) goal.center.set(home.pose[0], 1, home.pose[1]);
+    else {
+      goal.center.set(p.x, 0.23 + scene.buildings.position.y, p.z);
+      if (!manual && streets)
+        goal.tilt = clamp(
+          Math.max(baseTilt, streets.clearance(goal.center, goal.yaw, goal.distance) + 0.07),
+          baseTilt,
+          1.39,
+        );
+    }
   }
   function reset() {
-    lookAtPlace();
-    target.set(0, portrait() ? -2.8 : -3.73, 0);
-    targetYaw = homeAngle + Math.round((yaw - homeAngle) / (2 * Math.PI)) * Math.PI * 2;
-    targetTilt = elevation();
-    targetDistance = overview();
+    const swap = !!place?.room;
+    clearModes();
+    previous = undefined;
+    doorstep = undefined;
+    manual = false;
+    apply(home(), swap);
+  }
+  function close() {
+    if (doorstep) {
+      const ret = doorstep;
+      doorstep = undefined;
+      clearModes();
+      if (ret.following !== null) follow(ret.following);
+      else if (ret.place) {
+        place = ret.place;
+        onVisit(place);
+      }
+      apply(ret.pose, true);
+      manual = true;
+      return;
+    }
+    if (!previous) {
+      reset();
+      return;
+    }
+    const swap = !!place?.room;
+    clearModes();
+    manual = true;
+    apply(previous, swap);
+    previous = undefined;
+  }
+  function limits(): [number, number] {
+    if (place?.room) return [2.9, (place.distance / Math.min(1, camera.aspect)) * 1.2];
+    return [following !== null && following >= 0 ? 1.17 : 1.95, overview()];
+  }
+  function hitAt(pixel: Pixel) {
+    pixelRay(ray, pixel, camera);
+    if (place?.room && scene.roomRoot) return ray.intersectObject(scene.roomRoot, true)[0]?.point;
+    if (reading() || following !== null) return;
+    return ray.intersectObject(scene.buildings, true)[0]?.point;
   }
   function zoom(factor: number, x = innerWidth / 2, y = innerHeight / 2) {
-    const old = targetDistance;
-    targetDistance = clamp(
-      old * factor,
-      portrait() ? 4.8 : 3.4,
-      place?.room ? (place.distance / Math.min(1, camera.aspect)) * 1.2 : overview(),
-    );
-    if (following !== null || place?.room) return;
-    const p = ground(x, y);
-    if (p && factor < 1) {
-      p.clampLength(0, 18.9);
-      target.lerp(p, 1 - targetDistance / old);
-      target.y = Math.max(target.y, 0.44);
+    const [min, max] = limits(),
+      start = goal.distance;
+    goal.distance = clamp(start * factor, min, Math.max(max, start));
+    if (following === null) {
+      const anchor = place?.room
+        ? (hitAt({ x, y }) ?? view.center)
+        : surfacePoint(pixelRay(ray, { x, y }, camera), view, camera);
+      goal.center.lerp(anchor, 1 - goal.distance / start);
+      confine(goal, place?.room);
     }
-    if (factor > 1) {
-      target.lerp(
-        new T.Vector3(0, portrait() ? -2.8 : -3.73, 0),
-        clamp((targetDistance - old) / (overview() - old || 1), 0, 1),
-      );
-    }
+    manual = true;
   }
-  function update(dt: number) {
-    const k = 1 - Math.exp(-dt * 9);
-    if (following !== null) {
-      if (following < 0) {
-        target.copy(train.position).setY(train.position.y + 0.52);
-        const delta = train.rotation.y - trainYaw;
-        targetYaw += Math.atan2(Math.sin(delta), Math.cos(delta));
-        trainYaw = train.rotation.y;
-      } else {
-        const p = sim.people[following];
-        const home = p.activity === 'Sleeping' ? world.buildings.find((b) => b.id === p.home) : undefined;
-        if (home) target.set(home.pose[0], 1, home.pose[1]);
-        else target.set(p.x, 0.26, p.z);
-      }
-    }
-    center.lerp(target, k);
-    yaw += (targetYaw - yaw) * k;
-    tilt += (targetTilt - tilt) * k;
-    distance += (targetDistance - distance) * k;
-    camera.position.setFromSphericalCoords(distance, Math.PI / 2 - tilt, yaw).add(center);
-    camera.focus = distance - Math.min(1, distance * 0.015);
-    // Keep the precision of the depth buffer at watch scale, even on a
-    // narrow phone where the full movement is hundreds of units away.
-    camera.near = Math.max(0.1, distance - 31);
-    camera.far = distance + 56;
-    if (reading()) {
-      const portraitStory = innerHeight >= innerWidth;
-      const shift = portraitStory ? 0 : -Math.min(innerWidth * 0.23, 205);
-      camera.setViewOffset(
-        innerWidth,
-        innerHeight,
-        shift,
-        portraitStory ? innerHeight * 0.2 : 0,
-        innerWidth,
-        innerHeight,
-      );
-    } else if (camera.view?.enabled) camera.clearViewOffset();
-    camera.updateProjectionMatrix();
-    camera.lookAt(center);
-    camera.updateMatrixWorld();
-    if (following !== null) {
-      const p = project(
-        target.x,
-        following < 0 ? train.position.y + 1.25 : target.y > 0.5 ? 2.4 : 0.52,
-        target.z,
-      );
-      focus.style.left = p.x + 'px';
-      focus.style.top = p.y + 'px';
-    }
+  function project(x: number, y: number, z: number) {
+    point.set(x, y, z).project(camera);
+    return {
+      x: ((point.x + 1) * innerWidth) / 2,
+      y: ((1 - point.y) * innerHeight) / 2,
+      visible: Math.abs(point.z) < 1,
+    };
   }
-  function tap(x: number, y: number) {
+  function tap(pixel: Pixel) {
     if (place?.room || reading()) return;
-    let best = Math.max(distance > 35 ? 6 : 15, (innerHeight / distance) * 0.39);
-    const p = ground(x, y);
-    const hit = ray.intersectObject(scene.buildings, true)[0]?.point;
-    if (hit && hit.y > 0.16) {
-      const house = world.buildings.find(
-        (b) => Math.hypot(b.pose[0] - hit.x, b.pose[1] - hit.z) < 0.94 * b.scale,
-      );
-      const room = house?.interior && world.lookouts.find((l) => l.id === house.interior);
-      if (room && distance < 34) {
-        lookAtPlace(room);
-        return;
-      }
-    }
+    const hit = hitAt(pixel);
+    const ground = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), 0), new T.Vector3());
+    const { x, y } = pixel;
+    let best = Math.max(view.distance > 35 ? 5 : 13, (innerHeight / view.distance) * 0.125);
     let pick: number | null = null;
     function check(id: number, X: number, Y: number, Z: number) {
       const p = project(X, Y, Z),
         d = Math.hypot(x - p.x, y - p.y);
-      if (d < best) {
+      if (p.visible && d < best) {
         pick = id;
         best = d;
       }
     }
-    sim.people.forEach((p, i) => {
-      if (p.activity !== 'Sleeping' && (!hit || hit.y < 0.4)) check(i, p.x, 0.215, p.z);
-    });
+    if (!hit || hit.y < 0.37)
+      sim.pedestrians.forEach((p, i) => {
+        if (p.activity !== 'Sleeping') check(i, p.x, 0.215, p.z);
+      });
     for (const car of scene.centers) check(-1, car.x, car.y + 0.46, car.z);
     if (pick !== null) {
       follow(pick);
       return;
     }
-    if (!p || p.length() > 19.7) {
-      reset();
-      return;
-    }
-    lookAtPlace();
-    if (hit) target.copy(hit).setY(Math.max(0.69, hit.y));
-    else target.copy(p).setY(p.length() > 10 ? -0.4 : 0.81);
-    targetDistance = Math.min(targetDistance, distance > 35 ? 21 : portrait() ? 14 : 11);
-  }
-  const pointers = new Map<number, T.Vector2>();
-  let down = new T.Vector2(),
-    moved = false;
-  canvas.onpointerdown = (e) => {
-    if (e.button !== 0) return;
-    canvas.setPointerCapture(e.pointerId);
-    down = new T.Vector2(e.clientX, e.clientY);
-    pointers.set(e.pointerId, down.clone());
-    moved = pointers.size > 1;
-  };
-  canvas.onpointermove = (e) => {
-    const old = pointers.get(e.pointerId);
-    if (!old) return;
-    const now = new T.Vector2(e.clientX, e.clientY);
-    if (now.distanceTo(down) > 5) moved = true;
-    if (pointers.size === 2) {
-      const other = [...pointers.values()].find((p) => p !== old)!;
-      zoom(
-        Math.max(old.distanceTo(other), 1) / Math.max(now.distanceTo(other), 1),
-        (now.x + other.x) / 2,
-        (now.y + other.y) / 2,
+    if (following !== null) return;
+    if (hit && hit.y > 0.14) {
+      const building = world.buildings.find(
+        (b) => b.interior && Math.hypot(b.pose[0] - hit.x, b.pose[1] - hit.z) < 0.94 * b.scale,
       );
-    } else if (moved) {
-      targetYaw -= (now.x - old.x) * 0.007;
-      targetTilt = clamp(targetTilt + (now.y - old.y) * 0.005, 0.18, 1.44);
+      const room = building && world.lookouts.find((l) => l.id === building.interior);
+      if (room) {
+        lookAtPlace(room);
+        return;
+      }
     }
-    old.copy(now);
-  };
-  canvas.onpointerup = (e) => {
-    if (pointers.delete(e.pointerId) && !moved) tap(e.clientX, e.clientY);
-  };
-  canvas.onlostpointercapture = (e) => pointers.delete(e.pointerId);
-  canvas.onwheel = (e) => {
-    e.preventDefault();
-    zoom(Math.exp(clamp(e.deltaY, -200, 200) * 0.0022), e.clientX, e.clientY);
-  };
+    // Sky taps are common after a pinch. They have no navigation meaning.
+    if (!hit && (!ground || ground.length() > 19.7)) return;
+    if (place) {
+      clearModes();
+      previous = undefined;
+    }
+    manual = true;
+    if (hit) goal.center.copy(hit).setY(Math.max(0.29, hit.y));
+    else if (ground) goal.center.copy(ground).setY(ground.length() > 10 ? -0.4 : 0.54);
+    goal.distance = Math.min(goal.distance, view.distance > 35 ? 21 : portrait() ? 12 : 9);
+  }
+  let anchor: ReturnType<typeof grip> | undefined;
+  const contacts = bindContacts(
+    canvas,
+    {
+      tap,
+      orbit(dx, dy) {
+        if (!manual) {
+          approach(goal, view, 1);
+          manual = true;
+        }
+        goal.yaw -= dx * 0.0065;
+        goal.tilt = clamp(goal.tilt + dy * 0.005, 0.14, 1.47);
+        if (place?.room) {
+          goal.yaw = clamp(goal.yaw, nearestTurn(goal.yaw, 0) - 0.98, nearestTurn(goal.yaw, 0) + 1.26);
+        }
+        approach(view, goal, 1);
+      },
+      startPinch(p) {
+        manual = true;
+        approach(goal, view, 1);
+        const hit = hitAt(p);
+        const pivot = surfacePoint(ray.ray, view, camera, hit);
+        anchor = grip(view, p, pivot, camera, innerHeight);
+      },
+      pinch(p) {
+        anchor?.(goal, p, ...limits(), following !== null);
+        if (following === null) confine(goal, place?.room);
+        approach(view, goal, 1);
+      },
+    },
+    signal,
+  );
+  canvas.addEventListener(
+    'wheel',
+    (e) => {
+      e.preventDefault();
+      zoom(Math.exp(clamp(e.deltaY, -200, 200) * 0.0022), e.clientX, e.clientY);
+    },
+    { signal, passive: false },
+  );
+  let vertical = portrait();
   window.addEventListener(
     'resize',
     () => {
-      if (place) lookAtPlace(place, true);
-      else if (following === null) reset();
+      // Address bar movement is a resize too. Reframe only untouched,
+      // authored views on an actual orientation change.
+      const changed = vertical !== portrait();
+      vertical = portrait();
+      if (changed && !manual && following === null) {
+        if (place) compose(place, true, !!place.room);
+        else if (world.opening) compose(world.opening, true);
+        else apply(home(), true);
+      }
+      contacts.rebase();
     },
     { signal },
   );
+  function update(dt: number) {
+    track();
+    const blend = 1 - Math.exp(-dt * (following !== null ? 13 : 10));
+    approach(view, goal, blend);
+    orbitPosition(view, camera.position);
+    camera.focus = view.distance - Math.min(1, view.distance * 0.011);
+    camera.near = Math.max(0.04, view.distance - 31);
+    camera.far = view.distance + 56;
+    if (reading() || following !== null) {
+      const tall = innerHeight >= innerWidth;
+      const shift = tall ? 0 : -Math.min(innerWidth * (reading() ? 0.23 : 0.13), reading() ? 205 : 135);
+      const top = tall ? innerHeight * (reading() ? 0.2 : -0.045) : 0;
+      camera.setViewOffset(innerWidth, innerHeight, shift, top, innerWidth, innerHeight);
+    } else if (camera.view?.enabled) camera.clearViewOffset();
+    camera.updateProjectionMatrix();
+    camera.lookAt(view.center);
+    camera.updateMatrixWorld();
+    if (following !== null) {
+      const t = goal.center;
+      const p = project(t.x, following < 0 ? train.position.y + 1.25 : t.y > 0.5 ? 2.4 : t.y + 0.27, t.z);
+      focus.style.left = p.x + 'px';
+      focus.style.top = p.y + 'px';
+    }
+  }
   function key(command: string) {
     switch (command) {
       case 'ArrowLeft':
-        targetYaw += 0.21;
+        goal.yaw += 0.21;
         break;
       case 'ArrowRight':
-        targetYaw -= 0.21;
+        goal.yaw -= 0.21;
         break;
       case 'ArrowUp':
-        targetTilt = clamp(targetTilt + 0.12, 0.18, 1.44);
+        goal.tilt = clamp(goal.tilt + 0.12, 0.14, 1.47);
         break;
       case 'ArrowDown':
-        targetTilt = clamp(targetTilt - 0.12, 0.18, 1.44);
+        goal.tilt = clamp(goal.tilt - 0.12, 0.14, 1.47);
         break;
       case '+':
       case '=':
@@ -276,10 +361,28 @@ export function lens(
         zoom(1.45);
         break;
       case 'r':
-      case 'Escape':
         reset();
-        break;
+        return;
+      case 'Escape':
+        if (previous) close();
+        return;
+      default:
+        return;
     }
+    manual = true;
   }
-  return { follow, update, reset, key, zoom, lookAtPlace };
+  return {
+    follow,
+    update,
+    reset,
+    close,
+    key,
+    zoom,
+    lookAtPlace,
+    bookmark: () => copyPose(previous ?? view),
+    restore: (pose: Pose) => {
+      manual = true;
+      apply(pose, true);
+    },
+  };
 }

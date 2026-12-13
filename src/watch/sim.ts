@@ -116,8 +116,7 @@ export class Resident {
   private stop: Point;
   private cursor = 0;
   private path: Point[];
-  private leg = 0;
-  private departure = 0;
+  private pathStart = 0;
   private current?: Errand;
   destination: string;
   activity: string;
@@ -152,6 +151,28 @@ export class Resident {
     return clock(errand.minute) + ' · ' + (this.society.places[errand.place] ?? 'home');
   }
 
+  // A read-only sample lets a walker anticipate a pass without consuming
+  // any of the journey or firing an arrival at the look-ahead time.
+  sample(at: number) {
+    let departure = this.pathStart;
+    for (let i = 1; i < this.path.length; ++i) {
+      const [x, z] = this.path[i - 1],
+        [u, v] = this.path[i];
+      const duration = Math.hypot(u - x, v - z) / this.pace;
+      const fraction = duration ? Math.max(0, at - departure) / duration : 1;
+      if (fraction < 1)
+        return {
+          x: x + (u - x) * fraction,
+          z: z + (v - z) * fraction,
+          vx: at < this.pathStart ? 0 : (u - x) / duration,
+          vz: at < this.pathStart ? 0 : (v - z) / duration,
+          arrived: false,
+        };
+      departure += duration;
+    }
+    return { x: this.stop[0], z: this.stop[1], vx: 0, vz: 0, arrived: true };
+  }
+
   update(now: number, people: Resident[]): Arrival | undefined {
     const next = this.plan[this.cursor];
     if (!this.walking && now % DAY === next?.minute) {
@@ -167,37 +188,128 @@ export class Resident {
       const via = this.route(this.destination, next.place).map((key) => entrances?.[key] ?? graph.nodes[key]);
       this.path = [this.stop, ...via, target];
       this.stop = target;
-      this.leg = 0;
-      this.departure = Math.floor(now);
+      this.pathStart = Math.floor(now);
       this.destination = next.place;
       this.walking = true;
       this.activity = next.place === this.home ? 'Walking home' : 'Walking to ' + places[next.place];
     }
     if (!this.walking) return;
-    while (this.leg + 1 < this.path.length) {
-      const a = this.path[this.leg];
-      const b = this.path[this.leg + 1];
-      const duration = Math.hypot(b[0] - a[0], b[1] - a[1]) / this.pace;
-      const fraction = duration ? (now - this.departure) / duration : 1;
-      if (fraction < 1) {
-        this.x = a[0] + (b[0] - a[0]) * fraction;
-        this.z = a[1] + (b[1] - a[1]) * fraction;
-        return;
-      }
-      this.departure += duration;
-      this.leg++;
-    }
-    [this.x, this.z] = this.stop;
-    if (!Number.isInteger(now)) return;
+    const position = this.sample(now);
+    this.x = position.x;
+    this.z = position.z;
+    if (!position.arrived || !Number.isInteger(now)) return;
     this.walking = false;
     this.activity = this.current!.activity;
     return this.current!.onArrival;
   }
 }
 
+// Visible positions are a projection of the schedule. A sidestep must never
+// delay an arrival, consume inventory twice or become part of the next route.
+function pedestrian(person: Resident) {
+  return {
+    name: person.name,
+    job: person.job,
+    home: person.home,
+    get activity() {
+      return person.activity;
+    },
+    get destination() {
+      return person.destination;
+    },
+    get walking() {
+      return person.walking;
+    },
+    x: person.x,
+    z: person.z,
+  };
+}
+type Pedestrian = ReturnType<typeof pedestrian>;
+
+// Walkers anticipate a pass along their shared perpendicular. Sample on the
+// village clock, not the display clock. This makes the path stable through
+// a junction and gives the same frame on a seek as on a continuous walk.
+function separate(a: Pedestrian, b: Pedestrian, x: number, z: number) {
+  const share = a.walking && b.walking ? 0.5 : a.walking ? 1 : 0;
+  a.x += x * share;
+  a.z += z * share;
+  b.x -= x * (1 - share);
+  b.z -= z * (1 - share);
+}
+
+const clearance = 0.145;
+function placeWalkers(people: Resident[], visible: Pedestrian[], now: number) {
+  const dt = 0.125,
+    center = Math.floor(now / dt);
+  for (let i = 0; i < people.length; ++i) {
+    visible[i].x = people[i].x;
+    visible[i].z = people[i].z;
+  }
+  for (let i = 0; i < people.length; ++i) {
+    const a = people[i];
+    if (a.activity === 'Sleeping') continue;
+    for (let j = 0; j < i; ++j) {
+      const b = people[j];
+      if ((!a.walking && !b.walking) || b.activity === 'Sleeping') continue;
+      if ((a.x - b.x) ** 2 + (a.z - b.z) ** 2 > 1) continue;
+      let x = 0,
+        z = 0,
+        total = 0;
+      for (let k = center - 3; k <= center + 4; k++) {
+        const t = k * dt;
+        const weight = (1 - ((now - t) / 0.5) ** 2) ** 2;
+        total += weight;
+        const u = a.sample(t),
+          v = b.sample(t);
+        const dx = u.x - v.x,
+          dz = u.z - v.z;
+        if (dx * dx + dz * dz > 0.45 ** 2) continue;
+        const vx = u.vx - v.vx,
+          vz = u.vz - v.vz;
+        const speed = Math.hypot(vx, vz);
+        if (speed < 0.0001) continue;
+        const lateral = (dx * vz - dz * vx) / speed;
+        const side = lateral < -0.015 ? -1 : 1;
+        const approach = (dx * vx + dz * vz) / speed;
+        const space = Math.max(0, 0.2 - side * lateral) * side;
+        const push = (space * weight * Math.max(0, 1 - (approach / 0.45) ** 2) ** 2) / speed;
+        x += vz * push;
+        z -= vx * push;
+      }
+      separate(visible[i], visible[j], x / total, z / total);
+    }
+  }
+  // Resolve any remaining overlap in a crowd, keeping stationary feet fixed.
+  for (let pass = 0; pass < 4; pass++) {
+    let touched = false;
+    for (let i = 0; i < visible.length; ++i) {
+      const a = visible[i];
+      if (people[i].activity === 'Sleeping') continue;
+      for (let j = 0; j < i; ++j) {
+        const b = visible[j];
+        const dx = a.x - b.x,
+          dz = a.z - b.z;
+        if (
+          dx * dx + dz * dz >= clearance ** 2 ||
+          people[j].activity === 'Sleeping' ||
+          (!a.walking && !b.walking)
+        )
+          continue;
+        const distance = Math.hypot(dx, dz);
+        const x = distance ? dx * (clearance / distance - 1) : clearance;
+        const z = distance ? dz * (clearance / distance - 1) : 0;
+        separate(a, b, x, z);
+        touched = true;
+      }
+    }
+    if (!touched) break;
+  }
+}
+
 export class Village {
   minutes = 0;
   people: Resident[];
+  readonly pedestrians: Pedestrian[];
   events: string[] = [];
   readonly stock: Record<string, number>;
   private readonly plan: SocietyPlan;
@@ -205,9 +317,11 @@ export class Village {
   constructor(plan: SocietyPlan = hourvaleSociety) {
     this.plan = plan;
     this.people = plan.residents.map((profile) => new Resident(profile, plan));
+    this.pedestrians = this.people.map(pedestrian);
     this.stock = { ...plan.stock };
     this.tick();
-    this.advance(plan.startMinute);
+    if (plan.startMinute > 0) this.advance(plan.startMinute);
+    else placeWalkers(this.people, this.pedestrians, this.minutes);
   }
 
   // Compatibility with the original HUD and inspection API.
@@ -257,5 +371,6 @@ export class Village {
       this.minutes = Math.min(end, Math.floor(this.minutes) + 1);
       this.tick();
     }
+    placeWalkers(this.people, this.pedestrians, this.minutes);
   }
 }

@@ -65,6 +65,7 @@ export interface WorldPlan {
     buildings: readonly BuildingPlan[],
   ) => {
     group: Group;
+    walkHeight?: number;
     smoke: Vector3[];
     lamps: Vector3[];
     update: (minutes: number, seconds: number, daylight: number) => void;

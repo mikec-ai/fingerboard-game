@@ -5,6 +5,7 @@ import { resolvePath } from './realms/path.ts';
 import { hourvale } from './world/hourvale.ts';
 import { createWatch } from './scene.ts';
 import { Village } from './sim.ts';
+import type { Pose } from './camera/orbit.ts';
 import { lens } from './lens.ts';
 import { soundscape } from './sound.ts';
 
@@ -20,7 +21,7 @@ type Engine = Awaited<ReturnType<typeof createWatch>>;
 const audio = soundscape();
 let speed = 1,
   paused = false;
-const times = new Map<string, number>();
+const visits = new Map<string, { minutes: number; pose: Pose }>();
 
 function mount(
   watch: Engine,
@@ -33,7 +34,8 @@ function mount(
   const session = new AbortController();
   const sim = new Village(world.society);
   const startHour = Number(new URLSearchParams(location.search).get('hour') ?? NaN);
-  if (times.has(path)) sim.advance(times.get(path)! - sim.minutes);
+  const saved = visits.get(path);
+  if (saved) sim.advance(saved.minutes - sim.minutes);
   else if (startHour >= 0 && startHour < 24)
     sim.advance((startHour * 60 - (sim.minutes % 1440) + 1440) % 1440);
   const scene = watch.mount(sim, world);
@@ -49,6 +51,9 @@ function mount(
   body.toggleAttribute('data-nested', !!path);
   el('tour').hidden = el('person').hidden = el('focus').hidden = el('dispatch').hidden = true;
   el('registry').replaceChildren();
+  el('doors').replaceChildren();
+  el('household').hidden = true;
+  el('household').replaceChildren();
   el('places').replaceChildren();
   el('events').replaceChildren();
   delete el('events').dataset.last;
@@ -61,11 +66,15 @@ function mount(
   click('descend', () => {
     if (selected !== null && selected >= 0) enter([...address, selected + 1].join('.'));
   });
+  const homes = world.lookouts.filter((p) => p.room);
+  const sights = world.lookouts.filter((p) => !p.room);
+  el('homes').hidden = !homes.length;
+  const roomOf = (id: string) => world.buildings.find((b) => b.id === id)?.interior;
   let locationIndex = -1,
     stamp = -1,
     ready = false;
   let loading = Promise.resolve();
-  const camera = lens(
+  const camera: ReturnType<typeof lens> = lens(
     canvas,
     scene,
     sim,
@@ -77,6 +86,10 @@ function mount(
       el('dispatch').hidden = id !== null || locationIndex >= 0;
       if (id === null) return;
       const p = sim.people[id];
+      const home = p && homes.find((view) => view.id === roomOf(p.home));
+      el('visit').hidden = !home;
+      el('visit').textContent = p ? 'Visit ' + p.name + '’s home' : '';
+      el('visit').onclick = home ? () => camera.lookAtPlace(home) : null;
       el('descend').hidden = !p;
       el('descend').textContent = p ? 'Open ' + p.name + '’s watch' : '';
       el('name').textContent = p?.name ?? 'The Express';
@@ -88,7 +101,31 @@ function mount(
       el('tour').hidden = !place;
       el('return').textContent = place ? place.label + '  ×' : '';
       el('dispatch').hidden = !!place;
-      loading = scene.room(place?.room);
+      const household = el('household');
+      household.replaceChildren();
+      household.hidden = !place?.room;
+      if (place?.room) {
+        const owners = sim.people.flatMap((person, i) => (roomOf(person.home) === place.id ? [i] : []));
+        if (owners.length) {
+          const label = document.createElement('small');
+          label.textContent = 'Follow';
+          household.append(label);
+          for (const id of owners) {
+            const member = document.createElement('button');
+            member.textContent = sim.people[id].name;
+            member.onclick = () => track(id);
+            household.append(member);
+          }
+        } else household.hidden = true;
+      }
+      delete body.dataset.inside;
+      loading = scene.room(place?.room).then(() => {
+        if (place?.room && !session.signal.aborted && world.lookouts[locationIndex] === place)
+          body.dataset.inside = place.id;
+      });
+      void loading.catch((error) => {
+        if (!session.signal.aborted && place === world.lookouts[locationIndex]) failed(error);
+      });
     },
     session.signal,
   );
@@ -109,19 +146,25 @@ function mount(
   }
   registry.append(entry('The Express', 'Railway', -1));
   sim.people.forEach((p, i) => registry.append(entry(p.name, p.job, i)));
-  function tour(i: number) {
-    dialog.close();
-    camera.lookAtPlace(world.lookouts[(i + world.lookouts.length) % world.lookouts.length]);
+  function tour(step: number) {
+    const current = world.lookouts[locationIndex];
+    const views = current?.room ? homes : sights;
+    const i = views.indexOf(current);
+    camera.lookAtPlace(views[(i + step + views.length) % views.length]);
   }
-  world.lookouts.forEach((view, i) => {
+  for (const view of world.lookouts) {
     const item = entry(view.label, view.description, 0);
-    item.onclick = () => tour(i);
-    el('places').append(item);
-  });
+    item.dataset.lookout = view.id;
+    item.onclick = () => {
+      dialog.close();
+      camera.lookAtPlace(view);
+    };
+    el(view.room ? 'doors' : 'places').append(item);
+  }
   el('places').append(entry('The Express', 'Ride the railway', -1));
-  click('tourBack', () => tour(locationIndex - 1));
-  click('tourNext', () => tour(locationIndex + 1));
-  click('return', camera.reset);
+  click('tourBack', () => tour(-1));
+  click('tourNext', () => tour(1));
+  click('return', camera.close);
   click('dispatch', () => openPage('log', 'Village journal'));
   const views = new Map([...world.lookouts, ...world.shots].map((view) => [view.id, view]));
   const unlocked = world.shots
@@ -142,19 +185,31 @@ function mount(
         apply: (facts) => {
           scene.apply?.(facts);
           for (const { button, requirement } of unlocked) button.hidden = !facts.has(requirement);
+          // A replay replaces the previous ending in the world and in the
+          // journal. Preserve unrelated events, including their timestamps.
+          const stale = Object.entries(world.book?.notices ?? {})
+            .filter(([fact]) => !facts.has(fact))
+            .map(([, notice]) => notice);
+          sim.events = sim.events.filter((line) => !stale.some((text) => line.endsWith(' · ' + text)));
           for (const fact of facts) {
             const notice = world.book?.notices?.[fact];
-            if (notice && !sim.events[0]?.endsWith(notice)) sim.note(notice);
+            if (notice && !sim.events.some((line) => line.endsWith(' · ' + notice))) sim.note(notice);
           }
           stamp = -1;
         },
         show: (id) => camera.lookAtPlace(views.get(id), true),
-        leave: camera.reset,
+        leave: camera.close,
       })
     : undefined;
-  if (location.hash === '#story') tale?.render();
-  const initial = world.lookouts.find((p) => p.id === location.hash.slice(1));
-  if (initial) camera.lookAtPlace(initial, true);
+  if (saved) camera.restore(saved.pose);
+  else if (location.hash === '#story') tale?.render();
+  else {
+    const link = location.hash.slice(1);
+    const initial = world.lookouts.find((p) => p.id === link);
+    if (initial) camera.lookAtPlace(initial, true);
+    const person = sim.people.findIndex((p) => 'follow-' + p.name.toLowerCase() === link);
+    if (person >= 0) camera.follow(person, true);
+  }
 
   const time = document.querySelector('time')!;
   function refresh() {
@@ -203,12 +258,13 @@ function mount(
   }
   function openPage(page: string, title: string) {
     el('pageTitle').textContent = title;
-    for (const id of ['registry', 'log', 'guide', 'places']) el(id).hidden = id !== page;
+    for (const id of ['registry', 'log', 'guide', 'places', 'doors']) el(id).hidden = id !== page;
     dialog.showModal();
     dialog.scrollTop = 0;
     stamp = -1;
     refresh();
   }
+  click('homes', () => openPage('doors', 'Step inside'));
   click('explore', () => openPage('places', 'Explore the watch'));
   click('residents', () => openPage('registry', 'Villagers'));
   click('journal', () => openPage('log', 'Village journal'));
@@ -231,7 +287,7 @@ function mount(
   click('in', () => camera.zoom(0.68));
   click('out', () => camera.zoom(1.45));
   click('reset', camera.reset);
-  click('stop', camera.reset);
+  click('stop', camera.close);
   click('sound', () => el('sound').setAttribute('aria-pressed', String(audio.toggle())));
   el('fullscreen').hidden = !document.fullscreenEnabled;
   click('fullscreen', async () => {
@@ -297,19 +353,35 @@ function mount(
   }
   loading.then(() => requestAnimationFrame(frame)).catch(failed);
   return () => {
+    visits.set(path, { minutes: sim.minutes, pose: camera.bookmark() });
     session.abort();
     if (tale?.active) tale.close();
     el('bookmark').onclick = null;
     el('choices').replaceChildren();
     dialog.close();
     scene.dispose();
-    times.set(path, sim.minutes);
+    delete body.dataset.inside;
+    el('visit').onclick = null;
   };
 }
 
+// A published tab can outlive a deployment. Its lazy chunks may disappear.
+// Give the player a way to reload the requested address without a reload loop.
+let outdated = false;
+window.addEventListener('vite:preloadError', () => {
+  outdated = true;
+});
 function failed(error: unknown) {
   console.error(error);
-  el('loading').textContent = 'Hourvale couldn’t start. Check WebGL 2 and reload.';
+  const status = el('loading');
+  status.textContent = outdated
+    ? 'This part of the watch couldn’t load. A new edition may be available.'
+    : 'The watch couldn’t start. Check your connection and WebGL 2 support.';
+  const retry = document.createElement('button');
+  retry.textContent = 'Reload the watch';
+  retry.onclick = () => location.reload();
+  status.append(retry);
+  body.setAttribute('data-load-failed', '');
 }
 async function start() {
   const watch = await createWatch(canvas, hourvale);

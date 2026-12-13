@@ -63,8 +63,8 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
     scene.environment = reflections;
     const village = plan.buildTown(grass, stone, plan.buildings);
     surface(village.group, plaster);
-    const people = villagers(sim.people.length);
-    people.group.position.y = village.group.position.y;
+    const people = villagers(sim.pedestrians.length);
+    people.group.position.y = village.walkHeight ?? village.group.position.y;
     scene.add(shell, village.group, people.group);
     const story = plan.buildStory?.();
     if (story) scene.add(story.outdoors);
@@ -83,14 +83,26 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       if (!rooms.has(plan)) {
         const { interior } = await import('./rooms/interior.ts');
         if (request !== revision) return;
+        // A room holds textures, shadow maps and baked furniture. Bound
+        // the cache regardless of the number of doorways in this watch.
+        if (rooms.size >= 2) {
+          const oldest = rooms.keys().next().value!;
+          // Story figures live with the world even if their room is evicted.
+          if (oldest.feature) story?.rooms?.[oldest.feature]?.removeFromParent();
+          release(rooms.get(oldest)!.scene);
+          rooms.delete(oldest);
+        }
         const build = interior(plan, plaster);
         const prop = plan.feature && story?.rooms?.[plan.feature];
         if (prop) build.scene.add(prop);
         build.scene.environment = scene.environment;
         rooms.set(plan, build);
       }
-      active = rooms.get(plan);
+      active = rooms.get(plan)!;
+      rooms.delete(plan);
+      rooms.set(plan, active);
     }
+    let poseTime = 0;
     function update(seconds: number, dt: number) {
       story?.update(seconds, dt);
       const sun = sunPosition(sim.minutes);
@@ -102,13 +114,14 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       village.update(sim.minutes, seconds, sun.daylight);
       mechanism.update(seconds);
       weather(seconds, sun.daylight);
-      people.update(sim.people, seconds);
+      poseTime = seconds;
       train.update(seconds, !!story?.extraStop);
       return sun.daylight;
     }
     function dispose() {
       revision++;
       scene.remove(shell);
+      for (const prop of Object.values(story?.rooms ?? {})) scene.add(prop);
       release(scene);
       for (const room of rooms.values()) release(room.scene);
       rooms.clear();
@@ -120,11 +133,18 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
         return story?.extraStop;
       },
       camera,
+      facing: (index: number) => people.facing(index),
       train: train.engine,
       centers: train.centers,
       update,
       room,
-      draw: () => lens.draw(active?.scene ?? scene),
+      draw() {
+        if (!active) people.update(sim.pedestrians, poseTime, camera);
+        lens.draw(active?.scene ?? scene);
+      },
+      get roomRoot() {
+        return active?.scene;
+      },
       buildings: village.group,
     };
   }

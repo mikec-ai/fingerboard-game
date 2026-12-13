@@ -1,3 +1,5 @@
+import { landscape } from './landscape.ts';
+import { viewThroughGlass } from './window.ts';
 import * as T from 'three';
 
 import { paint as material, metal } from '../render/finishes.ts';
@@ -22,6 +24,8 @@ const glass = new T.MeshStandardMaterial({
   roughness: 0.31,
 });
 glass.name = 'Sunlit panes';
+plaster.name = 'Plaster';
+fabric.name = 'Curtain';
 
 type Finish = T.MeshStandardMaterial;
 
@@ -103,7 +107,9 @@ function casement(g: T.Group, half: number) {
     high = 2.369,
     h = high - low,
     middle = (low + high) / 2;
-  const pane = box(g, glass, 0, middle, -0.058, half * 2, h, 0.016);
+  const paneGlass = glass.clone();
+  paneGlass.map = paneGlass.emissiveMap = viewThroughGlass();
+  const pane = box(g, paneGlass, 0, middle, -0.058, half * 2, h, 0.016);
   pane.name = 'Golden daylight';
   for (const s of [-1, 1]) {
     const x = (s * half) / 2;
@@ -265,5 +271,43 @@ export function shell(width: number, depth: number): T.Group {
   box(left, plaster, center, 2.423, 0, 1.11, 0.754, 0.164);
   header(left, depth);
   door(frame(left, center, 0, 0));
+  wallLamp(frame(left, center, 2.23, 0.174));
+  landscape(frame(left, center + 1.585, 1.786, 0.094), Math.round(width * 127 + depth * 271));
   return room;
+}
+
+// Oil lamp with a milk-glass shade above the interior door lintel.
+function wallLamp(g: T.Group) {
+  const porcelain = material(0xfbc26c, 0.55, 0, 0xffa23f);
+  porcelain.name = 'light';
+  box(g, brass, 0, 0.154, 0.053, 0.052, 0.213, 0.146);
+  box(g, iron, 0, 0.158, 0.13, 0.052, 0.052, 0.182);
+  const profile = [
+    [0.035, 0.02],
+    [0.048, 0.042],
+    [0.061, 0.076],
+    [0.053, 0.128],
+    [0.034, 0.173],
+    [0.033, 0.2],
+  ];
+  put(
+    g,
+    porcelain,
+    new T.LatheGeometry(
+      profile.map(([x, y]) => new T.Vector2(x, y)),
+      14,
+    ),
+    0,
+    0,
+    0.196,
+  );
+  for (const [h, r] of [
+    [0.019, 0.068],
+    [0.197, 0.045],
+    [0.214, 0.031],
+  ]) {
+    put(g, gold, new T.CylinderGeometry(r, r, 0.018, 14), 0, h, 0.196);
+  }
+  for (const s of [-1, 1]) box(g, brass, s * 0.054, 0.102, 0.196, 0.011, 0.174, 0.011).rotation.z = s * 0.116;
+  button(g, brass, 0, 0.226, 0.196, 0.023);
 }

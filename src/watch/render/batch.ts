@@ -1,3 +1,4 @@
+import { dressBoard } from './timber.ts';
 import * as T from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
@@ -17,10 +18,14 @@ export function batch(root: T.Group) {
   const solids = [0.44, 0.77].map(
     (roughness) => new T.MeshStandardMaterial({ roughness, vertexColors: true }),
   );
+  const timber = new T.MeshStandardMaterial({ roughness: 0.625, vertexColors: true });
+  timber.name = 'Sawn timber';
+  timber.userData.surface = 'wood';
   root.traverse((obj) => {
     if (!(obj instanceof T.Mesh)) return;
-    const g: T.BufferGeometry = obj.geometry.index ? obj.geometry.toNonIndexed() : obj.geometry.clone();
-    g.applyMatrix4(obj.matrixWorld);
+    const original: T.BufferGeometry = obj.geometry.index
+      ? obj.geometry.toNonIndexed()
+      : obj.geometry.clone();
     const m = obj.material as T.MeshStandardMaterial;
     const solid =
       m.isMeshStandardMaterial &&
@@ -30,17 +35,22 @@ export function batch(root: T.Group) {
       m.metalness < 0.12 &&
       m.emissive.getHex() === 0 &&
       m.side === T.FrontSide;
-    if (!m.map) g.deleteAttribute('uv');
-    const key = solid ? solids[Number(m.roughness > 0.59)] : m;
+    const board = solid ? dressBoard(obj, m, original) : undefined;
+    const g = board ?? original;
+    g.applyMatrix4(obj.matrixWorld);
+    if (!m.map && !board) g.deleteAttribute('uv');
+    const key = board ? timber : solid ? solids[Number(m.roughness > 0.59)] : m;
     if (solid) {
       const pos = g.getAttribute('position');
       const colors = new Float32Array(pos.count * 3);
+      const luma = 0.21 * m.color.r + 0.72 * m.color.g + 0.07 * m.color.b;
+      const tint = m.color.clone().lerp(new T.Color(luma, luma, luma), 0.115);
       for (let i = 0; i < pos.count; i++) {
         const y = pos.getY(i);
-        const ao = 0.6 + 0.4 * Math.min(1, Math.max(0, y * 1.4));
-        colors[3 * i] = ao * m.color.r;
-        colors[3 * i + 1] = ao * m.color.g;
-        colors[3 * i + 2] = ao * m.color.b;
+        const ao = 0.47 + 0.53 * Math.min(1, Math.max(0, y * 2.9));
+        colors[3 * i] = ao * tint.r;
+        colors[3 * i + 1] = ao * tint.g;
+        colors[3 * i + 2] = ao * tint.b;
       }
       g.setAttribute('color', new T.BufferAttribute(colors, 3));
     }

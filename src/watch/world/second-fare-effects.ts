@@ -45,10 +45,10 @@ export function secondFareEffects() {
   const sisters = villagers(2);
   sisters.group.scale.setScalar(3.5);
   home.add(sisters.group);
-  const nell = { job: 'Baker', walking: false, x: 0, z: 0 };
+  const nell = { name: 'Nell', yaw: 0.36, job: 'Baker', walking: false, x: 0, z: 0 };
   const pair = [
-    { ...nell, x: -0.38, z: 0.19 },
-    { ...nell, job: 'Bell keeper', x: -0.195, z: -0.16 },
+    { ...nell, yaw: 1.02, x: -0.54, z: 0.19 },
+    { ...nell, name: 'Rosa', yaw: -0.52, job: 'Bell keeper', x: -0.38, z: 0.2 },
   ];
   let rise = 0,
     service = false;

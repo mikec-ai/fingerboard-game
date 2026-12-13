@@ -127,6 +127,7 @@ export function islands(spec: Realm, ring: ReturnType<typeof islandMap>['ring'],
   out.add(water.group);
   return {
     group: out,
+    walkHeight: out.position.y + 0.009,
     lamps,
     smoke,
     update(minutes: number, seconds: number, daylight = 1) {

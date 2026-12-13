@@ -74,7 +74,7 @@ export const secondFare: Book = {
       ],
     },
     home: {
-      shot: 'bakery',
+      shot: 'reunion',
       title: 'Two marks, level',
       reveal: 'home',
       text: 'By supper the platform has folded itself away. Behind the kitchen clock, two women stand on tiptoe, each trying to cheat by half an inch. From now on, the other bell rings in the bakery.',
