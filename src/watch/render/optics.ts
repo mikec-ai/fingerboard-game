@@ -47,7 +47,10 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
    return max(0.,dot(clamp(delta*1.7-.072,-1.,1.)/(1.+delta*delta*.26),vec2(1.)));
  }
  void main(){
-   vec4 center=texture2D(image,vUv);
+   // Bound the energy of individual highlights before weighting the
+   // bokeh samples. Otherwise one hot reflection paints a trail of white
+   // pixels on the bakery floor. Retain headroom for the ACES shoulder.
+   vec4 center=min(texture2D(image,vUv),vec4(5.));
    vec4 color=center;
    float z=at(vUv);
    if(z<nearFar.y-1.){
@@ -70,7 +73,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       float f=sqrt(float(i)/14.);
       dir=turn*dir;
       vec2 offset=dir*f*pixel;
-      vec4 src=texture2D(image,vUv+offset*coc);
+      vec4 src=min(texture2D(image,vUv+offset*coc),vec4(5.));
       float weight=1.+min(4.,dot(src.rgb,vec3(.26,.66,.08))*.34);
       color+=src*weight;
       total+=weight;
