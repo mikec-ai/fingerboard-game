@@ -51,7 +51,7 @@ function instrumentCamera() {
   }
   const raf = window.requestAnimationFrame;
   let time = 1;
-  window.requestAnimationFrame = (callback) => raf(() => callback((time += 250)));
+  window.requestAnimationFrame = (callback) => raf(() => callback((time += window.tickStep ?? 250)));
 }
 
 // Unproject a screen point onto the watch face using the rigid view transform.
@@ -226,6 +226,93 @@ async function run(width, height) {
   await tap('#activity');
   await tap('#return');
   await tap('#stop');
+
+  // Freeze the test clock between samples. Chrome still sends real touch
+  // events through the overlay and the game still submits camera matrices.
+  await page.setViewportSize(viewport);
+  await tap('#reset');
+  await tap('#pause');
+  const original = await pose();
+  await page.evaluate(() => {
+    window.tickStep = 0;
+  });
+  const frames = (n) =>
+    page.evaluate(async (n) => {
+      for (let i = 0; i < n; i++) {
+        window.tickStep = 250;
+        await new Promise(requestAnimationFrame);
+        window.tickStep = 0;
+      }
+    }, n);
+  const reserve = async () => {
+    await tap('#journal');
+    const percent = parseInt(await page.textContent('#stores'));
+    await tap('#close');
+    return percent;
+  };
+  const start = await reserve();
+  await tap('#enterHeart');
+  await page.waitForFunction(() => document.body.dataset.heart === 'bench');
+  const atBench = await pose();
+  await tap('#playHeart');
+  await frames(4);
+  check('paused film drift', delta((await pose()).view, atBench.view), 0.001);
+  await tap('#playHeart');
+  await frames(6);
+  assert.ok(delta((await pose()).view, atBench.view) > 0.1);
+  await tap('#toRuby');
+  const inside = await pose();
+  assert.ok(await page.isHidden('#toTown'));
+  await touch('touchStart', [1, x - 100]);
+  await touch('touchMove', [1, x - 60]);
+  await touch('touchEnd');
+  const manual = await pose();
+  assert.ok(delta(manual.view, inside.view) > 0.01);
+  assert.equal(await page.getAttribute('#operate', 'aria-disabled'), 'false');
+
+  // Swap orientation twice while holding a custom camera angle.
+  await page.setViewportSize({ width: height, height: width });
+  const turned = await pose();
+  assert.ok((width > height ? -turned.view[14] : -manual.view[14]) > 7);
+  await page.setViewportSize(viewport);
+  check('workshop rotation return', delta((await pose()).view, manual.view), 0.001);
+  await touch('touchStart', [1, x - 50], [2, x + 50]);
+  await touch('touchMove', [1, x - 69], [2, x + 69]);
+  await touch('touchEnd');
+  const closer = await pose();
+  assert.ok(Math.abs(closer.view[14]) < Math.abs(manual.view[14]) * 0.9);
+  assert.equal(await page.getAttribute('#operate', 'aria-disabled'), 'false');
+
+  // Aim at the jewel in the panned, magnified view, using the exact
+  // projection submitted to WebGL rather than the default centre point.
+  const { view: v, projection: p } = closer;
+  const coord = (i) => v[i] * 0.38 + v[4 + i] * 0.84 + v[12 + i];
+  const releaseBox = await page.locator('#operate').boundingBox();
+  await page.touchscreen.tap(
+    width * 0.5 * (1 - (p[0] * coord(0)) / coord(2)),
+    height * 0.5 * (1 + (p[5] * coord(1)) / coord(2)),
+  );
+  assert.equal(await page.getAttribute('#operate', 'aria-disabled'), 'true');
+  assert.ok(await page.isHidden('#toTown'));
+  await tap('#operate');
+  await frames(2);
+  assert.ok(await page.isHidden('#toTown'));
+  await frames(10);
+  const settledBox = await page.locator('#operate').boundingBox();
+  assert.equal(settledBox.x, releaseBox.x, 'the release target must stay under the finger');
+  assert.equal(settledBox.y, releaseBox.y);
+  await tap('#toTown');
+  await frames(15);
+  assert.equal(await page.textContent('#playHeart'), 'Replay');
+  await tap('#playHeart');
+  assert.equal(await page.getAttribute('body', 'data-heart'), 'bench');
+  await tap('#leaveHeart');
+  await page.evaluate(() => {
+    delete window.tickStep;
+  });
+  check('workshop return', delta((await pose()).view, original.view), 0.01);
+  assert.equal(await reserve(), start + 4, 'one completed release winds exactly four clicks');
+  console.log(width + 'px ruby tap, release, town, replay and return passed');
   await page.close();
 }
 

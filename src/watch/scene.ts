@@ -1,3 +1,6 @@
+import { shaft } from './world/instrument.ts';
+import { bench } from './heart/bench.ts';
+import { score, ease } from './heart/score.ts';
 import { service, type Power } from './mechanism/service.ts';
 import { visibility } from './render/visibility.ts';
 import { traffic } from './people/traffic.ts';
@@ -17,6 +20,7 @@ import { air } from './render/air.ts';
 import type { Village } from './sim.ts';
 
 export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
+  const desk = bench();
   const housing = new GLTFLoader().loadAsync(world.models.housing);
   const gear = new GLTFLoader().loadAsync(world.models.driver);
   const renderer = new T.WebGLRenderer({
@@ -59,8 +63,12 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
   window.addEventListener('resize', resize);
 
   const shell = new T.Group();
-  shell.add(casing, pedestal, mechanism.group, train.group);
+  shell.add(await desk, casing, pedestal, mechanism.group, train.group);
   metal.clear();
+  let heart: Promise<ReturnType<typeof import('./heart/chamber.ts').chamber>> | undefined;
+  function openHeart() {
+    return (heart ??= import('./heart/chamber.ts').then(({ chamber }) => chamber(reflections)));
+  }
   function mount(sim: Village, plan: WorldPlan, power: Power, nested: boolean) {
     const crew = service(sim.people, nested, power);
     const scene = new T.Scene();
@@ -73,7 +81,8 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
     scene.add(shell, village.group, people.group);
     const story = plan.buildStory?.();
     if (story) scene.add(story.outdoors);
-    const weather = air(scene, village.lamps, village.smoke);
+    const axle = nested ? undefined : shaft(plan.movement, 'gears');
+    const weather = air(scene, village.lamps, village.smoke, axle && new T.Vector3(axle.x, 0.85, axle.z));
     const lighting = illuminate(scene, 'village');
     const cull = visibility(village.group, scene);
     type Room = ReturnType<typeof import('./rooms/interior.ts').interior>;
@@ -109,21 +118,30 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       rooms.set(plan, active);
     }
     let poseTime: number | undefined;
-    function update(seconds: number, dt: number) {
+    function update(seconds: number, dt: number, sequence?: number, chamber = false) {
       const elapsed = poseTime === undefined ? 0 : seconds - poseTime;
       crew.advance(elapsed);
       pedestrians.advance(elapsed);
       poseTime = seconds;
       story?.update(seconds, dt);
       const sun = sunPosition(sim.minutes);
-      if (active) {
+      // Keep the simulation and its reserve live. The workshop has
+      // its own lighting and needs no exterior mesh updates.
+      if (chamber) return sun.daylight;
+      if (active && sequence === undefined) {
         active.update(seconds, sim.minutes, sun);
         return sun.daylight;
       }
-      lighting(sun);
+      const echo = sequence !== undefined && sequence >= score.town ? sequence - score.town : undefined;
+      if (echo !== undefined) {
+        sun.daylight = 0.065 + 0.12 * ease(echo, 0.25, 2);
+        sun.altitude = 0.04;
+        sun.warm = 1;
+      }
+      lighting(sun, sequence);
       village.update(sim.minutes, seconds, sun.daylight);
       mechanism.update(seconds, sim.minutes, power.wind, power.reserve);
-      weather(seconds, sun.daylight);
+      weather(seconds, sun.daylight, echo);
       train.update(seconds, !!story?.extraStop);
       return sun.daylight;
     }
@@ -149,12 +167,14 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       centers: train.centers,
       update,
       room,
-      draw() {
-        if (!active) {
+      openHeart,
+      draw(interior?: T.Scene, exterior = false) {
+        if (interior) return lens.draw(interior, true);
+        if (!active || exterior) {
           people.update(pedestrians.actors, poseTime ?? 0, camera);
           cull(camera);
         }
-        lens.draw(active?.scene ?? scene);
+        lens.draw(exterior ? scene : (active?.scene ?? scene));
       },
       get roomRoot() {
         return active?.scene;

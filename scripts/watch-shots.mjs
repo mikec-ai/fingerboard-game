@@ -8,6 +8,16 @@ import { build, preview } from 'vite';
 // Keep the framing and time of each review fixed across builds. A shot is
 // [title, address, width, height, optional saved story decisions].
 const shots = {
+  heart: ['The heart of the watch', '#heart', 1100, 700],
+  arrival: ['Over the bridge', '?at=3.83#heart', 1100, 700],
+  closeup: ['Inside the ruby', '?at=5.38#heart', 1100, 700],
+  ruby: ['The ruby keeper', '#ruby', 1280, 720],
+  bearing: ['Tool contact', '?at=9.04#heart', 1280, 720],
+  strike: ['Portrait contact', '?at=9.04#heart', 390, 844],
+  jewel: ['Portrait study', '#ruby', 390, 844],
+  small: ['Landscape study', '#ruby', 844, 390],
+  relay: ['The first lamp', '?at=12.32#heart', 960, 610],
+  town: ['The lamps return', '?at=13.78#heart', 1100, 700],
   watch: ['The whole watch', '', 1280, 850],
   alma: ['Alma at the mill', '#follow-alma', 390, 844],
   marta: ['Marta in the square', '#follow-marta', 390, 844],

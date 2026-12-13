@@ -198,7 +198,7 @@ body:not([data-paused]) .play, [data-paused] .pause,
 time { font: 500 20px/1.15 system-ui; font-variant-numeric: tabular-nums; display: block; }
 
 /* Interchangeable entry actions and tours */
-#begin, #trace {
+#begin, #actions {
   position: fixed;
   top: calc(var(--top) + clamp(82px, 6.2vw, 118px));
   left: var(--left);
@@ -207,7 +207,7 @@ time { font: 500 20px/1.15 system-ui; font-variant-numeric: tabular-nums; displa
   padding-inline: 16px;
 }
 #begin { height: 38px; letter-spacing: 0.01em; }
-#trace {
+#enterHeart, #operate {
   color: #291906;
   background: linear-gradient(110deg, #f3d99d, #ffedc2 39%, #d6a75e);
   border-color: #ffeac1;
@@ -215,8 +215,8 @@ time { font: 500 20px/1.15 system-ui; font-variant-numeric: tabular-nums; displa
   font-weight: 700;
   padding-inline: 21px;
 }
-#trace svg { width: 19px; stroke: #64350c; }
-body:has(#tour:not([hidden]), #person:not([hidden])) :is(#begin, #trace) { display: none; }
+#enterHeart svg { width: 15px; color: #64350c; }
+body:has(#tour:not([hidden]), #person:not([hidden])) :is(#begin, #actions) { display: none; }
 #tour { top: max(var(--top), 4.5vh); gap: 4px; }
 #tour button { font: 28px var(--serif); }
 #tour #return {
@@ -303,7 +303,7 @@ dialog button span + span { text-align: right; max-width: 52%; }
 #stop, #ride { margin-top: 10px; padding-inline: 20px; }
 
 /* Story reader */
-[data-reading] :is(header, #household, #transport, #links, #view, #begin, #trace,
+[data-reading] :is(header, #household, #transport, #links, #view, #begin, #actions,
   #tour, #person, #operation) { display: none; }
 #reading {
   position: fixed;
@@ -358,7 +358,7 @@ dialog button span + span { text-align: right; max-width: 52%; }
   #headline { font-size: 25px; margin: 9px 0; }
   #passage { font-size: 18px; line-height: 1.19; margin: 10px 0 14px; }
   #choices button { font-size: 13px; min-height: 39px; }
-  #begin, #trace { top: 76px; font-size: 16px; padding-inline: 14px; }
+  #begin, #actions { top: 76px; font-size: 16px; padding-inline: 14px; }
 }
 
 /* Compact controls common to tablets and both phone orientations */
@@ -384,9 +384,9 @@ dialog button span + span { text-align: right; max-width: 52%; }
 }
 
 @media (orientation: portrait) {
-  #begin, #trace, #reading, [data-detail] #tour { left: 50%; transform: translateX(-50%); }
+  #begin, #actions, #reading, [data-detail] #tour { left: 50%; transform: translateX(-50%); }
   #begin { top: max(15dvh, 97px); font-size: 19px; }
-  #trace { top: max(16dvh, 88px); font-size: 19px; }
+  #actions { top: max(16dvh, 88px); font-size: 19px; }
   #reading { top: auto; bottom: max(12px, env(safe-area-inset-bottom)); width: min(94vw, 495px); max-height: 48dvh; }
   [data-detail] #tour { top: max(11vh, calc(var(--top) + 54px)); }
   [data-detail] header { justify-content: center; }
@@ -449,7 +449,7 @@ dialog button span + span { text-align: right; max-width: 52%; }
   #links, #view { flex-direction: column-reverse; height: auto; }
   #title small, #upcoming, [data-detail] #view, body:has(#person:not([hidden])) #links { display: none; }
   #title img { width: 35px; }
-  #begin, #trace { top: 61px; font-size: 15px; padding-inline: 12px; height: 38px; gap: 4px; }
+  #begin, #actions { top: 61px; font-size: 15px; padding-inline: 12px; height: 38px; gap: 4px; }
   #trace svg { width: 16px; }
   #household { bottom: calc(var(--bottom) + 54px); padding-left: 10px; }
   #household button { height: 32px; font-size: 13px; }

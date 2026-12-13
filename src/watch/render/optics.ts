@@ -27,6 +27,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       pixel: { value: new T.Vector2() },
       nearFar: { value: new T.Vector2(camera.near, camera.far) },
       focusDistance: { value: 30 },
+      macro: { value: 0 },
     },
     depthTest: false,
     depthWrite: false,
@@ -36,7 +37,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
  varying vec2 vUv;
  uniform sampler2D image,depthMap;
  uniform vec2 nearFar,pixel;
- uniform float focusDistance;
+ uniform float focusDistance,macro;
  float at(vec2 coord){
    float d=texture2D(depthMap,coord).x;
    return nearFar.x*nearFar.y/(nearFar.y-d*(nearFar.y-nearFar.x));
@@ -54,7 +55,7 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
    vec4 color=center;
    float z=at(vUv);
    if(z<nearFar.y-1.){
-    float rad=clamp(.22/(.574*z*pixel.y),2.5,24.);
+    float rad=clamp(mix(.22,.072,macro)/(.574*z*pixel.y),2.5,24.);
     float angle=fract(dot(floor(gl_FragCoord.xy),vec2(.75488,.56984)))*6.283;
     vec2 dir=vec2(cos(angle),sin(angle));
     mat2 turn=mat2(-.73737,.67549,-.67549,-.73737);
@@ -62,11 +63,11 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     for(int i=1;i<=7;++i){
       float f=float(i)/7.;
       vec2 v=dir*pixel*(1.+rad*f);
-      occ+=occlusion(z,at(vUv+v),at(vUv-v),.04+f*.22);
+      occ+=occlusion(z,at(vUv+v),at(vUv-v),(.04+f*.22)*mix(1.,.33,macro));
       dir=turn*dir;
     }
     float blur=smoothstep(.044,.445,abs(1.-focusDistance/z));
-    float coc=blur*min(.003/pixel.y,4.);
+    float coc=blur*min(mix(.003,.007,macro)/pixel.y,6.);
     vec3 glare=vec3(0.);
     float total=1.;
     for(int i=1;i<=14;i++){
@@ -83,8 +84,11 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
     color/=total;
     color.rgb*=1.-min(.72,occ*.093);
     color.rgb+=glare*.011;
+    // Keep the rear plates in shade. The focus plane and the stone
+    // retain the full range of the studio reflections.
+    color.rgb*=1.-macro*.56*smoothstep(.85,2.45,z-focusDistance);
     float haze=smoothstep(1.,23.,z-focusDistance);
-    color.rgb=mix(color.rgb,vec3(.19,.27,.31)*color.a,haze*.19);
+    color.rgb=mix(color.rgb,vec3(.19,.27,.31)*color.a,haze*.085*(1.-macro));
     float v=length((vUv-.5)*vec2(1.,.87));
     color.rgb*=1.-smoothstep(.2,.72,v)*.49;
     float y=dot(color.rgb,vec3(.2126,.7152,.0722));
@@ -106,7 +110,8 @@ export function optics(renderer: T.WebGLRenderer, camera: T.PerspectiveCamera) {
       target.setSize(size.x, size.y);
       shader.uniforms.pixel.value.set(1 / size.x, 1 / size.y);
     },
-    draw(scene: T.Scene) {
+    draw(scene: T.Scene, macro = false) {
+      shader.uniforms.macro.value = Number(macro);
       shader.uniforms.nearFar.value.set(camera.near, camera.far);
       shader.uniforms.focusDistance.value = camera.focus;
       renderer.setRenderTarget(target);

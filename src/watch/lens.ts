@@ -359,8 +359,8 @@ export function lens(
     approach(view, goal, blend);
     orbitPosition(view, camera.position);
     camera.focus = view.distance - Math.min(1, view.distance * 0.011);
-    camera.near = Math.max(0.04, view.distance - 31);
-    camera.far = view.distance + 56;
+    camera.near = Math.max(0.04, view.distance * .018);
+    camera.far = view.distance + 130;
     if (reading() || following !== null) {
       const tall = innerHeight >= innerWidth;
       const shift = tall ? 0 : -Math.min(innerWidth * (reading() ? 0.23 : 0.13), reading() ? 205 : 135);

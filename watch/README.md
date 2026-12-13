@@ -2,7 +2,9 @@
 
 The village is a working miniature on the forty-tooth wheel of a pocket watch. A day lasts one hour at normal speed. Use 5× for a twelve-minute day and 30× for two minutes. Follow a person, ride the railway, step inside a home or open any resident’s watch. Each new community has residents who carry watches of their own.
 
-Choose **Wind the watch** to turn the winding arbor. The arrows visit the wheel train, escapement, time dial and bell in sequence. Each part has a keeper to meet. Their profile can take you back to the mechanism. The watch log shows the reserve and the crews at work. The optional book and its railway changes live at `#story` and the closed archive at `#book`. A normal visit ignores saved story decisions.
+Open **The heart of the watch** for a fifteen-second visit to the ruby keeper. Pause or skip to the chamber with **Go to ruby**. Drag inside to take control, pinch to inspect the setting and tap the stone to seat it. Each completed stroke winds four clicks up to the reserve limit. Choose **See the town** to follow the light back to the square. The × returns to the view you left. The ordinary entrance stays in free exploration. A reduced-motion preference opens the hands-on view directly.
+
+Choose **Wind** to turn the winding arbor. The arrows visit the wheel train, escapement, time dial and bell in sequence. Each part has a keeper to meet. Their profile can take you back to the mechanism. The watch log shows the reserve and the crews at work. The optional book and its railway changes live at `#story` and the closed archive at `#book`. A normal visit ignores saved story decisions.
 
 Drag one finger to orbit. Pinch to zoom or move two fingers together to pan. A roof opens its room. Homes lists the same rooms, including the homes in an inner watch. A household name follows that person outside. Their profile offers both the house and the smaller watch. Close a room or stop following to return to the previous view. The crosshair explicitly resets the view.
 
@@ -12,6 +14,9 @@ Use Node 24. From the repository root run `npm ci`, then `npm run dev`. Open `/w
 
 | View | URL suffix after `/watch/` | Check |
 | --- | --- | --- |
+| Approach | `#heart` | Pause, play, take control in the chamber, replay the sequence |
+| Hands on | `#ruby` | Tap the jewel, check the reserve and follow the returning light |
+| Contact | `?at=9.04#heart` | Freeze the tool at the ruby after release |
 | Winding | `#spring` | Wind and watch the arbor, ratchet and ribbon move |
 | Transmission | `#gears` | Check that teeth engage under the blued bridge |
 | Display | `#dial` | Compare the hands with the time in the player |
@@ -35,6 +40,8 @@ Use the [fixed camera gallery](SHOTS.md) for visual review. Give each contributo
 
 | Change | Edit under `src/watch/` | Reuse |
 | --- | --- | --- |
+| Workshop | `heart/keeper/`, `heart/bearing/`, `heart/vault/` | Each assembly receives its pose from the same release in `heart/score.ts` |
+| Workbench and tools | `heart/bench.ts`, `heart/bench-tools.ts` | The shared watch shell sits above one [walnut surface](../art/watch/bench.md) |
 | Metal, reflections and skyscape | `render/finishes.ts`, `render/patina.ts`, `render/studio.ts`, `render/daylight.ts` | One lighting model for all towns |
 | Moving metal parts | `mechanism/` | `machining.ts` turns profiles, bevels plates, colors and joins geometry per moving pivot |
 | Part placement and camera | `world/instrument.ts` | Shaft, label, zoom, touch target and tour across all watches |
@@ -62,6 +69,7 @@ Files below live in `src/watch/`. Keep the pure modules usable in Node.
 
 - **Movement and rendering.** `scene.ts` creates one renderer, lens pass, environment, loaded models, watch movement and train per page. Entering a watch mounts its town and removes the previous town and rooms. `render/release.ts` disposes outgoing graphics resources after detaching the reusable assembly. Keep shared textures separate from disposable materials. `render/` owns surface finishes, aging, static batching, reflected light, daylight, atmosphere and optics. One solar function drives rooms and outdoor lighting. There is a direct rendering fallback on devices without floating point color attachments.
 - **World definitions.** `world/blueprint.ts` defines the inputs. `world/hourvale.ts` supplies the root plan and reusable room layouts. Keep paths in `map.ts` aligned with the physical streets. At boot the root plan selects the chassis shared by the entire tree. `world/movement.ts` computes the ten engaged gear transforms from pitch and tooth counts. Secondary buried wheels are decorative. The regulator and train use kinematics.
+- **The Heart of the Watch.** The ordinary camera retains its pose while `heart/player.ts` directs the same lens. `heart/camera.ts` follows the gear shaft described by the movement plan. The separately loaded chamber shares the renderer and environment. `heart/score.ts` advances the stroke in seconds and emits one contact even if the frame skips over it. The release drives winding, sound, the pedestal, the keeper and the vault. The return uses a temporary dusk exposure. `heart/relay.ts` measures each lamp from the streetlight nearest the shaft and resets when the camera leaves. No clock jump is required. A frozen shot seeks the visuals only.
 - **Power and time.** `mechanism/service.ts` winds from on-duty workers, reduces losses for the other four teams and applies manual winding even after a pause. It drives the spring shape and ratchet. `mechanism/beat.ts` gives the chimes and their sound one phase. Time drives the hands, escape wheel and train. The watch illustrates a working movement with analytic motion, an illustrative reserve and a slipping clutch. It does not solve elastic forces or collisions between teeth. The story adapter in `story/archive.ts` puts the original stock and events behind the book link.
 - **Daily life.** `sim.ts` advances independent Village instances over immutable SocietyPlans. Minute boundaries settle arrivals deterministically. The display reads `sim.pedestrians`. An extra spacing pass anticipates a close crossing without changing deliveries. The camera picks and tracks these displayed positions. `people/` shares a skeleton palette, clothing, head models and a small set of animated work props. Up to four nearby figures receive higher detail. Street route caches are scoped to each graph. `world/society.ts` defines Hourvale’s people, trades and stores. `realms/society.ts` supplies smaller shift economies.
 - **Rooms.** Give a building an `interior` pointing to a lookout ID. Its RoomPlan lists dimensions and furniture tuples in local space. The tuple fields are kind, X, Z, optional heading in radians and optional height. Add new furniture in `rooms/furniture.ts`. Rooms load on the first visit. The two most recently used scenes are retained. Story props outlive a cache eviction. `world/homes.ts` holds the twelve household plans, reusable camera framing and three families of island variants. The bakery is a separate room with an additional camera for the ending.

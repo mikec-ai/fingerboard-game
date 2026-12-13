@@ -2,6 +2,7 @@ import { mainspring, type Power } from './mechanism/service.ts';
 import { guide } from './mechanism/guide.ts';
 import { minutesPerSecond } from './people/traffic.ts';
 import './style.css';
+import { player } from './heart/player.ts';
 import { openBook } from './story/archive.ts';
 import { el, click, entry } from './ui.ts';
 import type { WorldPlan, Lookout } from './world/blueprint.ts';
@@ -165,9 +166,35 @@ function mount(
         stamp = -1;
       })
     : undefined;
+  function toggleSound() {
+    const enabled = String(audio.toggle());
+    for (const id of ['hearHeart', 'sound']) el(id).setAttribute('aria-pressed', enabled);
+  }
+  const feature =
+    !path && !archive
+      ? player(
+          scene,
+          world.movement,
+          () => {
+            scene.crew.wind();
+            audio.strike();
+          },
+          toggleSound,
+          session.signal,
+        )
+      : undefined;
+  el('enterHeart').hidden = !feature;
+  click('enterHeart', () => {
+    dialog.close();
+    void feature?.open().catch(failed);
+  });
+  if (feature) el('places').prepend(feature.control);
   if (saved) camera.restore(saved.pose);
-  else if (location.hash === '#story') tale?.render();
-  else {
+  if (feature && ['#heart', '#ruby'].includes(location.hash)) {
+    const at = new URLSearchParams(location.search).get('at');
+    loading = feature.open(location.hash === '#ruby', at !== null && Number.isFinite(+at) ? +at : undefined);
+  } else if (location.hash === '#story') tale?.render();
+  else if (!saved) {
     const link = location.hash.slice(1);
     const initial = world.lookouts.find((p) => p.id === link);
     if (initial) camera.lookAtPlace(initial, true);
@@ -230,7 +257,7 @@ function mount(
   click('out', () => camera.zoom(1.45));
   click('reset', camera.reset);
   click('stop', camera.close);
-  click('sound', () => el('sound').setAttribute('aria-pressed', String(audio.toggle())));
+  click('sound', toggleSound);
   el('fullscreen').hidden = !document.fullscreenEnabled;
   click('fullscreen', async () => {
     try {
@@ -258,6 +285,13 @@ function mount(
   window.addEventListener(
     'keydown',
     (e) => {
+      if (feature?.active) {
+        if (e.altKey || e.ctrlKey || e.metaKey) return;
+        if (e.key === ' ' && e.target instanceof HTMLButtonElement) return;
+        if (e.key === ' ') e.preventDefault();
+        if (!e.repeat || e.key.startsWith('Arrow')) feature.key(e.key);
+        return;
+      }
       if (tale?.active) {
         if (e.key === 'Escape') tale.close();
         return;
@@ -276,20 +310,22 @@ function mount(
     if (session.signal.aborted) return;
     const dt = last ? Math.min(0.25, (now - last) / 1000) : 0;
     last = now;
-    if (!paused && !document.hidden) {
-      const rate = tale?.active ? 0.6 : speed;
+    const stopped = feature?.active ? feature.frozen : paused;
+    if (!stopped && !document.hidden) {
+      const rate = feature?.active ? 1 : tale?.active ? 0.6 : speed;
       // Don't repay a loading stall with a sprint. The camera uses real
       // frame time and the village clock only consumes the visible step.
       const elapsed = Math.min(dt, 1 / 12) * rate;
       sim.advance(elapsed * minutesPerSecond);
       animationTime += elapsed;
     }
-    audio.update(sim.minutes, paused, world.lookouts[locationIndex]?.id === 'chime');
-    const light = scene.update(animationTime, dt);
+    audio.update(sim.minutes, stopped, world.lookouts[locationIndex]?.id === 'chime');
+    const show = feature?.render(document.hidden ? 0 : dt);
+    const light = scene.update(animationTime, dt, show?.time, !!show?.interior);
     el('haze').style.opacity = String(0.2 + 0.75 * light);
-    camera.update(dt);
+    if (!show) camera.update(dt);
     explorer.update();
-    scene.draw();
+    scene.draw(show?.interior, !!show);
     refresh();
     if (!ready) {
       ready = true;

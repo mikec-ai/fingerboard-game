@@ -1,0 +1,76 @@
+#actions { padding: 0; pointer-events: none; }
+#actions button { font: inherit; padding-inline: 16px; }
+#actions #trace { font: 500 14px system-ui; }
+#enterHeart[aria-busy="true"] { opacity: .6; cursor: wait; }
+body[data-heart] > :not(#heart,#loading,#haze,#world,script) { display: none !important; }
+#heart, #glass, #glint { position: fixed; inset: 0; }
+#heart { z-index: 4; }
+#glass { outline: none; touch-action: none; cursor: grab; }
+#glass:active { cursor: grabbing; }
+#glint {
+  pointer-events: none;
+  background: radial-gradient(ellipse at center,#821721,#390111 32%,#09030d 75%);
+}
+#heartHead {
+  position: absolute;
+  left: var(--left);
+  right: var(--right);
+  top: var(--top);
+  pointer-events: none;
+}
+#heartHead > div { margin-right: auto; position: relative; }
+#heartReserve {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  white-space: nowrap;
+  font: 500 12px system-ui;
+  letter-spacing: .06em;
+  text-transform: none;
+  text-shadow: 0 1px 4px #000, 0 1px 10px #000;
+}
+#heartTitle {
+  font: clamp(20px,3vw,34px)/1.15 var(--serif);
+  text-shadow: 0 1px 4px #000,0 1px 18px black;
+}
+#leaveHeart { font: 26px Georgia,serif; }
+#hearHeart[aria-pressed='false'] path:nth-child(2),
+#hearHeart[aria-pressed='true'] path:last-child { display: none; }
+#heartBar {
+  position: absolute;
+  bottom: var(--bottom);
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+#heartBar button { padding-inline: clamp(12px,2vw,24px); }
+#operate { font: 19px var(--serif); width: 142px; }
+#duration {
+  position: absolute; bottom: 0; left: 0;
+  height: 2px; width: 100%;
+  background: var(--gold); transform-origin: left;
+}
+@media(max-width:390px), (max-height:480px) {
+  #actions button, #heartBar button { padding-inline: 10px; font-size: 14px; }
+  #heartBar { gap: 5px; }
+  #heartBar #operate { width: 108px; font-size: 16px; }
+  #actions #trace { font-size: 13px; }
+}
+@media(max-width:345px) {
+  #heartBar button { padding-inline: 7px; font-size: 12px; }
+  #heartTitle { font-size: 18px; }
+}
+
+/* The lower edge of the work platform sits over the controls on a
+   short phone. Leave the hands, dial and entire base unobstructed. */
+@media (min-aspect-ratio: 5/3) and (max-height: 540px) {
+  [data-heart="ruby"] #heartBar {
+    left: auto;
+    right: var(--right);
+    transform: none;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #heartBar button { padding-inline: 10px; font-size: 13px; }
+  #heartBar #operate { width: 108px; font-size: 16px; }
+}

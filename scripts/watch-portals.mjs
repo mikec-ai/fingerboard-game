@@ -64,9 +64,9 @@ try {
     assert.ok(frame.count > 80 && frame.range > 65, 'Blank frame ' + JSON.stringify(frame));
     assert.equal(
       await p.textContent('h1'),
-      { '': 'Hourvale', '?w=1': 'Auriwater', '?w=1.1': 'Eleris' }[path],
+      { '': 'Hourvale', '?at=9.04': 'Hourvale', '?w=1': 'Auriwater', '?w=1.1': 'Eleris' }[path],
     );
-    if (path)
+    if (path.startsWith('?w='))
       assert.match(await p.textContent('#subtitle'), path === '?w=1' ? /Alma’s watch/ : /Sula’s watch/);
     console.log(
       path,
@@ -149,6 +149,10 @@ try {
   await tap('#close');
   await tap('#explore');
   assert.ok(await p.isHidden('#halt'));
+  await p.goto((process.env.WATCH_URL || 'http://localhost:3015/watch/') + '?at=9.04#heart');
+  await ready('?at=9.04');
+  assert.equal(await p.getAttribute('body', 'data-heart'), 'ruby');
+  assert.equal(await p.getAttribute('#operate', 'aria-disabled'), 'true');
   assert.deepEqual(errors, []);
 } finally {
   console.log('errors', errors);

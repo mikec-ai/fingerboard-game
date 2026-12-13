@@ -60,7 +60,7 @@ export class Contacts {
   }
 }
 
-export function bindContacts(canvas: HTMLCanvasElement, handlers: Handlers, signal: AbortSignal) {
+export function bindContacts(canvas: HTMLElement, handlers: Handlers, signal: AbortSignal) {
   const touch = new Contacts(handlers);
   const xy = (e: PointerEvent) => ({ x: e.clientX, y: e.clientY });
   canvas.addEventListener(

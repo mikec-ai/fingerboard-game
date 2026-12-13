@@ -50,3 +50,17 @@ node scripts/watch-shots.mjs studio /tmp/movement gears spring dial balance chim
 The first five shots run by default. Add future camera or story presets in the script’s `shots` object.
 
 The counts include instanced geometry, shadows and post-processing submitted during the game frame. They exclude the earlier environment setup. Check drawing buffer dimensions in each JSON file before comparing costs across devices. Use `npm run test:watch` for gestures and navigation, then test animation, response time and thermal behavior on hardware.
+
+## Compare the workshop
+
+Use identical times and aspect ratios. The release is at 9.01 seconds. The images show the first frame at the requested time, with no accumulated winding from skipped time.
+
+```sh
+node scripts/watch-shots.mjs studio /tmp/approach heart arrival closeup bearing relay town
+node scripts/watch-shots.mjs studio /tmp/keeper ruby small jewel strike
+node scripts/watch-cycles.mjs /tmp/Hourvale-Cycles.png --width 1600 --samples 18
+```
+
+The last command also needs Blender with Cycles. It takes the live meshes into an offline studio. Use the `ruby` camera for framing, then compare the stylus with `bearing` and `strike`. Cycles uses its own glass, lights, shading and ray-traced contact shadows. The interactive version uses a faceted shader, a tinted environment, occlusion under the boots and a real shadow map. The offline PNG stays outside the game.
+
+Check the grip and elbow, the silhouette of the tool against the dark gear, boot contact and the full rim of the setting. Check the tablet and narrow phone as well as desktop. In the browser test, the new trigger should stay under the finger across repeated taps. The town action appears only after the stroke settles. Compare manual and automatic routes at muted volume. Verify thermal load, sustained frame rate and touch timing on physical phones.

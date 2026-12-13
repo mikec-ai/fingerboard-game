@@ -47,7 +47,7 @@ export function illuminate(scene: T.Scene, space: 'village' | 'room') {
     if (o.material.name === 'light') lights.add(o.material);
     if (o.material.name === 'Sunlit panes') windows.add(o.material);
   });
-  return ({ daylight, altitude, warm }: ReturnType<typeof sunPosition>) => {
+  return ({ daylight, altitude, warm }: ReturnType<typeof sunPosition>, sequence?: number) => {
     sky.color.copy(duskSky).lerp(daySky, daylight);
     sky.intensity = 0.36 + daylight * 0.16;
     key.color
@@ -55,7 +55,12 @@ export function illuminate(scene: T.Scene, space: 'village' | 'room') {
       .lerp(sunset, warm)
       .lerp(moon, 1 - daylight);
     if (inside) key.position.set(6, 7 + 4 * Math.max(0, altitude), 2);
-    else key.position.set(-23, 6 + 16 * Math.max(0, altitude), -10);
+    else
+      key.position.set(
+        -23,
+        6 + 16 * Math.max(0, altitude),
+        sequence === undefined ? -10 : -10 + 12 * Math.sin(sequence * 0.79),
+      );
     key.intensity = inside ? 0.85 + daylight * 2.25 : 1.18 + daylight * (6.4 - warm * 0.62);
     rim.color.copy(blue).lerp(skyRim, daylight);
     rim.intensity = inside ? 0.18 : 0.37 + daylight * 0.12;

@@ -1,4 +1,5 @@
 import * as T from 'three';
+import { relay } from '../heart/relay.ts';
 import { seed } from '../land.ts';
 
 // Radial falloffs for tiny pools of lamplight and translucent chimney wisps.
@@ -15,7 +16,7 @@ function falloff(steep = false) {
   ctx.fillRect(0, 0, 96, 96);
   return new T.CanvasTexture(c);
 }
-export function air(scene: T.Scene, lamps: T.Vector3[], stacks: T.Vector3[]) {
+export function air(scene: T.Scene, lamps: T.Vector3[], stacks: T.Vector3[], source?: T.Vector3) {
   const soft = falloff(),
     halo = falloff(true);
   const flame = new T.SpriteMaterial({
@@ -35,14 +36,17 @@ export function air(scene: T.Scene, lamps: T.Vector3[], stacks: T.Vector3[]) {
     toneMapped: false,
   });
   const pools = new T.InstancedMesh(new T.PlaneGeometry(2.8, 2.8), spill, lamps.length);
+  const bulbs: T.Sprite[] = [];
   for (const [i, p] of lamps.entries()) {
     const sprite = new T.Sprite(flame);
     sprite.scale.setScalar(1.67);
     sprite.position.copy(p);
+    bulbs.push(sprite);
     scene.add(sprite);
     pools.setMatrixAt(i, new T.Matrix4().makeRotationX(-Math.PI / 2).setPosition(p.x, 0.025, p.z));
   }
   scene.add(pools);
+  const pulse = source && bulbs.length ? relay(scene, source, bulbs, halo) : undefined;
   const cloud = new T.SpriteMaterial({
     map: soft,
     depthWrite: false,
@@ -82,9 +86,11 @@ export function air(scene: T.Scene, lamps: T.Vector3[], stacks: T.Vector3[]) {
     }),
   );
   scene.add(specks);
-  return (t: number, day: number) => {
+  return (t: number, day: number, echo?: number) => {
+    pulse?.(echo);
     flame.opacity = 0.17 + 0.81 * (1 - day);
     spill.opacity = 0.035 + (1 - day) * 0.63;
+    if (echo !== undefined) spill.opacity *= T.MathUtils.smoothstep(echo, 1, 2.4);
     specks.rotation.y = t * 0.009;
     specks.position.y = 0.95 * Math.sin(t * 0.128);
     cloud.opacity = 0.13 + 0.17 * day;

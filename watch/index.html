@@ -57,7 +57,29 @@
       ><button id="tourNext" aria-label="Next view">›</button>
     </div>
     <div id="household" hidden></div>
-    <button id="trace" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a9 9 0 1 0 2.5 9M18 1v5h-5M12 8v5l3 1.5"/></svg>Wind the watch</button>
+    <div id="actions" class="row">
+      <button id="enterHeart" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m7 4 12 8-12 8Z" fill="currentColor"/></svg>The heart of the watch</button>
+      <button id="trace" aria-label="Wind the watch" title="Wind the watch" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5a9 9 0 1 0 2.5 9M18 1v5h-5M12 8v5l3 1.5"/></svg>Wind</button>
+    </div>
+    <section id="heart" aria-labelledby="heartTitle" hidden>
+      <div id="glass" tabindex="-1" aria-label="Drag to orbit the keeper. Pinch to zoom. Tap the ruby to operate the watch."></div>
+      <div id="glint"></div>
+      <div id="heartHead" class="row">
+        <div><span id="heartTitle"></span><small id="heartReserve" role="status"></small></div>
+        <button id="hearHeart" aria-pressed="false" aria-label="Sound">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9h4l5-5v16l-5-5H3Z"/><path d="M16 8q4 4 0 8M19 5q7 7 0 14"/><path d="M16 9l6 6m0-6-6 6"/></svg>
+        </button>
+        <button id="leaveHeart" aria-label="Return to exploration">×</button>
+      </div>
+      <div id="heartBar" class="row">
+        <button id="playHeart">Pause</button>
+        <button id="replayHeart" hidden>Replay</button>
+        <button id="toRuby">Go to ruby</button>
+        <button id="operate" hidden>Set the ruby</button>
+        <button id="toTown" hidden>See the town</button>
+      </div>
+      <div id="duration"></div>
+    </section>
     <div id="operation" hidden>
       <span id="purpose"></span>
       <div class="row"><button id="wind">Wind</button><button id="keeper"></button></div>
@@ -138,7 +160,9 @@
       <h2 id="pageTitle"></h2>
       <div id="guide" hidden>
         <p>
-          Start at the mainspring. Wind the steel ribbon, then use the arrows to follow its power to the hands. Each keeper has a smaller watch of their own.
+          Open <b>The heart of the watch</b> to meet the ruby keeper. Tap the stone to set it. Drag inside the chamber to take over the camera.
+        </p>
+        <p>Start at the mainspring. Wind the steel ribbon, then use the arrows to follow its power to the hands. Each keeper has a smaller watch of their own.
         </p>
         <p>
           <b>Look around</b> · Drag to orbit and tilt. Pinch to zoom. Slide two fingers together to pan.

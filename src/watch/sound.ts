@@ -149,7 +149,13 @@ function movement(ctx: AudioContext) {
     for (let i = 0; i < 8; i++)
       play(sounds.tick, ctx.currentTime + i * 0.1, 1.58 - (i % 2) * 0.31, 0.083, 0.25);
   }
-  return { update, hush, wind };
+  function strike() {
+    const now = ctx.currentTime;
+    play(sounds.tick, now, 0.83, 0.16, 0.1);
+    play(sounds.bell, now + 0.018, 0.56, 0.105, 0.08);
+    play(sounds.tick, now + 0.3, 1.2, 0.075, -0.3);
+  }
+  return { update, hush, wind, strike };
 }
 
 export function soundscape() {
@@ -187,6 +193,9 @@ export function soundscape() {
   return {
     toggle,
     update,
+    strike: () => {
+      if (enabled) watch?.strike();
+    },
     wind: () => {
       if (enabled) watch?.wind();
     },
