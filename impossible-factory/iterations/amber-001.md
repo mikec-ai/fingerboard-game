@@ -3,13 +3,12 @@ type: Experiment
 title: Amber 001 · Can you carry an impact?
 generated:
   by: openai/codex
-  at: '2026-12-13T00:44:15.724Z'
+  at: '2026-12-13T00:54:52.059Z'
 superbee_updated_by: openai/codex
 ---
 # Amber 001 · Can you carry an impact?
 
-**Proposed · 2026-12-13**  
-No prototype or playtest results yet.
+**Playable · 2026-12-13**  
 
 A steel marble rolls down a ramp into a clear amber block. The marble stops. A pulse of light stays suspended inside the block. The player carries it to a second, identical marble, rotates the block toward a brass bell and taps to release. The second marble rings the bell.
 
@@ -33,4 +32,18 @@ Watch the first unprompted action after capture. Record the player's prediction 
 
 ## Results
 
-Pending. Add the build, initial conditions, replay, observations, surprises and next decision here. Give a materially different experiment its own entry.
+[Play Amber](https://mikec-ai.github.io/fingerboard-game/factory/) · [Build fa01e56](https://github.com/mikec-ai/fingerboard-game/commit/fa01e56) · [GitHub Actions](https://github.com/mikec-ai/fingerboard-game/actions/runs/49048172667)
+
+### What shipped
+
+Three arrangements of one machine. The amber holds one impact, snaps beside the receiving marble, then turns as you drag. A dotted guide previews direction. Undo a miss with Adjust aim. Replay rebuilds the successful solution from its layout and angle. This is a guided discovery test. There is no freeform machine editor yet.
+
+### Evidence
+
+- The input rolls from rest with a drop of 1.18 scene units. The stored speed and first release are 6.778 scene units per second. A second release returns zero.
+- All 46 automated tests passed, including 4,323 simulated shots at quarter-degree increments. At whole degrees, layout 1 rings from −48° to −22°, layout 2 from 22° to 46°, and layout 3 from −84° to −56°. Zero points along the ramp, and positive angles turn toward +Z.
+- Six local Chromium touch playthroughs passed at 844 × 390 and 390 × 844. Each used actual pointer targets to place, aim and fire. Resets passed before and after a win. A separate run intentionally missed on layout 1, corrected to −30°, rang the bell, and replayed the win. See [repeatable checks](https://github.com/mikec-ai/fingerboard-game/blob/main/factory/README.md).
+
+### Next decision
+
+The three layouts share a solution strategy. Before adding a material, watch a first-time player on a physical phone. Do they understand what the amber carries, and can they predict which way it will fire? The current build combines a glow, an arrow and a guide. Comparing glow alone with a directional streak, varying the ramp and measuring human understanding remain open.

@@ -3,7 +3,7 @@ type: Design Brief
 title: The Impossible Factory · Start here
 generated:
   by: openai/codex
-  at: '2026-12-13T00:44:16.107Z'
+  at: '2026-12-13T00:54:52.621Z'
 superbee_updated_by: openai/codex
 ---
 # The Impossible Factory
@@ -15,7 +15,7 @@ A miniature workshop for inventing kinetic sculptures. Imagine a steel marble di
 ## Project notebook
 
 - [Materials and machine ideas](ideas.md) collects possible rules, combinations and challenges.
-- [Amber 001 · Can you carry an impact?](iterations/amber-001.md) is the first proposed experiment.
+- [Amber 001 · Can you carry an impact?](iterations/amber-001.md) is the first playable experiment. [Play all three layouts](https://mikec-ai.github.io/fingerboard-game/factory/).
 - [Decisions and open questions](decisions.md) records why the direction changes.
 
 ## Proposed progression
