@@ -6,7 +6,7 @@ description: >-
   art direction and acceptance criteria.
 generated:
   by: openai/codex
-  at: '2026-12-13T03:46:34.016Z'
+  at: '2026-12-13T04:16:55.985Z'
 superbee_updated_by: openai/codex
 ---
 # Can I find my way home in the thirteenth hour?
@@ -37,3 +37,12 @@ The glowing oven and wheat made the Bakery immediately recognizable. Elsa’s re
 I wound the crown with a clockwise touch circle, tuned the regulator by touch, tapped the ruby, visited the town view and returned to the same keeper with all three jobs recorded. I entered Elsa’s room and the Bakery, rotated the viewport inside, used both exits and got back to the correct doors. Dragging to look and moving the stick both took over an automatic walk. Closing and reopening Walk the watch preserved map position and heading. I received all thirteen distinct bell events and the final message via taps and turns, including the three occluded strikes. An unobstructed repeat is still required.
 
 I checked rendered WebGL frames at the overview, service bridge, square, arbor, bakery threshold, both interiors and the Meridian in both orientations. I used Chromium touch events and accelerated simulation with drawing omitted between selected frames. Map checks covered 320 × 568, 390 × 844, 568 × 320, 667 × 375, 844 × 390 and 1280 × 800. These tests cannot establish real thumb comfort, audio timing, iOS viewport behavior, sustained frame rate or battery cost.
+
+## Navigation follow-up on the first published walk
+
+The [controls review](wayfinding.md) begins with a reproducible test of revision 9af9dd6, bundle `index-BMICc7QY.js`. I ran Chromium touch contacts at 844 × 390 against an immutable copy. I compared the game’s saved frames with the actual WebGL camera transforms, skipping rasterization during input replay. Each simulation step represented 100 ms to expose abrupt turns. The following are baseline findings before the fixes.
+
+- **Bridge.** At the first view, tapping the clock at (420, 100) or (420, 125) returned only the ground-tap prompt. Tapping the planks at (422, 213) sent the visitor about ten world units into the square, ending at (0.18, 0.96). Target the visible bridge before considering the distant paving and let the tower itself lead to the square.
+- **Bakery.** From the settled exterior view tap the bread at (665, 243). The visitor left the door at (−1.32, 2.34) and walked behind the shop to (−2.76, 0.24). From the first indoor view tap the loaf at (550, 240). The visitor walked across the room from (−2.58, 1.14) to (2.34, 0.30) behind the table. A visible object should either offer its own action or stop the pick before it hits hidden ground.
+- **Camera.** Choosing the mainspring from the square turned the camera 73° in the first 100 ms. Choosing the mainspring again while standing at its precise stop kicked the view 38° sideways and back with no change of position. Test a reversal, a repeated destination and a turn close to a railing.
+- **Takeover.** During a walk from the mainspring to the balance, holding the stick centre at (65, 325) for 600 ms allowed a further 1.53 units of travel. A stray tap over the background displayed new instructions while the automatic walk continued. Establish a single, immediate way to reclaim movement and keep the current destination visible until then.

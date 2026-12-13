@@ -3,10 +3,12 @@ type: Project Plan
 title: The Thirteenth Hour · walk through Hourvale
 generated:
   by: openai/codex
-  at: '2026-12-13T04:02:22.929Z'
+  at: '2026-12-13T04:24:33.621Z'
 superbee_updated_by: openai/codex
 ---
 # The Thirteenth Hour
+
+[Find your feet](wayfinding.md) tracks the controls revision after the first human playtest.
 
 People can examine the gears and play [the jewel scene](heart.md). They still need a reason to explore, freedom to wander at the scale of a person, and the ability to find the way back. Give [Hourvale](project.md) one connected journey on foot. Visitors should be able to ignore the mystery, walk the streets and discover the work of the town at their own pace.
 

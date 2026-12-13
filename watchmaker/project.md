@@ -3,10 +3,12 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T04:02:21.929Z'
+  at: '2026-12-13T04:24:34.497Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
+
+[Find your feet](wayfinding.md) tracks the controls revision after the first human playtest.
 
 [Enter the watch](https://mikec-ai.github.io/fingerboard-game/watch/) · [Read The Second Fare](https://mikec-ai.github.io/fingerboard-game/watch/#story) · [Code and extension guide](https://github.com/mikec-ai/fingerboard-game/blob/main/watch/README.md)
 
