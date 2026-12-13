@@ -3,7 +3,7 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T03:08:31.940Z'
+  at: '2026-12-13T03:26:39.937Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
@@ -12,11 +12,15 @@ superbee_updated_by: openai/codex
 
 A visitor should spot some movement through a loupe, follow it, discover why it happened and wonder what will happen tomorrow. Hourvale is the visual standard for the smaller watches its inhabitants carry. Polish the first world before enlarging the catalog.
 
-## Active milestone
-
-[The Heart of the Watch](heart.md) brings the first fifteen seconds into the workshop. Start with the tabletop, follow a working bearing into the movement and watch the whole town respond. Work, ownership and verification are tracked on the milestone page.
-
 ## Current release
+
+[The Heart of the Watch](heart.md) · [Play the fifteen-second approach](https://mikec-ai.github.io/fingerboard-game/watch/#heart) · [Operate the ruby](https://mikec-ai.github.io/fingerboard-game/watch/#ruby) · [Independent playtest](heart-review.md)
+
+On 13 December 2026, [revision 1b8c11c](https://github.com/mikec-ai/fingerboard-game/commit/1b8c11cfa05062440515b6e7cdc2cc01d3d8749b) passed [GitHub Pages](https://github.com/mikec-ai/fingerboard-game/actions/runs/49061212372). This is the first complete journey into a mechanical workshop. The root watch keeps free exploration as its normal entrance. Inside the chamber a mechanical keeper resets the jewelled bearing. The hand, setting and escapement share one contact event. Follow the light back to the nearest lamp and across the town. The gear shaft is the same one used by the wheel train tour.
+
+The milestone page records the iteration, participation, frame counts, prior input failures and release checks. Keep concentrating work here before adding further worlds. A test on physical phones is the next independent check.
+
+## Previous release
 
 [Revision 41c1dd0](https://github.com/mikec-ai/fingerboard-game/commit/41c1dd08e5f9d26faa1e0087efa48ab12151a8d2) · [Pages workflow](https://github.com/mikec-ai/fingerboard-game/actions/runs/49059003302) · [Review evidence](review.md) · [Independent critique](mechanism-review.md)
 

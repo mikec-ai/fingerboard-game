@@ -13,6 +13,7 @@
 * [Hourvale working clothes, grips and planted steps](costume.md)
 * [How the keeper releases the ruby](heart-ruby.md)
 * [Independent play review · The first minute must earn the second](critique.md) - Ranked touch failures, retests, visual and narrative priorities, workload measurements and acceptance criteria for the next Hourvale milestone.
+* [Independent review · Can I see what my finger changed?](heart-review.md) - The first two Heart builds, failed inputs, portrait framing, corrected releases and independent retest evidence.
 * [Independent review · Let a player feel the watch answer](mechanism-review.md) - Touch accuracy, keeper duties and artistic direction for the mechanical watch.
 * [Miniature townsfolk and movement](people.md)
 * [One movement, thirty keepers](duties.md)
