@@ -3,7 +3,7 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T01:53:12.778Z'
+  at: '2026-12-13T02:32:46.569Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
@@ -30,11 +30,17 @@ Every resident now has [a watch with another community](worlds.md). Compare [Alm
 | Timber houses, observatory and audio | Amber | [Houses](houses.md) and [sound](sound.md) |
 | Clock tower and sails | Bench | [Landmarks](landmarks.md) |
 | Elevated steam railway | Audio | [Railway](railway.md) |
-| Instanced residents | QA | [People](people.md) |
+| Articulated residents | QA | [People](people.md) |
 | Society and schedules | Physics | [Society](society.md) |
 | Composition, navigation, integration, story, controls and delivery | Codex | [Worlds](worlds.md) and [story](story.md) |
 
 ## Current release
+
+[Revision c1d2456](https://github.com/mikec-ai/fingerboard-game/commit/c1d2456d832c4ead397b74d798e5165dc52d3ce7) passed the [Pages playtest and deployment](https://github.com/mikec-ai/fingerboard-game/actions/runs/49056531275) and a repeat of both scripts on the live game. Test pinch, pan, roof taps, the Homes directory and the journey from [Alma’s profile](https://mikec-ai.github.io/fingerboard-game/watch/#follow-alma) to [her household](https://mikec-ai.github.io/fingerboard-game/watch/#cottage) and [Sula’s home](https://mikec-ai.github.io/fingerboard-game/watch/?w=1#home-1). Each Hourvale household has its own interior. Street portraits use articulated figures and visible loads.
+
+The [independent play review](critique.md) ranks the issues and sets acceptance criteria. See the [release evidence](review.md) for browser tests and remaining mobile risks. The next priority is believable movement and connected action in one watch. Work in parallel on character anatomy, dress, surface response, visibility, lighting, ground detail and paired visual comparisons. Resist adding new world families until the first minute earns another visit.
+
+## Earlier release
 
 [Revision 7baa32f](https://github.com/mikec-ai/fingerboard-game/commit/7baa32f014ba91dee172bb03a7e124157e3b8197) passed all 60 repository tests and [deployed to GitHub Pages](https://github.com/mikec-ai/fingerboard-game/actions/runs/49053313832). The public entry script and world generator matched the tested build byte for byte. All three public routes responded successfully.
 
@@ -53,4 +59,4 @@ Use the [visual and interaction review](review.md) to repeat the checks and comp
 
 ## Next review
 
-Check sustained performance, audio level and fine touch accuracy on real iPhones and Android devices. The current checks use software WebGL in Chromium. Photorealism and emotional impact need a human judgment. The motion is kinematic, the shops follow authored schedules and the interiors are shared layouts. Remember elapsed watch time only during the session. Before adding more families, make one tenant’s town a second authored experience and ask whether the connection to Hourvale is legible without explanatory text.
+Check sustained performance, audio level and fine touch accuracy on real iPhones and Android devices. The current checks use software WebGL in Chromium. Photorealism and emotional impact need a human judgment. The motion is kinematic, the shops follow authored schedules and inner islands reuse room families. Remember elapsed watch time only during the session. Before adding more families, make one tenant’s town a second authored experience and ask whether the connection to Hourvale is legible without explanatory text.
