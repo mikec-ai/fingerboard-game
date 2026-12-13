@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { islandMap, nextRealm, resolvePath } from '../src/watch/realms/path.ts';
 import { residentsFor, society } from '../src/watch/realms/society.ts';
+import { seed } from '../src/watch/land.ts';
 import { Village } from '../src/watch/sim.ts';
 
 test('Realm names resolve without building the ancestors or changing another simulation', () => {
@@ -90,4 +91,22 @@ test('All thirty tenants own distinct, repeatable watches. Deep links need no 3D
   const deep = resolvePath(Array(500).fill(1).join('.'), count);
   assert.equal(deep.indices.length, 500);
   assert.deepEqual(deep.realm, nextRealm(deep.parent, 0));
+});
+
+test('Midnight visitors in all thirty watches reach their first shift before the next departure', () => {
+  const hourvale = new Village();
+  for (const [index, owner] of hourvale.people.entries()) {
+    const spec = nextRealm(undefined, index);
+    const { graph } = islandMap(spec, seed(spec.seed));
+    const town = new Village(society(spec.theme, spec.seed, graph));
+    const before = { ...town.stock };
+    const deliveries = town.people.map((p) => p.delivered);
+    town.advance(1440);
+    assert.deepEqual(town.stock, before, owner.name);
+    assert.deepEqual(
+      town.people.map((p) => p.delivered),
+      deliveries.map((n) => n + 24),
+      owner.name,
+    );
+  }
 });

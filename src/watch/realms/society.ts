@@ -211,7 +211,13 @@ export function society(theme: Theme, seed: number, graph: StreetGraph): Society
       );
     }
     routine.sort((a, b) => a.minute - b.minute);
-    const pace = Math.hypot(hx - x, hz - z) / 7.5;
+    // A shift can start at midnight with a visit to a neighbour. Everyone
+    // starts at home on the first day. Allow the extra walk across the hub
+    // and the reserved standing spot, leaving one minute before departure.
+    const [nx, nz] = graph.nodes[workOfNeighbour];
+    const commute = Math.hypot(hx - x, hz - z);
+    const firstVisit = commute + Math.hypot(nx - x, nz - z) + 0.17;
+    const pace = Math.max(commute / 7.5, firstVisit / 13.5);
     return { name, home, job, story, pace, activity: book.rest, routine };
   });
   return {
