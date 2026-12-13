@@ -3,7 +3,7 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T03:00:01.312Z'
+  at: '2026-12-13T03:08:31.940Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
@@ -11,6 +11,10 @@ superbee_updated_by: openai/codex
 [Enter the watch](https://mikec-ai.github.io/fingerboard-game/watch/) · [Read The Second Fare](https://mikec-ai.github.io/fingerboard-game/watch/#story) · [Code and extension guide](https://github.com/mikec-ai/fingerboard-game/blob/main/watch/README.md)
 
 A visitor should spot some movement through a loupe, follow it, discover why it happened and wonder what will happen tomorrow. Hourvale is the visual standard for the smaller watches its inhabitants carry. Polish the first world before enlarging the catalog.
+
+## Active milestone
+
+[The Heart of the Watch](heart.md) brings the first fifteen seconds into the workshop. Start with the tabletop, follow a working bearing into the movement and watch the whole town respond. Work, ownership and verification are tracked on the milestone page.
 
 ## Current release
 

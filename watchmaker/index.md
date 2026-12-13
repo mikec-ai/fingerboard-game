@@ -31,3 +31,4 @@
 # Project Plan
 
 * [Hourvale · A clockwork civilization](project.md)
+* [The Heart of the Watch](heart.md)
