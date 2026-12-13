@@ -3,7 +3,7 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T01:49:06.074Z'
+  at: '2026-12-13T01:53:12.778Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
@@ -34,7 +34,13 @@ Every resident now has [a watch with another community](worlds.md). Compare [Alm
 | Society and schedules | Physics | [Society](society.md) |
 | Composition, navigation, integration, story, controls and delivery | Codex | [Worlds](worlds.md) and [story](story.md) |
 
-## Release record
+## Current release
+
+[Revision 7baa32f](https://github.com/mikec-ai/fingerboard-game/commit/7baa32f014ba91dee172bb03a7e124157e3b8197) passed all 60 repository tests and [deployed to GitHub Pages](https://github.com/mikec-ai/fingerboard-game/actions/runs/49053313832). The public entry script and world generator matched the tested build byte for byte. All three public routes responded successfully.
+
+An expanded review found that four people could miss the first shift in their watch if it began with a trip from home to a neighbouring workplace. Travel time now accounts for crossing the central island as well as the commute. The new regression test checks every first-level society. An additional simulation exercised all 245 watches across the first two levels for 90 days each, with no missing deliveries or daily stock discrepancies. The [review notebook](review.md) contains the procedure.
+
+## Initial release
 
 [Revision 2a261a5](https://github.com/mikec-ai/fingerboard-game/commit/2a261a562815c2be89e20e7c6a7b21d6764a7b32) passed [GitHub Pages build and deployment](https://github.com/mikec-ai/fingerboard-game/actions/runs/49052867960). The bundle adds a third route. The existing fingerboard game and factory stay at their original addresses.
 
