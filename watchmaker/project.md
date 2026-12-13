@@ -3,7 +3,7 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T03:33:33.652Z'
+  at: '2026-12-13T04:02:21.929Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
@@ -12,11 +12,13 @@ superbee_updated_by: openai/codex
 
 A visitor should spot some movement through a loupe, follow it, discover why it happened and wonder what will happen tomorrow. Hourvale is the visual standard for the smaller watches its inhabitants carry. Polish the first world before enlarging the catalog.
 
-## Active milestone
-
-[The Thirteenth Hour](ramble.md) turns the town into a place to walk. Take a street or the service bridge, bring three instruments into tune and look beyond the dial.
-
 ## Current release
+
+[The Thirteenth Hour](ramble.md) · [Walk the watch](https://mikec-ai.github.io/fingerboard-game/watch/#walk) · [Independent review](ramble-review.md) · [GitHub Pages](https://github.com/mikec-ai/fingerboard-game/actions/runs/49063994830)
+
+On 13 December 2026, [revision 9af9dd6](https://github.com/mikec-ai/fingerboard-game/commit/9af9dd68508eaab584ae08b0bcd01867d251e4d0) opened the town on foot. Take a street or the service bridge, explore 13 furnished rooms and look beyond the dial. Three repairs unlock the tower. The remaining discovery requires lookouts on two sides of a moving celestial instrument. The walkable surface, map, controls, repair logic and art have separate owners and share the same world definitions. See the milestone for test counts and the questions to take to a human playtest.
+
+## The ruby workshop
 
 [The Heart of the Watch](heart.md) · [Play the fifteen-second approach](https://mikec-ai.github.io/fingerboard-game/watch/#heart) · [Operate the ruby](https://mikec-ai.github.io/fingerboard-game/watch/#ruby) · [Independent playtest](heart-review.md)
 
@@ -24,7 +26,7 @@ On 13 December 2026, [revision 1b8c11c](https://github.com/mikec-ai/fingerboard-
 
 The milestone page records the iteration, participation, frame counts, prior input failures and release checks. Keep concentrating work here before adding further worlds. A test on physical phones is the next independent check.
 
-## Previous release
+## The working movement
 
 [Revision 41c1dd0](https://github.com/mikec-ai/fingerboard-game/commit/41c1dd08e5f9d26faa1e0087efa48ab12151a8d2) · [Pages workflow](https://github.com/mikec-ai/fingerboard-game/actions/runs/49059003302) · [Review evidence](review.md) · [Independent critique](mechanism-review.md)
 
