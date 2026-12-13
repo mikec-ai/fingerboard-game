@@ -3,10 +3,16 @@ type: Design Decision
 title: Seven materials in a single actor draw
 generated:
   by: openai/codex
-  at: '2026-12-13T02:36:31.055Z'
+  at: '2026-12-13T14:57:53.808Z'
 superbee_updated_by: openai/codex
 ---
-# Seven materials in a single actor draw
+# Seven surfaces on an automaton
+
+The [current keepers](keepers.md) share a single shader across their brass joints and their uniforms. Surface IDs 0–6 are wool, linen, leather, brass, enamel, glass and illuminated reticle. The swatch carries weave, linen, grain and brushed metal. Reserve the reticle for the focal ring in a loupe. Check the high and low detail mesh at noon and under a lamp. The earlier skin, hair and blinking surfaces were removed.
+
+## Earlier design record
+
+### Seven materials in a single actor draw
 
 The previous cloth shader guessed fabric from the height of the vertex. Hands, caps, cuffs and bare arms could end up with the same felt texture. The current skin, eyes, hair, leather, linen, wool and brass share one skinned mesh. In the isolated cast review the sacks, faces, caps and boots kept separate finishes, even as both hands moved in front of the shirt. A blink closed Alma’s lids at animation time 1.20 seconds and opened them at 1.38. Neighbours used their own rhythms. Compare the scene from [the mill](https://mikec-ai.github.io/fingerboard-game/watch/#follow-alma) and [the market](https://mikec-ai.github.io/fingerboard-game/watch/#follow-marta).
 

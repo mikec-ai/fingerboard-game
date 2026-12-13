@@ -3,12 +3,12 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T14:45:02.814Z'
+  at: '2026-12-13T14:57:57.451Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
 
-[The keepers of Hourvale](keepers.md) brings the streets and the workshop into one mechanical civilization.
+[The current visual and navigation pass](keepers.md) brings the streets and the workshop into one mechanical civilization.
 
 [Find your feet](wayfinding.md) tracks the controls revision after the first human playtest.
 
@@ -16,7 +16,7 @@ superbee_updated_by: openai/codex
 
 A visitor should spot some movement through a loupe, follow it, discover why it happened and wonder what will happen tomorrow. Hourvale is the visual standard for the smaller watches its inhabitants carry. Polish the first world before enlarging the catalog.
 
-## Current release
+## The first walking release
 
 [The Thirteenth Hour](ramble.md) · [Walk the watch](https://mikec-ai.github.io/fingerboard-game/watch/#walk) · [Independent review](ramble-review.md) · [GitHub Pages](https://github.com/mikec-ai/fingerboard-game/actions/runs/49063994830)
 

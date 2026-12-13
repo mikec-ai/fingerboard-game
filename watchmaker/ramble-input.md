@@ -3,10 +3,36 @@ type: Design Decision
 title: Walking and looking
 generated:
   by: openai/codex
-  at: '2026-12-13T04:24:34.071Z'
+  at: '2026-12-13T14:57:55.242Z'
 superbee_updated_by: openai/codex
 ---
-# Walking and looking
+# Touch control and interrupted movement
+
+The [current walking release](keepers.md) keeps contact ownership during address bar motion. A true rotation, blur or cancellation clears movement. Stop applies on press and a quick arrow tap between frames contributes one step. Two fingers over the scene inspect a detail, while one on the dial and one on the scene continue to steer and look. A single contact can interrupt travel but cannot send the player elsewhere when it lifts.
+
+## Independent touch review
+
+I exercised revision ca9f680 in Chromium’s mobile emulation with real touch events, fixed 100 ms game frames and a view matrix probe. This isolates what the camera did when two inputs arrived before a new frame. The probe skipped GPU drawing to isolate the camera response.
+
+- Press **Stop** on the descent to town. Keeping a thumb on the button for 400 ms let the player travel 0.81 units and turn 22° before release. Slipping 45 px sideways and 25 px down cancelled the click and left the journey running. Apply the brake at contact.
+- A tap on the forward arrow entirely between frames travelled zero distance. A viewport resize notification also released the stick halfway across the bridge. Honour a short press once and retain holds through address bar movement.
+- Spread two fingers symmetrically across the scenery at 844 × 390. A 75 px displacement on each side turned the view by 18.5° despite a stationary midpoint. Avoid treating the first finger as an independent look gesture during a spread.
+- In the overview, zoom and drag 16 px before the next frame. The camera advanced to the pending zoom destination in one frame. Orbit from the visible view.
+- Tap **Step outside** twice in the bakery. The second tap opened the same room again. Avoid reusing an exit target immediately for the opposite action.
+
+All chart button centres were reachable across eight layouts from 320 × 568 to 844 × 390. Smallest pins were 28 px tall at 320 × 568 and 34 px at 390 × 844. **All places** provides larger targets. Retest mixed gestures, interruptions and room transitions on physical phones.
+
+## Picking cost
+
+Using the actual generated town geometry and a landscape camera in Chromium, I compared 240 scripted scene taps across the service bridge, square, mainspring and bakery. Without the new spatial filter, destination picking took 25.0 ms at the median and 69.9 ms at the 95th percentile. The first filtered pass measured 0.6 ms and 2.9 ms. A repeat measured 0.7 ms and 2.5 ms. All destinations, door flags and locations agreed to five decimal places. These numbers measure CPU picking time in this environment.
+
+## Interim compiled build
+
+I replayed the faults on an updated Vite build. The quick forward tap moved 0.051 units, and the held stick remained active through a simulated viewport resize. A two-finger spread changed heading by 0°. Slipping off **Stop** left the player stationary. Orbiting after a zoom left the camera height unchanged. A cold first bridge tap still took 50 ms in the full event handler, including the other work done on a tap. Check touch latency on hardware.
+
+## Earlier design record
+
+### Walking and looking
 
 [Ramble](ramble.md) lets either thumb land first. Hold a gold arrow to walk in its direction. Rest on the centre to stand still. A short movement from the centre walks slowly. Drag anywhere outside the circular dial to turn the view, even in the lower-left corner. Swipe up to look up or right to look right.
 
