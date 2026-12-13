@@ -3,7 +3,7 @@ type: Project Plan
 title: The Thirteenth Hour · walk through Hourvale
 generated:
   by: openai/codex
-  at: '2026-12-13T03:33:33.197Z'
+  at: '2026-12-13T03:52:45.681Z'
 superbee_updated_by: openai/codex
 ---
 # The Thirteenth Hour
@@ -28,3 +28,15 @@ People can examine the gears and play [the jewel scene](heart.md). They still ne
 | Touchcheck | Multitouch, keyboard and cancellation |
 | Codex | Walkable streets, routes, rooms, persistence, player interface, watch integration, tests and release |
 | Reviewer | Interaction, framing and independent route checks |
+
+## Built and reviewed
+
+[Walk in Hourvale](https://mikec-ai.github.io/fingerboard-game/watch/#walk). Turn onto either branch of the [service bridge](ramble-viaduct.md), look out at the [watchmaker’s room](ramble-atelier.md) or head past the railway platform. Each of the 13 doors opens onto a furnished space with its own [embroidered work](room-needlework.md). Use the [walking controls](ramble-input.md), a tap on the floor, or the map. Choosing a place starts an interruptible walk. The named index makes the same destinations available on a small screen.
+
+[Wind the spring and tune the beat](ramble-instruments.md). Set the ruby with the keeper. In any order, those repairs light the three jewels on the tower doors. The tower and the dial both lead to [the Meridian](ramble-meridian.md). Find a way around the moon to play all thirteen bells. The constellation that appears overhead returns to the square in the seal. Repairs, opened doors and individual bells survive a reload when local storage is available. A fresh session starts back on the bridge.
+
+### What the independent review changed
+
+Keep [the original reproductions](ramble-review.md) as the baseline. A held Stop no longer becomes an entry on release. The resting stick consumes a touch without walking. The moon and its brass cradle block bell taps. Enlarged map targets, leader lines and a scrollable list resolve small-screen collisions. The tower doors work. Each doorstep aims at the same local door offset used to model that house. A copper tree moved away from the bakery. Narrowing the aperture in the walking lens keeps a visitor’s destination in focus.
+
+A route over an apparently flat street could cross a few millimetres of a wall. Tracing every crossed cell fixed 27 outdoor walks and one interior walk. The same tests now cover 462 directed outdoor pairs, the two directions through every room and two paths around the orrery. When a floor tap has a clear line of sight the visitor walks straight there. Street wandering and furnishings still need an art and comfort review on phones.
