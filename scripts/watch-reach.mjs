@@ -32,6 +32,7 @@ try {
       { release },
       { doorOffset },
       { viaduct },
+      { pick },
     ] = await Promise.all([
       import('/src/watch/world/hourvale.ts'),
       import('/src/watch/ramble/floor.ts'),
@@ -42,6 +43,7 @@ try {
       import('/src/watch/render/release.ts'),
       import('/src/watch/houses.ts'),
       import('/src/watch/ramble/viaduct.ts'),
+      import('/src/watch/ramble/pick.ts'),
     ]);
     const [grass, paving, plaster] = await Promise.all(
       ['leafy_grass', 'cobblestone_floor_04', 'grey_plaster_02'].map(async (name) => {
@@ -56,6 +58,28 @@ try {
       stops = destinations(hourvale, street);
     const extras = viaduct();
     extras.updateMatrixWorld();
+    // Regression taps on a 844 x 390 landscape phone. Check the very
+    // first view before any player movement changes the line of sight.
+    const start = stops.find((s) => s.id === 'junction');
+    const guest = new Walker(street, start, start.aim, start.pitch);
+    const camera = new T.PerspectiveCamera(60, 844 / 390);
+    guest.camera(camera, 0.69);
+    const target = (x, y) => {
+      const ray = new T.Raycaster();
+      ray.setFromCamera(new T.Vector2(x / 422 - 1, 1 - y / 195), camera);
+      return pick(ray, street, town.group, { stops, buildings: hourvale.buildings, bridge: extras });
+    };
+    const clock = target(420, 100),
+      tower = target(420, 125),
+      planks = target(422, 213);
+    console.log('Bridge sights', clock?.stop?.id, tower?.stop?.id, planks?.point.z);
+    if (clock?.stop?.id !== 'square' || tower?.stop?.id !== 'square')
+      throw Error('Tower tap missed the square');
+    if (!planks || street.level(planks.point) < 0.5 || distance(planks.point, guest.pos) > 3.5)
+      throw Error('Tap passed through the bridge');
+    for (let i = 0; i < 80 && guest.pos.z > 2; i++) guest.advance(0.1, 1, 0);
+    if (guest.pos.z > 2) throw Error('Forward from the bridge could not reach town');
+    console.log('Straight crossing into town passed');
     const failures = [];
     let routes = 0,
       steps = 0;

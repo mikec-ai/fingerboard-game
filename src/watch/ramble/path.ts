@@ -1,4 +1,5 @@
 export type Point = [x: number, y: number, z: number];
+export const halfWidth = 0.42;
 export type Link = [string, string];
 // Stand just outside the eastern end of the station canopy. Rise above
 // the chimney, cross the railway, then descend to the instrument bridge.

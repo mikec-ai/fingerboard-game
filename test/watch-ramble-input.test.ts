@@ -7,7 +7,7 @@ const close = (a: number, b: number) => assert.ok(Math.abs(a - b) < 1e-6, `${a} 
 
 // Run the public controls against EventTargets so Node exercises the same
 // signal lifetimes, cancellation and key listeners as the browser.
-function pad() {
+function pad(consumed = false) {
   const view = Object.assign(new EventTarget(), { innerWidth: 840, innerHeight: 390 });
   const doc = Object.assign(new EventTarget(), {
     defaultView: view,
@@ -41,11 +41,16 @@ function pad() {
   const turns: number[][] = [],
     taps: number[][] = [];
   const controller = new AbortController();
+  let presses = 0;
   const input = controls(
     pane as unknown as HTMLElement,
     controller.signal,
     (x, y) => turns.push([x, y]),
     (x, y) => taps.push([x, y]),
+    (onStick) => {
+      if (onStick) presses++;
+      return consumed;
+    },
   );
   function pointer(
     action: string,
@@ -85,13 +90,14 @@ function pad() {
     turns,
     taps,
     attached: () => attached,
+    presses: () => presses,
   };
 }
 
 test('Both thumbs keep their roles across the midline in either start order', () => {
   for (const walkFirst of [true, false]) {
     const { pointer, axes, taps, turns } = pad();
-    const walk = () => pointer('pointerdown', 1, 252, 224);
+    const walk = () => pointer('pointerdown', 1, 65, 325);
     const look = () => pointer('pointerdown', 2, 600, 180);
     if (walkFirst) {
       walk();
@@ -100,18 +106,20 @@ test('Both thumbs keep their roles across the midline in either start order', ()
       look();
       walk();
     }
-    pointer('pointermove', 1, 452, 24);
+    pointer('pointermove', 1, 265, 125);
     close(axes().forward, Math.SQRT1_2);
     close(axes().right, Math.SQRT1_2);
+    pointer('pointermove', 1, 465, 325);
+    assert.deepEqual(axes(), { forward: 0, right: 1 });
     pointer('pointermove', 2, 150, 300);
     assert.ok(turns[0][0] < 0 && turns[0][1] < 0);
     pointer('pointerdown', 3, 730, 280);
     pointer('pointercancel', 2, 0, 0);
     pointer('pointermove', 3, 760, 250);
     assert.equal(turns.length, 1);
-    pointer('pointermove', 1, 252, 80);
+    pointer('pointermove', 1, 65, 80);
     assert.deepEqual(axes(), { forward: 1, right: 0 });
-    pointer('pointerup', 1, 252, 80);
+    pointer('pointerup', 1, 65, 80);
     pointer('pointerup', 3, 760, 250);
     assert.deepEqual(axes(), still);
     assert.deepEqual(taps, []);
@@ -131,7 +139,56 @@ test('Neutral travel, soft walking and release never leave drift or trigger a ta
   assert.deepEqual(taps, []);
 });
 
-test('Only short single taps, including in the walk zone, choose a destination', () => {
+test('Pressing a direction walks immediately. A neutral press takes over without drifting', () => {
+  const { pointer, axes, presses, taps } = pad();
+  pointer('pointerdown', 1, 71, 331);
+  assert.equal(presses(), 1);
+  assert.deepEqual(axes(), still);
+  pointer('pointermove', 1, 69, 285);
+  assert.deepEqual(axes(), { forward: 1, right: 0 });
+  pointer('pointermove', 1, 65, 325);
+  assert.deepEqual(axes(), still);
+  pointer('pointerup', 1, 65, 325);
+  for (const [x, y, forward, right] of [
+    [65, 285, 1, 0],
+    [65, 366, -1, 0],
+    [23, 324, 0, -1],
+    [108, 328, 0, 1],
+  ]) {
+    pointer('pointerdown', 1, x, y);
+    assert.deepEqual(axes(), { forward, right });
+    pointer('pointerup', 1, x, y);
+    assert.deepEqual(axes(), still);
+  }
+  assert.deepEqual(taps, []);
+  assert.equal(presses(), 5);
+});
+
+test('A drag just outside the ring or in the lower-left third only turns the camera', () => {
+  for (const x of [111, 185]) {
+    const { pointer, turns, axes, presses, taps } = pad();
+    pointer('pointerdown', 1, x, 325);
+    pointer('pointermove', 1, x + 40, 280);
+    assert.deepEqual(axes(), still);
+    pointer('pointerup', 1, x + 40, 280);
+    assert.equal(turns.length, 1);
+    assert.equal(presses(), 0);
+    assert.deepEqual(taps, []);
+  }
+});
+
+test('A quick swipe turns even with no intermediate move event. A cancellation never turns', () => {
+  const { pointer, turns, taps } = pad();
+  pointer('pointerdown', 1, 250, 300);
+  pointer('pointercancel', 1, 0, 0);
+  pointer('pointerdown', 2, 250, 300);
+  pointer('pointerup', 2, 350, 300, 85);
+  assert.equal(turns.length, 1);
+  close(turns[0][0], ((100 - 7) * 1.85) / 390);
+  assert.deepEqual(taps, []);
+});
+
+test('Only short single taps outside the walking dial choose a destination', () => {
   const { pointer, taps } = pad();
   for (const x of [65, 180, 560]) {
     pointer('pointerdown', 1, x, 325);
@@ -218,4 +275,15 @@ test('Interruption releases both captures and keys. Late events cannot restart m
     assert.equal(attached(), event !== 'abort');
     assert.equal(key('KeyW'), event !== 'abort');
   }
+});
+
+test('A contact used to stop travel can still look around, but never selects a new destination', () => {
+  const { pointer, taps, turns } = pad(true);
+  pointer('pointerdown', 1, 560, 325);
+  pointer('pointerup', 1, 560, 325, 75);
+  pointer('pointerdown', 2, 560, 325);
+  pointer('pointermove', 2, 510, 300);
+  pointer('pointerup', 2, 510, 300, 150);
+  assert.deepEqual(taps, []);
+  assert.equal(turns.length, 1);
 });

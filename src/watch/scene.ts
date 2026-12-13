@@ -9,6 +9,7 @@ import { clockwork } from './movement.ts';
 import type { WorldPlan, RoomPlan } from './world/blueprint.ts';
 import { release } from './render/release.ts';
 import { age, weather as surface } from './render/patina.ts';
+import { walkBudget } from './render/walk-budget.ts';
 import { optics } from './render/optics.ts';
 import * as T from 'three';
 import { studio } from './render/studio.ts';
@@ -52,10 +53,11 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
   metal.add(pedestal, casing);
   age(metal);
   const lens = optics(renderer, camera);
+  const budget = walkBudget();
   function resize() {
     camera.aspect = innerWidth / innerHeight;
     camera.updateProjectionMatrix();
-    renderer.setPixelRatio(Math.min(devicePixelRatio, 2, Math.sqrt(2300000 / (innerWidth * innerHeight))));
+    renderer.setPixelRatio(budget.ratio(innerWidth, innerHeight, devicePixelRatio));
     renderer.setSize(innerWidth, innerHeight, false);
     lens.resize();
   }
@@ -170,6 +172,13 @@ export async function createWatch(canvas: HTMLCanvasElement, world: WorldPlan) {
       room,
       openHeart,
       exterior: scene,
+      walkFrame(dt?: number) {
+        if (
+          budget.sample(dt) &&
+          budget.ratio(innerWidth, innerHeight, devicePixelRatio) !== renderer.getPixelRatio()
+        )
+          resize();
+      },
       draw(interior?: T.Scene, exterior = false, wide = false) {
         if (interior) return lens.draw(interior, !wide);
         if (!active || exterior) {

@@ -93,6 +93,14 @@ export function chart(stops: Stop[], go: (s: Stop) => void, close: () => void) {
       Number(a.cottage) - Number(b.cottage) || (a.cottage ? a.stop.name.localeCompare(b.stop.name) : 0),
   );
   list.append(...entries.map(({ item }) => item));
+  const bridge = document.createElement('button');
+  bridge.textContent = 'Service bridge';
+  bridge.dataset.walkPlace = 'junction';
+  bridge.onclick = () => {
+    close();
+    go(stops.find((s) => s.id === 'junction')!);
+  };
+  list.prepend(bridge);
   function showList(value: boolean) {
     canvas.hidden = value;
     list.hidden = !value;

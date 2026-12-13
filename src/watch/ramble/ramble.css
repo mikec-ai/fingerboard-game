@@ -110,10 +110,62 @@ body[data-walk]:not([data-heart]) > :not(#ramble, #loading, #haze, #world, scrip
   line-height: 1.35;
   text-wrap: balance;
 }
-#walkHUD #walkAction {
+#walkChoices {
   position: absolute;
   right: var(--right);
   bottom: var(--bottom);
+  display: grid;
+  justify-items: end;
+  gap: 9px;
+}
+#walkQuick {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 7px;
+  justify-items: end;
+}
+#walkQuick small {
+  grid-column: 1/-1;
+  margin-right: 10px;
+}
+#walkHUD #walkQuick button {
+  min-width: 110px;
+  min-height: 46px;
+  padding: 7px 14px;
+  border-color: #d8b575ac;
+  box-shadow: 0 4px 12px #0006;
+  background: #071621eb;
+  font: 17px/1.12 var(--serif);
+}
+#walkQuick button::after {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border: solid var(--gold);
+  border-width: 1.6px 1.6px 0 0;
+  transform: rotate(45deg);
+}
+#walkHUD #walkTown {
+  color: #ffe1a4;
+}
+#walkHUD #walkQuick button:hover {
+  border-color: #ffe7b6;
+}
+#walkProgress {
+  height: 3px;
+  margin-top: 10px;
+  width: min(185px, 100%);
+  background: #091722ad;
+  border-radius: 4px;
+  overflow: hidden;
+}
+#walkProgress i {
+  display: block;
+  height: 100%;
+  background: var(--gold);
+  transform-origin: left;
+}
+#walkHUD #walkAction {
   min-height: 48px;
   height: auto;
   max-width: min(36vw, 310px);
@@ -203,4 +255,40 @@ body[data-walk]:not([data-heart]) > :not(#ramble, #loading, #haze, #world, scrip
   place-items: center;
   background: #041320b0;
   font: 24px var(--serif);
+}
+
+@media (max-width: 990px) {
+  #walkQuick {
+    grid-template-columns: 1fr;
+    gap: 6px;
+  }
+  #walkHUD #walkQuick button {
+    font-size: 16px;
+    min-width: 140px;
+    justify-content: space-between;
+  }
+}
+@media (max-width: 990px) and (orientation: landscape) {
+  #walkQuick small {
+    margin-bottom: -2px;
+  }
+  #walkHUD #walkQuick button {
+    min-height: 44px;
+  }
+}
+@media (orientation: portrait), (max-width: 586px) {
+  #walkHint {
+    bottom: calc(var(--bottom) + 146px);
+  }
+}
+@media (max-height: 380px) and (max-width: 586px) and (orientation: landscape) {
+  #walkHint {
+    bottom: var(--bottom);
+    width: 32vw;
+  }
+}
+@media (min-width: 991px) and (max-width: 1250px) {
+  #walkHint {
+    width: 34vw;
+  }
 }

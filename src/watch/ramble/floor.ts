@@ -5,10 +5,12 @@ import type { RoomPlan } from '../world/blueprint.ts';
 export type Location = { x: number; z: number };
 export const distance = (a: Location, b: Location) => Math.hypot(a.x - b.x, a.z - b.z);
 const clamp = T.MathUtils.clamp;
+type Steer = (p: Location, dx: number, dz: number) => Location;
 
 // The same raster supports joystick collision, tap destinations and the
 // map. Build it from stationary scenery once, never from transient people.
 export class Floor {
+  private readonly steer?: Steer;
   private width: number;
   private height: Float32Array;
   private step: number;
@@ -22,7 +24,9 @@ export class Floor {
     start: Location,
     eye: number,
     clearance: number,
+    steer?: Steer,
   ) {
+    this.steer = steer;
     this.origin = Math.ceil(radius / step) + 2;
     this.width = this.origin * 2 + 1;
     this.step = step;
@@ -150,26 +154,24 @@ export class Floor {
         }
     });
   }
-  // Advance in sub-cell strides. A contact redirects the stride along a
-  // rail instead of stopping a player whose thumb points a few degrees off.
+  // Limit each stride to part of one cell. At a wall retain the component
+  // along it, so even a shallow angle can keep sliding instead of jamming.
   move(p: Location, dx: number, dz: number) {
     const n = Math.ceil(Math.hypot(dx, dz) / (this.step * 0.42));
     for (let k = 0; k < n; k++) {
-      let moved = false;
-      for (const degrees of [0, 22, -22, 45, -45, 68, -68]) {
-        const a = (degrees * Math.PI) / 180,
-          c = Math.cos(a),
-          s = Math.sin(a);
-        const x = p.x + ((dx * c - dz * s) * c) / n,
-          z = p.z + ((dz * c + dx * s) * c) / n;
-        if (this.height[this.index(x, z)] >= 0) {
-          p.x = x;
-          p.z = z;
-          moved = true;
-          break;
-        }
+      const step = this.steer && this.level(p) > 0 ? this.steer(p, dx / n, dz / n) : { x: dx / n, z: dz / n };
+      const x = p.x + step.x,
+        z = p.z + step.z;
+      if (this.visible(p, { x, z })) {
+        p.x = x;
+        p.z = z;
+        continue;
       }
-      if (!moved) break;
+      const slideX = this.height[this.index(x, p.z)] >= 0 && step.x !== 0;
+      const slideZ = this.height[this.index(p.x, z)] >= 0 && step.z !== 0;
+      if (slideX && (!slideZ || Math.abs(step.x) >= Math.abs(step.z))) p.x = x;
+      else if (slideZ) p.z = z;
+      else break;
     }
   }
   private visible(a: Location, b: Location) {
@@ -243,29 +245,73 @@ export class Floor {
   }
 }
 
+// Heights and steering both project onto the same span. Cache only the
+// fixed geometry so the lattice and the two-thumb controls stay in sync.
+const runs = spans.map(([a, b]) => {
+  const [x, y, z] = deck[a],
+    [u, v, w] = deck[b];
+  const dx = u - x,
+    dz = w - z;
+  return { x, y, z, dx, dy: v - y, dz, squared: dx * dx + dz * dz };
+});
+function project(x: number, z: number) {
+  let best = Infinity,
+    height = 0,
+    targetX = 0,
+    targetZ = 0,
+    edge = false;
+  for (const run of runs) {
+    const t = clamp(((x - run.x) * run.dx + (z - run.z) * run.dz) / run.squared, 0, 1);
+    const u = run.x + run.dx * t,
+      v = run.y + run.dy * t,
+      w = run.z + run.dz * t;
+    const d = (x - u) ** 2 + (z - w) ** 2;
+    if (d < 0.57 ** 2 && v > 0.061) edge = true;
+    if (d < best) {
+      best = d;
+      height = v;
+      targetX = u;
+      targetZ = w;
+    }
+  }
+  return { x: targetX, z: targetZ, height, best, edge };
+}
+
+// Aim half a deck-width ahead. At a bend this follows the continuation,
+// and at the junction the stick can pick either branch. Leave enough
+// lateral control to approach a rail, and never pull against a reversal.
+function bridgeStride(p: Location, dx: number, dz: number) {
+  const length = Math.hypot(dx, dz);
+  const ahead = 0.42 / length;
+  const target = project(p.x + dx * ahead, p.z + dz * ahead);
+  const tx = target.x - p.x,
+    tz = target.z - p.z;
+  const norm = Math.hypot(tx, tz);
+  if (norm < 0.01 || tx * dx + tz * dz <= 0) return { x: dx, z: dz };
+  const weight = 0.86;
+  return {
+    x: tx * ((weight * length) / norm) + dx * (1 - weight),
+    z: tz * ((weight * length) / norm) + dz * (1 - weight),
+  };
+}
+
 export function outdoors(root?: T.Group) {
   const ground = (x: number, z: number) => {
-    let best = 0.264 ** 2,
-      y = -1,
-      edge = false;
-    for (const [a, b] of spans) {
-      const [u, v, w] = deck[a],
-        [i, j, k] = deck[b],
-        dx = i - u,
-        dz = k - w;
-      const r = clamp(((x - u) * dx + (z - w) * dz) / (dx * dx + dz * dz), 0, 1);
-      const d = (x - u - r * dx) ** 2 + (z - w - r * dz) ** 2;
-      if (d < 0.57 ** 2 && v + r * (j - v) > 0.061) edge = true;
-      if (d < best) {
-        best = d;
-        y = v + r * (j - v);
-      }
-    }
-    if (y >= 0) return y;
+    const { height, best, edge } = project(x, z);
+    if (best < 0.264 ** 2) return height;
     if (edge) return -1;
     return Math.hypot(x, z) < 7.55 || (Math.abs(x) < 1.2 && z > 6 && z < 8.13) ? 0 : -1;
   };
-  return new Floor(11.5, 0.06, ground, root, { x: deck.junction[0], z: deck.junction[2] }, 0.69, 0.127);
+  return new Floor(
+    11.5,
+    0.06,
+    ground,
+    root,
+    { x: deck.junction[0], z: deck.junction[2] },
+    0.69,
+    0.127,
+    bridgeStride,
+  );
 }
 export function indoor(root: T.Scene, room: RoomPlan) {
   const { width, depth } = room;

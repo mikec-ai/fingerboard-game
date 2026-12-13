@@ -1,9 +1,8 @@
 import * as T from 'three';
-import { deck, spans } from './path.ts';
+import { deck, spans, halfWidth as half } from './path.ts';
 import { fittings, gilt, bronze, teal, iron, ivory, type Kit } from './viaduct/fittings.ts';
 import { signs, lookouts } from './viaduct/signs.ts';
 
-const half = 0.42;
 const point = (id: string) => new T.Vector3(...deck[id]);
 const heading = (a: string, b: string) => point(b).sub(point(a)).setY(0).normalize();
 const side = (v: T.Vector3) => new T.Vector3(-v.z, 0, v.x);

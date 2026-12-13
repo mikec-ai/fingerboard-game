@@ -15,6 +15,7 @@ export function controls(
   signal: AbortSignal,
   look: (yawDelta: number, pitchDelta: number) => void,
   tap: (x: number, y: number) => void,
+  begin?: (onStick: boolean) => boolean,
 ) {
   const doc = pane.ownerDocument;
   const view = doc.defaultView!;
@@ -43,7 +44,7 @@ export function controls(
   function center() {
     stick = undefined;
     forward = right = 0;
-    dial.style.transform = knob.style.transform = '';
+    knob.style.transform = '';
     dial.removeAttribute('data-held');
   }
 
@@ -58,6 +59,24 @@ export function controls(
     contacts.clear();
   }
 
+  function steer(dx: number, dy: number) {
+    // The ring is a fixed target. Pressing an arrow starts motion without
+    // a drag, while the middle of the knob is a safe place to rest a thumb.
+    const length = Math.hypot(dx, dy);
+    const travel = Math.min(1, Math.max(0, (length / radius - 0.22) / 0.62));
+    const speed = travel * (0.58 + 0.42 * travel);
+    // Ease out sideways noise near the axes so a slightly off-centre
+    // forward press holds a straight course along a narrow walkway.
+    const trim = (v: number) => Math.sign(v) * Math.max(0, Math.abs(v) - length * 0.13);
+    const x = trim(dx),
+      y = trim(-dy);
+    const scale = speed / (Math.hypot(x, y) || 1);
+    right = x * scale || 0;
+    forward = y * scale || 0;
+    const throwRadius = radius * 0.61;
+    knob.style.transform = `translate(${right * throwRadius}px, ${-forward * throwRadius}px)`;
+  }
+
   function down(e: PointerEvent) {
     if (!live() || e.button !== 0 || contacts.has(e.pointerId)) return;
     pane.setPointerCapture(e.pointerId);
@@ -70,19 +89,23 @@ export function controls(
     const { left, top, width } = dial.getBoundingClientRect();
     const dx = x - left - width / 2,
       dy = y - top - width / 2;
-    const nearDial = Math.hypot(dx, dy) < width * 0.85;
-    if (Math.hypot(dx, dy) <= width / 2) single = false;
-    const inZone = x < view.innerWidth / 3 && y > view.innerHeight / 2;
-    if (nearDial || (!mouse && inZone)) {
+    const onStick = Math.hypot(dx, dy) <= width / 2;
+    // Consume a stop on contact. If the journey would have ended during
+    // this touch, the release must not also trigger a second destination.
+    if (begin?.(onStick)) single = false;
+    if (onStick) {
+      single = false;
       if (stick) return;
       stick = finger;
-      radius = width * 0.44;
-      dial.style.transform = `translate(${dx}px, ${dy}px)`;
+      radius = width / 2;
+      stick.x = left + radius;
+      stick.y = top + radius;
       dial.setAttribute('data-held', '');
+      steer(dx, dy);
     } else if (!gaze) {
       gaze = finger;
       const span = Math.max(320, Math.min(520, view.innerWidth, view.innerHeight));
-      gain = 2.25 / span;
+      gain = 1.85 / span;
     }
   }
 
@@ -90,24 +113,19 @@ export function controls(
     const finger = contacts.get(e.pointerId);
     if (!finger) return;
     if (!live()) return clear();
-    if (e.pointerType === 'mouse' && !(e.buttons & 1)) return release(e);
+    if (e.type === 'pointermove' && e.pointerType === 'mouse' && !(e.buttons & 1)) return release(e);
     const dx = e.clientX - finger.x,
       dy = e.clientY - finger.y;
-    const distance = Math.hypot(dx, dy);
-    if (!finger.dragging && distance <= finger.slop) return;
     if (finger === stick) {
-      // Remove drift near neutral. Ease into a walk and cap diagonal speed.
-      const travel = Math.min(1, Math.max(0, (distance - finger.slop) / (radius - finger.slop)));
-      const scale = (travel * (0.5 + 0.5 * travel)) / (distance || 1);
-      right = dx * scale;
-      forward = -dy * scale;
-      knob.style.transform = `translate(${right * radius}px, ${-forward * radius}px)`;
+      steer(dx, dy);
     } else if (finger === gaze) {
+      const distance = Math.hypot(dx, dy);
+      if (!distance || (!finger.dragging && distance <= finger.slop)) return;
       // Subtract the tap tolerance once, even on a long first frame.
       const turn = gain * (finger.dragging ? 1 : 1 - finger.slop / distance);
       finger.x = e.clientX;
       finger.y = e.clientY;
-      look(dx * turn, -dy * turn * 0.84);
+      look(dx * turn, -dy * turn * 0.75);
     }
     finger.dragging = true;
   }
@@ -115,6 +133,8 @@ export function controls(
   function release(e: PointerEvent) {
     const finger = contacts.get(e.pointerId);
     if (!finger) return;
+    // Quick swipes can deliver their last displacement only on release.
+    if (finger === gaze && e.type === 'pointerup' && live()) move(e);
     contacts.delete(e.pointerId);
     if (finger === stick) center();
     if (finger === gaze) gaze = undefined;

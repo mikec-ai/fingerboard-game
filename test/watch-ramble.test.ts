@@ -115,3 +115,71 @@ test('Only three different repairs unlock the dial. Persist legitimate rooms and
     else Reflect.deleteProperty(globalThis, 'localStorage');
   }
 });
+
+test('A reversing route uses one angular budget per frame and comes to rest facing the destination', () => {
+  const floor = outdoors();
+  const stop = {
+    id: 'spring',
+    name: 'Spring',
+    x: deck.spring[0],
+    z: deck.spring[2],
+    aim: { x: 6, z: 11 },
+    pitch: -0.47,
+  };
+  for (const reduced of [false, true]) {
+    const w = new Walker(floor, { x: 0, z: 1.15 }, { x: 0, z: -1.89 }, 0.26);
+    w.go(stop, stop);
+    let frames = 0,
+      progress = 0;
+    while (w.moving && frames++ < 700) {
+      const yaw = w.yaw,
+        pitch = w.pitch;
+      const dt = [0.1, 0.024, 0.08, 0.016, 0.24][frames % 5];
+      w.advance(dt, 0, 0, reduced);
+      assert.ok(Math.abs(w.yaw - yaw) <= (reduced ? 1.17 : 1.93) * Math.min(0.1, dt));
+      assert.ok(Math.abs(w.pitch - pitch) <= 0.97 * Math.min(0.1, dt));
+      assert.ok(w.progress >= progress);
+      progress = w.progress;
+    }
+    assert.ok(!w.moving);
+    assert.ok(Math.abs(w.pitch - stop.pitch) < 0.012);
+    const yaw = w.yaw,
+      pos = { ...w.pos };
+    w.go(stop, stop);
+    w.advance(0.1, 0, 0, reduced);
+    assert.ok(!w.moving);
+    assert.deepEqual(w.pos, pos);
+    assert.ok(Math.abs(w.yaw - yaw) < 0.012);
+  }
+});
+
+test('A tap on the floor preserves the chosen viewing height and a stop kills the arrival turn', () => {
+  const floor = observatory(),
+    w = new Walker(floor, { x: 0, z: 4.1 }, { x: 0, z: 0 }, -0.53);
+  w.go({ x: 1, z: 3 });
+  for (let i = 0; i < 80 && w.moving; i++) w.advance(0.05, 0, 0, false, true);
+  assert.equal(w.pitch, -0.53);
+  w.go(w.pos, { ...w.pos, name: 'Turn', id: 'a', pitch: 0.48, aim: { x: -3, z: 3 } });
+  w.advance(0.08, 0, 0);
+  assert.ok(w.moving);
+  w.cancel();
+  const yaw = w.yaw;
+  w.advance(0.12, 0, 0);
+  assert.equal(w.yaw, yaw);
+});
+
+test('A dense display gets one lighter drawing buffer after sustained slow frames, never after a stall', async () => {
+  const { walkBudget } = await import('../src/watch/render/walk-budget.ts');
+  const budget = walkBudget();
+  const ratio = () => budget.ratio(390, 844, 3);
+  assert.equal(ratio(), 2);
+  for (const dt of [0, 0.25, 0.1, ...Array(80).fill(1 / 60)]) assert.ok(!budget.sample(dt));
+  let resizes = 0;
+  for (let i = 0; i < 100; i++) if (budget.sample(0.06)) resizes++;
+  assert.equal(resizes, 1);
+  assert.equal(ratio(), 1.4);
+  assert.equal(budget.ratio(390, 844, 1), 1);
+  assert.ok(budget.sample());
+  assert.equal(ratio(), 2);
+  assert.ok(!budget.sample());
+});

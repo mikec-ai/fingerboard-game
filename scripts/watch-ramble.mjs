@@ -75,6 +75,31 @@ try {
   await page.waitForFunction(() => document.body.dataset.ready === 'true', null, { polling: 120 });
   await tap('#goWalk');
   await mode('roam');
+  // Start on the actual bridge. No map or introductory gestures required.
+  const moving = () =>
+    page.waitForFunction(() => document.querySelector('#ramble').hasAttribute('data-moving'), null, {
+      polling: 30,
+      timeout: 10000,
+    });
+  const frames = async (n = 3) =>
+    page.evaluate(async (n) => {
+      for (let i = 0; i < n; i++) await new Promise(requestAnimationFrame);
+    }, n);
+  await tap('#walkTown');
+  await moving();
+  assert.equal(await page.textContent('#walkTitle'), 'Town square');
+  const stick = await page.locator('.walkStick').boundingBox();
+  await touch('touchStart', [[1, stick.x + stick.width / 2, stick.y + stick.height / 2]]);
+  await frames();
+  assert.equal(await page.getAttribute('#ramble', 'data-moving'), null);
+  await touch('touchEnd');
+  await tap('#walkJob');
+  await moving();
+  assert.equal(await page.textContent('#walkTitle'), 'Mainspring');
+  await page.touchscreen.tap(185, 260);
+  await frames();
+  assert.equal(await page.getAttribute('#ramble', 'data-moving'), null);
+  console.log('Quick routes, neutral contact takeover and tap to stop passed');
   await tap('#walkMap');
   await mode('map');
   await tap('#chartToggle');
@@ -93,8 +118,23 @@ try {
   await touch('touchCancel');
   await idle();
   await visit('bakery');
-  await tap('#walkAction');
-  await mode('room');
+  await page.setViewportSize({ width: 844, height: 390 });
+  await frames();
+  for (const [x, y] of [
+    [665, 243],
+    [550, 240],
+  ]) {
+    // Bakery window, then bread on the worktable. Never walk behind them.
+    await page.touchscreen.tap(x, y);
+    await frames();
+    assert.equal(await page.getAttribute('#ramble', 'data-moving'), null);
+    if (x === 665) {
+      await tap('#walkAction');
+      await mode('room');
+      await frames();
+    }
+  }
+  await page.setViewportSize({ width: 390, height: 844 });
   await tap('#walkExit');
   await mode('roam');
   assert.equal(await page.getAttribute('#ramble', 'data-place'), 'bakery');
@@ -216,7 +256,7 @@ try {
   });
   await idle();
   yaw = Math.atan2(3.6, 3.24);
-  pitch = -0.105;
+  // A floor tap preserves the angle used to aim at the walkway.
   for (const i of [1, 0, 12]) await bell(i, 3.6, 0.84);
   assert.match(await page.textContent('#walkHint'), /Look up/);
   console.log('All thirteen bells reached from two sides of the moon');

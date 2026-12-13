@@ -6,6 +6,8 @@ import type { soundscape } from '../sound.ts';
 import { age } from '../render/patina.ts';
 import { release } from '../render/release.ts';
 import { setCamera } from '../heart/camera.ts';
+import { pick } from './pick.ts';
+import { trail } from './trail.ts';
 import { hud } from './hud.ts';
 import { controls } from './input.ts';
 import { instruments } from './instruments.ts';
@@ -52,7 +54,8 @@ export function explore(
     medallion = seal();
   const extras = new T.Group();
   age(bridge);
-  extras.add(house, bridge, medallion.group);
+  const way = trail();
+  extras.add(house, bridge, medallion.group, way.mesh);
   exterior.add(extras);
   const street = outdoors(stage.buildings);
   const stops = destinations(plan, street),
@@ -121,6 +124,7 @@ export function explore(
   function close() {
     ++ticket;
     setMode('closed');
+    stage.walkFrame();
     camera.fov = 32;
     camera.updateProjectionMatrix();
     el('goWalk').focus({ preventScroll: true });
@@ -147,14 +151,21 @@ export function explore(
       );
     } else if (mode === 'roam') close();
   }
-  const pinChart = chart(
-    stops,
-    (stop) => {
-      walker.go(stop, stop);
-      life = 0;
-    },
-    back,
-  );
+  function go(stop: Stop) {
+    walker.go(stop, stop);
+    life = 0;
+    pad.focus({ preventScroll: true });
+  }
+  for (const id of ['walkTown', 'walkJob']) {
+    const button = el(id);
+    let held: string | undefined;
+    button.addEventListener('pointerdown', () => (held = button.dataset.go), { signal });
+    button.onclick = (e) => {
+      const key = button.dataset.go;
+      if (mode === 'roam' && key && (!e.detail || held === key)) go(at(key));
+    };
+  }
+  const pinChart = chart(stops, go, back);
   function showChart() {
     walker.cancel();
     setMode('map');
@@ -231,6 +242,11 @@ export function explore(
     );
   }
   function tap(x: number, y: number) {
+    if (walker.moving) {
+      walker.cancel();
+      life = 0;
+      return;
+    }
     const ray = new T.Raycaster();
     ray.setFromCamera(new T.Vector2((x / innerWidth) * 2 - 1, 1 - (2 * y) / innerHeight), camera);
     if (room?.id === 'dial' && sky) {
@@ -252,48 +268,29 @@ export function explore(
         return;
       }
     }
-    if (!room) {
-      let depth = Infinity,
-        object: Stop | undefined;
-      for (const stop of stops) {
-        if (!stop.door && !['spring', 'balance', 'ruby', 'dial', 'square'].includes(stop.id)) continue;
-        const aim = new T.Vector3(
-          stop.aim.x,
-          stop.door ? 0.39 : stop.id === 'square' ? 0.86 : 0.32,
-          stop.aim.z,
-        );
-        const d = aim.distanceTo(camera.position);
-        if (
-          d < depth &&
-          d < (stop.door ? 4.8 : 5.5) &&
-          ray.ray.distanceToPoint(aim) < (stop.door ? 0.48 : stop.id === 'square' ? 0.69 : 1.49)
-        ) {
-          object = stop;
-          depth = d;
-        }
-      }
-      if (object) {
-        if (object === active) {
-          void enter(active).catch(failed);
-          return;
-        }
-        walker.go(object, object);
+    // The observatory has a clear circular aisle around its central case.
+    if (room?.id === 'dial') {
+      const hit = ray.ray.intersectPlane(new T.Plane(new T.Vector3(0, 1, 0), 0), new T.Vector3());
+      if (hit && walker.floor.level(hit) >= 0) {
+        walker.go(hit);
         life = 0;
-        return;
-      }
+      } else message('Tap the walkway or a bell.', 2);
+      return;
     }
-    // Trace down to the first walkable surface, including a sloping stair.
-    const sample = new T.Vector3();
-    for (let d = 0.16; d < 14; d += 0.046) {
-      ray.ray.at(d, sample);
-      const ground = walker.floor.level(sample);
-      if (ground >= 0 && sample.y <= ground + 0.025 && sample.y >= ground - 0.14) {
-        walker.go(sample);
-        life = 0;
-        return;
-      }
+    const target = room
+      ? pick(ray, walker.floor, stage.roomRoot!)
+      : pick(ray, walker.floor, stage.buildings, { stops, buildings: plan.buildings, bridge });
+    if (!target) {
+      message(room ? 'Tap the floor to walk.' : 'Tap a path or use the map.', 2);
+      return;
     }
-    message('Tap the ground to walk or drag to look around.', 2.8);
+    if (target.stop && target.stop === active) {
+      if (target.door) void enter(active).catch(failed);
+      else message(active.door ? 'Choose Step inside to enter.' : 'Use the gold button to interact.', 2);
+    } else {
+      walker.go(target.point, target.stop);
+      life = 0;
+    }
   }
   const padInput = controls(
     pad,
@@ -303,6 +300,14 @@ export function explore(
       life = 0;
     },
     tap,
+    (onStick) => {
+      const moving = walker.moving;
+      if (moving || onStick) {
+        walker.cancel();
+        life = 0;
+      }
+      return moving;
+    },
   );
   click('walkExit', back);
   click('walkSound', sound);
@@ -353,11 +358,12 @@ export function explore(
     walker = outside;
     walker.cancel();
     setMode('roam');
-    message('Left thumb to walk · Drag to look · Map to choose a path', 7);
+    message('Tap a path to walk · Drag to look', 8);
   }
   function render(dt: number, seconds: number, minutes: number) {
     if (mode === 'ruby') setMode('roam');
     if (mode === 'closed') return;
+    stage.walkFrame(dt);
     house.update(seconds, minutes);
     medallion.update(seconds, found.has('spring'), found.has('balance'), found.has('ruby'), rung.size === 13);
     if (bench) {
@@ -381,7 +387,8 @@ export function explore(
       if (forward || right) life = 0;
       else life -= dt;
       walker.advance(dt, forward, right, reduced.matches, !!room);
-      active = display(walker, room, life > 0 ? notice : '', rung.size);
+      active = display(walker, room, life > 0 ? notice : '', rung.size, !!(forward || right));
+      way.update(walker, mode === 'roam');
     }
     const secret = room?.id === 'dial';
     walker.camera(camera, secret ? 1.35 : room ? 1.48 : 0.69, reduced.matches);
@@ -393,6 +400,7 @@ export function explore(
   }
   signal.addEventListener('abort', () => {
     ticket++;
+    stage.walkFrame();
     camera.fov = 32;
     delete document.body.dataset.walk;
     panel.hidden = true;
