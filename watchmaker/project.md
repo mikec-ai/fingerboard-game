@@ -3,10 +3,12 @@ type: Project Plan
 title: Hourvale · A clockwork civilization
 generated:
   by: openai/codex
-  at: '2026-12-13T04:24:34.497Z'
+  at: '2026-12-13T14:45:02.814Z'
 superbee_updated_by: openai/codex
 ---
 # Hourvale
+
+[The keepers of Hourvale](keepers.md) brings the streets and the workshop into one mechanical civilization.
 
 [Find your feet](wayfinding.md) tracks the controls revision after the first human playtest.
 
