@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#23160f" />
+    <title>The Impossible Factory · Amber</title>
+  </head>
+  <body>
+    <canvas id="workshop" aria-label="Marble ramp, amber block, steel marble and brass bell"></canvas>
+    <div class="shade"></div>
+    <header>
+      <div class="brand"><i></i>The Impossible Factory</div>
+      <nav>
+        <button id="sound" aria-label="Sound" aria-pressed="true" title="Sound">
+          <svg viewBox="0 0 24 24">
+            <path d="M3 9h4l5-4v14l-5-4H3z" />
+            <path class="waves" d="M16 8q4 4 0 8m3-11q7 7 0 14" />
+            <path class="mute" d="m16 9 6 6m0-6-6 6" />
+          </svg>
+        </button>
+        <button id="reset" aria-label="Reset experiment" title="Reset">
+          <svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 6M4 5v6h6" /></svg>
+        </button>
+        <button id="help" aria-label="How to play" title="How to play">?</button>
+      </nav>
+    </header>
+    <main>
+      <div class="kicker">Amber <span>•</span> Experiment <b id="number">01</b> / 03</div>
+      <h1 id="goal">Ring the bell</h1>
+    </main>
+    <div id="amber-anchor" class="anchor"></div>
+    <div id="ball-anchor" class="anchor"></div>
+    <div id="bell-anchor" class="anchor"></div>
+    <div id="source-anchor" class="anchor"></div>
+    <section aria-live="polite">
+      <p id="hint"></p>
+      <div class="actions">
+        <button id="back" aria-label="Aim counterclockwise">↶</button>
+        <button id="action">Release marble</button>
+        <button id="forward" aria-label="Aim clockwise">↷</button>
+        <button id="replay">Replay</button>
+      </div>
+    </section>
+    <dialog>
+      <button id="close" aria-label="Close">×</button>
+      <div class="kicker">Material 01</div>
+      <h2>Amber remembers.</h2>
+      <p>Release the marble. When it stops, its motion is stored in the amber.</p>
+      <p>
+        Drag the glowing block to the second marble. Drag from the marble toward the bell to aim, then tap the
+        amber to fire.
+      </p>
+      <p class="keys">Keyboard · Space to advance or fire, ← → to aim, R to reset.</p>
+    </dialog>
+    <script type="module" src="../src/factory/main.ts"></script>
+  </body>
+</html>
