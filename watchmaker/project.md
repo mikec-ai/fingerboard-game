@@ -1,0 +1,50 @@
+---
+type: Project Plan
+title: Hourvale · A clockwork civilization
+generated:
+  by: openai/codex
+  at: '2026-12-13T01:49:06.074Z'
+superbee_updated_by: openai/codex
+---
+# Hourvale
+
+[Enter the watch](https://mikec-ai.github.io/fingerboard-game/watch/) · [Read The Second Fare](https://mikec-ai.github.io/fingerboard-game/watch/#story) · [Code and extension guide](https://github.com/mikec-ai/fingerboard-game/blob/main/watch/README.md)
+
+A visitor should spot some movement through a loupe, follow it, discover why it happened and wonder what will happen tomorrow. Hourvale is the visual standard for the smaller watches its inhabitants carry. Polish the first world before enlarging the catalog.
+
+## Decisions and iterations · 13 December 2026
+
+The early village on a brass disk felt too cartoonish and the machine was hard to see. Put the timepiece first. The new opening view shows the turned case, winding crown, enamel chapter ring, ten bright-cut wheels and a blue spring. An elevated railway crosses the working gears. Follow the train to the village or find the [orrery](https://mikec-ai.github.io/fingerboard-game/watch/#stars). The sun, moon and zodiac are a second sky built from the same metal as the movement.
+
+The light changed with the materials. Studio reflections, lathe marks, a solar model, scanned plaster and paving, twig sprays, focal blur and warm windows work across different scales. A bakery and a cottage use the same furniture library. Use [the bakery](https://mikec-ai.github.io/fingerboard-game/watch/#bakery) to judge an interior and [the balance](https://mikec-ai.github.io/fingerboard-game/watch/#balance) to judge the metal.
+
+Give the movement a reason to change. The new [story](story.md) follows a railway ticket that should have been impossible to punch. Let the reader decide how the railway or the bakery should change. Preserve the choice between visits. The script, camera shots, props and reusable story interpreter are separate.
+
+Every resident now has [a watch with another community](worlds.md). Compare [Alma](https://mikec-ai.github.io/fingerboard-game/watch/?w=1), [Pietro](https://mikec-ai.github.io/fingerboard-game/watch/?w=2) and [Greta](https://mikec-ai.github.io/fingerboard-game/watch/?w=3). Open Sula’s watch in Alma’s world, then return. The interface identifies the current owner. The second rendering pass added a revolving beam, graduated dials and beds of flowers. The narrow layout now fits the outer homes at first sight.
+
+## Workshop
+
+| Work | Contributor | Notebook |
+| --- | --- | --- |
+| Blender case and movement, garden | Machine | [Gear](gear.md) |
+| Timber houses, observatory and audio | Amber | [Houses](houses.md) and [sound](sound.md) |
+| Clock tower and sails | Bench | [Landmarks](landmarks.md) |
+| Elevated steam railway | Audio | [Railway](railway.md) |
+| Instanced residents | QA | [People](people.md) |
+| Society and schedules | Physics | [Society](society.md) |
+| Composition, navigation, integration, story, controls and delivery | Codex | [Worlds](worlds.md) and [story](story.md) |
+
+## Release record
+
+[Revision 2a261a5](https://github.com/mikec-ai/fingerboard-game/commit/2a261a562815c2be89e20e7c6a7b21d6764a7b32) passed [GitHub Pages build and deployment](https://github.com/mikec-ai/fingerboard-game/actions/runs/49052867960). The bundle adds a third route. The existing fingerboard game and factory stay at their original addresses.
+
+- All 59 repository tests passed. The village maintained its four spare loaves through ninety days, including travel and production checks for every day. The three island economies were exercised across population sizes and seeds.
+- The story test reaches both endings, checks the camera for every page and reconstructs the facts after replay. The train test checks for an extra five seconds at the platform and continuous carriage spacing.
+- The path test covers thirty distinct first-generation watches, every child at the next level, island clearance, invalid addresses and a 500-step address resolved without 3D scenes.
+- Real rendered comparisons included the full watch, the spring, the orrery, the bakery, dusk, portrait and landscape, the story opening and all three island families. Branches share families and a chassis. Keep making the differences more meaningful.
+
+Use the [visual and interaction review](review.md) to repeat the checks and compare WebGL object counts.
+
+## Next review
+
+Check sustained performance, audio level and fine touch accuracy on real iPhones and Android devices. The current checks use software WebGL in Chromium. Photorealism and emotional impact need a human judgment. The motion is kinematic, the shops follow authored schedules and the interiors are shared layouts. Remember elapsed watch time only during the session. Before adding more families, make one tenant’s town a second authored experience and ask whether the connection to Hourvale is legible without explanatory text.

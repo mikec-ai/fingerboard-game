@@ -1,0 +1,31 @@
+---
+type: Design Decision
+title: What to look for in a watch
+generated:
+  by: openai/codex
+  at: '2026-12-13T01:49:04.581Z'
+superbee_updated_by: openai/codex
+---
+# Review a watch after a change
+
+Use the same shots and time for each pass. Save the before image, describe the single most distracting defect, change one shared component and compare the affected rooms and watches again. A deliberately chosen exception can live in one world plan.
+
+## First minute
+
+1. Look at the whole watch before touching the screen. Is there a clear working mechanical link between the town and the case? Follow the steam plume. Zoom in. Look between the spokes for moving parts.
+2. At [the balance](https://mikec-ai.github.io/fingerboard-game/watch/#balance) watch the spring, lever and step. At [the orrery](https://mikec-ai.github.io/fingerboard-game/watch/#stars) look for dial legibility and strong separation of the sun from the roof behind it.
+3. Visit [the bakery](https://mikec-ai.github.io/fingerboard-game/watch/#bakery), then compare it at [night](https://mikec-ai.github.io/fingerboard-game/watch/?hour=20#bakery). Inspect the contact under the bread, the fire and the direction of light through the window.
+4. Find Alma in Villagers. Follow her, open Auriwater and take Sula’s watch to Eleris. Return twice and find Alma again. The name above the watch and its journal should match the current world. Repeat with the browser Back button.
+5. Read [The Second Fare](https://mikec-ai.github.io/fingerboard-game/watch/#story) all the way through. Leave and return. Confirm the chosen outcome in the scenery. Read again and choose the other destination. Check that the now-incorrect effect disappears.
+
+## Regression loop
+
+Run npm test and npm run build. Run scripts/watch-touch.mjs on the local production preview and scripts/watch-portals.mjs on the public build. The [engineering guide](https://github.com/mikec-ai/fingerboard-game/blob/main/watch/README.md) lists environment variables and launch instructions. A frame under software rendering can be slow. For a real performance trial, log the device, viewport, browser, time to interactive, frame-time distribution during orbit and after five minutes, and any overheating. Keep device trials separate from software rendering results.
+
+## Evidence for revision 2a261a5
+
+The production portal test took both routes through the story, verified that Explore offered the second station, visited Alma and Sula, checked the island stock display, returned twice and reopened the book at the saved ending. The browser reported no runtime or network errors. All three game routes returned HTTP 200 with the expected titles.
+
+An instrumented run counted WebGL 2 create and delete calls on every stage change. Auriwater returned to 502 buffers, 18 textures, 21 programs and 248 vertex arrays over three visits. Hourvale with the additional platform returned to 683 buffers, 22 textures, 24 programs and 360 vertex arrays on both returns. Only compare states with identical story props. These figures show stable handle counts over the sampled visits. They do not measure allocated bytes, long-term heap usage or mobile frame rate.
+
+[Hourvale project](project.md) · [Nested watches](worlds.md)
