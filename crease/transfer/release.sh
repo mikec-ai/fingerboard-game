@@ -27,7 +27,7 @@ for study in construction transfer; do
 done
 cp "$temp/tex/construction/note.pdf" "$kit/Study-014.pdf"
 cp "$temp/tex/transfer/note.pdf" "$kit/Proof.pdf"
-test "$(pdfinfo "$kit/Proof.pdf" | awk '/^Pages:/ {print $2}')" = 13
+test "$(pdfinfo "$kit/Proof.pdf" | awk '/^Pages:/ {print $2}')" = 14
 cp demo/strides.html "$kit/One-bad-byte.html"
 cp demo/adjoint.html "$kit/Heat-in-reverse.html"
 node bench.mjs >"$kit/Counts.csv"

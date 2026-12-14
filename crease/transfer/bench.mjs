@@ -1,3 +1,4 @@
+import {rewind,price} from './rewind.mjs'
 import {chunks} from './packet-chunks.mjs'
 import {packet} from './packet.mjs'
 import {pebble} from '../construction/pebble.mjs'
@@ -29,7 +30,7 @@ function full(n,plan,motif='M') {
   assert.deepEqual(checkPattern(n,plan,motif),{ok:true})
   return cost(plan)
 }
-console.log('j,best014clear,pebble,packet,ratio,chunks,grid,binomialGrid,MMVbinary,MMV,MMMV')
+console.log('j,best014clear,pebble,packet,ratio,chunks,grid,binomialGrid,MMVbinary,MMV,MMMV,partialRewind')
 const ratios=[]
 for(const j of [5,8,10,14,20,30,50]){
   const n=2**j-1
@@ -43,6 +44,6 @@ for(const j of [5,8,10,14,20,30,50]){
   const b=full(n,mixedPlan(n,'MMV',{binary:true}),'MMV')
   const one=full(n,periodic(n,'MMMV'),'MMMV')
   ratios.push(best/improved)
-  console.log([j,best,base,improved,(best/improved).toFixed(4),cost(chunks(n)),cost(old),cost(retuned),b,m,one].join(','))
+  console.log([j,best,base,improved,(best/improved).toFixed(4),cost(chunks(n)),cost(old),cost(retuned),b,m,one,price(rewind(n))].join(','))
 }
 console.error('median best014clear/packet',ratios.sort((a,b)=>a-b)[3].toFixed(4))

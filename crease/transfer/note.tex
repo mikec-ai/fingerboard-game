@@ -52,7 +52,7 @@ Zero & M or MV & $\Theta(a^2)$ & $\Omega(a^2)$ to $O(a^2(1+\log^* a))$\\
 The last case remains open. Here $\log^*$ counts iterations of the base-two logarithm needed to reach at most one. It grows without bound. The old-tip ban is an additional test of robustness. We leave the interpretation of physical simple folds to separate review.
 
 \head{How to challenge these results}
-Pages 2--5 classify periodic targets using a tree of mirrored writes and a way to insert useful extra folds. Pages 6--9 revisit the constants and the old-tip objection to Study 014, then replace its dense sweep by a recursive construction. Pages 10--13 give practical counts, a file-layout verifier, reverse differentiation and the precise formal scope. These are research drafts. There is no claim of priority, experimental proof of asymptotics or validation on real paper.
+Pages 2--5 classify periodic targets using a tree of mirrored writes and a way to insert useful extra folds. Pages 6--9 revisit the constants and the old-tip objection to Study 014, then replace its dense sweep by a recursive construction. Pages 10--14 give practical counts, a file-layout verifier, reverse differentiation, a separate rewind result and the precise formal scope. These are research drafts. There is no claim of priority, experimental proof of asymptotics or validation on real paper.
 
 \page{What counts as a move?}{rules}
 \tagline{One-dimensional material, zero thickness, complete resets}
@@ -288,6 +288,21 @@ for $t>1,B\ge1$, with $F(1,B)=0$, $F(t,0)=\infty$ for $t>1$. Take the first $r$ 
 
 Grid uses at most $5t$ distance and $B=O(t^{1/5})$ saves, so the $r=5$ line bounds its excess by $O(t^{4/5})$. Swapping in the better controller at $2^{50}-1$ marks raises Grid from 65,866 to 107,570 folds. A retained power has a geometric transfer cost.
 
+\page{When a single fold can be undone}{rewind}
+\tagline{Addendum after the independent review\quad /\quad A different unfold rule}
+
+Allow one to undo any suffix of folds at zero cost while keeping its signs. A new shift gives at most $(3m^2+m)/2+1$ turns without old-tip contact at $n=2^m-1$, for $m\ge1$. Two overlapping windows of this size cover any length from $2^m-1$ through $2^{m+1}-2$. Every touched site in each window ends correct. Thus $3\log_2^2 n+O(\log n)$ suffices for every length. The \href{https://github.com/mikec-ai/fingerboard-game/blob/232f869/crease/claude/finite-ends/lean/Reverse.lean}{separate Lean theorem \texttt{lower\_rev}} supplies $m(m+1)/2$ for a fold tree, even allowing tips. A run ending flat has such a tree by matching each fold to its undo.
+
+\head{Shift the origin by a third}
+Put $N=2^m$, $t=\mathrm{round}(N/3)$. At round $j=1,\ldots,m-1$ put $P=2^j$ and $A=\{0\}\cup\{\pm2^i:0\le i\le j-2\}$. Possible errors are $t+A$ modulo $P$, plus reserved sites. Round one also has untouched sites of the other parity. Use $q=N/(2P)$ centers $c+2Pi$, $0\le i<q$, where $c=P/2+(t\bmod P)$. Prepare once as on page 2. Undo each leaf immediately, then undo the preparation.
+
+If $c\equiv t+P/2\bmod 2P$, fold at each distance $P/2+x$ for $x\in A$ with M on the right. This corrects $t+P+x$ and leaves $t-x$ possibly wrong. Otherwise $c\equiv t-P/2$, and distance $P/2-x$ with M on the left does the same. Preparation bends lie at $t\pm P/2$ modulo $2P$, also covering the extra parity in round one as possible errors. The induction follows. Each leaf is a single strict sweep. At exit at most $2m-1$ sites remain.
+
+\head{Where the shift pays}
+For $P\ge8$, $t\bmod P$ is within $1/3$ of $P/3$ or $2P/3$ since $3t=N\pm1$. Hence $3P/4<c<5P/4$ and every arm fits. For $P=2$, $c=2$. For $P=4$, $c=3$ or 5. Omit the first or last center respectively, saving at most two wanted sites. Cover the remaining $q-1$ centers with at most two dyadic blocks of size $q/2$, or none if $q=1$. Compared with $\sum_{j=1}^{m-1}[(m-j)+(2j-1)]$, this adds at most $m+1$ including saved sites. Adding cleanup gives the bound.
+
+At $n=32,767$, direct replay used 346 turns versus 439 in the independent window construction. Repeating a preparation after every leaf would change the price. This result gives no new complete-reset upper bound.
+
 \page{Evidence and open work}{scope}
 \tagline{Which parts have been checked and what might still fail}
 
@@ -300,7 +315,7 @@ The outer residual induction, the window bound, the one-parity construction, Gri
 The window tests cover 2,055,312 phase and motif combinations. The inverse stack checker tested all 254 motifs of lengths one through seven at twelve sizes. The recursive schedule would take its base case throughout the JavaScript range. Forced widths $8,4,2$ exercise nested calls at 262,143 marks and replay 1,211,312 crossings. A separate test runs 34,090 strictly increasing distances at guaranteed spacing. The WAVE and heat tests use independently computed reference values.
 
 \head{Scope in the literature}
-\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf}{Cardinal et al., pp.~3--6} distinguish all-unfold from partial rewinds, state an $O(\log^2 n)$ construction for uniforms and pleats, and discuss general strings. Study 014 examines two particular steps of that construction. The \href{https://courses.csail.mit.edu/6.849/fall12/lectures/C09.pdf}{MIT notes, p.~4} record the historical gap. The \href{https://erikdemaine.org/papers/MapFolding/paper.pdf}{layer model of Arkin et al.} motivates checking visibility separately. These sources do not establish priority for the periodic classification or settle every convention at a tip.
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf}{Cardinal et al., pp.~3--6} distinguish all-unfold from partial rewinds, state an $O(\log^2 n)$ construction for uniforms and pleats, and discuss general strings. Study 014 examines two particular steps that fail in our literal reading. The earlier \href{https://erikdemaine.org/papers/PleatFolding_ISAAC2009/paper.pdf}{ISAAC Theorem 1} states $O(\log^{1+\sqrt{2}}n)$ with rewinding. The versions differ in exponent as well as rule. The \href{https://courses.csail.mit.edu/6.849/fall12/lectures/C09.pdf}{MIT notes, p.~4} record the historical gap. The \href{https://erikdemaine.org/papers/MapFolding/paper.pdf}{layer model of Arkin et al.} motivates checking visibility separately. These sources do not establish priority for the periodic classification or settle every convention at a tip.
 
 Array dataflow has general machinery such as \href{https://libisl.sourceforge.io/user.html}{isl}. For checkpointing compare \href{https://arxiv.org/pdf/1606.03401}{Gruslys et al., section 3.1} and \href{https://arxiv.org/pdf/2106.13879}{Zhang and Constantinescu, section 2.2}. Leaf costs and saved stages change the count. We make no speed claim against those packages.
 

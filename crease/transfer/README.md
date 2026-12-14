@@ -68,3 +68,11 @@ With Playwright and Chromium installed, run the following checks. CHROMIUM can o
     node demo/check.mjs
 
 Both HTML experiments run offline. The survey buffer is synthetic. The heat experiment uses solver traces and recomputes heater changes locally. The actual PCM file is created and decoded in strides.test.mjs. In a committed Git checkout with pdfLaTeX, Palatino, Helvetica, TikZ, microtype, pdfinfo, zip and the dependencies above, run `sh release.sh /path/to/output`. It archives HEAD, rebuilds both papers and tables, extracts and verifies the ZIP, replays the extended tests, checks both saved pages and verifies checksums again. Heat.json contains one timing sample per case for reproducibility of work counts. Use repeated runs for timings.
+
+## Addendum on partial rewinds
+
+[Claude’s model table](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/claude/models.md) prompted a separate comparison. In rewind.mjs the stem is paid once, each leaf is folded and immediately undone, then the stem is undone. Marks persist. At 2^m−1 sites a shift by one third leaves at most one bad edge cell in the entire plan. Page 13 gives a no-contact upper bound of (3m²+m)/2+1. Overlapping two such windows covers every length at cost ≤3log₂² n+O(log n). This agrees in order with the separate fold-tree lower bound. At 32,767 the direct simulation charges 346 turns compared with the 439 in the independent window algorithm.
+
+The final column of Counts.csv uses this different rule. Keep it out of the full-reset score. The tests compare the genuine undo stack with an expansion into full-reset phases. A repeated stem cannot change a leaf sign since no leaf bends a stem site. Only the unexpanded program receives the rewind price.
+
+Run sh review.sh in a Git checkout containing revision 232f869 to compile the independent lower bounds and compare all 26 saved runs through exponent 15. These sources are on the separate review branch. Their Reset module uses doubled coordinates and its definitions share names with different local definitions. We keep a pinned isolated build so neither kernel check depends on replacing any of the other's geometry.
