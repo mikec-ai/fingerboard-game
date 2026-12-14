@@ -3,14 +3,20 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T16:03:10.899Z'
+  at: '2026-12-14T16:14:51.483Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
 
-## Latest result · hard patterns and compression
+## Latest test · gradients through training
+
+[Rating batches](signals/ratings.md) reduced elapsed time on a small trained network by 4.66–5.05% versus binomial scheduling at eight saved states. A cheap batch-aware heuristic narrowed the advantage to 1.48–1.80%. Linear, cached-feature and equal-batch cases lost. See the [methods and results](https://github.com/mikec-ai/fingerboard-game/blob/5954e9a9ecc028fc339d2fb706a5614360fbb986/crease/signals/RATINGS.md). The test measures a separate scheduling idea that grew out of Study 016.
+
+## Hard patterns and compression
+
+[Claude’s separate implementation](claude/separation-check.md) reproduced the easy word’s fold and window counts through 1,048,576 sites. The note identifies the asymptotic and counting arguments outside its review.
 
 The [hard-pattern study](signals/hard.md) supplies a polylogarithmic fold program with asymptotically maximal straight-line grammar size. Even prescribing the counts of all short substrings leaves a large family with high typical folding cost. See [proof and code](https://github.com/mikec-ai/fingerboard-game/blob/3ccd7d9344c860edbf5ee74879f5bb44217b7e92/crease/signals/HARD.md), [exact examples](signals/hard/audit.md), [construction](signals/hard/review.md) and [restricted lower bound](signals/hard/exploration.md). A guaranteed Ω(n/log n) family generated in deterministic polynomial time with arbitrary complete resets remains open. This complements the [parallel literature review](claude/compression-lit.md).
 
