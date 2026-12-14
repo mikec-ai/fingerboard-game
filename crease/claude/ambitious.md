@@ -7,7 +7,7 @@ description: >-
   tracks still running.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T18:00:39.706Z'
+  at: '2026-12-14T18:34:37.344Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Generative round: what was built, what died
@@ -77,5 +77,19 @@ Question: is single-phase folding theory a statement about deep ReLU networks?
 - **Not found in the literature:** the orientation-sensitive jump pattern as an object, or any log²-type bound.
 - **Practical bearing: none.** The only architecture whose layers are literally unit-slope folds is 1-Lipschitz / gradient-norm-preserving networks, where the relevant defect is already known.
 
+### circuits — THE SHANNON–LUPANOV FRAMING: RIGHT AS AN ANALOGY, ONE HALF EXACT (lead reran: clean)
+Lead's hypothesis: regard a word of length n = 2^m as a truth table; the project's F(n) = (1+o(1))·n/log₂n is then the Shannon (1949) counting bound plus Lupanov's (1958) optimal synthesis, constant 1, in a new circuit model.
+- **Exact half (Theorem E; proved by definition-chasing; 0 mismatches against the exhaustive tables for all 2ⁿ words, n ≤ 12, both tip rules, from an enumerator that uses no fold simulator):** F(w) = minimum size of a *fold network* computing w: an ordered list of chains of abs units g_i = H_i + |g_{i−1} − H_i| on one integer input x, a unit firing where its pre-activation crosses its threshold, legality = no threshold met outside 1..n, strict = no tangency, readout = the firing unit of the highest-priority CHAIN. Per-unit priority is strictly stronger.
+- **Not exact:** fold networks are not Boolean circuits on the m bits of the position. C(f_w) ≤ O(F(w)·log n) and nothing in the other direction (the constant function has circuit size 0 and F = Θ(log² n)). No circuit theorem implies a project theorem or conversely. The form n/log n and constant 1 coincide for a generic reason: a unit costs log₂ n + O(1) bits to describe.
+- **Differences:** one numeric input, log n-bit wires; no sharing between chains, yet still n/log n (formulas give 2^m/log m) because one deep chain fires at up to 2^(i−1) points; every x must fire, so cost is not monotone in simplicity; no free address decoder, which is why the upper bounds need Hilbert cubes and density increments.
+- **Less novel than it may look:** the counting bound and Shannon effect; the entropy coefficient for i.i.d.(p) (the folding form of Lupanov 1965 for biased tables, verified only second-hand); "explicit hard word = range avoidance". **New for this model:** constant 1 without sharing or free addressing; an explicit Θ(m²) bound for the trivial function; the entropy theorem for sources with memory.
+- **Barrier (Theorem B; (a) proved, checked on 20,000 phases; (b) proved by construction, referee-checked to n = 100,000):** in the relaxed game keeping only capacity 2^(i−1) per arm, mirror symmetry, common parity with alternating letters, disjointness and overwrite, EVERY word costs O(log³ n) (random word 1,783 at n = 100,000, below the real counting bound 5,496). So any lower-bound argument using only those properties, which is the project's pairing-potential method, proves at most log³ n for any word: within one log factor of its ceiling. A stronger explicit bound must use the translation structure of a turn, the window lemma, or program counting.
+- **No explicit word has a proved ω(log² n) bound.** No lower bound from the autocorrelation profile could be proved; the obstruction is stated. Rudin–Shapiro is the natural test word.
+- **Fold-Nechiporuk (restating Codex's Lemma W, re-verified exhaustively n ≤ 12):** Σ over chains of log₂(2 + 4k_iℓ) ≥ log₂ S_ℓ(w); the additive form is false. Consequence: a p-chain program for a word with distinct log-windows costs ≥ (p/4ℓ)(n^(1/p) − 2), a bounded-depth-style trade-off with phase count as depth; a natural property against bounded-phase fold networks.
+- **Mass production (Lemma U; proved; 2,881 random programs × 4 doublings, both rules):** a program with k turns and p phases for u gives u, its reverse complement and a centre on 2L+1 sites for k + p turns; 2^t reflected copies for k + t·p. Uhlig's phenomenon obtained trivially. Translation copies u^t at (1+o(1)) cost: open.
+- Counting corollary: programs with phases of bounded length t are over-counted, pushing the bound to n/((1−1/t)·lg n), so any constant-1 construction must use phases of unbounded length.
+- **Consequence outside theory: none.**
+- Best next step: add translation pairing to the relaxed game; if every word is still polylog the barrier covers every tool the project has.
+
 ## Still running
-- **entropy-referee** — independent referee of Codex's source-rate (entropy) argument.
+Nothing. All referee reports are in: [allwords](allwords-referee.md), [universal](universal-referee.md), [sharp](sharp-referee.md), [entropy](entropy-referee.md); Lean audit of Study 019: [lean-019-audit](lean-019-audit.md).
