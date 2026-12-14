@@ -59,7 +59,8 @@ theorem entropy (n : ℕ) (hn : 0 < n) : blockH law n = Real.log 2 := by
     fun h => Ne.symm Bool.false_ne_true (congrFun h ⟨0,hn⟩)
   have atWord (w : Word n) : prob law n w =
       if w = pref n first ∨ w = pref n second then 1/2 else 0 := by
-    rw [prob, Measure.real_def, law, Measure.smul_apply, Measure.add_apply,
+    change law.real {x | pref n x = w} = _
+    rw [Measure.real_def, law, Measure.smul_apply, Measure.add_apply,
       Measure.dirac_apply, Measure.dirac_apply, smul_eq_mul]
     by_cases a : w = pref n first
     · subst w

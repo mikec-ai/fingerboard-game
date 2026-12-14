@@ -88,13 +88,29 @@ CHECK_LOCAL = """
   let required : List String := @REQUIRED@
   let mut localThms : Array String := #[]
   let mut mathThms := 0
+  -- Lean can generate the same equation lemma independently in several
+  -- Std modules. The pinned finite verifier replays by name. Verify that
+  -- each repeated entry really has the same proposition and proof term.
+  let mut finiteNames : Std.HashMap Name ConstantInfo := {}
+  let mut repeats := 0
   let mut roots := facts.toList.map Prod.fst
   for (m, data) in env.header.moduleNames.zip env.header.moduleData do
     let external := math.contains m.toString
-    unless external || finite.contains m.toString do continue
+    unless external || localModules.contains m.toString do continue
     for info in data.constants do
       if info.isPartial || info.isUnsafe then continue
-      if external then roots := info.name :: roots
+      if external then
+        roots := info.name :: roots
+      else
+        if let some other := finiteNames[info.name]? then
+          let .thmInfo _ := info | throwError "duplicate non-theorem {info.name}"
+          let .thmInfo _ := other | throwError "inconsistent kind for {info.name}"
+          unless info.levelParams == other.levelParams && info.type == other.type &&
+              info.value? == other.value? do throwError "conflicting finite fact {info.name}"
+          repeats := repeats + 1
+          continue
+        finiteNames := finiteNames.insert info.name info
+        unless finite.contains m.toString do continue
       if let .thmInfo _ := info then
         localThms := localThms.push info.name.toString
         if external then mathThms := mathThms + 1
@@ -104,6 +120,7 @@ CHECK_LOCAL = """
     unless localThms.contains name do throwError "missing Study 020 theorem {name}"
   let (_, allDeps) := ((roots.forM CollectAxioms.collect).run env).run state
   logInfo m!"Study 020 {localThms.size-mathThms} Std, {mathThms} Mathlib theorems"
+  logInfo m!"identical repeated Std theorem entries {repeats}"
   logInfo m!"combined dependencies {allDeps.axioms.qsort Name.lt |>.toList}"
 """
 
@@ -166,22 +183,24 @@ def parse_audit(credits, result, math):
         r'kernel replay (\d+) safe declarations, omitted (\d+) code-generation declarations\s+'
         r'checked (\d+) theorems:\s*\[([^]]*)\]\s+'
         r'Study 020 (\d+) Std, (\d+) Mathlib theorems\s+'
+        r'identical repeated Std theorem entries (\d+)\s+'
         r'combined dependencies\s*\[([^]]*)\]\s*'
         + (r'Mathlib layer replay ([1-9]\d*) safe declarations, omitted (\d+) code-generation declarations\s+'
            r'Mathlib roots ([^\n]+)\s*' if math else ''), result)
     if not match:
         raise ValueError(f'unexpected audit output\n{result}')
     credits.accepted(match[4])
-    credits.accepted(match[7])
-    replay_math, omit_math = (int(match[8]), int(match[9])) if math else (0, 0)
+    credits.accepted(match[8])
+    replay_math, omit_math = (int(match[9]), int(match[10])) if math else (0, 0)
     if bool(math) != bool(int(match[6])) or replay_math < int(match[6]):
         raise ValueError('inconsistent count of Mathlib declarations')
     return dict(replayed=int(match[1]) + replay_math, omitted=int(match[2]) + omit_math,
-                replayedTheorems=int(match[3]) + int(match[6]),
+                replayedTheorems=int(match[3]) - int(match[7]) + int(match[6]),
+                repeatedStdTheoremEntries=int(match[7]),
                 stdTheorems020=int(match[5]), mathlibTheorems020=int(match[6]),
                 mathlibReplayed020=replay_math, mathlibOmitted020=omit_math,
-                mathlibRoots=match[10].split(', ') if math else [],
-                axioms=sorted(x.strip() for x in match[7].split(',')))
+                mathlibRoots=match[11].split(', ') if math else [],
+                axioms=sorted(x.strip() for x in match[8].split(',')))
 
 
 def verify(args, work):
