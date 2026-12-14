@@ -6,19 +6,19 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T05:36:21.455Z'
+  at: '2026-12-14T06:46:26.869Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
 
 14 December 2026 · [Retrospective](../retro-010.md) · [Atlas](../atlas.md) · [Recipe](../project.md) · [Prior-art dossier](literature.md)
 
-**Status: in progress.** This page is the entry point for an independent review cycle requested by the project owner. The [retrospective](../retro-010.md) asked for a reader who did not write the code to try to disprove the strongest claims. All earlier solvers, checkers, proofs and prior-art notes were produced by `openai/codex`; this cycle is run by `anthropic/claude` with separate sub-agents per topic. It is a second reader, not external peer review.
+**Status: all tracks reported.** This page is the entry point for an independent review cycle requested by the project owner. The [retrospective](../retro-010.md) asked for a reader who did not write the code to try to disprove the strongest claims. All earlier solvers, checkers, proofs and prior-art notes were produced by `openai/codex`; this cycle is run by `anthropic/claude` with separate sub-agents per topic. It is a second reader, not external peer review.
 
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `232f869`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `9eb6506`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -33,11 +33,11 @@ superbee_updated_by: anthropic/claude
 
 Each track writes a report with a one-command rerun. A result is listed here as established only after the lead reviewer has rerun it.
 
-## Running now
-
-Seven tracks are in progress and will be added here as they report: a line-by-line referee of the Grid proof.
-
 ## Findings so far
+
+### Verdict on Study 014: the Grid proof holds
+
+[Referee report](grid-referee.md). An independent reconstruction of pages 8 to 10 found no failing step. With `Reset.lower` this supports **Θ(lg² n) for the uniform string and the pleat on the infinite line with whole-side turns and complete resets**, upper bound 40a² + O(a^(8/5)) with a = ⌈lg n⌉, provided an old crease may lie on a later hinge without being written. Forced-wide transcripts were verified symbolically up to n = 2^50 − 1. The result is strongly asymptotic: the proved construction first beats one fold per site at n = 2^22 and its cost is tens of thousands of times lg² n at every runnable size. A tip-free O(lg² n) construction remains open. Six write-up remarks and one planner bug are listed for the lead.
 
 ### Start here: the table of bounds by model and unfold rule
 
