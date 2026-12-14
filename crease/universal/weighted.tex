@@ -1,0 +1,215 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.91in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What is a checkpoint worth?},pdfauthor={Crease research project}]{hyperref}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\definecolor{ink}{HTML}{122E27}
+\definecolor{accent}{HTML}{B5411B}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 016 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Draft for independent review \quad / \quad Weighted checkpoints}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{23}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\begin{document}\color{ink}\raggedbottom
+\titleline{What is a checkpoint worth?}
+\tagline{Scheduling expensive steps in reverse differentiation and in paper folding}
+
+Two schedules differentiate the same 128 training updates. Each can save eight model states. One runs 330 forward updates. The other runs 366. Which does less work?
+
+\begin{center}
+\begin{tikzpicture}[x=.00069cm,y=.84cm]
+\foreach \y/\z/\colour/\labeltext/\qty in
+ {3/13888/ink/Folding traversal/{13,888},2/10200/accent/Binomial/{10,200},
+  1/5952/sea/Weighted/{5,952},0/4048/gray/Full tape/{4,048}}{
+ \fill[\colour] (0,\y) rectangle (\z,\y+.53);
+ \node[left,text=ink,font=\sffamily\small] at (0,\y+.25) {\labeltext};
+ \node[right,text=ink,font=\sffamily\small] at (\z,\y+.25) {\qty};}
+\end{tikzpicture}
+
+{\small Training examples processed on forward updates, including recomputation.\\
+The first three controllers save at most eight inputs. Full tape saves 127.}
+\end{center}
+
+Six of the batches have 512 examples apiece. The remaining 122 have eight. The weighted schedule does 36 more steps than the binomial one but processes 4,248 fewer examples. Every method also makes one reverse pass through 4,048 examples.
+
+\head{Three results}
+\claim{Known costs} For $T$ steps, $B$ suspended equal-size inputs and nonnegative prices, we give an exact $O(BT^2)$ arithmetic algorithm for schedules allowing arbitrary saves, restores and evictions. It suffices to use a stack even with per-pullback charges for holding inputs. The optimizer uses a quadrangle inequality across intervals. A four-input example breaks its shortcut when save sizes vary.
+
+\claim{Unknown costs} We give the exact worst-case competitive ratio for a deterministic schedule chosen before seeing the prices, relative to the best informed schedule. An adversary can concentrate almost all work at a single position. A binomial bound on tree shapes is sharp.
+
+\claim{Return to folding} For the Study 014 Pebble algorithm on $2^m-1$ marks, we price every binary split tree exactly. The best such tree costs
+\[
+                 (2.7421059\ldots)\,m^2\log_2 m+O(m^2).
+\]
+Thus changing only the split rule in that algorithm cannot eliminate its logarithmic overhead. Other methods already do better. This is a theorem about one construction, with no general lower bound or priority claim implied.
+
+\page{An exact schedule for known prices}{known}
+\tagline{A capacity constraint on one side of a binary tree}
+
+One working input moves from $x_t$ to $x_{t+1}$ at price $w_t$. A controller can freely copy it into any free slot, drop any copy, or restore any copy to the working register. The only way back is to restore. Pullbacks require their inputs $x_t$ in order $T-1,\ldots,0$. A pullback leaves the input intact and charges $h_t$ per occupied slot. All prices are nonnegative. Sum the two price lists on half-open intervals as $W$ and $H$. The initial register is $x_0$. There is no free permanent copy. The extra terminal evaluation seeding the adjoint costs $w_{T-1}$ once for every schedule and is excluded below.
+
+Consider reversing $[i,j)$ from $x_i$ with $b$ free slots. Split at $k$, save $x_i$, advance to $x_k$, reverse $[k,j)$, restore and free the save, then reverse $[i,k)$. Singletons cost zero. Longer intervals are impossible at $b=0$. The minimum among these trees obeys
+\[
+  D_b(i,j)=\min_{i<k<j}\{D_b(i,k)+W(i,k)+D_{b-1}(k,j)+H(k,j)\}.
+\]
+The split accounts for every advance to $x_k$ on that sweep and one occupied slot throughout the upper child. Page 3 proves that this restriction loses nothing.
+
+\head{Why only a narrow range of cuts matters}
+For $a\le u<v\le d$, the interval costs satisfy the Monge inequality
+\[
+           D_b(a,v)+D_b(u,d)\ \le\ D_b(a,d)+D_b(u,v).
+\]
+For one save the forced cost on $[i,j)$ is $\sum_{t=i}^{j-2}(j-1-t)w_t+H(i+1,j)$, which satisfies the inequality directly. Induct on $b$, then on outer length. Shared endpoints give equality.
+
+Take optimal splits $k,l$ in $[a,d),[u,v)$. If $k\le l$, use $k,l$ in the two intervals on the left. Lower children are unchanged. Apply the inequality for $b-1$ to the upper children. If $k>l$, use $l,k$ on the left. Upper children are unchanged. Apply the shorter-interval inequality at $b$ to the lower children. Prefix sums make the work and rent totals identical in each comparison. For $v=u+1$, the inner interval has no split. If $k\le u$, split $[a,v)$ at $k$, then apply the upper inequality and $D_b\le D_{b-1}$. If $k\ge v$, split $[u,d)$ at $k$ and apply the shorter lower inequality. Any omitted work or rent is nonnegative.
+
+For the leftmost optimal cut $K_b$, this gives
+\[
+             K_b(i,j-1)\le K_b(i,j)\le K_b(i+1,j)
+\]
+when $j-i\ge3$. A violation would allow swapping the two cuts by the upper or lower Monge inequality, giving an earlier minimizer. On each length diagonal the search widths telescope to $O(T)$. Thus $O(BT^2)$ trials suffice. The code keeps two cost layers and $O(BT^2)$ cut indices.
+
+\page{When a tree suffices}{blind}
+\tagline{A persistence argument and an exact minimax ratio}
+
+\claim{Known prices} We adapt Beaumont et al., section 4.1, to include rent. Take any schedule on $[i,j)$. Without increasing the visit count of any step or occupancy at any pullback, minimize total advances, then saves. Before the first pullback, sweep directly to $x_{j-1}$, making just the copies then present. Merge duplicates and omit useless actions.
+
+Each such copy $x_a$ persists until needed for pullback $a$. Indeed if dropped early, each useful read from that copy must first advance to $x_{a+1}$ before another save or pullback. Saving $x_{a+1}$ instead on the same sweep skips this advance on every read. Occupancy never increases and at least one advance disappears. A copy with no useful read can be omitted. We count releasing a copy upon its last read for its own pullback as persistence.
+
+For $j>i+1$, $x_i$ must be saved. Let $k$ be the smallest larger index saved on that sweep, or $j-1$ if none. Set aside $W(i,k)$ for the first advance segment and $H(k,j)$ for holding $x_i$. Project onto $[k,j)$ with one fewer slot. Any later entry from below can use the retained $x_k$. A singleton needs no further entry. Project separately onto $[i,k)$ from $x_i$, omitting the initial advance and activities at or above $k$. Keep the save of $x_i$ and any later preparations below $k$ in order. Returns from above always use restores. Thus both projections are feasible and consume at most the remaining counts componentwise. Induction gives a tree no worse for any prices.
+
+\head{Planning before seeing prices}
+Let $L_t,R_t$ count left and right edges to leaf $t$, with $[i,k)$ on the left. Left edges charge advances, right edges charge rent. Tree cost is $w_{T-1}+\sum_t(L_tw_t+R_th_t)$.
+Trees give exactly the Pareto frontier. At the first differing cuts $k<l$, leaf $k-1$ takes one left edge locally in the first tree and at least two in the second. Leaf $l$ takes one right edge in the second and at least two in the first.
+
+Take $B\ge2$ and positive forward prices. With zero rent, the worst ratio of a fixed tree to the informed optimum is $\max(1,\max_t L_t)$. Every nonfinal step is paid at least once. Conversely, concentrate the price at a nonfinal $t$ with most visits. A first split at $t+1$ pays it once, since the upper child still has a save. Take the price to infinity.
+
+A tree with $L_t\le r$ and $R_t\le b$ fits at most $\binom{r+b}b$ leaves. With either budget zero only a leaf fits. Each child consumes one unit on its own side. Pascal's identity gives this bound and realizes every smaller positive size. Thus the best deterministic ratio is the least integer $r\ge1$ with $T\le\binom{r+B}B$.
+
+With adversarial rents too, take the maximum also over $R_t$. Every $t>0$ pays at least one rent. Splitting at $t$ pays its rent once since it is leftmost in the right child. Replace both occurrences of $B$ by $\min(B,r)$ in the capacity test. With one save the tree is forced and both ratios are one.
+
+\page{Differentiating irregular training}{learning}
+\tagline{Reproduction on a synthetic streaming logistic regression task}
+
+Generate a sequence of binary classification batches using a known eight-dimensional teacher $\theta$. For batch $A_t$ of size $w_t$ with feature row $z$ and label $y$, train by
+\[
+ x_{t+1}=x_t-\frac{0.12}{w_t}\sum_{(z,y)\in A_t}(\sigma(z^\top x_t)-y)z,\qquad
+ \sigma(q)=(1+e^{-q})^{-1}.
+\]
+Differentiate $\frac12\|x_T-\theta\|^2$ with respect to the starting vector. Each pullback applies $I-\frac{0.12}{w_t}\sum p(1-p)zz^\top$ to its incoming adjoint, where $p=\sigma(z^\top x_t)$. The implementation recomputes these probabilities from the input and training data. No internal activations are saved.
+
+\head{Four preregistered cases, 128 updates each}
+Each entry counts forward examples. Default size eight. Early and late raise only the first or last batch to 4,096. Periodic raises every 23rd starting at zero to 512. The budget eight is the actual peak of the original folding traversal. Columns B2 and W2 repeat the binomial and weighted comparison with only two saves.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Case & Full tape & Folding & Binomial & Weighted & B2 & W2\\
+\midrule
+Steady   & 1,024 & 3,304 & 2,640 & 2,640 & 9,928 & 9,928\\
+Early    & 5,112 & 23,744 & 10,816 & 6,848 & 67,160 & 33,520\\
+Late     & 5,112 & 7,392 & 6,728 & 6,728 & 14,016 & 14,016\\
+Periodic & 4,048 & 13,888 & 10,200 & 5,952 & 37,144 & 23,592\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last step is evaluated once in every plan. An expensive final batch therefore preserves the tie of the uniform case. Eight saved vectors contain 512 bytes of doubles, two contain 128 bytes and full tape holds 8,128 bytes. This excludes working arrays, controller tables, the input data and object overhead. For the periodic case the optimizer tested 125,228 cuts versus 2,454,656 for a full scan with the same one-save shortcut.
+
+\head{Timing and accuracy}
+On five rotated trials, periodic replay took a median 22.55 ms for binomial and 16.98 ms for weighted, ranges 21.02--27.01 and 15.32--18.41 ms. Generating the weighted plan separately took 32.04 ms on this run. The saving can matter when many training runs share the same batch sizes. Single-use work can lose to planning overhead.
+
+All gradients agreed exactly across schedules. Independent complex perturbations with a different residual formula gave a worst absolute discrepancy below $8.2\cdot10^{-16}$. A real centered directional test differed by less than $10^{-10}$.
+
+\page{Pricing real folds}{pebble}
+\tagline{An exact objective for all binary split trees in Pebble}
+
+Take $N=2^m$, $m\ge2$, with sites $1,\ldots,N-1$. An integer turn reflects all layers on one side of a hinge in an infinite strip. A reset flattens the strip, preserving the last sign. Never bend the exterior or place an earlier tip at a later hinge. For a uniform target, Study 014's Pebble prepends phases to a suffix correcting known classes modulo $P$. Given known $c,x$, reflection gains $2c-x$ by bending opposite arms $c\pm|x-c|$ about centers $c+kP$. Repair missing edge targets individually.
+
+Split center indices by parity. Cover each parity list by the largest power-of-two block that fits from either end, using one block if exact. A block of $2^s$ centers costs $s+1$ preparation turns and one terminal. With $P=2^{\ell+2}$, write $z=N/P=2^t$. For $z$ consecutive usable centers the price is $A(t)=2t+2$. For $z-1$ it is
+\[
+               C(0)=0,\qquad C(1)=2,\qquad C(2)=5,\qquad
+               C(t)=3t+1\quad(t\ge3).
+\]
+Indeed for $t\ge3$ the lists have lengths $2^{t-1}$ and $2^{t-1}-1$. The latter takes two blocks of length $2^{t-2}$.
+
+The traversal visits exponents $\ell=m-2,\ldots,0$. Set $t_\ell=m-2-\ell$. At a split $[i,j)$ at $k$, double both signs of powers from $2^i$ through $2^k$ at the entry period $2^{j+1}$. Each gain clips one target because the opposite arm reaches 0 or $N$. The price excluding edge repairs is $2(k-i)C(t_{j-1})$. Then preserve the signed starting power through leaves $k,\ldots,j-1$. At leaf $\ell$ this costs
+\[
+                A(t_\ell)+C(t_\ell)+1 .
+\]
+The axis $P/4$ reflects $2^i$ to $P/2-2^i$ with no loss and $-2^i$ to $P/2+2^i$ with one missing site. That repair is unique because $i<\ell$, so the two nonzero bits identify the leaf and the saved power.
+
+Each leaf also reflects zero in $P/4$ at cost $C(t_\ell)$ before singles. The remaining distinct singles are 1 and $N-1$, all powers $2,\ldots,N/2$ and the mirrors of powers below $N/2$. Every boundary $k$ between adjacent leaves is a split, doubling both signs up to $2^k$. The $2m-1$ sites cannot equal a two-bit repair. Even the only two-bit mirror $N-N/4$ would need $i=\ell$. Thus add the constant $2m-1+\sum_\ell C(t_\ell)$ once. The exact optimum follows by minimizing the sum of split prices over cuts recursively. Here the doubling price depends on $j$, so the code scans every cut.
+
+\page{The limit of changing the split}{coefficient}
+\tagline{The sharp leading coefficient for this family}
+
+Let $\lambda>0$ satisfy $2^{-6\lambda}+2^{-5\lambda}=1$ and write $\alpha=2^{-6\lambda}$. The minimum price from page 5 as $m$ tends to infinity is
+\[
+                 \frac{1}{2\lambda}m^2\log_2 m+O(m^2).
+\]
+We give a direct proof because a balanced tree alone would supply only an upper bound. All logarithms on this page are base two.
+
+\head{Lower bound}
+At a split let $L=k-i$, $R=j-k$, $s=L+R$ and $x=t_{j-1}$. The split charge equals
+\[
+             x(6L+5R)+\tfrac52 R^2+O(s).
+\]
+The potential of $[i,j)$ is $\Phi=\lambda^{-1}(\sum_{u=i}^{j-1}t_u)\log s$. It vanishes on leaves. Subtracting both child potentials gives
+\begin{align*}
+ \lambda\,\Delta\Phi
+   &= x\big[L\log(s/L)+R\log(s/R)\big]\\
+   &\quad+\big[LR+\tfrac12 L(L-1)\big]\log(s/L)
+        +\tfrac12 R(R-1)\log(s/R).
+\end{align*}
+The bracket multiplying $x$ is at most $\lambda(6L+5R)$ by concavity of $\log$, applied to $\alpha s/L$ and $(1-\alpha)s/R$ with weights $L/s,R/s$. Both square terms are $O(LR)$ since $\log(1+u)\le u\log e$. Also
+\[
+           LR\log(1+R/L)\le\tfrac52\lambda R^2+O(LR),
+\]
+because $\log(1+u)-\tfrac52\lambda u$ is bounded above. Thus the charge is at least $\Delta\Phi-O(LR)$, using $s\le2LR$. Every pair of distinct leaves separates at exactly one split, so $\sum LR=\binom{m-1}2$. The root potential gives the claimed lower bound up to $O(m^2)$.
+
+\head{Upper bound}
+Choose $L$ nearest $\alpha s$ in $1,\ldots,s-1$. Price each left edge by 6, each right edge by 5. A path of cost $p$ ends in a subtree of size at most $(m-1)2^{-\lambda p}+1/\alpha$, since the rounding error per edge is at most one and the larger fraction is $1-\alpha$. Once $p$ reaches $\lambda^{-1}\log(m-1)$ only a bounded number of edges remain. At each leaf $u$ the real charges contributed by its left and right ancestors are at most $6t_u+O(1)$ and $5t_u+O(1)$ per edge respectively, since $t_{j-1}\le t_u$. Sum over leaves and add the $O(m^2)$ fixed price. This proves the matching coefficient.
+
+\page{Reproduction and limits}{scope}
+\tagline{Which comparisons are exact, and what prior work covers}
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+$m$, with $2^m-1$ marks & 5 & 8 & 10 & 14 & 20 & 30 & 50\\
+\midrule
+Balanced Pebble & 61 & 285 & 541 & 1,367 & 3,401 & 9,254 & 31,338\\
+Best Pebble tree & 61 & 280 & 534 & 1,330 & 3,341 & 9,073 & 30,568\\
+Study 015 Packet & 19 & 87 & 231 & 656 & 1,478 & 3,659 & 11,287\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are actual paid turns including repairs. The tree optimum fixes Pebble's gains and dyadic block cover. Packet changes the underlying moves.
+
+\head{Checks to run}
+Run these commands in \texttt{crease/universal} with Node 24 and Python 3.12. Keep the sibling folders \texttt{construction} and \texttt{transfer}. No external packages are needed.
+\begingroup\small
+\begin{verbatim}
+python3 -B weighted_test.py
+python3 -B weighted_bench.py --repeats 5
+node --test weighted-pebble.test.mjs
+node weighted-pebble.mjs
+\end{verbatim}
+\endgroup
+We checked the Monge solver against exhaustive cuts with binary prices through five inputs and randomized large-integer prices through 25. Independent Dijkstra search with arbitrary eviction agreed through seven inputs with nonfinal work 1 or 9 and no rent, and through six inputs with nonfinal work 0 or 9 and rent 0 or 5. We used up to three saves. Independent vector search recovers the full Pareto frontier through seven inputs at these budgets. The minimax checks enumerate trees through ten inputs. On paper strips, actual paid turns and strict stack replay agree for 626 small trees. Progression checks cover all four targets at $2^{50}-1$. The existing JavaScript planner stops at $2^{50}$ sites.
+
+\head{A restriction that matters}
+Changing the size of each saved state breaks the shortcut on page 2. With sizes $(2,1,1,1)$, capacity two, unit work and zero rent, $[0,4)$ can split only at 3. On $[1,4)$ the unique optimum is 2. The neighboring cut would rule out the only feasible root.
+
+\head{Related work}
+\href{https://arxiv.org/pdf/1606.03401\#page=14}{Gruslys et al., equations 21--25} already give a weighted layer recurrence with variable memory. \href{https://arxiv.org/pdf/1911.13214\#page=11}{Beaumont et al., sections 4.1--4.2} describe persistence for equal sizes, citing Griewank and Walther (2008), and show a variable-size case where persistence loses. Our search reduction uses the quadrangle-inequality technique associated with \href{https://doi.org/10.1145/800141.804691}{Yao (1980)}. See also \href{https://arxiv.org/pdf/2106.13879\#page=3}{Zhang and Constantinescu, section 2.2} for binomial checkpointing and the dependence on saved stages. These are comparisons of mathematical models. We make no claim of novelty, speed against those packages, or machine-checked proofs for this note.
+\label{lastpage}\end{document}

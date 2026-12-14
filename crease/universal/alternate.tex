@@ -1,0 +1,38 @@
+\page{How fast can a grid gain new sites?}{cleanwindow}
+\tagline{A limit on arbitrary phases under the contact ban}
+
+Consider the infinite strip with whole-side folds and complete resets. We work backwards from a suffix of a correct all-M program. Fix any shifted lattice $r+S\mathbb Z$ for integers $r,S$ with $S\ge2$. Let $E$ consist of \emph{every} off-lattice site touched by the suffix, including forgotten sites. Write $H=1+|E|$ and $T=(n+1)/S$.
+
+\claim{One-phase bound} If no older tip can touch a later axis in the same phase, prepending one phase increases $H$ to at most
+\[
+             H'\le 18H+\sqrt{24HT}\le23\sqrt{HT}\quad
+             \text{(last inequality for $H\le T$).}
+\]
+There is no assumption on the shape of the phase. The statement transfers to all-V and both pleats by reversing senses globally or at even hinges.
+
+\head{The signs in a window}
+Ignore a phase with no bends. Let $h$ be the first material point to bend. Every subsequent bend $y$ has a companion at $2h-y$. The first fold identified their reversed neighborhoods and all later whole-side maps preserve the identification. They receive opposite signs. Each bends only once, because its neighbors then coincide. Thus every V in this phase must be touched by the suffix.
+
+Cut $[0,n+1]$ at $h$, at $E$ and at its mirrors $2h-E$ inside the interval. These cuts yield at most $2H$ windows. Measure residues relative to $r$ and put $b=2(h-r)\bmod S$. For any new bend inside a window neither it nor its mirror is in $E$. Thus the V member must have residue zero, and the M member residue $b$. If $b=0$, all off-lattice additions lie on cuts. Otherwise the residues fix both signs.
+
+\head{All interior bends follow a single path}
+For $b\ne0$ split a window at the first interior bend $x$. The interval had remained straight until this bend, so the split point is unique. No interior point $y$ of the shorter child can bend subsequently. Its mirror about $x$ lies strictly inside the other child and would receive the opposite sign. Such a pair must have residue sum $b$, whereas $2(x-r)$ is zero or $2b$ modulo $S$. Both are impossible. For a tie either child can be called shorter.
+
+Continue splitting the longer child. Every remaining interior bend lies there. The resulting single path can consume intervals from either end. The contact ban will limit how often it can do so.
+
+\page{The price of leaving the grid}{cleancost}
+\tagline{Strictly increasing gaps emerge from geometry}
+
+Suppose consecutive splits from the left occur at $\ell$ then $x$, with any number of right splits between. At $x$ the old tip $\ell$ is identified with $2x-\ell$ in the longer child, possibly its endpoint. No point strictly between $x$ and $2x-\ell$ can bend because it has a shorter-child mirror. The point $2x-\ell$ itself is forbidden by the old tip. Thus the next left split must be beyond $2x-\ell$. Gaps between successive left splits strictly increase. The right splits obey the same rule.
+
+The $u-1$ gaps among $u$ left splits have at most three residues $0,b,-b$ modulo $S$. At most three fit in each half-open bin of width $S$. Summing $S\lfloor i/3\rfloor$ for $0\le i\le u-2$ bounds their total below by $S\max(0,u-4)^2/6$. The two ends consume disjoint lengths. In a window of length $D$ with $k$ interior bends this gives $D\ge S\max(0,k-8)^2/12$. Summing $k\le8+\sqrt{12D/S}$ by Cauchy--Schwarz over at most $2H$ windows, then adding at most $H$ new cut sites, proves the claimed bound.
+
+\head{An obstruction to repeated refinement}
+Take $m=\lceil\log_2 n\rceil$. Suppose a contiguous set of phases, read backwards, raises $H/T$ from at most $m^{-\delta}$ to at least a fixed $c\in(0,1]$, where $\delta>0$ is fixed and $T\ge2^{m/3}$. It costs $\Omega(m\log\log m)$ turns. Indeed, assume cost at most $m^3$, since otherwise we are done. A phase of fewer than $m/8$ turns bends fewer than $2^{m/8}$ sites by doubling. All such phases together add at most $m^3 2^{m/8}/T<m^{-\delta}$ for large $m$. Up to the first crossing of $c$, after $t$ longer phases the ratio is bounded by
+\[
+                 24^2(2m^{-\delta})^{1/2^t}.
+\]
+Induct using $23\sqrt{H/T}$, with the slack absorbing the short phases. Thus $t\ge\log_2\ln m-O(1)$. With $\Omega(m)$ disjoint such refinements, even at different spacings, the cost is $\Omega(m^2\log\log m)$. This only limits programs actually passing through these sparse states.
+
+\head{Sharpness and failure with carried tips}
+Take $d_i=1+2i(i-1)$, $1\le i\le k$, $h=4+d_k$, $n=2h-1$. Fold left at $h$, then $h+d_i$, rising sign M. The increasing gaps keep tips clear. Only $h-d_i$ receive V. A suffix of single corrections on $4\mathbb Z$ suffices on the touched sites. Prepend singles for untouched sites. Here $H=1$, $H'=k+2$, $T=k(k-1)+5/2$. The square root is attained in order. Taking $d_i=1+4(i-1)$ instead carries tips and gives $H'=1202>23\sqrt T$ at $k=1200$.

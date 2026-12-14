@@ -14,6 +14,10 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 016 · The last writer
+
+[Explore the decision theorem and reproduce the results](universal/README.md). Run `sh crease/universal/verify.sh` for the combined audit or `node crease/universal/demo/build.mjs /tmp/Last-fold.html` for the offline interactive strip. The proof identifies exactly which periodic targets have cost below squared-log order with complete resets. The strict uniform and alternating cases remain open.
+
 ## Study 015 · One sign changes the price
 
 [See the bounds, applications and reproduction guide](transfer/README.md), [find one bad byte](transfer/demo/strides.html), or [run heat in reverse](transfer/demo/adjoint.html). The new study classifies fixed repeating words under the whole-side reset rule and investigates the stricter ban on old tip contact. Run `sh crease/transfer/verify.sh` for the combined audit.

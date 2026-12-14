@@ -1,0 +1,84 @@
+\page{A cheaper way to carry a power}{pricepair}
+\tagline{Whole sides, integer hinges, complete resets, old tips permitted}
+
+\claim{Bound} For every $n\ge1$ put $a=\max(2,\lceil\log_2 n\rceil)$. The uniform and alternating targets, with either first sign, each admit a program of cost
+\[
+                     \tfrac72 a^2+O(a^{7/4}).
+\]
+This reduces the ratio of the leading upper and lower coefficients from 80 to 7. We bound the optimum by exhibiting a program. The optimum need not have a limiting coefficient.
+
+\head{Two ways to prepare a reflection}
+Build an all-M program backwards, keeping the suffix invariant. A class is known if the suffix touches all its sites in $[1,n]$. Every site the suffix touches ends correct. In all residue formulas below, classes refer to material coordinates. For a known axis $c$ and sources $z$ modulo $P$, gain $y=2c-z$ modulo $P$ by the following rules.
+
+\claim{Ordinary batch} Use centers $c+kP$, splitting even and odd $k$ into separate preparations with radius $P$. For each request fold at distance $d=(c-z)\bmod P$ from the last prepared center. The right arm gains $y$, the left arm is a known source. Zero distances require no work. Either arm can instead be the requested one by changing the sign and replacing $d$ by $P-d$.
+
+\claim{Paired batch} If $c+P/2$ is also known, use all centers $c+kP$ in a single preparation with radius $P/2$. All preparation bends lie on one of the two known axes. Take the signed representative of $y-c$ in $(-P/2,P/2)$ and put M on its side. Either endpoint or zero would already be known. In either rule require distinct positive distances with nondecreasing gaps from zero, strictly inside the radius.
+
+\head{Edges}
+For centers of spacing $Q$ and greatest stop $D<Q/2$, take the entire consecutive list of centers in $[1+D,n-D]$. The preparation uses $1+\lceil\log_2 q\rceil$ turns for any positive count $q$, including nonpowers of two. Every in-range target missed by this list belongs to a center in $[1-D,1+D)$ or $(n-D,n+D]$. Each interval contains at most one center even if the list is empty. Add at most two singleton repairs per requested arm per list. Filler stops with no requested output need no repairs.
+
+\page{Turning four preparations into a level}{pricelevel}
+\tagline{One shifted representative per live power, regardless of sign}
+
+At level $l=a,\ldots,2$ let $S=2^l$, $P=JS$ with $J=LR$ odd. The stack holds increasing exponents $e_i$ and strictly increasing nonnegative ranks $r_i$. The suffix knows the $S$-grid and one class per record
+\[
+                X_i=r_i R2^a+2^{e_i}\pmod P .
+\]
+The top $t$ has $e_t=l-2$. Write $x=X_t$. Thus $x\equiv S/4\bmod S$. The following three batches use at most four preparations in all. The next page supplies their filler stops.
+
+\head{1. Obtain a paired axis}
+Choose the grid point $G=x-P/4$ if $J\equiv1\bmod4$, or $G=x+P/4$ otherwise. Both choices give $2G\equiv2x-P/2\bmod P$. Use an ordinary batch at $G$ with every $X_i$ as a source. It gains
+\[
+                  Y_i=2G-X_i,\qquad Y_t=x+P/2\pmod P .
+\]
+The key is that the reflection preparing the top axis also supplies every lower source needed for the later transfer.
+
+\head{2. Refine the grid}
+The paired batch at $x$ can now use distances $S/4,3S/4,\ldots,(2J-1)S/4$. Alternate the requested side starting with the right. For distances $S/4+kS$ the left source belongs to the $S$-grid. For $3S/4+kS$ the right source does. The targets are exactly $x+S/4+jS$ for $-(J-1)/2\le j\le(J-1)/2$. Together with the former grid they give every multiple of $S/2$. Constant gaps after the first admit carried tips.
+
+\head{3. Transfer the lower powers}
+Use a second paired batch at $x$ with sources $Y_i$ for $i<t$. It gains $2x-Y_i=X_i+P/2\bmod P$. Thus every lower record now holds modulo $P/2$. Pop the top. Before halving the numerical period, new records can be created as described on the last page of this construction.
+
+\head{After level two}
+Every even site and one odd class $x$ modulo $H=2J$ are known. From $k$ known consecutive odds $x,x+2,\ldots,x+2k-2$, reflect the last $q=\min(k,J-k)$ in the even axis $x+2k-1$. Ordinary distances $1,3,\ldots,2q-1$ gain the next $q$. Repeat until all $J$ odd classes are known.
+
+\page{How to connect the requests}{pricespace}
+\tagline{The moving axis and both signed arms must stay separated}
+
+For a capacity $K$ suppose $0\le r_1<\cdots<r_t\le6K$, $t\le K$. Use
+\[
+ L=12K+1,\qquad R=2(8K+4)^2+1,\qquad J=LR.
+\]
+First ignore the perturbations $2^{e_i}$ of lower records, accounting separately for the top. Multiplication by $2^{a-l}$ permutes residues modulo $L$.
+
+\head{Ordinary batch at the grid point}
+In units of $S$ the mandatory distances $(G-X_i)\bmod P$ are
+\[
+       (r_t-r_i)R2^{a-l}\ \pm J/4 + 1/4 - 2^{e_i}/S\pmod J.
+\]
+The ideal values without the last two terms are distinct multiples of $R$ shifted by a common quarter period, hence at least $R/4$ from either end. Perturbations lie in $[0,1/4]$. Thus the first distance and subsequent gaps exceed $(4K+4)^2$ when $K\ge2$. For $K=1$ there is a single request. Use integer filler positions in these units. Every filler source belongs to the $S$-grid.
+
+\head{Paired transfer}
+In the same units take the absolute value of the centered representative of
+\[
+           (r_i-r_t)R2^{a-l}+J/2 - 1/4 + 2^{e_i}/S\pmod J,
+                 \qquad i<t.
+\]
+Ideal signed values are at least $R/2$ from zero and at least $R$ from the half-period endpoints. Two cannot coincide even after taking absolute values. An opposite pair would require $r_i+r_j-2r_t=0\bmod L$, impossible since this difference is strictly negative and greater than $-L$. Separation is at least $R$ before perturbations. Use filler positions $S/4+(S/2)\mathbb Z$ in actual distances. Both arms then belong to the newly available half-grid.
+
+\head{Interpolation in either filler lattice}
+Now use units of the filler spacing. From the previous mandatory stop (initially zero) with incoming gap $g<4K$, take the first strictly positive jump $h\ge g$ to a filler. Then $h\le g+1$. Let $s=\lceil h\rceil$. The remaining distance $D$ to the next request exceeds $(4K+4)^2-h\ge s^2$. Take $q=\lfloor D/s\rfloor\ge s$. Use $q$ steps of length $s$, adding one to the last $\lfloor D-qs\rfloor$ steps and the fractional remainder to the final step. These steps never decrease and the last is below $g+4$. There are at most $K$ requests, proving the induction. Each path has at most $J$ filler positions.
+
+\page{Create both endpoints before descending}{pricecount}
+\tagline{A single preparation doubles a power and acquires both of its lifts}
+
+Let $b=\lceil(a-1)^{1/4}\rceil$. Visit exponents $[0,a-1)$ from high to low. Subdivide each nonsingleton interval into consecutive children of width $\lceil\text{length}/b\rceil$, shortening the last as needed. At most four subdivision depths suffice. Initially store the two endpoints $0,a-2$ with ranks zero and one, using only the former if equal. Since $S=2^a\ge n$, at most three singleton repairs supply these records and the grid.
+
+\head{Descent}
+On entering $[u,v)$ its endpoints $u,v-1$ are available. Consume the top by the three batches above unless already consumed by its parent. A singleton then returns. For a longer interval, before reducing the period, scan powers from $u$ up to $v-2$ by doubling. Keep both endpoints of every child except the consumed top. Visit children in reverse order. The last child inherits the consumed top and the same paired period for its scan. Every other child consumes its own top. In particular only lower exponents survive any completed child, and every new record is pushed above all remaining ones. At most $K=2+8b$ records are live. The actual peak may replace this ceiling.
+
+\head{One doubling}
+For current representative $z$ choose the next $y$ by doubling its perturbation and keeping its rank if temporary. For a retained record increase rank by some $1\le j\le6$ satisfying $\|j2^{a-l}/L\|\le1/7$, where the norm is distance to an integer. Among seven consecutive multiples starting at zero two are this close on the unit circle. Ranks stay within $6K$ since temporary steps preserve the last retained rank. As $e_y\le l-3$, the absolute centered difference $d$ of $y-z$ satisfies $0<d\le P/7+S/16<P/6$. At the paired axis $z$ use distances $d,P/2-d$ for $y,y+P/2$. Both sources $2z-y$ and $2z-y+P/2$ are on the half-grid. Thus the next step can again use a paired axis.
+
+\head{Sum the prices}
+At level $l$ each preparation costs at most $a-l+1$, since its center spacing is at least $S$. The four preparations sum to at most $2a(a-1)$ over all levels. Each level adds at most $6J+9K$ stops and repairs. A doubling costs at most $a-l+7$. At depth zero $l=a$. At each other depth each produced exponent $e$ occurs at most once, with $l\ge e+2$. Thus the variable part $a-l$ sums to at most $3a^2/2$. The remaining cost is $O(aJ+a\log J)$ including final odds. Since $J=O(a^{3/4})$ this proves the bound. Reverse all signs or flip senses at even hinges to obtain the other targets.

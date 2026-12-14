@@ -1,0 +1,14 @@
+\page{Checking 139 million turns}{storage}
+\tagline{A certificate from world hinges alone\quad /\quad Complete resets with carried tips}
+
+For $n=2^{50}-1$ the guaranteed-width Grid construction needs 21,661,793 distinct single-site repairs. The old generator exhausted V8's $2^{24}$-entry Set capacity even at $2^{44}-1$. Instead, factor a site as $2^k(2i+1)$ and use bit $i$ in a sparse row for $k$. This representation is injective. Append a site to packed storage only on its first visit. Store a dyadic preparation by its initial hinge, center count and pitch. Runs of constant stride encode long address lists. Expand one phase at a time.
+
+\head{An independent reverse scan}
+Read the emitted phases last to first, preserving turn order within each. Maintain the invariant that every site already visited ends with the right sign. For an alternating target, normalize the senses by the parity of the world hinge, which equals material parity under integer reflections. Check that rising crossings request the right sign. Every falling crossing must already be covered.
+
+The last decrease in successive hinge gaps identifies the end of a dyadic preparation. Check exact halving up to that point, then strictly positive nondecreasing gaps with total sweep distance below the last pitch $P$. If the initial hinge is $H$ and the sweep starts at $B$, the centers run from $2H-B$ through $B$ by $2P$. The two extreme arms must be inside $1,\ldots,n$. A block of $q$ centers and $s$ stops has $2q-1+2qs$ fresh writes, of which $q-1+qs$ require later repair.
+
+Group consecutive blocks with the same pitch, center class $c$ modulo $P$ and list of distances. Track the covered center indices as a contiguous interval per parity. Before crediting any gain, require full coverage of $c$ and all $c-d$ for the listed distances $d$. For each right class $c+d$, every site outside the observed blocks must have an individual stamp. This certifies the entire class. Moving to $P/2$, a class is covered if both lifts are covered. The coarsest such inference starts from individual sites. Single-center phases can be checked pointwise. Finally require full coverage of every remaining class.
+
+\head{What passed}
+The scan verified 23,219,957 phases, 139,212,613 turns and 5,821,515,816,780,425 fresh writes, with peak process memory below 1 GiB on the test host. The checker requires left-moving Grid blocks and a descending dyadic period chain in reverse. It can reject valid programs outside that format. This verifies the discrete sign and boundary conditions of this transcript. It supplies no asymptotic proof or thickness guarantee.

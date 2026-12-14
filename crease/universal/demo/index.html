@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The last fold wins · Crease 016</title>
+<style>/* style */</style>
+</head>
+<body>
+<header>
+  <strong><svg width="39" height="24" viewBox="0 0 39 24" aria-hidden="true">
+    <path fill="#146b62" d="M0 20L10 3h19L19 20z"/>
+    <path fill="#083f39" d="M10 3l10 17h19L29 3z"/>
+    <path fill="#f38856" d="M29 3L19 20h20z"/>
+  </svg>CREASE</strong>
+  <small>Study 016 &nbsp; / &nbsp; Periodic folds</small>
+</header>
+<main>
+  <h1>The last fold <em>wins.</em></h1>
+  <p class="intro">A crease can change its mind. Give a strip a repeating pattern, then watch a single fold write several marks at once.</p>
+  <div class="lab">
+    <section class="left">
+      <small>01 &nbsp; / &nbsp; Design the target</small>
+      <h2>Six marks, on repeat</h2>
+      <p>Tap a letter to switch between a mountain&nbsp;(M) and a valley&nbsp;(V).</p>
+      <div id="motif" role="group" aria-label="Edit the motif"></div>
+      <div id="samples">
+        <button data-sample="MMMMMM">Uniform</button>
+        <button data-sample="MMMVMV">One fixed</button>
+        <button data-sample="MMMVVV">Both mixed</button>
+      </div>
+      <div id="rows">
+        <div>Odd <span>1 · 3 · 5</span><b id="odd"></b></div>
+        <div>Even <span>2 · 4 · 6</span><b id="even"></b></div>
+      </div>
+      <div aria-live="polite" id="result">
+        <strong id="regime"></strong>
+        <p id="why"></p>
+      </div>
+    </section>
+    <section class="bench">
+      <div class="top">
+        <small>02 &nbsp; / &nbsp; Replay the folds</small>
+        <small id="status"></small>
+      </div>
+      <svg id="paper" viewBox="0 -26 840 281" role="img" aria-label="Relief map of the signs on the opened strip">
+        <defs>
+          <filter id="blur" x="-20%" y="-70%" width="140%" height="240%"><feGaussianBlur stdDeviation="11"/></filter>
+          <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#fff" stop-opacity=".2"/><stop offset="1" stop-color="#0b322f" stop-opacity=".14"/></linearGradient>
+        </defs>
+        <g id="drawing"></g>
+      </svg>
+      <div class="key"><span>On the opened strip</span><span>▲ Mountain &nbsp; ▽ Valley</span></div>
+      <div class="strip"><small>Goal</small><code id="goal"></code></div>
+      <div class="strip"><small>Now</small><code id="ink"></code></div>
+      <div class="transport">
+        <button id="play">Play</button>
+        <button id="start" aria-label="Restart from the flat strip">↺</button>
+        <button id="prev" aria-label="Previous turn">←</button>
+        <button id="next" aria-label="Next turn">→</button>
+        <input id="cursor" aria-label="Paid turn" type="range" min="0" step="1">
+        <output id="time" for="cursor"></output>
+      </div>
+      <div class="explain" aria-live="polite">
+        <div><small id="step"></small><p id="action"></p></div>
+        <button id="jump"></button>
+      </div>
+    </section>
+  </div>
+  <section class="foot">
+    <div><small>The rule</small><p>Every turn folds all layers on one side of a hinge. Each straight crossing gets a sign. Opening the strip between phases is free and keeps the marks. Only the last sign at each site counts.</p></div>
+    <div><small>The prediction</small><p>Compare the best turn count with (log₂&nbsp;n)² as the number of marks <i>n</i> grows. The ratio tends to zero exactly when both rows are mixed. This prediction concerns long strips, so a short example can still cost more.</p></div>
+    <div><small>The replay</small><p id="note"></p></div>
+  </section>
+</main>
+<script id="data" type="application/json">/* plans */</script>
+<script>/* player */</script>
+</body>
+</html>

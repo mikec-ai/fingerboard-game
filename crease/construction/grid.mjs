@@ -1,7 +1,6 @@
 // Backward synthesis. Only the returned hinges use Number. Periods and
 // virtual checkpoint representatives can be much larger than the strip.
-import {centers} from './rays.mjs'
-import {retarget} from './sweep.mjs'
+import {gridBuilder} from './grid-program.mjs'
 import {slots,slotCount} from './slots.mjs'
 
 const mod = (x,m) => (x%m+m)%m
@@ -37,11 +36,10 @@ export function interpolate(stops,w) {
   return path
 }
 
-function compile(n,m,K,R,trial,visit) {
+function compile(n,m,K,R,trial,visit,goal) {
   const L=BigInt(2*K+1), M=L*R, N=BigInt(n)
-  const backward=[], saved=new Set(), active=[null,0]
+  const {save,path,pack,finish}=gridBuilder(N,goal), active=[null,0]
   let S=pow(m), P=M*S, valid=true
-  const save=h=>{if(1n<=h && h<=N) saved.add(Number(h))}
   const normalize=x=>mod(x,P)
   const alias=(slot,e)=>normalize(BigInt(slot)*R*pow(m)+pow(e))
   // Every arm source c-d modulo P is already covered by the suffix.
@@ -50,20 +48,21 @@ function compile(n,m,K,R,trial,visit) {
     if(!ds.length)return
     c=normalize(c)
     const lo=ceil(P-c,P), hi=floor(N+1n-P-c,P)
+    const edges=[-1n,0n,hi+1n].filter(k=>k<lo||k>hi).map(k=>c+k*P)
     for(const d of ds) {
       if(d<=0n || d>=P)throw new Error('bad address')
       // Only centers bordering the full cells can lose a desired arm.
-      for(const k of [-1n,0n,hi+1n]) if(k<lo || k>hi) save(c+k*P+d)
+      for(const base of edges)save(base+d)
     }
+    if(hi<lo)return
+    const stop=path(ds)
     for(const k of [lo,lo+1n]){
       if(k>hi)continue
       const q=(hi-k)/2n+1n
       let r=1n
       while(2n*r<=q) r*=2n
       for(const start of r===q?[k]:[k,k+2n*(q-r)]){
-        const prefix=centers(Number(c+(start+r-1n)*P),Number(r),Number(P))
-        const B=prefix.at(-1).h
-        backward.push([...prefix,...ds.map(d=>({h:B+Number(d),left:true,sense:'M'}))])
+        pack(Number(c+(start+r-1n)*P),Number(r),Number(P),stop,ds.length)
       }
     }
   }
@@ -139,17 +138,29 @@ function compile(n,m,K,R,trial,visit) {
   // At the last level ±c were ±M modulo 4M, hence M modulo 2M.
   // All even classes are known. Reflect the known odd to each other odd.
   for(let y=1n;y<P;y+=2n) reflectTo(y,M)
-  const phases=backward.reverse()
-  for(const h of saved) phases.push([{h,left:true,sense:'M'}])
-  return phases
+  return finish()
+}
+
+const standard={slotCount,slots}
+
+// Explicitly request a replayable, indexed stream at every size.
+export function gridProgram(n,goal={}) {
+  return build(n,standard,goal)
 }
 
 export function grid(n,goal={}) {
-  return scheduleGrid(n,{slotCount,slots},goal)
+  return scheduleGrid(n,standard,goal)
+}
+
+// Practical plans retain the historical mutable array interface. Beyond
+// four million turns even a single fully expanded array can exhaust RAM.
+export function scheduleGrid(n,traversal,goal={}) {
+  const plan=build(n,traversal,goal)
+  return plan.cost<=2**22 ? Array.from(plan) : plan
 }
 
 // The caller supplies a traversal respecting slots.mjs and its live bound.
-export function scheduleGrid(n,traversal,{wide=false,...goal}={}) {
+function build(n,traversal,{wide=false,...goal}={}) {
   if(!Number.isSafeInteger(n)||n<0||n>2**50)throw new RangeError('invalid mark count')
   let m=2
   while(2**m<n)m++
@@ -158,10 +169,10 @@ export function scheduleGrid(n,traversal,{wide=false,...goal}={}) {
   // Smaller spacings often admit the same paths. Only the final
   // successful plan is charged. wide=true forces the proof parameters.
   if(!wide) for(let r=1n;r<limit;r=2n*r+1n){
-    const p=compile(n,m,K,r,true,traversal.slots)
-    if(p)return retarget(p,goal)
+    const p=compile(n,m,K,r,true,traversal.slots,goal)
+    if(p)return p
   }
-  const p=compile(n,m,K,limit,false,traversal.slots)
+  const p=compile(n,m,K,limit,false,traversal.slots,goal)
   if(!p)throw new Error('guaranteed spacing failed')
-  return retarget(p,goal)
+  return p
 }

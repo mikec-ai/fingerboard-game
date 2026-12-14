@@ -30,8 +30,12 @@ audit() {
 }
 audit 53 ../reset Potential Geometry Counts Scores Full Blocks Sharp Colors Partial Result Examples
 audit 50 . FiniteBridge Finite FiniteParity FiniteChecks FiniteLattice FinitePacking FiniteSweep FiniteGain
-if [ "${1:-}" = "--transfer" ]; then
+if [ "${1:-}" = "--transfer" ] || [ "${1:-}" = "--universal" ]; then
   audit 35 ../transfer TipContact DyadicCriterion AffineLift Progressions Periodic IncreasingGaps FillerSweep MixedBlock
+fi
+if [ "${1:-}" = "--universal" ]; then
+  audit 47 ../universal CoverCells MixedPass MixedBatch LiveOrbit FastPrice FastPeriodic FastPair FastWindow FastBad FastLower FastCriterion
+  node ../universal/fast.audit.mjs
 fi
 if [ "${1:-}" = "--proof" ]; then exit 0; fi
 node --test ./*.test.mjs

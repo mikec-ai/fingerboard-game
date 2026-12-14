@@ -1,0 +1,268 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.91in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The last writer},pdfauthor={Crease research project}]{hyperref}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\definecolor{ink}{HTML}{122E27}
+\definecolor{accent}{HTML}{B5411B}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 016 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Draft for independent review \quad / \quad A periodic folding compiler}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{23}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\begin{document}\color{ink}\raggedbottom
+\titleline{The last writer}
+\tagline{A verified decision test and a cheaper way to program a folded strip}
+
+What can you tell about the cheapest folding program by reading one copy of the motif? Repeat the word on a long strip. Read every other letter, first from position one, then from position two. If both readings change sign, the price grows strictly slower than the square of the logarithm of the length. Otherwise no program can achieve that saving.
+
+\begin{center}
+\begin{tikzpicture}[x=.55cm,y=.58cm]
+\foreach \y/\s in {0/{M,M,V,V,M,M,V,V,M,M,V,V},-3/{M,M,M,V,M,M,M,V,M,M,M,V}}{
+\foreach \a [count=\i] in \s {
+\pgfmathtruncatemacro{\j}{mod(\i,2)}
+\ifnum\j=1\def\col{accent}\else\def\col{sea}\fi
+\node[font=\sffamily\bfseries,text=\col] at (\i,\y+\j){\a};}}
+\node[right,text=ink] at (13,.5){Passes the test};
+\node[right,text=ink] at (13,-2.5){Odd sites stay M};
+\end{tikzpicture}
+\end{center}
+
+\claim{Main theorem in Lean} The test is necessary and sufficient for every fixed nonempty binary motif under both rules on page 2. An executable compiler reaches the optimal order on the passing motifs. This formalizes and strengthens the window argument and mixed construction of Study 015. Write $a=\max(2,\lceil\log_2 n\rceil)$, $D=a^2/\log_2 a$. Constants in order statements may depend on the motif.
+
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Parities changing & Example & Carry old tips & Forbid contact\\
+\midrule
+Both & MMVV & $\Theta(D)$ & $\Theta(D)$\\
+One & MMMV & $\Theta(a^2)$ & $\Theta(a^2)$\\
+Neither & M or MV & $\Theta(a^2)$ & $\Omega(a^2)$ to $O(a^2(1+\log^* a))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\claim{New hand arguments} One live residue suffices on the fast branch. For the uniform word, a paired construction cuts the leading upper coefficient from 40 to 3 with contact. A local geometric obstruction forces an unbounded additive penalty above the triangular lower bound under either rule.
+
+\claim{Open corner} In the last cell $\log^*$ counts iterated base-two logarithms to reach one. We have no matching bound there. We show why a broad family of regular intermediate states would defeat a quadratic plan. Neither physical realizability nor priority is claimed. The companion paper examines the same storage tradeoff in reverse differentiation.
+
+\page{What counts as a move?}{rules}
+\tagline{Integer world hinges, entire moving sides, complete resets}
+The paper is the whole line. Sites $1,\ldots,n$ need signs. Let $C$ count paid turns. At each turn choose an integer world hinge $h$, a moving half and a sense. Reflect all points on that side by $z\mapsto 2h-z$. A material site at the axis with neighbors at $h-1,h+1$ in that order gets the chosen sign. Reversing the neighbors reverses the sign. If the neighbors coincide the site is a tip, which receives no new sign. Under the stricter rule, even its presence on this axis is illegal. No site outside the target interval may ever bend. A phase starts straight. Between phases unfold completely for free, keeping the last sign at each site. A partial rewind is unavailable.
+
+A site's parity is invariant under reflection about an integer. Flipping senses at even hinges exchanges uniform and alternating targets. Either can be negated globally. An old written mark is different from a currently folded tip. After a reset there are no tips.
+
+\head{Preparing a row of centers}
+Choose $q$ centers spaced $2P$ apart. Turn at the midpoint $H$, always moving the left half. If $q>1$, let $r$ be the largest power of two strictly below $q$. Advance by $(q-r)P$ to the midpoint of the rightmost $r$ centers and recurse on those centers, counting that midpoint just once. This costs $1+\lceil\log_2 q\rceil$.
+
+After the first reflection the right half contains the image of every point. The rightmost $r$ centers include every center needed for a nearest-center query there. Indeed they start at or left of $H+P$ and contain the rightmost center. Induction gives a final coordinate $B+$ distance to the nearest original center, $B$ the rightmost center. All bends are on the pitch-$P$ lattice between the extreme centers. To see this directly, the first hinge belongs to this lattice and later hinges and their preimages stay on it. No material beyond an extreme can bend, since after the first reflection it lies beyond the last hinge.
+
+For $q$ dyadic, successive advances halve down to $P$. Inductively tips after each turn are at the hinge and possibly a distance of the last advance to its right. Thus preparation is strict. For other counts we permit contacts, or cover the list by two dyadic blocks from opposite ends.
+
+\head{Addressing the arms}
+Use world hinges $B+d_i$ for $0<d_1<\cdots<d_s<P$, $d_0=0$. With nondecreasing gaps the only fresh crossings are at each center plus and minus $d_i$, rising on the right. Indeed the processed part stays within the preceding gap above the last hinge, by successive absolute differences. The unprocessed arms reach every such distance. Strict increase excludes contact including the farthest processed tip. Equality can carry it.
+
+\page{A kernel-checked decision procedure}{lean}
+\tagline{What the machine proves about all lengths}
+
+Let $w$ have length $p>0$ with infinite repetition $T$. Use $A=\max(4,1+\lfloor\log_2 n\rfloor)$, taking the integer log at zero to be zero. All theorem names here are under \texttt{Crease.Universal}. The finite predicate in \texttt{Fast.accepts\_iff} looks for an opposite request $T(x-2d)$ at some $0<d<p$ for every $x$ modulo $p$. For odd $p$, stepping by two visits the entire motif.
+
+\head{Forward direction}
+\texttt{Fast.compiler} checks legal hinges, no old-tip contact, the final request at every site even with arbitrary initial ink, and
+\[
+                     C\lfloor\log_2 A\rfloor\le64p A^2.
+\]
+For each starting class separately, let its stride be $P$, initially $p$. With $W=QP$ and $c=x-d$ modulo $W$, prepare centers $c+kW$, separately for odd and even $k$. Visit $d+jP$ for $0\le j<Q$. Every right arm hits class $x$ modulo $P$. Every left arm receives its requested opposite. Fill between mandatory radii with strictly increasing jumps while preserving radius $d$ modulo $p$. Only the preparation can leave mistakes, at $c$ modulo $W$. Continue on that class. Clipped requests are repaired singly. Once finished, every touched site in the orbit ends correct, permitting the next orbit to overlap.
+
+For $s=\lfloor(\log_2 A)/2\rfloor$, take $1+3s$ binary passes and $1+\lfloor A/s\rfloor$ passes of radix $Q=2^s$. This gives room for the increasing jumps, then a final stride exceeding $n$. The proof counts all preparations, extra stops and individual repairs.
+
+\head{Converse}
+If the test fails, one parity is monochromatic. \texttt{Fast.rejected} gives $C\ge T_m=m(m+1)/2$ for $2^m-1\le\lfloor n/2\rfloor$, using the earlier parity bound. Thus the predicate is equivalent to
+\[
+ \forall d\in\mathbb N\quad \exists N\quad \forall n\ge N\quad
+ \exists\text{ successful legal program from blank with }dC\le A^2 .
+\]
+See \texttt{Fast.strict\_criterion} and \texttt{Fast.loose\_criterion}. The explicit threshold in the proof is large. No threshold calculation is needed to run the compiler.
+
+\page{The universal cost floor}{windows}
+\tagline{A lower bound even if exterior bends and tip contacts are allowed}
+
+Put $r=p/\gcd(p,2)$. In a $k$-turn phase call writes good or bad relative to $T$. A bent site remains a tip for the rest of the phase. In a closed interval with integer endpoints and no interior bad writes, at most
+\[
+                            \sum_{i=1}^{r}{k\choose i}
+\]
+interior sites receive fresh writes.
+\claim{Proof} Split at the first interior write $x$. Until then the interval is straight, so this first site is unique. Recurse in each closed subinterval. The resulting tree has at most $k$ nodes on any descending path. Call the shorter child light, breaking ties consistently. For every later write $y$ inside that child, $z=2x-y$ lies strictly inside the other child. The split superimposed these sites and reversed their neighborhoods. All later whole-side maps preserve those identities, so they are written together with opposite signs. Consequently $y$ cannot equal $x$ modulo $r$, since then $y-z$ is a multiple of $2r$.
+
+Each light edge on a path excludes its parent's class at every descendant. There are at most $r-1$ such edges, leaving a class for the final node. A word of light and heavy choices identifies at most one node. Summing $\sum_{i<r}{d\choose i}$ over depths $0\le d<k$ gives the stated bound.
+
+\head{Count short and long phases separately}
+Cut at the bad writes and at the guards. If $L,M$ are counts of errors or blanks before and after, there are at most $M+1$ windows. Encode an at-most-$r$ subset by a sorted zero-padded list. Counting all bends separately by repeated doubling gives
+\[
+ L+1\le(M+1)(k+1)^r,\qquad L-M<2^k.
+\]
+
+Choose $2^{2h}\le n+1$, $C+1\le 2^s$. Going backwards, each phase of at most $h$ turns adds at most $2^h$ errors per paid turn. Each longer phase multiplies the augmented error count by at most $2^{sr}$. If there are $g$ longer phases, charge all additions before all multiplications. Thus
+\[
+                  n+1\le(C+1)2^{h+srg},\qquad gh\le C .
+\]
+For $h\ge2s$ this gives $h^2\le2srC$. When $C<h^2$ and $h\ge32$ take $s=2(1+\lfloor\log_2 h\rfloor)$. For smaller $h$, $C\ge2h$ follows by multiplying the phase capacities, using $u+v-1\le uv$ for $u,v\ge1$. So \texttt{Window.lower} proves for all $h$
+\[
+                    h^2\le 4(1+\lfloor\log_2 h\rfloor)r C .
+\]
+Taking the largest possible $h$ proves the matching order on the fast branch. It also applies on the slow branch, where the monochromatic parity gives a stronger result.
+
+\input{referee}
+\input{price}
+
+\page{Start from a single residue}{seed}
+\tagline{How one change of sign can pay for a whole repeating word}
+
+The following hand constructions are separate from the Lean emitter. Call a class known if every site in it will be touched by the already built suffix, and all sites touched by the suffix finish correct. We may plan an additional repair at the very end at any time. Before extending the suffix, any new wrong writes must be on known sites, or on sites promised a repair. This is a condition on the last writer, independent of the initial ink.
+
+\head{Choose the last class first}
+If at least one parity changes, take $1\le r\le p$ where $T(r-1)\ne T(r+1)$. Suppose the class of $r$ modulo $p$ is known. With ordinary centers $r+kp$, separated into two lists by parity of $k$, distance one gains both neighbors. Use the right request on the right. Only the known class can be spoiled in preparation.
+
+A known interval of $b\ge3$ residues ending at $c$ can grow to the right by $k=\min(b-1,p-b)$. Use centers in class $c$. At each distance from 1 to $k$, give the right arm its requested sign. The left arm has a known owner. Continue until the whole period is covered. These batches run in reverse order before the program for $r$. Use the clipping rule on page 8, with two dyadic blocks per list. Repeated rights get identical signs. All clipped gains are covered by final repairs.
+
+\head{A short cover by increasing jumps}
+Let $N=\lceil\sqrt k\rceil$. For each $0\le v<4N$ take the positive entries up to $k$ of
+\[
+                 d_i=2i(i-1)+\lfloor iv/N\rfloor,\qquad i\ge1.
+\]
+Row $i$ covers $[2i(i-1),2i(i+1))$ on integers, since contributing rows have $i\le N$. Column gaps from zero strictly increase. The quadratic part gains four per difference and the floor changes that by at most one. Discarding an initial zero preserves this. There are $O(\sqrt k)$ paths and $O(k)$ entries. Sizes at least double minus one until the last extension, so all batches together cost
+\[
+                          O(a\sqrt p+p).
+\]
+It remains to pay for just one known residue, no matter how many changes the motif contains.
+
+\page{Two useful arms at every center}{anchor}
+\tagline{A leading upper coefficient independent of the length of the motif}
+
+Assume both parities change. The preparatory program on the preceding page leaves only $x=r$ modulo $P=p$ to fix. In any round with $p\mid P$ find $0<d_0<p$ such that $T(x-2d_0)\ne T(x)$. We will cover all of $x$ modulo $P$ with one new possible defect class.
+
+\head{The two-sided round}
+For $Q\ge2$, $W=QP$, $P/p\ge4096Q^3$, choose $d\equiv d_0\pmod p$ nearest to $P/4$. At centers $c+2Wi$ where $c=(x-d)\bmod W$, take the mandatory radii, in order,
+\[
+                jP+d,\quad (j+1)P-d,\qquad 0\le j<Q .
+\]
+Relative to $c+d$, these reach shifts $jP$ on the right and $-(j+1)P$ on the left. They account for all $2Q$ lifts. Both arms receive their desired signs because the radii are $\pm d_0$ modulo $p$. Auxiliary radii congruent to $d_0$ are harmless for the same reason. After clipping and two dyadic blocks, the only remaining possible errors lie at $c$ modulo $W$. Continue with that class.
+
+\head{Keep old tips clear}
+Split the first interval from zero into $4Q+2$ jumps. Split the remaining intervals in turn into $2Q,2Q-1,\ldots,2$ jumps. For an interval $[u,v]$ with $k$ jumps, round $u$ up and $v$ down to $d_0+p\mathbb Z$. If the rounded length is $pU$, use jumps in units of $p$
+\[
+      \lfloor U/k\rfloor-k+1+2i+\mathbf 1\{i\ge k-(U\bmod k)\},
+                    \quad 0\le i<k.
+\]
+Restore the dropped ends by adding the respective lengths to the first and last jumps. These corrections are below one unit, so jumps still increase strictly and the sum is exact. Write $M=P/p$. Each jump differs from $M/(2k)$, or $M/(4k)$ initially, by at most $k+3$ units since $|d-P/4|\le p/2$. These estimates ensure positivity. Consecutive nominal means increase by at least $M/(8Q^2)\ge512Q$, exceeding both deviations together. The path stays strictly inside the radius $W$.
+
+\page{The bill for one live class}{rate}
+\tagline{A smaller coefficient on long strips and a practical short-strip variant}
+
+Take $Q$ the largest power of two at most $\sqrt a/\log_2 a$, with minimum two. Until $P/p\ge4096Q^3$, simply double $P$. Use ordinary centers at $x-d_0$ modulo $2P$, split into two lists, and radii $d_0,d_0+P$. The two right arms cover the class, both left arms are correct, and $d_0<P$ ensures strictness. This costs $O(a\log a)$ in total. If $4P>n$, pay singly for the remaining sites.
+
+\head{Sum a decreasing number of preparation turns}
+Subsequent two-sided rounds increase $\log_2 P$ by $t=\log_2 Q$. Each costs at most
+\[
+                2\max(0,a-\log_2 W)+O(1+Q^2).
+\]
+Indeed at most two blocks of size at most $1+n/(2W)$ are needed. Each sweep has $O(Q^2)$ stops, and clipping drops at most two sites per mandatory arm. Summing the decreasing arithmetic progression for at most $a/t+1$ rounds gives
+\[
+ C\le a^2/t+O(a+aQ^2/t+a\log a)+O(a\sqrt p+p)
+      =(2+o(1))\frac{a^2}{\log_2 a}+O(a\sqrt p+p).
+\]
+One may finish early whenever the number of remaining sites is at most the price of a round. The added cost is then at most $O(a+Q^2)$. All constants here are absolute. The lower coefficient supplied by the window proof still depends on $p$.
+
+\head{What the programs do}
+\texttt{anchor.mjs} with \texttt{proof:true} uses these prescribed subdivisions. Its default also tries smaller intervals at radices 2, 4 and 8. Working from the last stop backwards, it looks for the smallest subdivision count that keeps each jump below the following section's first jump. It compares the resulting turns per added bit against binary doubling. The adaptive choice is a heuristic, with no claim that its schedule has the displayed coefficient beyond the tested domain. Both policies finish short tails with individual writes.
+
+For a uniform or alternating input the practical emitter delegates to the older strict Packet. For a single mixed parity it uses the same solver on the final residue. The next page instead proves a bound using the paired construction.
+
+\page{One changing parity suffices for clearance}{one}
+\tagline{A strict upper bound with a single monochromatic class as the final owner}
+
+If exactly one parity changes, $p$ is even and the transition midpoint $r$ on page 12 lies on the constant parity. Its progression is uniform. Map site $h$ in its local program to $r+p(h-1)$, and likewise map each world hinge. When a flat strip is folded only at these lifted hinges, off-grid material remains off-grid and on-grid orientation agrees with the original. We will also insert extra hinges inside the sweeps.
+
+\head{Make a paired schedule strict}
+Use the paired construction with seven subdivision depths and branching $\lceil(a-1)^{1/7}\rceil$ for the local length (length zero needs no work). Then $K=O(a^{1/7})$ and $J=O(a^{3/7})$. Cover every center list with at most two dyadic preparations. A strictly increasing sweep can be lifted unchanged. For a tied sweep of $t$ stops, split its successive gaps $g_i$ measured on the local strip into $k=2t,2t-1,\ldots,t+1$ jumps. Use page 13's integer formula with $U=g_i$, multiplying by $p$, adding one to the first jump and subtracting one from the last. All intermediate radii are one modulo $p$. Their arms have the opposite requests at $r\pm1$. Use rising sense $T(r+1)$ there. Keep the original senses at mandatory stops.
+
+If $g_1\ge2(2t)^3$, each section increases strictly, since $p\ge4$. The next mean grows by at least $g_i/(k(k-1))\ge 2k^2/(k-1)$ local units, exceeding the sum of the two maximal deviations $k+(k-1)$, since $g_{i+1}\ge g_i$. Otherwise repeat preparation separately per stop. Repeated setups touch known classes disjoint from the arms. Extra radii never exceed the original extremes.
+
+\head{Cost}
+The two-stop scans are already strict. On the three main batches $g_1\ge S/4$ and $t\le J$. In the two filler lattices the first jump is one or a half unit respectively, followed by jumps of at least one. The refinement has exactly $J$ stops. Thus the split fallback is needed on only $O(\log a)$ low levels. Use it for final odds as well. Doubling preparation counts gives $4a^2$ for the levels and $6a^2$ for the six nonroot depths. All extra costs are $O(aJ^2+aJ\log a)$, hence $o(a^2)$. By page 12 the total is at most $(10+o(1))a^2+O(a\sqrt p+p)$. This hand proof needs opposite neighbors. It does not extend to a uniform or alternating target.
+
+\input{price-three}
+
+\head{Consequence for one changing parity}
+In the page 15 lift, use $m=4+\lfloor(\log_2 a)/8\rfloor$ and six subdivision depths before the block scan. Set $b=\lceil((a-1)/m)^{1/6}\rceil$, $K=2+12b+m$. Now $2^m=O(b)$, $J=O(b^3)$, and $aJ^2=O(a^2/\log a)$. Split both first-interior stops outright at cost $O(ab^6)$. Ordinary first stops and paired transfers retain the large separation on page 17. A paired batch at zero starts at $S$ or later, with $t\le J$. The same lift therefore doubles a level cost of $3a^2/2$ and six nonroot scan costs of $a^2/2$ each. This improves the strict upper bound to $(9+o(1))a^2+O(a\sqrt p+p)$.
+
+\input{alternate}
+\input{alternate-rank}
+\input{storage}
+
+\page{How many turns did we actually pay?}{counts}
+\tagline{Exact counts for $n=2^j-1$ from emitted programs}
+
+\begin{center}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{MMV}&\multicolumn{2}{c}{MMVV}&\multicolumn{2}{c}{MMMV}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+$j$&015&Anchor&015&Anchor&015&Anchor\\
+\midrule
+5&38&25&47&27&45&26\\
+8&293&116&304&95&210&67\\
+10&579&190&567&156&592&132\\
+14&1,338&411&1,277&308&3,256&525\\
+20&2,884&790&2,803&596&12,939&1,260\\
+30&6,118&1,554&5,957&1,249&57,143&3,277\\
+50&14,988&3,449&14,630&2,751&203,103&10,572\\
+\bottomrule
+\end{tabular}
+\end{center}
+All entries forbid contact. At $j=50$ the verified Lean compiler spends 11,477 and 14,738 turns on the first two words. Anchor with the prescribed subdivisions spends 4,994 and 3,924. The default heuristic loses to its prescribed variant on MMV at $j=14$. At $j=5$ the longer test word VVMVMMV grows from 31 to 38 turns. See \texttt{Counts.csv} for all rows.
+
+\head{Uniform mountains}
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+& Strict & \multicolumn{3}{c}{Contact permitted}\\
+\cmidrule(lr){3-5}
+$j$&Packet&Grid&Paired&Paired, guaranteed width\\
+\midrule
+5&19&31&35&35\\
+8&87&299&200&264\\
+10&231&786&333&1,036\\
+14&656&2,261&721&16,403\\
+20&1,478&5,557&1,593&1,048,604\\
+30&3,659&19,352&3,828&49,352,481\\
+50&11,287&65,866&11,945&278,912,186\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last column counts compressed instructions only at the larger sizes. The adaptive paired planner may use unshifted records and pay separately for each transfer. It beats Grid at six of seven lengths. Packet wins every row. The coefficient-three refinement is a separate hand argument. The new asymptotic result alone is a poor guide to choosing a program for a finite strip.
+
+\page{Audit and limits}{audit}
+\tagline{What to trust, what to try to break}
+
+\head{Independent checks}
+The reproduction script builds Lean 4.19.0 with its standard library and local source only. It checks 53, 50, 35 and 47 dependency reports from successive studies. Of 963 compiler requests, 613 were accepted. A progression checker replayed every emitted program, and 580 also ran on explicit ordered stacks. The checks include powers, adjacent lengths and uneven fragments of periods up through $2^{50}$. They exercise the bridge from Lean to serialized world turns.
+
+An independent stack replay tests Anchor on all 510 words of lengths one through eight at eleven short lengths. The paired checker discards the senses of all setup writes and instead demands that they be overwritten. The separate strict obstruction tests include a case invalidating the weaker condition $b\notin A+A$ on page 21. The hand results following page 4 remain outside the kernel. An independent project reviewer challenged the arguments. There has been no external peer review.
+
+\head{What the literature already gives}
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf}{Cardinal et al., \emph{Algorithmic Folding Complexity}, pp.~3--6} already state an $O(\log^2 n)$ upper bound for uniform and alternating signs. Study 014, page 11, records difficulties implementing two specific steps with complete resets and infinite ends. The \href{https://erikdemaine.org/papers/PleatFolding_ISAAC2009/paper.pdf}{ISAAC version} has different rules and exponent. We do not infer a literature gap from those tests. The \href{https://erikdemaine.org/papers/MapFolding/paper.pdf}{layer model of Arkin et al.} motivates keeping motion and visibility separate. The \href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/claude/grid-referee.md}{independent agent report} examines the earlier Grid proof with carried tips. Its verdict does not cover the new proofs in this paper.
+
+\head{The next falsifiable question}
+Can one maintain a dispersed set of suffix writes using a constant number of long strict phases per factor of two? The obstruction on pages 19--22 measures \emph{all} previously touched sites, even those a planner no longer needs to remember. An experiment should record those supports, their best concentration in a few residue classes and the cost to double them. Proving that every cheap plan must concentrate often enough would instead yield a stronger lower bound. The distinction from partial rewinds is essential. Study 015, pages 6--9 and 13, gives the prior strict construction and a separate rewind result.
+\label{lastpage}\end{document}

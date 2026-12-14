@@ -1,0 +1,41 @@
+\page{A bounded number of classes}{ranktrack}
+\tagline{Even unrelated periods cannot describe most stages of a quadratic plan}
+
+Again work backwards in the strict all-M model. Put $m=\lceil\log_2 n\rceil$. For each power of two $U$ between $2^{m/3}$ and $2^{2m/3}$ consider suffixes touching $[U,2U)$ sites. Each range occurs since prepending a phase at most doubles the count plus one, by the first mirror pair argument.
+
+Fix an integer $K\ge1$ and let $D=D(m)\le m/20$ tend to infinity. Count a range if \emph{some} such suffix has at most $Ue^{-D}$ touched sites outside $K$ residue classes of one integer period $P\ge(n+1)/(KU)$. The period and classes can change freely.
+
+\claim{Frequency bound} Let $R$ be the number of counted ranges. For $R\ge 2r$ the cost is $\Omega_K(Rm(\log D)^{1/K})$, where $r=O_K((\log D)^{1-1/K})$ is specified below. Thus $O(m^2)$ cost forces a vanishing fraction of counted ranges. For example, $D=\ln m$ gives exception budget $U/m$ and factor $(\log\log m)^{1/K}$. This leaves dispersed supports open.
+
+\head{Tracking a union of classes}
+Fix the starting period $P$, write $T=(n+1)/P$ and track a set $A$ of $k$ residues. As before $H$ counts exceptions plus one. For a prepended phase put $b=2h\bmod P$ at its first bend. If $b\in 2A+(A-A)$, with $2A=\{2a:a\in A\}$, expand $A$ by $b-A$. Then $H'\le 2H$ by mirroring, and each new residue is an integer affine combination of old ones of coefficient norm at most five in $\ell^1$.
+
+Otherwise keep $A$. In the previous windows V lies in $A$ and M in $b-A$. These sets are disjoint since $A+A\subseteq 2A+(A-A)$. An opposite pair has sum in $b+(A-A)$, impossible for twice a point in either set. The single path and strict gap proofs apply. There are at most $4k^2$ gap residues. For $u$ splits from one end their gaps total at least $P\max(0,u-1-4k^2)^2/(8k^2)$ by binning. A window of length $W$ thus has at most $2+8k^2+4k\sqrt{W/P}$ splits. Summing as before, either branch gives
+\[
+ H'\le(6+16k^2)H+4k\sqrt{2HT}\le28k^2\sqrt{HT}\quad(H\le T).
+\]
+
+\head{How long this lasts}
+Start at a counted range $U$. Then $U/(2K)\le T\le KU$ by capacity. Assume total cost below $m^3$. Ignore phases shorter than $m/8$ in tracking $A$. Together they add at most $m^3 2^{m/8}/T\le e^{-D}$ to $H/T$. Set $p=\lfloor(\log_2 D)/2\rfloor$. After $s\le p$ longer phases $k\le K2^s$ and
+\[
+ H/T\le(30K^2 4^p)^2\big((2K+2)e^{-D}\big)^{1/2^s}=o(1).
+\]
+Induct using the last bound on $H'$, with slack for short phases. Uniform smallness follows from $D/2^p\ge\sqrt D$.
+
+\page{Denominators force new directions}{rankminor}
+\tagline{A determinant argument charges turns even when counted ranges are far apart}
+
+Choose one witnessing suffix per counted range. Put $j_0=\lceil\log_2(32K^4)\rceil$, $B=j_0+\log_2(8K^2)$ and $r=\lceil4(B+1)p^{1-1/K}\rceil$. Group successive transitions between witnesses into blocks of $r$. If a block costs more than $p$ long phases it already averages $\Omega_K(p^{1/K})$ each. Otherwise let $q(i)$ count long phases through transition $i$ and $C=1+q(r)/r$. Minimizing $2Ci-q(i)$ over $0\le i\le r$ gives a starting index $t\le r/2$ from which every prefix of $j$ transitions costs at most $2Cj$ long phases.
+
+\head{Finding rational differences}
+Track from there, starting at $U$ with residues $a_1,\ldots,a_k$ modulo $P$, $k\le K$. At transition $j$ ahead the range $V\ge2^j U$ has period $Q$ with $V/(2K)\le(n+1)/Q\le KV$. Some class modulo $Q$ contains at least $V/(2K)$ hits also covered by the tracked classes, since both exception counts are $o(V)$. Put $z=P/\gcd(P,Q)\ge 2^j/(2K^2)$. Each tracked class intersects this class in at most $KV/z+1$ sites by the common period $Qz$. Thus $z<V$ for large $m$ since there are at most $K2^p$ tracked classes. At least $z/(4K^2)$ distinct tracked residues occur, so $z\le4K^3 2^{2Cj}$.
+
+For $j\ge j_0$, at least four such residues occur. They are congruent modulo $P/z$, so two representatives in $[0,P)$ differ by $d_j P/z$ for $1\le d_j\le8K^2$ by averaging adjacent gaps. Set $z_j=z$. Each representative is an affine combination of the starting residues modulo $P$ of norm at most $5^{2Cj}$. Subtracting gives an integer row $R_j$ on $v=(P,a_2-a_1,\ldots,a_k-a_1)$ with
+\[
+ R_jv=d_j P/z_j,\quad \|R_j\|_1\le 4\cdot 5^{2Cj}+1\le2^{8Cj},\quad
+ j-j_0\le\log_2 z_j\le3Cj.
+\]
+The first coordinate absorbs the multiple of $P$ using $|a_i-a_1|<P$. For $0\le j<j_0$ take $R_j=e_1$ and $d_j=z_j=1$, with the same final bounds.
+
+\head{Only $K$ independent rows}
+Scan through $L=r-t$, keeping independent rows at $0=i_1<\cdots<i_d$, $d\le K$. If $s$ have been kept through $\ell$, a nonzero $s$-row minor $\Delta$ of these rows makes $\Delta R_\ell$ their integer combination by Cramer's rule. Hence $z_\ell$ divides $\Delta d_\ell\prod_{a\le s}z_{i_a}$. Writing $S_s=\sum_{a\le s}i_a$, the row bounds give $\ell\le B+11CS_s$ by Hadamard. Thus $S_1=0$, $S_{s+1}\le(1+11C)S_s+B+1$ and $L\le(B+1)(1+11C)^{K-1}$. Since $L\ge r/2$, this is impossible for $K=1$, and otherwise $C-1=\Omega_K(p^{1/K})$. Summing full blocks proves the claim.

@@ -1,0 +1,79 @@
+\page{Why two full phases cannot be neighbors}{gap-pair}
+\tagline{A lower bound for uniform signs, with or without tip contacts}
+
+Consider the infinite strip with whole-side turns and complete resets. By parity, reversing the prescribed sense at even hinges transfers the argument to alternating signs. Count a blank or a wrong site as an error. For a phase of $k\ge1$ turns let $L,M$ be the counts before and after, $T$ the sites bent and $B\subseteq T$ those bent incorrectly. Put
+\[
+ N=2^{k-1},\quad d=L-M,\quad \alpha=N-d,\quad
+ \beta=2N-1-|T|,\quad u=L+1-2d .
+\]
+A bent site stays a tip. Each open interval between tips, including exterior rays, splits at most once per turn, so $\beta\ge0$. The first bend pairs all later writes with opposite signs by mirror symmetry. Thus $|B|+1\ge|T|-|B|\ge d$, giving $0\le\beta\le2\alpha$. If $E$ is the initial error set, then
+\[
+ |T\triangle E|=(|T|-|B|-d)+(M-|B|)\le u.
+\]
+Afterwards the errors are $B\cup(E\setminus T)$. For the next phase, denoted with primes, $|B\triangle T'|\le u+u'$.
+
+\claim{Neighbor inequality} Whenever $k\ge4$,
+\[
+          N/8\ \le\ \beta+2\beta'+u+u'\ \le\ 2\alpha+4\alpha'+u+u'.
+\]
+Before the last four turns there are $r\le N/8$ open intervals. Each can gain 15 bends. At least $N/8-\beta$ intervals gain all 15, since $\beta$ sums the shortfalls and $16(N/8-r)$.
+
+\head{A pair of sites in each such interval}
+The first split makes two children whose next split points $h$ get opposite signs. Inside each child the remaining writes are at $h\pm b$ and then $h\pm b\pm e$, $0<e<b$. Indeed each split maps both flanks to the same side by distance from its hinge. The next turn splits both at the same distance, assigning opposite signs in the same order at every such split.
+
+Orient material so $h+b$ is wrong at both children. If the last turn makes the right flanks wrong, take the child with $h$ wrong. The consecutive wrong sites
+$h-b+e,h,h+b,h+b+e$ have gaps $b-e,b,e$. Neither middle site bisects its neighbors. Otherwise take the child with $h$ correct. The wrong sites $h-b-e,h+b-e,h+b$ have gaps $2b,e$. No wrong site follows within distance $e$, since $h+b+e$ is correct. The last two fail the same midpoint test, counting endpoints as failures.
+
+\page{Charging the missing midpoints}{gap-finite}
+\tagline{A strict increase above the triangular count at every scale from 15 onward}
+
+The pair survives in $T'$ whenever $T'$ agrees with $B$ inside its open interval. At most $u+u'$ intervals disagree. In $T'$ let $p$ sites precede the final turn and $s$ bend on it. Every consecutive pair includes an earlier site. Such a site bisects its neighbors if both adjacent intervals split on the final turn, since both straight flanks of a tip map to the same side. There are $p+1-s\le\beta'$ unsplit intervals as $p\le N'-1$. Thus at most $2\beta'$ earlier sites fail the test. The surviving pairs are disjoint, proving the neighbor inequality.
+
+\head{The cost of a phase}
+Set $w(i)=j/2^{j-1}$ on $2^{j-1}\le i<2^j$ and $\Phi(L)=\sum_{i=1}^L w(i)$. Write $\sigma=k-\Phi(L)+\Phi(M)$. For $d>0$ the lost weights are at $d+u,\ldots,2d+u-1$. Their sum is greatest at $u=0$, since $w$ is nonincreasing. That unshifted sum increases with $d$, since $w(2d)+w(2d+1)>w(d)$, and equals $k$ at $d=N$. Thus $\sigma\ge0$, also true for $d\le0$.
+
+Suppose $k\ge3$ and $\sigma<1/8$. Then $d>N/2$, since at $N/2$ the sum is $k-1$. At $u=0$ the slack times $N$ is $2\alpha$ by summation. Each shift from $q$ to $q+1$, $0\le q<N$, adds $N(w(d+q)-w(2d+q))$, equal to
+\[
+ k-2 \ \ (q<\alpha),\qquad 0\ \ (\alpha\le q<2\alpha),\qquad
+ (k-1)/2\ \ (q\ge2\alpha).
+\]
+The slack at $N$ shifts is at least $1/2$, so $u<N$. Thus $4\alpha+u\le2N\sigma$, and for $k\ge4$ we have $2\alpha+u\le N\sigma$.
+
+\claim{Pair price} If $L\ge15$, then $\sigma+\sigma'\ge1/8$. Otherwise $k\ge4$ and $k'\ge3$. Indeed $k\le3$ could remove at most $N$ weights of at most $1/2$, and $k'\le2$ at most $N'$ of at most $3/4$ since $M\ge7$. The estimates force
+\[
+ M+1=N-\alpha+u=2N'-2\alpha'+u'
+\]
+to be within a factor $4/3$ of both $N$ and $2N'$. These powers of two coincide. The neighbor inequality would give $N/8\le N(\sigma+\sigma')$, a contradiction.
+
+For $n\ge2^m-1$, $m\ge4$, the first $m-3$ phases start with $L\ge15$ since $M+1\ge(L+1)/2$. Pair each odd one of these with its successor. As $\Phi(2^m-1)=T_m=m(m+1)/2$, telescoping and rounding gives a total price of at least $T_m+\lceil(m-3)/16\rceil$.
+
+\page{Half a turn per scale}{gap-asymptotic}
+\tagline{A stronger linear correction for large strips}
+
+\claim{Bound} For $n\ge2^m-1$ the price is at least $T_m+m/2-25$. We charge one extra turn per two halvings, allowing a fixed loss at the end.
+
+Let $X=L+1$. Define a continuous function on $X=2^j(1+x)$, $j\ge0$ integral and $0\le x\le1$, by
+\[
+ H(X)=T_j+j/2+(j+3/2)h(x),
+\]
+where $h$ interpolates linearly through $(0,0),(15/16,1/2),(1,1)$. Thus $h(x)\le x$ and $1/2\le h'\le8$ on each piece. Write $Y=M+1=(X+u)/2$.
+
+\head{One phase at $j=\lfloor\log_2 X\rfloor\ge48$}
+We have $H(X)-H(X/2)=j+1/2+h(x)$. On $[X/2,X]$ the slopes of $H$ lie between $j/2^{j+1}$ and $8(j+3/2)/2^{j-1}$. For $k=j$ we have $Y-X/2\ge2^{j-1}x$ by $d\le N$, so $H(Y)-H(X/2)\ge jx/4\ge h(x)$. Thus for all $k\ge j$ the slack $k-H(X)+H(Y)$ is at least $-1/2$.
+
+For $r=j-k\ge1$ the slack is at least $1/2$. Indeed $Y-X/2\ge2^{j-2}$ gives slack at least $j/8-r-3/2$, sufficient for $r\le3$. Otherwise the drop is at most $8(j+3/2)2^{-r}$ by the upper slope and $d\le N$. This is below $2j/3-1/2$ for $4\le r\le j/3$ and below $1/2$ for $r>j/3$.
+
+\head{Two phases at $j\ge49$}
+Let $Z$ follow $Y$ and suppose $H(X)-H(Z)>k+k'$. This forces $k\ge j$ and $k'\ge\lfloor\log_2 Y\rfloor\ge j-1$. With $v=(u+2u')/2^j$ we have
+\[
+ Z=X/4+2^{j-2}v,\qquad D=H(Z)-H(X/4)<2j+2h(x)-k-k'\le3.
+\]
+Thus $Z<X/2$, so $D\ge(j-1)v/4$ by the lower slope on $[X/4,X/2]$.
+
+If $k=j$ or $k'=j-1$, capacity forces $v\ge x$, so $D\ge2h(x)$ and $(k,k')=(j,j-1)$. Otherwise we need $(k,k')=(j+1,j)$ and $x>15/16$. In both cases $N'=N/2$ and the neighbor inequality reads
+\[
+ N/8\le 4N-2X+u+3u'\le 4N-2X+\tfrac32\,2^j v .
+\]
+In the first case $v\ge 1/24+4x/3$. Since $v<12/(j-1)$ we have $v+x<1$. Hence $D\ge(j-1/2)v/2\ge1+2h(x)$ using the slopes below $2^{j-1}$. In the second, $v\ge4(x-15/16)/3$, giving $D\ge16(x-15/16)=2h(x)-1$. Both contradict the upper bound on $D$.
+
+Charge pairs while $j\ge49$ (one phase cannot finish). On the tail use $\Phi(X-1)=T_j+(j+1)x\ge H(X)-25$, proving the bound.

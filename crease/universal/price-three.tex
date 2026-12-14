@@ -1,0 +1,54 @@
+\page{A short block of consecutive powers}{priceblock}
+\tagline{A refinement of the carried-tip upper bound}
+
+\claim{Improved price} All four targets admit programs of cost $3a^2+O(a^2/\log_2 a)$. We modify the four-preparation construction. Keep the same batches, including the grid and odd cleanup. Change the records to
+\[
+              X_i=R(r_i2^a+2^{e_i})\pmod P,\qquad P=JS,\quad S=2^l.
+\]
+Since $R\equiv1\bmod4$, the top $x$ still satisfies $x\equiv S/4\bmod S$.
+
+Set $m=4+\lfloor(\log_2 a)/4\rfloor$, $b=\lceil((a-1)/m)^{1/3}\rceil$. Visit exponents $[0,a-1)$ from high to low. Subdivide any interval longer than $m$ into consecutive children of width $\lceil\text{length}/b\rceil$, shortening the last as needed. Three subdivision depths suffice, since $a-1\le b^3m$. Call an interval of length at most $m$ a block. There are at most $b^3$ blocks.
+
+\head{Descent}
+Use the previous descent. At $[u,v)$ consume the upper endpoint $v-1$ unless already consumed by its parent. For length at least three, before reducing the period, scan powers from $u$ up to $v-2$ by doubling. Keep both endpoints of every child except the consumed top. In a block keep every scanned power. Each block entry plays the role of a singleton child. As before, visit in reverse order and pass the current paired period to the last child.
+
+At most $K=2+6b+m$ records are live. The actual peak may replace this ceiling. Choose the least even $k\ge m+1$ with $L=2^k-1>36K$, and put $R=2(8K+4)^2+1$. Thus $3\mid L$, and $J=LR=O(b^3)=O(a/\log a)$ since $2^m=O(b)$.
+
+\head{Two kinds of labels}
+Endpoints carry regular labels, multiples of three increasing up the stack from three to at most $18K$. Initially store the endpoints $0,a-2$ with labels three and six, using only the former if equal. At most three singleton repairs supply these records and the grid since $2^a\ge n$.
+
+For interior powers $i$ of a block take $r_i=-2^{i-a}\bmod L$ using modular inverses, indexing here by exponent. Let $U$ invert $L$ modulo $2^a$. Then
+\[
+                 X_i\equiv JU2^i\pmod P .
+\]
+Indeed $LU-1$ is divisible by $2^a$, and $(LU-1)2^{i-a}\equiv r_i\bmod L$. Thus an interior top $x$ equals $\pm P/4$ modulo $P$. We may take $G=0$. If the preceding top was also interior to this block, its class reduces to $2x=P/2$ modulo $P$, known since it was paired before halving. Thus $G$ can use the paired rule. Only the endpoints and first interior top of each block can require an ordinary batch.
+
+\page{Separation with the new labels}{pricegap}
+\tagline{The argument must separate both signed arms from the moving axis}
+
+Measure in units of $RS$. The circle has length $L$. Record $i$ lies at an integer $p_i=r_i2^{a-l}\bmod L$ plus $\delta_i=2^{e_i-l}\le1/4$. All $p_i$ are distinct. Indeed doubling permutes residues. Regular labels are distinct multiples of three, while interior labels are units and can coexist only within one block. Two such labels cannot agree even up to sign, since $0<j<m$ implies $1<2^j<L-1$. No two regular labels are opposite since their sum is positive and below $L$. All $p_i$ are nonzero.
+
+\head{Batch at the grid point}
+For the ordinary rule use $(G-X_i)\bmod P$. Ignoring $1/4-\delta_i$, distances are distinct integers shifted by $\pm L/4$. Thus the first distance is at least $1/4$ and subsequent gaps at least $3/4$ after perturbation. No value wraps since $1/4-\delta_i<1/4$. For the paired rule at zero use absolute centered representatives of $-X_i$. The integers $p_i$ are nonzero and distinct up to sign. The first distance and successive gaps are at least $1/2$. Integer multiples of $S$ are safe fillers.
+
+\head{Paired transfer}
+For lower records use the absolute centered representatives of $X_i+P/2-x$. For a regular top all live labels are regular. Each upper endpoint precedes interior creation and each lower endpoint follows all interior pops. Ideal values $p_i-p_t+L/2$ are at least $1/2$ from zero and distinct up to sign since $-L<r_i+r_j-2r_t<0$. Perturbations $\delta_i-1/4$ have magnitude below $1/4$. For an interior top, ideal values $p_i\pm L/4$ are at least $1/4$ from zero, separated by at least $1/2$ even up to sign. Here perturbations are $\delta_i\le1/8$. In either case all gaps including the first are at least $1/8$. Filler distances $S/4+(S/2)\mathbb Z$ put both arms on the known half-grid.
+
+\head{Interpolation}
+No paired request lands on the half-period endpoint or zero. A lower record has a different exponent of two than the top, so cannot be either paired axis at $x$. At zero all records have exponent of two below $l-1$.
+
+In units of the applicable filler spacing the first distance and subsequent gaps are at least $R/4>(4K+4)^2$. In particular the paired transfer has gaps of at least $RS/8$ in material coordinates and uses spacing $S/2$. Hence the previous interpolation lemma applies unchanged. The proof never requires a lower bound on the distance from the last mandatory stop to the far endpoint.
+
+\page{The price of a block}{pricecost}
+\tagline{One extra preparation can be necessary at the start}
+
+\head{One doubling}
+For current representative $z$ choose the next $y$ by doubling its perturbation and keeping its label if temporary. For a retained regular record increase the label by some $3j$, $1\le j\le6$, satisfying $\|3j2^{a-l}/L\|\le1/7$, with distance to an integer. Among seven consecutive multiples starting at zero two are this close on the unit circle. Regular labels stay within $18K$ since temporary steps preserve the last retained label. As $e_y\le l-3$, the absolute centered difference $d$ of $y-z$ satisfies $0<d\le P/7+RS/16<P/6$.
+
+For consecutive interior records $y=2z\bmod P$. During their creation $4\le l-e_z\le m$, and $U\equiv-1\bmod 2^k$ if $a\ge k$ (otherwise modulo $2^a$). Thus $d=P/2^{l-e_z}<P/6$. At the paired axis $z$ use distances $d,P/2-d$ for $y,y+P/2$. Both sources $2z-y$ and $2z-y+P/2$ are on the half-grid. The gaps never decrease, so the next step can again use a paired axis. For the first interior record per block, $0<d<P/2$ by distinct exponents of two. If necessary split the two distances into separate preparations. Both sources still lie on the half-grid since the perturbation doubles exactly, so $2z-y\equiv0\bmod S$.
+
+\head{Sum the prices}
+Each preparation costs at most $a-l+1$ since its center spacing is at least $S$. Three per level sum to at most $3a(a-1)/2$. For doublings at depth zero $l=a$. At each of three other depths each produced exponent $e$ occurs at most once with $l\ge e+2$, so $a-l$ sums to at most $3a^2/2$ overall. At most three ordinary batches and one split doubling per block add $O(ab^3)$. There are $O(a)$ doublings. Each level has $O(J+K)$ stops including the dense grid and constant repairs per request. Final odds cost $O(a\log J+J)$. This proves $3a^2+O(a^2/\log a)$. Reverse all signs or flip senses at even hinges to obtain the other targets.
+
+\head{Scope}
+The constant three bounds the optimum from above. The ratio to the known lower coefficient is six. This extension is a hand construction. Counts for the earlier four-preparation algorithm use its own labels and subdivision.

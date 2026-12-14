@@ -5,7 +5,10 @@
 import {centers} from './rays.mjs'
 import {retarget} from './sweep.mjs'
 
-export function pebble(n, goal={}) {
+// A custom split may choose any interior exponent. This changes cost,
+// never the known-residue invariant, clipping rules, or moving side.
+export function pebble(n, goal={}, split=(lo,hi)=>Math.floor((lo+hi)/2)) {
+  if(typeof split!=='function')throw new TypeError('expected a split function')
   if (!Number.isSafeInteger(n) || n<0 || n>2**50) throw new RangeError('invalid mark count')
   const backward = [], saved = new Set()
   let m=2, P=4
@@ -53,7 +56,8 @@ export function pebble(n, goal={}) {
       P/=2
       return
     }
-    const mid = Math.floor((lo+hi)/2)
+    const mid = split(lo,hi)
+    if (!Number.isInteger(mid)||mid<=lo||mid>=hi)throw new RangeError('invalid split')
     for (let x=2**lo; x<2**mid; x*=2) {
       gain(x,0)
       gain(-x,0)

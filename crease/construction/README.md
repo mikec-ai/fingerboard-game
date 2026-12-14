@@ -33,7 +33,7 @@ Use Node 24, Lean 4.19.0 with its standard library and Python 3.12. Run in this 
     PLEAT_LONG=1 node --test selective.test.mjs
     GRID_WIDE=1 node grid.audit.mjs
 
-The first command compiles a clean copy of the Study 013 and 014 modules and audits 53 + 50 dependency reports. The full command also runs the Node tests, the independent Python interpolation and finite-window checks, and a symbolic last-write audit through 2^50 sites. The last two commands are extended checks. The wide build uses roughly 650 MiB at 2^20−1. The deliberately loose proof parameters are expensive at large sizes.
+The first command compiles a clean copy of the Study 013 and 014 modules and audits 53 + 50 dependency reports. The full command also runs the Node tests, the independent Python interpolation and finite-window checks, and a symbolic last-write audit through 2^50 sites. The last two commands are extended checks. The deliberately loose proof parameters are expensive at large sizes.
 
 - **Grid** spaces checkpoint representatives on an odd multiple of the period. Extra grid addresses let one preparation transfer many records. See pages 8–10, grid.mjs and slots.mjs. The default tries smaller widths with checked paths. The wide option uses the proof width. Both have the same asymptotic bound.
 - **Crimp** uses layer selection only at the second hinge of an adjacent pair, in pleat.mjs. The selector is essential. Reversing every even sign can change which face is available.
@@ -41,7 +41,7 @@ The first command compiles a clean copy of the Study 013 and 014 modules and aud
 - **Verification** uses verify.mjs for whole sides and selective.mjs for a conservative class of packet motions. The latter tracks exposure, both exterior rays and propagation through material. The independent grid.audit.mjs derives signed progressions from the actual hinges and checks all final signs, without expanding the strip. Its accepted format is narrower than the set of all legal turns. A passed audit certifies the discrete coordinate rule.
 - **Formal scope** spans the geometric and counting theorems on page 12. FiniteSweep.lean proves arbitrary prepared sweeps with full cells. FiniteGain.lean proves the single-address suffix extension with tighter clipping. The full schedules, their cost estimates, continuous physical interpretation, and correspondence to the JavaScript code are separate arguments.
 
-Each plan is a list of phases. Each phase starts flat. A turn has world hinge h, moving side left and rising sign sense. A decreasing crossing gets the opposite sign. An optional layers count denotes selected exposed crossings. The planner takes n from 0 to 2^50. Dense replay is suitable only for modest n.
+Each plan is a sequence of phases. Each phase starts flat. A turn has world hinge h, moving side left and rising sign sense. A decreasing crossing gets the opposite sign. An optional layers count denotes selected exposed crossings. The planner takes n from 0 to 2^50. Dense replay is suitable only for modest n.
 
     node --input-type=module <<'JS'
     import {grid} from './grid.mjs'
@@ -49,6 +49,29 @@ Each plan is a list of phases. Each phase starts flat. A turn has world hinge h,
     const n = 2**50
     console.log(auditGrid(n, grid(n)))
     JS
+
+## Study 016 · Grid at the guaranteed width
+
+The [Grid referee](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/claude/grid-referee.md) found that V8 exhausted its single Set capacity when the original planner saved more than 2²⁴ distinct edge repairs. Grid now records dyadic blocks and runs of equally spaced addresses, with packed pages for the edge repairs. Iteration expands one phase at a time. The order and signs are unchanged.
+
+Use **gridProgram(n, goal)** for a consistent replayable stream. It exposes length in phases, cost in paid turns, singles in final individual repairs, at(i), reduce, ordinary iteration and backwards(). The last method reverses the order of phases and keeps every phase in its original turn order. Each read produces fresh phase arrays. Changing a phase does not modify the compressed program.
+
+For compatibility, grid and scheduleGrid return ordinary mutable arrays through 2²² **paid turns**, including all the original default benchmarks. Larger outputs automatically use the stream interface. Use at(i) for indexing a stream. To avoid exhausting memory on large plans, consume each phase and discard it. The legacy auditGrid expects an ordinary array. The following independent checker reads only the stream of actual turns and the requested target.
+
+    node --input-type=module <<'JS'
+    import {gridProgram} from './grid.mjs'
+    import {auditGridStream} from './grid-stream-audit.mjs'
+    const n = 2**20-1
+    const goal = {wide:true, first:'V', pleat:true}
+    const plan = gridProgram(n,goal)
+    console.log(plan.length,plan.singles,plan.cost)
+    console.log(auditGridStream(n,plan.backwards(),goal))
+    JS
+
+    node --test grid-program.test.mjs
+    node --max-old-space-size=2048 grid-large.mjs 44 50
+
+The stress inputs are 2⁴⁴−1 and 2⁵⁰−1 sites. The second program has 139,212,613 paid turns and 21,661,793 distinct individual repairs. The stream checker tests both unbounded ends and the last sign at every site. It supports left-moving dyadic Grid blocks with nondecreasing address gaps, whole-side contact permitted, expected rising signs and descending periods in reverse order. A rejection can mean an unsupported proof format. It says nothing about material thickness, partial unfolding, or general optimality.
 
 ## Optional independent comparison and viewer checks
 
