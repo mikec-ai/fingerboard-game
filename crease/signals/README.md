@@ -1,0 +1,45 @@
+# Can you hear a fold?
+
+Independent Crease experiments in signal design and nonperiodic targets. Start with [the offline nine-mark puzzle](Crease-Signals.html), [the shared notebook](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals.md) or [the signed Thue–Morse construction](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals/challenger.md). Based on the Study 016 sources at 2776b5b.
+
+## Try a real program
+
+From the repository root, use Node 24.2+ and Python 3.10+ with standard libraries. The clean reproduction needs no npm install. To rerun all signal checks use the following command.
+
+```sh
+sh crease/signals/verify.sh
+```
+
+For a single Thue–Morse program and full signed replay run the following.
+
+```sh
+node --input-type=module <<'JS'
+import {challenger} from './crease/signals/challenger.mjs'
+import {auditTips} from './crease/transfer/tips.mjs'
+const phases = challenger(65536)
+const {word,cost,contacts} = auditTips(65536,phases,{strict:true})
+console.log(word.slice(0,16), phases.length, cost, contacts)
+JS
+```
+
+The model has an infinite strip, integer world hinges, both moving sides, all layers, no exterior marks and free complete resets. The final sign at each site is its last write. Strict mode rejects contact with any tip bent earlier in the same phase. A finite replay verifies the submitted program. It cannot establish an asymptotic result, optimality or the behavior of physical paper.
+
+## Results to inspect
+
+| Question | Reproduction | Evidence |
+| --- | --- | --- |
+| Can identical power spectra hide different minima? | check_crease.py, audit.mjs | Yes, five versus six turns at nine marks. Two searches agree and two checkers replay all 1,108 cases. |
+| How many words fit a tight budget? | capacity.py | On 31 sites the first three nonempty strict budgets admit 32, 960 and 16,960 words. [Hand proof and collision count](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals/review.md). |
+| Can a single stride cover nonperiodic words efficiently? | aperiodic.py | Fibonacci allows order √n constant pieces. Thue–Morse needs at least n/5 with a common stride. A bound on pieces need not bound folding. |
+| Can variable strides help? | diagonal.mjs, windows.mjs | The diagonal saves 6,840 turns at 65,536, but often loses on small inputs. The window audit uses scaled-down parameters for overlap tests. |
+| Can one turn write both signs correctly? | challenger.mjs, edge.mjs | A signed construction takes 3,842 turns at 65,536. A separately tested endpoint removal takes 3,841 at 65,535. |
+
+## Signed construction in brief
+
+Request M on even binary digit sum of the zero-based index, V otherwise. Tile the prefix by aligned blocks of decreasing powers of four. Inside each block write odd positions first, then odd multiples of two, then of four, and so on. At each scale use intervals of width W = 4^j in local units. Split a length twice such a power into two intervals for that scale only. Lengths one and two each need a single write at their first position.
+
+In one phase fold the right side left at the midpoint, choose one of the first two quarters and repeat inside it. At width four, after the midpoint, finish at the first site. Run each path separately. The open left half receives only its old interior and the reflected right interior. Earlier tips stay out of the selected open quarter. For odd local x = 2i+1, reflection sends i to W/2−1−i. The odd number of complemented bits reverses the requested sign exactly when the sheet reverses. A single last sense therefore handles all these preimages. Earlier preparation bends are on even coordinates, repaired at later scales. No later scale touches a finished odd site.
+
+For 4^m marks with m ≥ 1, this costs (2m−1)2^m + 2 turns in 2^(m+1)−1 phases. Summing over at most three blocks per scale gives O(√n log n). At a power of four the right endpoint is untouched until the final singleton. Deleting that phase makes the endpoint a valid guard for the prefix one shorter. No arbitrary clipping rule follows.
+
+These are hand arguments and executable tests. The 61,440-turn control minimizes the number of constant runs over one common stride and uses Packet to write them. It does not minimize turns over all strategies. The comparison concerns Thue–Morse. Results on other targets and the earlier regression are retained in the notebook.

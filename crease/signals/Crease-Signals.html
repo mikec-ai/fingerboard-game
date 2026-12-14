@@ -1,0 +1,129 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Can you hear a fold? • Crease</title>
+<style>
+*{box-sizing:border-box}body{--ink:#142f38;--teal:#046955;--rust:#a13a20;background:#f7f6f0;color:var(--ink);margin:auto;max-width:1030px;padding:4vw 22px;font:16px/1.5 system-ui,sans-serif}
+h1,h2,h3,p{margin:0 0 12px}h1,h2{font:normal clamp(38px,6vw,68px)/1.1 Georgia;letter-spacing:-.04em}h2{font-size:30px;margin-top:30px}h3{font-size:17px}small,.label{font:bold 12px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:1.2px;color:var(--teal)}a{color:var(--teal)}p{max-width:77ch}button,select{color:inherit;font:inherit;cursor:pointer;border:1px solid #a8b8b3;border-radius:5px;padding:7px 12px;background:white}button:hover,select:hover{border-color:#142f38;box-shadow:0 2px 0 #142f38}nav,header{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}nav{margin:20px 0 10px;border-top:1px solid #afbbb6;padding-top:18px}main{display:grid;grid-template-columns:1fr 1fr;gap:14px}section{background:#fff;padding:20px;border:1px solid #d6dcd7;border-radius:9px;min-width:0}b{color:var(--teal)}.row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:3px;margin:6px 0;text-align:center;font:600 15px/2 ui-monospace,monospace}
+.row button{padding:3px 0;border:0;font-weight:bold}.M{background:#d4ede6;color:#005b49}.V{background:#f8dfcc;color:#912d11}.lag{background:#eff2f0}.lag span{padding:0}.diff{background:#ffc897}
+details{border-top:1px solid #d1dcd8;margin-top:14px;padding:10px 0 0}summary{cursor:pointer;font-weight:600}pre{font:13px/1.6 ui-monospace,monospace;overflow:auto}article{margin-top:14px;padding:14px 18px;background:var(--ink);color:#fff;border-radius:7px}footer{margin-top:24px;border-top:1px solid #a8b8b3;padding:16px 0;color:#35535c;font-size:14px}.note{font-size:14px;color:#46605d}.formula{font:19px Georgia;line-height:1.6}
+@media(max-width:750px){main{grid-template-columns:1fr}section{padding:14px}body{padding:25px 14px}nav{justify-content:start}select{max-width:100%}header{gap:2px}.row{font-size:14px}}
+</style>
+<body><p class="label">Crease &nbsp; / &nbsp; Signal design &nbsp; · &nbsp; experiment 01</p>
+<h1>Can you hear a fold?</h1>
+<p>Two strips can have the same autocorrelation and take different numbers of turns to make. Flip a sign to see what changes. Open a program to follow its writes.</p>
+<nav><select aria-label="Experiment" id="which"><option>01 · Identical spectra, nine marks</option><option>02 · Contact changes the answer</option><option>03 · Complementary signal pairs</option></select>
+<label><input type="checkbox" id="rule" checked> Forbid old tip contact</label><button id="restore">Reset example</button></nav>
+<main id="cards"></main><article id="result" aria-live="polite"></article>
+<p class="note" style="margin-top:10px">M is +1 and V is −1. Each row of numbers starts at lag zero. At lag k, add the products of signs k places apart, without wrapping. Orange flags a difference between columns.</p>
+<h2>What survives when phase disappears?</h2>
+<p>For a fixed motif, write P(z) = Σ xⱼ zʲ, starting at j = 0. Its aperiodic autocorrelation determines |P(z)|² on the unit circle by expanding the product with its complex conjugate. The first example agrees at <em>every</em> frequency. It is the smallest possible length for this cost difference. Through eight marks, equal autocorrelation gives only reversal or global sign changes, both symmetries of the folding rules.</p>
+<p>The long-run conclusion is stronger. For an even period N, let U and V be the sums of signs on the two parities. Since P(1) = U + V and P(−1) = U − V, the sum of the two absolute values is twice the larger of |U| and |V|. The fewest edits to a motif that make at least one parity constant is therefore</p>
+<p class="formula">d = (N − |P(1)| − |P(−1)|) / 4.</p>
+<p>For odd N, repetition puts every letter on both parities, so d = (N − |P(1)|) / 2. By <a href="https://github.com/mikec-ai/fingerboard-game/tree/2776b5b/crease/universal">Study 016</a>, d &gt; 0 exactly when the repeated word admits Θ(log² n / log log n) turns for n marks under either rule. This is a fixed-motif result. The single-copy optimum above can vary even with the full spectrum known.</p>
+<h2>A design choice for complementary codes</h2>
+<p>Two binary sequences form a Golay pair when their autocorrelations sum to zero at every nonzero lag. Example 03 treats them as two independently made strips and adds their costs. Fix each first sign to M and ignore pair order. At length eight, 20 of the 24 pairs cost ten turns and four cost twelve under either rule. At length ten, eight of 16 cost twelve and eight cost thirteen under the strict rule. All 16 cost twelve with contact allowed.</p>
+<p><strong>Every binary Golay member longer than eight passes the fast test.</strong> Complementarity makes the two squared magnitudes sum to 2N at every frequency. Each magnitude is at most √(2N). For even N &gt; 8 their two-frequency sum for one member is at most 2√(2N) &lt; N. For odd N &gt; 8, √(2N) &lt; N suffices. At eight, MMMVMVMM paired with MMMVVMVV is a counterexample to extending the guarantee. At 128, at least 24 sign flips are needed to lose fast eligibility. The Python check constructs a member attaining 24. This margin concerns folding eligibility only. A single change can spoil signal cancellation.</p>
+<details><summary>Model, verification and limitations</summary>
+<p>Each phase starts with the whole real line flat. All layers on one side reflect about an integer hinge. Crossings write signs according to orientation. No exterior bends are allowed. Unfolding completely is free and preserves the most recent signs. In strict mode a previously folded tip cannot meet a later hinge in that phase. Contact mode has no separate visibility restriction.</p>
+<p>The page runs breadth-first search over translated panel positions, orientations and which marks currently match. Blanks and errors have identical future behavior. It tries both moving sides and both senses, allowing a free reset before any move. A turn without crossings leaves the strip fixed or reflects it as a whole and can be omitted. The first fully matching state has minimum cost.</p>
+<p>The accompanying Python search works backward from the final signs using vertex positions. Both searches agreed on 1,108 cases, including every nine-mark target under both rules. The project's material-coordinate and ordered-stack verifiers replayed those programs. This is finite computational evidence. The spectral deductions above are hand arguments. No physical device or acoustic performance was tested.</p></details>
+<footer>Independent pilot · Based on <a href="https://github.com/mikec-ai/fingerboard-game/tree/2776b5b/crease">Crease 2776b5b</a>. Signal background from <a href="https://arxiv.org/abs/2308.07467">Katz, Rahman &amp; Ward</a> and <a href="https://arxiv.org/abs/2108.07318">Katz &amp; van der Linden</a>. All calculations run locally.</footer>
+<script>
+// Forward BFS on the original unit panels. State = geometry + correct marks.
+// A wrong mark and a blank behave identically in this model.
+const cache=new Map()
+function graph(n,strict){
+  const id=n+'-'+strict
+  if(cache.has(id))return cache.get(id)
+  const states=[],ids=new Map()
+  function add(x,f){
+    // Doubled panel centers, normalized by an integer world shift.
+    const shift=(x[0]-f[0])/2
+    x=x.map(a=>a-2*shift)
+    const key=x.join(',')+'|'+f.join(',')
+    if(!ids.has(key)){ids.set(key,states.length);states.push({x,f,edges:[]})}
+    return {to:ids.get(key),shift}
+  }
+  add(Array.from({length:n+1},(_,j)=>2*j+1),Array(n+1).fill(1))
+  for(const state of states){
+    const {x,f,edges}=state
+    const hinges=new Set(x.slice(1).map((a,j)=>(a+x[j])/4).filter(Number.isInteger))
+    for(const h of hinges){
+      if((2*h-x[0])*f[0]<0 || (2*h-x[n])*f[n]>0)continue
+      let touched=0,m=0,tip=false
+      for(let j=0;j<n;j++)if(x[j]+f[j]===2*h){
+        if(f[j]!==f[j+1])tip=true
+        else{touched|=1<<j;if(f[j]===1)m|=1<<j}
+      }
+      if(!touched || (strict&&tip))continue
+      for(const left of [true,false]){
+        const moved=x.map(v=>(v<2*h)===left)
+        const next=add(x.map((v,j)=>moved[j]?4*h-v:v),f.map((v,j)=>moved[j]?-v:v))
+        for(const sense of ['M','V'])
+          edges.push({...next,h,left,sense,touched,m:sense==='M'?m:m^touched})
+      }
+    }
+  }
+  cache.set(id,states)
+  return states
+}
+function solve(w,strict){
+  const n=w.length,all=(1<<n)-1,target=[...w].reduce((a,v,i)=>a|((v==='M')<<i),0)
+  const states=graph(n,strict), queue=[{g:0,bits:0,offset:0,prev:null}],seen=new Set([0]),flat=new Set()
+  for(const q of queue){
+    if(q.bits===all){
+      const path=[]
+      for(let v=q;v.prev;v=v.prev)path.unshift(v.step)
+      return path
+    }
+    const origins=[q.g]
+    if(!flat.has(q.bits)){flat.add(q.bits);if(q.g!==0)origins.push(0)}
+    for(const origin of origins){
+      const offset=origin===0?0:q.offset
+      for(const e of states[origin].edges){
+        const bits=(q.bits&~e.touched)|(~(e.m^target)&e.touched)
+        const key=(e.to<<n)|bits
+        if(seen.has(key))continue
+        seen.add(key)
+        const step={reset:origin===0,h:e.h+offset,left:e.left,sense:e.sense,touched:e.touched,m:e.m}
+        queue.push({g:e.to,bits,offset:offset+e.shift,prev:q,step})
+      }
+    }
+  }
+  throw Error('unreachable')
+}
+function corr(w){
+  const a=[...w].map(c=>c==='M'?1:-1)
+  return a.map((_,k)=>a.slice(k).reduce((s,v,j)=>s+v*a[j],0))
+}
+const presets=[[['MVVVMMVMM'],['MVVMVVVMM']],[['VVMMVVMVMMMM'],['VVMVVMVVVMMM']],[['MMVMVMMM','MMMVVMVV'],['MMMMVMMV','MMVVVMVM']]]
+const get=id=>document.getElementById(id)
+let groups
+function reset(){groups=presets[get('which').selectedIndex].map(g=>g.slice());draw()}
+function flip(c,j,i){let w=groups[c][j];groups[c][j]=w.slice(0,i)+(w[i]==='M'?'V':'M')+w.slice(i+1);draw();get('cell'+[c,j,i].join('-')).focus()}
+function draw(){
+ const sums=groups.map(g=>g.map(corr).reduce((a,b)=>a.map((v,i)=>v+b[i])))
+ const match=sums[0].every((v,i)=>v===sums[1][i]),pair=groups[0].length===2
+ const totals=[]
+ get('cards').innerHTML=groups.map((g,c)=>{
+  let log='',total=0
+  const rows=g.map((w,j)=>{
+   const plan=solve(w,get('rule').checked)
+   total+=plan.length
+   let ink=Array(w.length).fill('·')
+   log+='Target  '+w+'  ('+plan.length+')\n'
+   plan.forEach((e,i)=>{
+    if(i&&e.reset)log+='  unfold\n'
+    for(let k=0;k<w.length;k++)if(e.touched>>k&1)ink[k]=(e.m>>k&1)?'M':'V'
+    log+=(i+1)+'  '+(e.left?'L':'R')+' '+String(e.h).padStart(2)+' '+e.sense+'   '+ink.join('')+'\n'
+   })
+   log+='\n'
+   return '<div class="row">'+[...w].map((x,i)=>'<button id="cell'+[c,j,i].join('-')+'" aria-label="Flip '+x+' at site '+(i+1)+'" class="'+x+'" onclick="flip('+[c,j,i]+')">'+x+'</button>').join('')+'</div>'
+  }).join('')
+  totals.push(total)
+  return '<section><header><small>'+(pair?'Pair ':'Strip ')+('AB'[c])+'</small><strong>'+total+' turns</strong></header>'+rows+'<small>'+(pair?'Summed autocorrelation':'Autocorrelation')+'</small><div class="row lag">'+sums[c].map((v,i)=>'<span class="'+(v!==sums[1-c][i]?'diff':'')+'">'+v+'</span>').join('')+'</div><details><summary>View optimal program'+(pair?'s':'')+'</summary><p class="note">Turn, moving side, world hinge, sense and ink after the turn. A dot means blank.</p><pre>'+log+'</pre></details></section>'
+ }).join('')
+ const gap=Math.abs(totals[0]-totals[1])
+ get('result').textContent=(pair?(sums.every(a=>a.slice(1).every(x=>!x))?'Both pairs cancel every nonzero lag.':'At least one pair leaves a nonzero sidelobe.'):(match?'Every lag matches. The power spectra are identical.':'The power spectra differ.'))+' '+(gap?('AB'[+(totals[0]>totals[1])]+' saves '+gap+' turn'+(gap===1?'':'s')+'.'):'The folding costs tie.')
+}
+get('rule').onchange=draw;get('which').onchange=reset;get('restore').onclick=reset;reset()
+</script></body></html>
