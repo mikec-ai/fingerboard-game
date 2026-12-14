@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T21:59:03.019Z'
+  at: '2026-12-14T22:22:42.013Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -240,3 +240,11 @@ The independent Python controls passed 19,200 prices, 2,040 carried phases and g
 A clean Lean 4.19 build and fresh kernel replay passed for 109 safe declarations including 68 theorems in eight modules. One sequence of shifts works at all levels and frequencies. The coefficient limit decays with every exponent t below half the eventual population exponent comparing Nₙ to the next grid. The passage to a measure remains outside the theorem. All 21 lab tests, the frozen census and the 8,190-mask cross-check passed.
 
 All six numerical selections passed direct replay. On the 64-cell grid with 16 occupied parents and digits {0,2} in base four, the largest absolute component on the 4,096-point mesh was 0.341548 for local selection and 1 for shared zero. At 512 parents a separate exact resonance defeats every shared shift for the signed mesh bound. A 192-sample experiment understated its dense replay peak, so sparse sampling still needs an interpolation argument.
+
+## 022 · Measure, dimension and three targets · 14 December 2026
+
+[Release and limits](study-022.md) · [Review](022/review.md) · [Independent transport controls](022/exploration.md)
+
+A clean two-worker build and kernel replay passed 28 Lean modules with 240 safe declarations including 179 theorems. Required checkpoints included the old coefficient theorem, the actual limit integral, full support, density, cover, delayed safety, the factor-seven bound, fixed masks, the base-four example and the independent formulation. The source hashes agreed before and after the build. A three-module parallel smoke test passed and its variant with an incomplete proof in one branch failed. All 21 lab tests, the frozen census, the 8,190-mask cross-check and the lab UI tests passed. The offline spacing explorer passed controls at widths 320, 390 and 1100.
+
+The independent script passed 2,004 exact address checks, 26 transport comparisons and 208 Fourier comparisons. A reversed coupling preserved every marginal but broke all eleven tested transitions. In an independent enumeration, 16,808 of 3,181,650 mixed label triples met the closed-cell midpoint condition. All came from a final base-four split, repeated a middle label and shared the same parent. The resulting next-level proof permits a mask the one-level test rejects.

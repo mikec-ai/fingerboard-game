@@ -28,6 +28,7 @@
 * [Study 019 · The sharp all-layer bound in Lean](study-019.md)
 * [Study 020 · Entropy rate from carried folds in Lean](study-020.md)
 * [Study 021 · Deterministic Fourier cancellation for cyclic shifts](study-021.md)
+* [Study 022 · From Fourier coefficients to a measure](study-022.md)
 * [Where methods disagree](comparison.md)
 
 # Research Note
@@ -51,6 +52,7 @@
 * [019](019/index.md)
 * [020](020/index.md)
 * [021](021/index.md)
+* [022](022/index.md)
 * [claude](claude/index.md)
 * [code](code/index.md)
 * [papers](papers/index.md)

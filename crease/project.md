@@ -3,10 +3,10 @@ type: Project Plan
 title: Crease · Research recipe v0.17
 generated:
   by: openai/codex
-  at: '2026-12-14T17:52:15.862Z'
+  at: '2026-12-14T22:22:42.742Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.17
+# Crease · Research recipe v0.18
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -155,3 +155,9 @@ For a claimed resolution of a published question, record the literal numerical t
 For each mechanism, count how many fixtures activate it and how many satisfy the assumptions of the next theorem. Preserve a failing control capable of detecting a missing connection. At integration, check the final quantifiers from inputs to output on the actual machine, including the price of that same output. For formal results rebuild from pinned sources and audit theorem dependencies, then send the declarations to the kernel in a clean environment. Distinguish this replay from a second implementation of the checker.
 
 [Study 019](study-019.md) found a real tie-order difference and examples with duplicate endpoints despite identical selector logic. Its finite cost induction only became a result for every word after producing a legal program with the charged cost. The published-model inclusion is still a separate obligation.
+
+## v0.18 · Test whether an obstruction survives refinement
+
+When a local check fails on a boundary case, separate a true witness in the final object from an obstruction in the approximation. Keep the boundary values exact. Identify the shared choices a continuation must respect, then try one more refinement under all of them. A local failure can justify rejecting a construction only when the check is necessary or a violating continuation is certified. Check consistency of nested samples separately from their finite distributions.
+
+[Study 022](study-022.md) kept a base-four candidate whose first split contains an exact progression. Both possible refinements remove an endpoint the witness needs. The converse control independently permuted each uniform address list. Marginals remained correct while parent links failed. Preserve a frozen reviewed revision and continue independent work on the next missing implication.

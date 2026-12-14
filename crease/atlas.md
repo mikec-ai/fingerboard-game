@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T21:59:03.669Z'
+  at: '2026-12-14T22:22:41.180Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -211,3 +211,9 @@ Probe the strict upper bound for dependent sources. A two-state source that rare
 [Theorem and handoff](study-021.md) · [Independent review](021/review.md) · [Sparse sampling](021/exploration.md)
 
 The two avoidance manuscripts share a choice problem. Lean proves that a single sequence of cyclic translations controls every frequency at every level and that the limiting coefficients decay under an explicit population growth condition. One exponential potential and one summable estimate replace the random choice argument for existence. The highest-value next proof identifies the limiting coefficients with the transform of a measure supported on the desired set. Preserve this revision for review as work continues.
+
+## Study 022 · A probability measure and a quantitative avoidance example
+
+[Proof, controls and next steps](study-022.md) · [Internal review](022/review.md) · [General fixed masks](022/architecture.md)
+
+The limit coefficient identification from Study 021 is complete. Under its explicit growth condition the same law on the nested intersection has subcritical power decay. For fixed masks the proof now includes critical Hausdorff measure and dimension. The base-four example has dimension 1/2 and an exclusion radius of at least one fourteenth of a three-term progression's gap. A coarse endpoint obstruction can disappear after one refinement. Preserve such cases for a two-level test. The general optimal-dimension claim is separate.
