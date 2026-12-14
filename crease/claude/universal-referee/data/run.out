@@ -1,0 +1,142 @@
+== referees agree; L1 exhaustive; L2 ==
+referees: literal == seg == seg_np on 12000 random (program, variant) pairs, 954 of them legal
+L1 exhaustive n=1: phase outcomes over ALL turn sequences == normal-form outcomes (carried 3, strict 3)
+L1 exhaustive n=2: phase outcomes over ALL turn sequences == normal-form outcomes (carried 5, strict 5)
+L1 exhaustive n=3: phase outcomes over ALL turn sequences == normal-form outcomes (carried 11, strict 11)
+L1 exhaustive n=4: phase outcomes over ALL turn sequences == normal-form outcomes (carried 17, strict 17)
+L1 exhaustive n=5: phase outcomes over ALL turn sequences == normal-form outcomes (carried 35, strict 27)
+L1 exhaustive n=6: phase outcomes over ALL turn sequences == normal-form outcomes (carried 53, strict 37)
+L1 exhaustive n=7: phase outcomes over ALL turn sequences == normal-form outcomes (carried 99, strict 67)
+L1 exhaustive n=8: phase outcomes over ALL turn sequences == normal-form outcomes (carried 145, strict 97)
+L1: 3000 random normal-form phases legal (carried), antisymmetric about c, and hinge R+1 always illegal
+L2: 3000 random programs dilated and embedded in a longer pre-inked strip: same word on the progression, every other site untouched
+== L4 stamp phases, turn bound, invariants, cups-and-caps ==
+L4 random  : 60 stamp phases legal on the full line, arms exact (4 copies per centre), every other crease at distance = 0 mod G from c; max compactions/k = 1.70
+L4 inc     : 60 stamp phases legal on the full line, arms exact (4 copies per centre), every other crease at distance = 0 mod G from c; max compactions/k = 0.50
+L4 dec     : 60 stamp phases legal on the full line, arms exact (4 copies per centre), every other crease at distance = 0 mod G from c; max compactions/k = 1.33
+L4 geo-dec : 60 stamp phases legal on the full line, arms exact (4 copies per centre), every other crease at distance = 0 mod G from c; max compactions/k = 2.00
+L4 geo-inc : 60 stamp phases legal on the full line, arms exact (4 copies per centre), every other crease at distance = 0 mod G from c; max compactions/k = 2.00
+L4 saw     : 60 stamp phases legal on the full line, arms exact (4 copies per centre), every other crease at distance = 0 mod G from c; max compactions/k = 4.93
+L4 min     : 60 stamp phases legal on the full line, arms exact (4 copies per centre), every other crease at distance = 0 mod G from c; max compactions/k = 2.00
+420 phases; turn bound 3k+G+3log2(n)+2 on monotone chains: largest (turns - bound) = -14.38 (must be <= 0); largest (compactions - the referee proved bound) = 0.00
+L4 big: k=400 G=64 dec: n=4261503, 466 turns (2 compactions), 165787 sites creased, exact
+L4 big: k=400 G=64 inc: n=4290687, 470 turns (6 compactions), 102587 sites creased, exact
+L4 big: k=1000 G=20 random: n=1354359, 2087 turns (1067 compactions), 138847 sites creased, exact
+L4 big: k=64 G=200 min: n=133999, 270 turns (6 compactions), 51359 sites creased, exact
+compactions on 40000 monotone chains (heavy-tailed, geometric): always <= foldlib asserted 2k+3log2(R/G+2)+1 and <= the the referee proved bound [inc: log2(x1/G)+1; dec: 2(k-3)+log2(x1/G)+1+2log2(g1/4G)]; least slack to the latter 1.00
+control, NON-monotone saw chain k=41 with gaps 2^32, 2^32, 4, 4 repeating: 600 compactions (= 14.6 per centre): monotone gaps are needed for the turn bound, not for correctness
+proof invariants (a)-(d) hold at all 4105 checkpoints (after every compaction and chain hinge) of 300 stamp phases, arbitrary gaps
+cups-and-caps: 400 random sets (uniform and exponential spreads) and all 16383 subsets of {0..13}: chains valid, C(a+b-2,a-1) >= |X|, hence |X| >= 4^k forces a monotone chain of length > k
+strict rule on 600 random chains, by arm length rho: {'rho=0 strict-illegal': 425, 'rho=0 strict-legal': 175, 'rho=1 strict-illegal': 425, 'rho=1 strict-legal': 175, 'rho=2 strict-illegal': 395}
+== T2: replays and mutation controls ==
+(a) 486 programs with fixed small (G, kappa, threshold): legal (carried), exact, every finished right arm never rewritten
+    G=2,k=2,thr=4: n>=2500 total turns/n = 1.335, stamp phases 12830, arm sites finished by stamps 25660
+    G=2,k=3,thr=16: n>=2500 total turns/n = 1.482, stamp phases 5609, arm sites finished by stamps 16827
+    G=3,k=3,thr=20: n>=2500 total turns/n = 1.137, stamp phases 2355, arm sites finished by stamps 14130
+    G=3,k=2,thr=3: n>=2500 total turns/n = 1.095, stamp phases 7299, arm sites finished by stamps 29196
+    G=4,k=4,thr=64: n>=2500 total turns/n = 1.001, stamp phases 340, arm sites finished by stamps 4080
+    G=5,k=3,thr=9: n>=2500 total turns/n = 0.992, stamp phases 1172, arm sites finished by stamps 14064
+(b) n=70000 word=random sched=theorem turns=79441 per_n=1.135 stamp_phases=3489 stamps=8342 arm_sites=12596 compactions=5353 singles=57404 depth=3 tip_touches=111818 worst_phase_minus_bound=-31.5 sec=1.8
+(b) n=70000 word=uniform sched=theorem turns=97031 per_n=1.386 stamp_phases=6264 stamps=16516 arm_sites=30412 compactions=24411 singles=39588 depth=3 tip_touches=1530264 worst_phase_minus_bound=-30.3 sec=18.1
+(b) n=70000 word=pleat sched=theorem turns=97031 per_n=1.386 stamp_phases=6264 stamps=16516 arm_sites=30412 compactions=24411 singles=39588 depth=3 tip_touches=1530264 worst_phase_minus_bound=-30.3 sec=15.9
+(b) n=70000 word=thue-morse sched=theorem turns=85798 per_n=1.226 stamp_phases=4792 stamps=12827 arm_sites=24236 compactions=14380 singles=45764 depth=3 tip_touches=576993 worst_phase_minus_bound=-31.5 sec=9.2
+(b) n=70000 word=biased sched=theorem turns=88628 per_n=1.266 stamp_phases=5436 stamps=14162 arm_sites=25556 compactions=15860 singles=44444 depth=3 tip_touches=952808 worst_phase_minus_bound=-30.3 sec=17.0
+(b) n=70000 word=period-4G sched=theorem turns=90573 per_n=1.294 stamp_phases=5990 stamps=15732 arm_sites=28920 compactions=18029 singles=41080 depth=3 tip_touches=760502 worst_phase_minus_bound=-30.3 sec=16.6
+(b) n=70000 word=period-2G+1 sched=theorem turns=85071 per_n=1.215 stamp_phases=4394 stamps=11554 arm_sites=21048 compactions=13011 singles=48952 depth=3 tip_touches=317684 worst_phase_minus_bound=-31.5 sec=6.7
+(b) n=70000 word=geometric-places sched=theorem turns=79412 per_n=1.134 stamp_phases=3502 stamps=8373 arm_sites=12644 compactions=5310 singles=57356 depth=3 tip_touches=88438 worst_phase_minus_bound=-31.5 sec=1.8
+(b) n=70000 word=three-blocks sched=theorem turns=79543 per_n=1.136 stamp_phases=3637 stamps=8905 arm_sites=14202 compactions=5935 singles=55798 depth=3 tip_touches=92155 worst_phase_minus_bound=-31.5 sec=1.9
+(b) n=131072 word=random sched=theorem turns=144373 per_n=1.101 stamp_phases=5887 stamps=15300 arm_sites=28002 compactions=10703 singles=103070 depth=3 tip_touches=277050 worst_phase_minus_bound=-31.2 sec=5.6
+(b) n=131072 word=uniform sched=theorem turns=177449 per_n=1.354 stamp_phases=11012 stamps=30706 arm_sites=62388 compactions=47353 singles=68684 depth=3 tip_touches=4189531 worst_phase_minus_bound=-30.0 sec=60.4
+(b) n=131072 word=pleat sched=theorem turns=177449 per_n=1.354 stamp_phases=11012 stamps=30706 arm_sites=62388 compactions=47353 singles=68684 depth=3 tip_touches=4189531 worst_phase_minus_bound=-30.0 sec=104.8
+(b) n=131072 word=thue-morse sched=theorem turns=155192 per_n=1.184 stamp_phases=8319 stamps=23831 arm_sites=50542 compactions=27000 singles=80530 depth=3 tip_touches=553364 worst_phase_minus_bound=-31.2 sec=66.4
+(b) n=131072 word=biased sched=theorem turns=163641 per_n=1.248 stamp_phases=9382 stamps=25741 arm_sites=51098 compactions=32185 singles=79974 depth=3 tip_touches=2543523 worst_phase_minus_bound=-30.0 sec=113.1
+(b) n=131072 word=period-4G sched=theorem turns=171976 per_n=1.312 stamp_phases=10686 stamps=29750 arm_sites=60520 compactions=41924 singles=70552 depth=3 tip_touches=3539202 worst_phase_minus_bound=-30.0 sec=174.4
+(b) n=131072 word=period-2G+1 sched=theorem turns=147975 per_n=1.129 stamp_phases=6287 stamps=16560 arm_sites=30776 compactions=14559 singles=100296 depth=3 tip_touches=37473 worst_phase_minus_bound=-33.0 sec=4.6
+(b) n=131072 word=geometric-places sched=theorem turns=144830 per_n=1.105 stamp_phases=5884 stamps=15301 arm_sites=28030 compactions=11186 singles=103042 depth=3 tip_touches=271968 worst_phase_minus_bound=-31.2 sec=7.7
+(b) n=131072 word=three-blocks sched=theorem turns=145077 per_n=1.107 stamp_phases=6166 stamps=16370 arm_sites=31060 compactions=12325 singles=100012 depth=3 tip_touches=293197 worst_phase_minus_bound=-31.2 sec=7.6
+(b) n=274489 word=random sched=theorem turns=306539 per_n=1.117 stamp_phases=13661 stamps=39702 arm_sites=85774 compactions=38420 singles=188715 depth=3 tip_touches=1028534 worst_phase_minus_bound=-31.4 sec=42.6
+(b) n=274489 word=geometric-places sched=theorem turns=307066 per_n=1.119 stamp_phases=13661 stamps=39723 arm_sites=85866 compactions=38997 singles=188623 depth=3 tip_touches=1268705 worst_phase_minus_bound=-31.4 sec=67.8
+(b) 20 programs with the theorem schedule G = kappa = floor(log2 m / 4), threshold 4^kappa: legal (carried), exact, arms never rewritten
+    every stamp phase with a monotone chain obeyed turns <= 3k + G + 3 log2 m + 2
+strict rule rejects the construction (expected: unit rolls put old tips on hinges): old tip on hinge
+(ii) 648 foldlib.universal() programs (G = 2,3,4,6; mono and arbitrary chains; n up to 20000): legal (carried) and exact under the referee replay
+base program: n=700, 625 phases, 15 stamp phases, 716 turns
+mutation controls on a 700-site program (seg and literal referees agree on all 400 mutants):
+    drop phase                     {'wrong word': 35, 'accepted': 14}
+    drop stamp turn                {'wrong word': 36, 'accepted': 8}
+    flip roll sense                {'wrong word': 37}
+    flip single                    {'wrong word': 45}
+    flip stacking sense            {'accepted': 47}
+    reverse program                {'wrong word': 43}
+    shift roll hinge               {'illegal': 37, 'wrong word': 8}
+    shift stacking hinge           {'wrong word': 36, 'illegal': 11, 'accepted': 4}
+    stamp phase moved to the end   {'wrong word': 39}
+== lead's replays on the same programs ==
+lead's carried replay: 37 of 37 programs legal and exact (323990 turns); lead's strict replay rejects 18 of 37
+== T2 cost recurrence, pure arithmetic ==
+bound first drops < m (construction does anything at all): m = 2^72.00; < 0.95 m: m = 2^81.02; < m/2 (beats Ito et al. n/2): m = 2^148.18; < m/4: m = 2^277.00; < m/10: m = 2^662.03
+   t=log2 m   bound/m      V = bound*log2(m)/m
+       16   1.000000      16.000
+       32   1.000000      32.000
+       48   1.000000      48.000
+       64   1.000000      64.000
+       72   1.000000      72.000
+       80   0.967731      77.419
+       96   0.825109      79.210
+      128   0.595421      76.214
+      160   0.460302      73.648
+      200   0.357965      71.593
+      256   0.272401      69.735
+      384   0.176849      67.910
+      512   0.130550      66.842
+      768   0.085969      66.024
+     1024   0.063973      65.509
+     2048   0.031641      64.802
+     4096   0.015742      64.477
+max of V over t >= 16 is 79.31 at t = 92.00; V at t = 4096: 64.477; limit of this (rounded-up) recurrence is 16/(1/2 - 2^(1/256)/4) = 64.174
+   implied (V/64 - 1)*t at t=1024: 24.1   (log2 t = 10.0)
+   implied (V/64 - 1)*t at t=2048: 25.7   (log2 t = 11.0)
+   implied (V/64 - 1)*t at t=4096: 30.6   (log2 t = 12.0)
+non-vacuity at the top level (m = 2^t): centres, pools*(4^G - 1) that can stay unstamped, fraction of right-arm sites surely stamped, proof cost of a stamp phase vs sites it finishes
+   t= 16 G= 4: centres 4.095e+03, can stay unstamped 4.080e+03, stamped fraction >= 0.0037; phase <= 78 turns for 12 sites (6.50 turns/site)
+   t= 17 G= 4: centres 8.191e+03, can stay unstamped 4.080e+03, stamped fraction >= 0.5019; phase <= 78 turns for 12 sites (6.50 turns/site)
+   t= 18 G= 4: centres 1.638e+04, can stay unstamped 4.080e+03, stamped fraction >= 0.7510; phase <= 78 turns for 12 sites (6.50 turns/site)
+   t= 20 G= 5: centres 5.243e+04, can stay unstamped 3.274e+04, stamped fraction >= 0.3756; phase <= 94 turns for 20 sites (4.70 turns/site)
+   t= 24 G= 6: centres 6.990e+05, can stay unstamped 2.621e+05, stamped fraction >= 0.6251; phase <= 110 turns for 30 sites (3.67 turns/site)
+   t= 32 G= 8: centres 1.342e+08, can stay unstamped 1.678e+07, stamped fraction >= 0.8750; phase <= 142 turns for 56 sites (2.54 turns/site)
+   t= 40 G=10: centres 2.749e+10, can stay unstamped 1.074e+09, stamped fraction >= 0.9609; phase <= 174 turns for 90 sites (1.93 turns/site)
+   t= 48 G=12: centres 5.864e+12, can stay unstamped 6.872e+10, stamped fraction >= 0.9883; phase <= 206 turns for 132 sites (1.56 turns/site)
+   t= 64 G=16: centres 2.882e+17, can stay unstamped 2.815e+14, stamped fraction >= 0.9990; phase <= 270 turns for 240 sites (1.12 turns/site)
+   t= 72 G=18: centres 6.559e+19, can stay unstamped 1.801e+16, stamped fraction >= 0.9997; phase <= 302 turns for 306 sites (0.99 turns/site)
+   t= 76 G=19: centres 9.942e+20, can stay unstamped 1.441e+17, stamped fraction >= 0.9999; phase <= 318 turns for 342 sites (0.93 turns/site)
+   t=100 G=25: centres 1.268e+28, can stay unstamped 3.778e+22, stamped fraction >= 1.0000; phase <= 414 turns for 600 sites (0.69 turns/site)
+   t=200 G=50: centres 8.035e+57, can stay unstamped 1.427e+45, stamped fraction >= 1.0000; phase <= 814 turns for 2450 sites (0.33 turns/site)
+   pigeonhole forces at least one stamp phase at the top level from m = 2^9 on; a stamp phase is provably cheaper than single folds only when 16G+14 < G(G-1), i.e. G >= 18, m >= 2^72
+== T5 ==
+T5 k=13 n=8191 q=(65,): 20 turns <= (r+1)k = 26; strict-legal; closed form exact on |e| < 2^10; hypotheses MET; 130 distinct of the first 130 windows of length 130 (2*prod q = 130) -> delta >= 1.0
+T5 k=19 n=524287 q=(129, 133): 41 turns <= (r+1)k = 57; strict-legal; closed form exact on |e| < 2^16; hypotheses MET; 34314 distinct of the first 34314 windows of length 532 (2*prod q = 34314) -> delta >= 64.5
+T5 k=20 n=1048575 q=(129, 137): 44 turns <= (r+1)k = 60; strict-legal; closed form exact on |e| < 2^17; hypotheses MET; 35346 distinct of the first 35346 windows of length 548 (2*prod q = 35346) -> delta >= 64.5
+T5 k=17 n=131071 q=(17, 21): 41 turns <= (r+1)k = 51; strict-legal; closed form exact on |e| < 2^14; hypotheses not met; 714 distinct of the first 714 windows of length 84 (2*prod q = 714) -> delta >= 8.5
+T5 k=19 n=524287 q=(5, 9, 13): 65 turns <= (r+1)k = 76; strict-legal; closed form exact on |e| < 2^16; hypotheses not met; 1170 distinct of the first 1170 windows of length 78 (2*prod q = 1170) -> delta >= 15.0
+T5 closed-form word, q=(193, 197, 201): 15284442 distinct among the 2*prod(q) = 15284442 windows of length 1206: all distinct; one more window: 15284443
+T5 closed-form word, q=(193, 197, 205): 15588610 distinct among the 2*prod(q) = 15588610 windows of length 1230: all distinct; one more window: 15588611
+T5 closed-form word, q=(129, 133): 34314 distinct among the 2*prod(q) = 34314 windows of length 532: all distinct; one more window: 34315
+T5 closed-form word, q=(133, 137): 36442 distinct among the 2*prod(q) = 36442 windows of length 548: all distinct; one more window: 36443
+T5 closed-form word, q=(129, 257): 66306 distinct among the 2*prod(q) = 66306 windows of length 1028: all distinct; one more window: 66307
+T5 closed-form word, q=(129, 2053): 529674 distinct among the 2*prod(q) = 529674 windows of length 8212: all distinct; one more window: 529675
+T5 closed-form word, q=(257, 261, 265): 35550810 distinct among the 2*prod(q) = 35550810 windows of length 1590: all distinct; one more window: 35550811
+   outside the hypotheses (q1 < 64r), q=(5, 9): 90 of 90 windows distinct
+   outside the hypotheses (q1 < 64r), q=(5, 13): 130 of 130 windows distinct
+   outside the hypotheses (q1 < 64r), q=(9, 13): 234 of 234 windows distinct
+   outside the hypotheses (q1 < 64r), q=(5, 9, 13): 1170 of 1170 windows distinct
+   outside the hypotheses (q1 < 64r), q=(13, 17): 442 of 442 windows distinct
+== paper's Theorem 1 Step 0 and old tips ==
+paper Thm 1 Step 0, N = 2^3 panels, up to 3 folds after the halvings: 64 continuations reach +MMM+VVV+... with old tips allowed on the hinge (e.g. packet hinges [(1, 'L', 1), (2, 'L', 1), (3, 'L', 1)]); 0 with old tips forbidden
+paper Thm 1 Step 0, N = 2^3 panels, up to 4 folds after the halvings: 64 continuations reach +MMM+VVV+... with old tips allowed on the hinge (e.g. packet hinges [(1, 'L', 1), (2, 'L', 1), (3, 'L', 1)]); 0 with old tips forbidden
+paper Thm 1 Step 0, N = 2^3 panels, up to 5 folds after the halvings: 64 continuations reach +MMM+VVV+... with old tips allowed on the hinge (e.g. packet hinges [(1, 'L', 1), (2, 'L', 1), (3, 'L', 1)]); 0 with old tips forbidden
+paper Thm 1 Step 0, N = 2^4 panels, up to 3 folds after the halvings: 64 continuations reach +MMM+VVV+... with old tips allowed on the hinge (e.g. packet hinges [(1, 'L', 1), (2, 'L', 1), (3, 'L', 1)]); 0 with old tips forbidden
+paper Thm 1 Step 0, N = 2^4 panels, up to 4 folds after the halvings: 64 continuations reach +MMM+VVV+... with old tips allowed on the hinge (e.g. packet hinges [(1, 'L', 1), (2, 'L', 1), (3, 'L', 1)]); 0 with old tips forbidden
+paper Thm 1 Step 0, N = 2^4 panels, up to 5 folds after the halvings: 64 continuations reach +MMM+VVV+... with old tips allowed on the hinge (e.g. packet hinges [(1, 'L', 1), (2, 'L', 1), (3, 'L', 1)]); 0 with old tips forbidden
+paper Thm 1 Step 0, N = 2^5 panels, up to 3 folds after the halvings: 64 continuations reach +MMM+VVV+... with old tips allowed on the hinge (e.g. packet hinges [(1, 'L', 1), (2, 'L', 1), (3, 'L', 1)]); 0 with old tips forbidden
+paper Thm 1 Step 0, N = 2^5 panels, up to 4 folds after the halvings: 64 continuations reach +MMM+VVV+... with old tips allowed on the hinge (e.g. packet hinges [(1, 'L', 1), (2, 'L', 1), (3, 'L', 1)]); 0 with old tips forbidden
+paper Thm 1 Step 0, N = 2^5 panels, up to 5 folds after the halvings: 64 continuations reach +MMM+VVV+... with old tips allowed on the hinge (e.g. packet hinges [(1, 'L', 1), (2, 'L', 1), (3, 'L', 1)]); 0 with old tips forbidden

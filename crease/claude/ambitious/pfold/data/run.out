@@ -1,0 +1,158 @@
+== exact F of named families, n <= 18 (model A tables) ==
+carried/strict exact F;  last columns: mean over all words (carried)
+n               6     7     8     9    10    11    12    13    14    15    16    17    18
+uniform      6/6   6/6   7/7   8/8   9/9   9/9  10/10 10/11 11/12 11/11 12/12 13/13 13/13
+paperfold    4/4   3/3   4/4   5/5   6/6   6/6   6/7   6/6   6/7   4/4   5/5   6/6   7/7 
+T3=Leg3      4/5   5/5   6/6   6/6   6/6   5/7   6/7   7/7   7/8   6/8   6/8   5/8   6/9 
+Leg5         4/5   3/3   4/4   5/5   6/6   6/7   7/7   6/8   7/7   6/6   7/7   8/8   8/8 
+Leg7         4/4   5/5   5/5   6/6   5/5   6/6   6/7   5/6   6/7   7/8   8/8   8/8   9/9 
+acc5(+-+-)   5/5   4/4   5/5   5/6   6/6   6/7   7/8   8/8   8/8   9/9   9/9   8/9   8/9 
+chi-8        5/5   5/5   6/6   7/7   6/6   7/7   8/8   7/8   6/8   6/8   7/8   8/9   9/10
+chi+8        4/4   5/5   5/5   6/6   5/5   5/6   6/6   6/7   7/7   7/7   7/8   8/9   8/8 
+ThueMorse    4/4   5/5   5/6   5/5   6/6   6/7   7/7   7/8   7/8   7/8   7/7   7/8   8/9 
+RudinShap    5/5   5/5   5/5   6/6   7/7   7/8   7/8   7/8   7/8   8/8   8/8   9/9   9/9 
+perdoubl     5/5   6/6   6/6   7/7   8/8   8/9   8/8   8/9   9/10  9/9   9/9  10/10 10/10
+Fibonacci    4/4   4/5   5/5   6/6   6/7   7/8   7/7   7/7   7/8   6/8   7/8   8/9   8/10
+mseq4        5/5   4/4   5/5   5/5   6/6   6/7   7/7   8/8   8/8   8/8   8/8   7/7   8/8 
+mseq5        4/4   4/4   5/5   6/6   6/6   7/7   6/7   6/7   6/7   7/8   7/8   8/8   9/9 
+mean         4.50  4.56  5.14  5.65  6.17  6.27  6.76  6.96  7.38  7.53  7.96  8.23  8.64
+min             4     3     4     4     5     4     5     4     5     4     5     5     6
+max             6     6     7     8     9     9    10    10    11    11    12    13    13
+== Theorem P: periodic words, cyclic phases, replayed (carried) ==
+   p      n  j win  ops |  main  main/p | ends | base(placeholder) | after main: wrong sites outside base classes and ends
+    6     100  3  3    2 |     30   5.00 |     8 |      45 | 0   whole word exact after base+ends: True
+    6     100  3  3    2 |     30   5.00 |     8 |      45 | 0   whole word exact after base+ends: True
+   10    1000  6  2    4 |     68   6.80 |    12 |     232 | 0   whole word exact after base+ends: True
+   10    1000  6  2    4 |     68   6.80 |    14 |     232 | 0   whole word exact after base+ends: True
+   16    4096  7  3    6 |    140   8.75 |    16 |     530 | 0   whole word exact after base+ends: True
+   16    4096  7  3    6 |    140   8.75 |    19 |     530 | 0   whole word exact after base+ends: True
+   62    5000  6  2   10 |    256   4.13 |    64 |     187 | 0   whole word exact after base+ends: True
+   62    5000  6  2   10 |    256   4.13 |    69 |     187 | 0   whole word exact after base+ends: True
+   64    8192  6  3   10 |    290   4.53 |    67 |     272 | 0   whole word exact after base+ends: True
+   64    8192  6  3   10 |    290   4.53 |    58 |     272 | 0   whole word exact after base+ends: True
+  100   20000  7  2   12 |    384   3.84 |   106 |     438 | 0   whole word exact after base+ends: True
+  100   20000  7  2   12 |    384   3.84 |   102 |     438 | 0   whole word exact after base+ends: True
+  128   32845  7  3   12 |    636   4.97 |   127 |     533 | 0   whole word exact after base+ends: True
+  128   32845  7  3   12 |    636   4.97 |   120 |     533 | 0   whole word exact after base+ends: True
+  500   60000  6  2   16 |   1216   2.43 |   500 |     284 | 0   whole word exact after base+ends: True
+  500   60000  6  2   16 |   1216   2.43 |   480 |     284 | 0   whole word exact after base+ends: True
+ 1000  200000  7  2   18 |   2280   2.28 |   977 |     438 | 0   whole word exact after base+ends: True
+ 1000  200000  7  2   18 |   2280   2.28 |   971 |     438 | 0   whole word exact after base+ends: True
+ 2000  250000  6  2   20 |   4272   2.14 |  1884 |     300 | 0   whole word exact after base+ends: True
+ 2000  250000  6  2   20 |   4272   2.14 |  1938 |     300 | 0   whole word exact after base+ends: True
+all periodic programs legal (carried) and exact
+== exact F of periodic words by period ==
+== carried: max over u of F(u^inf[1..n]) (mean in brackets), by least period p ==
+  p      n=12        n=14        n=16        n=18   
+  1  10 (10.00) 11 (11.00) 12 (12.00) 13 (13.00)
+  2  10 (10.00) 11 (11.00) 12 (12.00) 13 (13.00)
+  3   6 ( 6.00)  7 ( 7.00)  8 ( 8.00)  8 ( 8.00)
+  4   7 ( 7.00)  9 ( 8.67)  8 ( 8.00)  9 ( 9.00)
+  5   8 ( 7.00)  9 ( 7.13)  9 ( 7.93) 10 ( 8.47)
+  6   8 ( 7.04)  9 ( 7.81) 10 ( 8.67) 11 ( 9.33)
+  7   9 ( 6.65)  9 ( 7.24) 10 ( 8.13) 12 ( 8.68)
+  8   9 ( 7.07) 10 ( 8.00) 10 ( 7.95) 12 ( 9.13)
+  9   9 ( 6.69) 10 ( 7.34) 11 ( 7.90) 12 ( 8.44)
+ all 10 ( 6.76) 11 ( 7.38) 12 ( 7.96) 13 ( 8.64)
+== strict: max over u of F(u^inf[1..n]) (mean in brackets), by least period p ==
+  p      n=12        n=14        n=16        n=18   
+  1  10 (10.00) 12 (12.00) 12 (12.00) 13 (13.00)
+  2  10 (10.00) 12 (12.00) 12 (12.00) 13 (13.00)
+  3   7 ( 7.00)  8 ( 8.00)  9 ( 8.67) 10 (10.00)
+  4   8 ( 7.67)  9 ( 8.67)  8 ( 8.00)  9 ( 9.00)
+  5   9 ( 7.53) 10 ( 8.27)  9 ( 8.47) 11 ( 9.00)
+  6   9 ( 7.89) 10 ( 8.74) 10 ( 9.19) 11 (10.44)
+  7   9 ( 7.29) 10 ( 8.03) 10 ( 8.40) 12 ( 9.24)
+  8   9 ( 7.52) 11 ( 8.62) 10 ( 8.15) 12 ( 9.42)
+  9   9 ( 7.30) 11 ( 8.14) 11 ( 8.33) 12 ( 9.13)
+ all 10 ( 7.38) 12 ( 8.17) 12 ( 8.27) 13 ( 9.05)
+== full-coverage single phases ==
+1 carried: sets 1 min hinges 1 [(1,)] | strict: sets 1 min 1 [(1,)]
+2 carried: sets 1 min hinges 2 [(1, 2)] | strict: sets 0 min None []
+3 carried: sets 2 min hinges 2 [(2, 3)] | strict: sets 1 min 2 [(2, 3)]
+4 carried: sets 3 min hinges 3 [(1, 3, 4), (2, 3, 4)] | strict: sets 0 min None []
+5 carried: sets 6 min hinges 3 [(2, 4, 5), (3, 4, 5)] | strict: sets 0 min None []
+6 carried: sets 11 min hinges 3 [(3, 5, 6)] | strict: sets 0 min None []
+7 carried: sets 22 min hinges 3 [(4, 6, 7)] | strict: sets 1 min 3 [(4, 6, 7)]
+8 carried: sets 42 min hinges 4 [(1, 5, 7, 8), (2, 5, 7, 8), (3, 5, 7, 8)] | strict: sets 0 min None []
+9 carried: sets 84 min hinges 4 [(2, 6, 8, 9), (3, 6, 8, 9), (4, 6, 8, 9)] | strict: sets 0 min None []
+10 carried: sets 165 min hinges 4 [(3, 7, 9, 10), (4, 7, 9, 10), (5, 7, 9, 10)] | strict: sets 0 min None []
+11 carried: sets 330 min hinges 4 [(4, 8, 10, 11), (5, 8, 10, 11), (6, 8, 10, 11)] | strict: sets 0 min None []
+12 carried: sets 654 min hinges 4 [(5, 9, 11, 12), (6, 9, 11, 12)] | strict: sets 0 min None []
+13 carried: sets 1308 min hinges 4 [(6, 10, 12, 13), (7, 10, 12, 13)] | strict: sets 0 min None []
+14 carried: sets 2605 min hinges 4 [(7, 11, 13, 14)] | strict: sets 0 min None []
+15 carried: sets 5210 min hinges 4 [(8, 12, 14, 15)] | strict: sets 1 min 4 [(8, 12, 14, 15)]
+== Theorem B: accordion phases and Legendre Toeplitz words ==
+radix  3 levels 1  n =       5  turns =   3  log2(n+1) =  2.58  formula holds in 20/20 random sense choices  strict-legal: False
+radix  3 levels 2  n =      17  turns =   5  log2(n+1) =  4.17  formula holds in 20/20 random sense choices  strict-legal: False
+radix  3 levels 3  n =      53  turns =   7  log2(n+1) =  5.75  formula holds in 20/20 random sense choices  strict-legal: False
+radix  3 levels 6  n =    1457  turns =  13  log2(n+1) = 10.51  formula holds in 20/20 random sense choices  strict-legal: False
+radix  5 levels 1  n =       9  turns =   5  log2(n+1) =  3.32  formula holds in 20/20 random sense choices  strict-legal: False
+radix  5 levels 2  n =      49  turns =   9  log2(n+1) =  5.64  formula holds in 20/20 random sense choices  strict-legal: False
+radix  5 levels 4  n =    1249  turns =  17  log2(n+1) = 10.29  formula holds in 20/20 random sense choices  strict-legal: False
+radix  7 levels 2  n =      97  turns =  13  log2(n+1) =  6.61  formula holds in 20/20 random sense choices  strict-legal: False
+radix  7 levels 3  n =     685  turns =  19  log2(n+1) =  9.42  formula holds in 20/20 random sense choices  strict-legal: False
+radix  9 levels 2  n =     161  turns =  17  log2(n+1) =  7.34  formula holds in 20/20 random sense choices  strict-legal: False
+radix 11 levels 2  n =     241  turns =  21  log2(n+1) =  7.92  formula holds in 20/20 random sense choices  strict-legal: False
+radix  4 levels 2  n =      31  turns =   7  log2(n+1) =  5.00  formula holds in 0/20 random sense choices  strict-legal: False
+radix  6 levels 2  n =      71  turns =  11  log2(n+1) =  6.17  formula holds in 0/20 random sense choices  strict-legal: False
+p =  3 (p mod 4 = 3): accordion phase with Legendre senses writes the Legendre Toeplitz word: True  | word antisymmetric about p^K: True  symmetric: False
+p =  7 (p mod 4 = 3): accordion phase with Legendre senses writes the Legendre Toeplitz word: True  | word antisymmetric about p^K: True  symmetric: False
+p = 11 (p mod 4 = 3): accordion phase with Legendre senses writes the Legendre Toeplitz word: True  | word antisymmetric about p^K: True  symmetric: False
+p = 19 (p mod 4 = 3): accordion phase with Legendre senses writes the Legendre Toeplitz word: True  | word antisymmetric about p^K: True  symmetric: False
+p =  5 (p mod 4 = 1): accordion phase with Legendre senses writes the Legendre Toeplitz word: False | word antisymmetric about p^K: False symmetric: True
+p = 13 (p mod 4 = 1): accordion phase with Legendre senses writes the Legendre Toeplitz word: False | word antisymmetric about p^K: False symmetric: True
+p = 17 (p mod 4 = 1): accordion phase with Legendre senses writes the Legendre Toeplitz word: False | word antisymmetric about p^K: False symmetric: True
+== model A_3, exhaustive ==
+exact_p with P = 2 reproduces the model-A histogram at n = 11
+== tables: cheapest words, A_3, m-sequences, linear complexity, Sturmian class runs ==
+== cheapest words of model A at n = 2R+1 (carried): count with F = min, and how many are one-phase words ==
+n =  5  min F = 3  #words at min =    8  #one-phase words with min turns =    8  equal sets: True  hinge sets: [(1, 2)]
+n =  7  min F = 3  #words at min =    8  #one-phase words with min turns =    8  equal sets: True  hinge sets: [(2, 3)]
+n =  9  min F = 4  #words at min =   24  #one-phase words with min turns =   24  equal sets: True  hinge sets: [(1, 3, 4), (2, 3, 4)]
+n = 11  min F = 4  #words at min =   32  #one-phase words with min turns =   32  equal sets: True  hinge sets: [(2, 4, 5), (3, 4, 5)]
+n = 13  min F = 4  #words at min =   16  #one-phase words with min turns =   16  equal sets: True  hinge sets: [(3, 5, 6)]
+n = 15  min F = 4  #words at min =   16  #one-phase words with min turns =   16  equal sets: True  hinge sets: [(4, 6, 7)]
+n = 17  min F = 5  #words at min =  144  #one-phase words with min turns =  144  equal sets: True  hinge sets: [(1, 5, 7, 8), (2, 5, 7, 8), (3, 5, 7, 8), (3, 6, 7, 8), (4, 5, 7, 8), (4, 6, 7, 8)]
+== model A_3 (Z-move = two hinges with nondecreasing gap at unit cost), exhaustive ==
+n =  1  uniform  1  min 1 (2 words)  mean 1.000  max 1
+n =  2  uniform  2  min 2 (4 words)  mean 2.000  max 2
+n =  3  uniform  3  min 2 (4 words)  mean 2.500  max 3
+n =  4  uniform  4  min 3 (12 words)  mean 3.250  max 4
+n =  5  uniform  4  min 2 (8 words)  mean 3.000  max 4
+n =  6  uniform  5  min 3 (28 words)  mean 3.625  max 5
+n =  7  uniform  6  min 3 (16 words)  mean 4.188  max 6
+n =  8  uniform  6  min 4 (152 words)  mean 4.453  max 6
+n =  9  uniform  7  min 3 (32 words)  mean 4.648  max 7
+n = 10  uniform  7  min 4 (212 words)  mean 5.019  max 7
+n = 11  uniform  8  min 3 (40 words)  mean 5.094  max 8
+n = 12  uniform  9  min 4 (160 words)  mean 5.516  max 9
+n = 13  uniform  9  min 3 (48 words)  mean 5.520  max 9
+n = 14  uniform  9  min 4 (192 words)  mean 5.826  max 9
+n = 15  uniform  9  min 3 (32 words)  mean 5.968  max 9
+A_3, n = 5 = 2*3^1 - 1: min cost 2 = K+1; words at min: 8; radix-3 accordion words: 8; sets equal: True; Legendre-3 Toeplitz word at min: True
+A_3, n = 17 = 2*3^2 - 1: min cost 3 = K+1; words at min: 32; radix-3 accordion words: 32; sets equal: True; Legendre-3 Toeplitz word at min: True
+A_5, n = 9 = 2*5 - 1: min cost 2; words at min: 32; radix-5 accordion words: 32; sets equal: True; cost of Legendre-5 Toeplitz word: 4; of the (+-+-) Toeplitz word: 2
+model A, n = 9 = 2*5 - 1: F(Legendre-5 Toeplitz) = 5, min over words = 4
+model A, n = 13 = 2*7 - 1: F(Legendre-7 Toeplitz) = 5, min over words = 4
+== m-sequences, exact F (carried/strict) over all cyclic shifts and both signs ==
+k = 3 n = 7: F over shifts min/mean/max = 3 / 4.43 / 5 (carried); all words: mean 4.56 max 6; linear complexity 3
+k = 4 n = 15: F over shifts min/mean/max = 7 / 7.40 / 8 (carried); all words: mean 7.53 max 11; linear complexity 4
+k = 5, prefix n = 18 of the period-31 m-sequence: F = 9 (mean over all words 8.64)
+== linear complexity (Berlekamp-Massey over GF(2)) of cheap words ==
+n =  255  paperfolding LC =  127   Legendre-3 Toeplitz LC =  128   Thue-Morse LC =  128   (n/2 = 127.5)   F(paperfolding) = 8
+n = 1023  paperfolding LC =  513   Legendre-3 Toeplitz LC =  512   Thue-Morse LC =  512   (n/2 = 511.5)   F(paperfolding) = 10
+n = 2047  paperfolding LC = 1024   Legendre-3 Toeplitz LC = 1024   Thue-Morse LC = 1024   (n/2 = 1023.5)   F(paperfolding) = 11
+== Sturmian words: total number of runs over the residue classes mod q (Theorem S), q = convergent denominator near sqrt(n) ==
+Fibonacci (golden)   n =    10000  runs(w) =    7640  best q =    89  sum of class runs =    189  = 1.89 sqrt(n)  (bound 5 sqrt(n) = 500)
+Fibonacci (golden)   n =   100000  runs(w) =   76393  best q =   377  sum of class runs =    613  = 1.94 sqrt(n)  (bound 5 sqrt(n) = 1581)
+Fibonacci (golden)   n =  1000000  runs(w) =  763933  best q =   987  sum of class runs =   1893  = 1.89 sqrt(n)  (bound 5 sqrt(n) = 5000)
+sqrt2-1              n =    10000  runs(w) =    8285  best q =    70  sum of class runs =    170  = 1.70 sqrt(n)  (bound 5 sqrt(n) = 500)
+sqrt2-1              n =   100000  runs(w) =   82843  best q =   408  sum of class runs =    582  = 1.84 sqrt(n)  (bound 5 sqrt(n) = 1581)
+sqrt2-1              n =  1000000  runs(w) =  828428  best q =   985  sum of class runs =   1701  = 1.70 sqrt(n)  (bound 5 sqrt(n) = 5000)
+pi-3                 n =    10000  runs(w) =    2833  best q =   113  sum of class runs =    113  = 1.13 sqrt(n)  (bound 5 sqrt(n) = 500)
+pi-3                 n =   100000  runs(w) =   28319  best q =   113  sum of class runs =    119  = 0.38 sqrt(n)  (bound 5 sqrt(n) = 1581)
+pi-3                 n =  1000000  runs(w) =  283185  best q =   113  sum of class runs =    173  = 0.17 sqrt(n)  (bound 5 sqrt(n) = 5000)
+e-2                  n =    10000  runs(w) =    5635  best q =    71  sum of class runs =    111  = 1.11 sqrt(n)  (bound 5 sqrt(n) = 500)
+e-2                  n =   100000  runs(w) =   56343  best q =    71  sum of class runs =    469  = 1.48 sqrt(n)  (bound 5 sqrt(n) = 1581)
+e-2                  n =  1000000  runs(w) =  563437  best q =  1001  sum of class runs =   1221  = 1.22 sqrt(n)  (bound 5 sqrt(n) = 5000)

@@ -1,0 +1,105 @@
+sizes in bytes; every "mine"/"oracle+cols" figure includes its header; all transforms round-trip checked
+
+== sensors W=27: n=1620000  true strides [27]  detected 27  segment strides [27]
+   time: xz-9 0.22s  detector 0.049s  segmented detector+transform 0.39s  APC1 1.5s
+      695836   0.430  xz -9 raw
+      932523   0.576  zstd -19 raw
+      676448   0.418  xz best fixed shuffle 2/4/8 +-delta
+      849773   0.525  zstd best fixed shuffle 2/4/8 +-delta
+      410872   0.254  xz ORACLE stride, global +-delta
+      417889   0.258  zstd ORACLE stride, global +-delta
+      411428   0.254  xz ORACLE stride + per-column delta
+      417547   0.258  zstd ORACLE stride + per-column delta
+      411428   0.254  xz MINE detected q=27
+      417547   0.258  zstd MINE detected q=27
+      427544   0.264  xz MINE segmented 64KiB blocks
+      453377   0.280  zstd MINE segmented 64KiB blocks
+      411429   0.254  xz MINE auto (smaller of global/segmented, +1 byte)
+      410891   0.254  APC1 (Codex codec, xz inside)
+
+== nested W=14 in frames of 236: n=1416000  true strides [14, 236]  detected 236  segment strides [708]
+   time: xz-9 0.19s  detector 0.115s  segmented detector+transform 0.82s  APC1 1.6s
+      821636   0.580  xz -9 raw
+     1063072   0.751  zstd -19 raw
+      682600   0.482  xz best fixed shuffle 2/4/8 +-delta
+      828573   0.585  zstd best fixed shuffle 2/4/8 +-delta
+      591824   0.418  xz ORACLE stride, global +-delta
+      613343   0.433  zstd ORACLE stride, global +-delta
+      587930   0.415  xz ORACLE stride + per-column delta
+      612591   0.433  zstd ORACLE stride + per-column delta
+      587930   0.415  xz MINE detected q=236
+      612591   0.433  zstd MINE detected q=236
+      646934   0.457  xz MINE segmented 64KiB blocks
+      662134   0.468  zstd MINE segmented 64KiB blocks
+      587931   0.415  xz MINE auto (smaller of global/segmented, +1 byte)
+      593631   0.419  APC1 (Codex codec, xz inside)
+
+== drift W=[17, 25, 22]: n=1600000  true strides [17, 25, 22]  detected 17  segment strides [17, 22, 25, 425]
+   time: xz-9 0.24s  detector 0.045s  segmented detector+transform 0.39s  APC1 1.9s
+      618600   0.387  xz -9 raw
+      842242   0.526  zstd -19 raw
+      609872   0.381  xz best fixed shuffle 2/4/8 +-delta
+      717958   0.449  zstd best fixed shuffle 2/4/8 +-delta
+      585936   0.366  xz ORACLE stride, global +-delta
+      678225   0.424  zstd ORACLE stride, global +-delta
+      653315   0.408  xz ORACLE stride + per-column delta
+      743202   0.465  zstd ORACLE stride + per-column delta
+      653315   0.408  xz MINE detected q=17
+      748798   0.468  zstd MINE detected q=17
+      403783   0.252  xz MINE segmented 64KiB blocks
+      425010   0.266  zstd MINE segmented 64KiB blocks
+      403784   0.252  xz MINE auto (smaller of global/segmented, +1 byte)
+      384738   0.240  xz ORACLE true segments+strides, per-column delta
+      392088   0.245  zstd ORACLE true segments+strides, per-column delta
+      609891   0.381  APC1 (Codex codec, xz inside)
+
+== wide W=739: n=2217000  true strides [739]  detected 739  segment strides [739]
+   time: xz-9 0.31s  detector 0.238s  segmented detector+transform 1.62s  APC1 2.2s
+     1194204   0.539  xz -9 raw
+     1681159   0.758  zstd -19 raw
+     1167120   0.526  xz best fixed shuffle 2/4/8 +-delta
+     1175210   0.530  zstd best fixed shuffle 2/4/8 +-delta
+     1003348   0.453  xz ORACLE stride, global +-delta
+     1049970   0.474  zstd ORACLE stride, global +-delta
+     1003309   0.453  xz ORACLE stride + per-column delta
+     1049973   0.474  zstd ORACLE stride + per-column delta
+     1003309   0.453  xz MINE detected q=739
+     1049973   0.474  zstd MINE detected q=739
+     1069690   0.482  xz MINE segmented 64KiB blocks
+     1109348   0.500  zstd MINE segmented 64KiB blocks
+     1003310   0.453  xz MINE auto (smaller of global/segmented, +1 byte)
+     1003367   0.453  APC1 (Codex codec, xz inside)
+
+== control: zipf text: n=1613044  true strides [1]  detected 1  segment strides [1]
+   time: xz-9 0.43s  detector 0.206s  segmented detector+transform 1.48s  APC1 3.5s
+      318048   0.197  xz -9 raw
+      316794   0.196  zstd -19 raw
+      541104   0.335  xz best fixed shuffle 2/4/8 +-delta
+      538972   0.334  zstd best fixed shuffle 2/4/8 +-delta
+      318048   0.197  xz ORACLE stride, global +-delta
+      316794   0.196  zstd ORACLE stride, global +-delta
+      318061   0.197  xz ORACLE stride + per-column delta
+      316807   0.196  zstd ORACLE stride + per-column delta
+      318061   0.197  xz MINE detected q=1
+      316807   0.196  zstd MINE detected q=1
+      318373   0.197  xz MINE segmented 64KiB blocks
+      317119   0.197  zstd MINE segmented 64KiB blocks
+      318062   0.197  xz MINE auto (smaller of global/segmented, +1 byte)
+      318067   0.197  APC1 (Codex codec, xz inside)
+
+== control: random bytes: n=1048576  true strides [1]  detected 1  segment strides [1]
+   time: xz-9 0.10s  detector 0.450s  segmented detector+transform 1.85s  APC1 1.4s
+     1048688   1.000  xz -9 raw
+     1048613   1.000  zstd -19 raw
+     1048688   1.000  xz best fixed shuffle 2/4/8 +-delta
+     1048613   1.000  zstd best fixed shuffle 2/4/8 +-delta
+     1048688   1.000  xz ORACLE stride, global +-delta
+     1048613   1.000  zstd ORACLE stride, global +-delta
+     1048701   1.000  xz ORACLE stride + per-column delta
+     1048626   1.000  zstd ORACLE stride + per-column delta
+     1048701   1.000  xz MINE detected q=1
+     1048626   1.000  zstd MINE detected q=1
+     1048896   1.000  xz MINE segmented 64KiB blocks
+     1048821   1.000  zstd MINE segmented 64KiB blocks
+     1048702   1.000  xz MINE auto (smaller of global/segmented, +1 byte)
+     1048595   1.000  APC1 (Codex codec, xz inside)

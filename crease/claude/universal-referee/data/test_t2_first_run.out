@@ -1,0 +1,37 @@
+(a) 486 programs with fixed small (G, kappa, threshold): legal (carried), exact, every finished right arm never rewritten
+    G=2,k=2,thr=4: n>=2500 total turns/n = 1.335, stamp phases 12830, arm sites finished by stamps 25660
+    G=2,k=3,thr=16: n>=2500 total turns/n = 1.482, stamp phases 5609, arm sites finished by stamps 16827
+    G=3,k=3,thr=20: n>=2500 total turns/n = 1.137, stamp phases 2355, arm sites finished by stamps 14130
+    G=3,k=2,thr=3: n>=2500 total turns/n = 1.095, stamp phases 7299, arm sites finished by stamps 29196
+    G=4,k=4,thr=64: n>=2500 total turns/n = 1.001, stamp phases 340, arm sites finished by stamps 4080
+    G=5,k=3,thr=9: n>=2500 total turns/n = 0.992, stamp phases 1172, arm sites finished by stamps 14064
+(b) n=70000 word=random sched=theorem turns=79441 per_n=1.135 stamp_phases=3489 stamps=8342 arm_sites=12596 compactions=5353 singles=57404 depth=3 tip_touches=111818 worst_phase_minus_bound=-31.5 sec=1.6
+(b) n=70000 word=uniform sched=theorem turns=97031 per_n=1.386 stamp_phases=6264 stamps=16516 arm_sites=30412 compactions=24411 singles=39588 depth=3 tip_touches=1530264 worst_phase_minus_bound=-30.3 sec=17.3
+(b) n=70000 word=pleat sched=theorem turns=97031 per_n=1.386 stamp_phases=6264 stamps=16516 arm_sites=30412 compactions=24411 singles=39588 depth=3 tip_touches=1530264 worst_phase_minus_bound=-30.3 sec=18.0
+(b) n=70000 word=thue-morse sched=theorem turns=85798 per_n=1.226 stamp_phases=4792 stamps=12827 arm_sites=24236 compactions=14380 singles=45764 depth=3 tip_touches=576993 worst_phase_minus_bound=-31.5 sec=8.7
+(b) n=70000 word=biased sched=theorem turns=88628 per_n=1.266 stamp_phases=5436 stamps=14162 arm_sites=25556 compactions=15860 singles=44444 depth=3 tip_touches=952808 worst_phase_minus_bound=-30.3 sec=10.0
+(b) n=70000 word=period-4G sched=theorem turns=90573 per_n=1.294 stamp_phases=5990 stamps=15732 arm_sites=28920 compactions=18029 singles=41080 depth=3 tip_touches=760502 worst_phase_minus_bound=-30.3 sec=9.0
+(b) n=70000 word=period-2G+1 sched=theorem turns=85071 per_n=1.215 stamp_phases=4394 stamps=11554 arm_sites=21048 compactions=13011 singles=48952 depth=3 tip_touches=317684 worst_phase_minus_bound=-31.5 sec=4.8
+(b) n=70000 word=geometric-places sched=theorem turns=79412 per_n=1.134 stamp_phases=3502 stamps=8373 arm_sites=12644 compactions=5310 singles=57356 depth=3 tip_touches=88438 worst_phase_minus_bound=-31.5 sec=1.3
+(b) n=70000 word=three-blocks sched=theorem turns=79543 per_n=1.136 stamp_phases=3637 stamps=8905 arm_sites=14202 compactions=5935 singles=55798 depth=3 tip_touches=92155 worst_phase_minus_bound=-31.5 sec=1.4
+(b) n=131072 word=random sched=theorem turns=144373 per_n=1.101 stamp_phases=5887 stamps=15300 arm_sites=28002 compactions=10703 singles=103070 depth=3 tip_touches=277050 worst_phase_minus_bound=-31.2 sec=4.3
+(b) n=131072 word=uniform sched=theorem turns=177449 per_n=1.354 stamp_phases=11012 stamps=30706 arm_sites=62388 compactions=47353 singles=68684 depth=3 tip_touches=4189531 worst_phase_minus_bound=-30.0 sec=44.6
+(b) n=131072 word=pleat sched=theorem turns=177449 per_n=1.354 stamp_phases=11012 stamps=30706 arm_sites=62388 compactions=47353 singles=68684 depth=3 tip_touches=4189531 worst_phase_minus_bound=-30.0 sec=46.4
+(b) n=131072 word=thue-morse sched=theorem turns=155192 per_n=1.184 stamp_phases=8319 stamps=23831 arm_sites=50542 compactions=27000 singles=80530 depth=3 tip_touches=553364 worst_phase_minus_bound=-31.2 sec=15.7
+(b) n=131072 word=biased sched=theorem turns=163641 per_n=1.248 stamp_phases=9382 stamps=25741 arm_sites=51098 compactions=32185 singles=79974 depth=3 tip_touches=2543523 worst_phase_minus_bound=-30.0 sec=30.8
+(b) n=131072 word=period-4G sched=theorem turns=171976 per_n=1.312 stamp_phases=10686 stamps=29750 arm_sites=60520 compactions=41924 singles=70552 depth=3 tip_touches=3539202 worst_phase_minus_bound=-30.0 sec=41.4
+(b) n=131072 word=period-2G+1 sched=theorem turns=147975 per_n=1.129 stamp_phases=6287 stamps=16560 arm_sites=30776 compactions=14559 singles=100296 depth=3 tip_touches=37473 worst_phase_minus_bound=-33.0 sec=2.7
+(b) n=131072 word=geometric-places sched=theorem turns=144830 per_n=1.105 stamp_phases=5884 stamps=15301 arm_sites=28030 compactions=11186 singles=103042 depth=3 tip_touches=271968 worst_phase_minus_bound=-31.2 sec=4.7
+(b) n=131072 word=three-blocks sched=theorem turns=145077 per_n=1.107 stamp_phases=6166 stamps=16370 arm_sites=31060 compactions=12325 singles=100012 depth=3 tip_touches=293197 worst_phase_minus_bound=-31.2 sec=4.6
+(b) n=274489 word=random sched=theorem turns=306539 per_n=1.117 stamp_phases=13661 stamps=39702 arm_sites=85774 compactions=38420 singles=188715 depth=3 tip_touches=1028534 worst_phase_minus_bound=-31.4 sec=25.8
+(b) n=274489 word=uniform sched=theorem turns=383651 per_n=1.398 stamp_phases=23276 stamps=67730 arm_sites=145516 compactions=119218 singles=128973 depth=3 tip_touches=16834463 worst_phase_minus_bound=-30.2 sec=229.3
+(b) n=274489 word=pleat sched=theorem turns=383651 per_n=1.398 stamp_phases=23276 stamps=67730 arm_sites=145516 compactions=119218 singles=128973 depth=3 tip_touches=16834463 worst_phase_minus_bound=-30.2 sec=244.3
+(b) n=274489 word=period-4G sched=theorem turns=377923 per_n=1.377 stamp_phases=22915 stamps=66669 arm_sites=143438 compactions=113534 singles=131051 depth=3 tip_touches=16088617 worst_phase_minus_bound=-30.2 sec=219.2
+(b) n=274489 word=geometric-places sched=theorem turns=307066 per_n=1.119 stamp_phases=13661 stamps=39723 arm_sites=85866 compactions=38997 singles=188623 depth=3 tip_touches=1268705 worst_phase_minus_bound=-31.4 sec=28.5
+(b) 23 programs with the theorem schedule G = kappa = floor(log2 m / 4), threshold 4^kappa: legal (carried), exact, arms never rewritten
+    every stamp phase with a monotone chain obeyed turns <= 3k + G + 3 log2 m + 2
+strict rule rejects the construction (expected: unit rolls put old tips on hinges): old tip on hinge
+(ii) 648 foldlib.universal() programs (G = 2,3,4,6; mono and arbitrary chains; n up to 20000): legal (carried) and exact under the referee replay
+python3 test_t2.py  1115.78s user 1.75s system 97% cpu 19:04.25 total
+
+[exited with code 1]

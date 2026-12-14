@@ -11,3 +11,9 @@ grid-referee/direct
 golden-referee/lean-build/
 fold-compress/exact
 fold-compress/data/*.bin
+ambitious/pfold/exact_p
+ambitious/*/data/*.bin
+ambitious/sorting/shuffle_min
+ambitious/sorting/shuffle_bfs
+ambitious/sorting/psmeasure
+**/__pycache__/

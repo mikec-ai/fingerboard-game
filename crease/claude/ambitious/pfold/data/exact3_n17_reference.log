@@ -1,0 +1,17 @@
+{"n":1,"variant":"carried","hingeSequences":1,"distinctEffects":2,"uniform":1,"pleat":1,"max":1,"mean":1.0000,"hist":{"1":2}}
+{"n":2,"variant":"carried","hingeSequences":2,"distinctEffects":4,"uniform":2,"pleat":2,"max":2,"mean":2.0000,"hist":{"2":4}}
+{"n":3,"variant":"carried","hingeSequences":4,"distinctEffects":10,"uniform":3,"pleat":3,"max":3,"mean":2.5000,"hist":{"2":4,"3":4}}
+{"n":4,"variant":"carried","hingeSequences":6,"distinctEffects":16,"uniform":4,"pleat":4,"max":4,"mean":3.2500,"hist":{"3":12,"4":4}}
+{"n":5,"variant":"carried","hingeSequences":10,"distinctEffects":34,"uniform":4,"pleat":4,"max":4,"mean":3.0000,"hist":{"2":8,"3":16,"4":8}}
+{"n":6,"variant":"carried","hingeSequences":14,"distinctEffects":52,"uniform":5,"pleat":5,"max":5,"mean":3.6250,"hist":{"3":28,"4":32,"5":4}}
+{"n":7,"variant":"carried","hingeSequences":22,"distinctEffects":98,"uniform":6,"pleat":6,"max":6,"mean":4.1875,"hist":{"3":16,"4":76,"5":32,"6":4}}
+{"n":8,"variant":"carried","hingeSequences":30,"distinctEffects":144,"uniform":6,"pleat":6,"max":6,"mean":4.4531,"hist":{"4":152,"5":92,"6":12}}
+{"n":9,"variant":"carried","hingeSequences":46,"distinctEffects":266,"uniform":7,"pleat":7,"max":7,"mean":4.6484,"hist":{"3":32,"4":184,"5":232,"6":60,"7":4}}
+{"n":10,"variant":"carried","hingeSequences":62,"distinctEffects":388,"uniform":7,"pleat":7,"max":7,"mean":5.0195,"hist":{"4":212,"5":592,"6":208,"7":12}}
+{"n":11,"variant":"carried","hingeSequences":94,"distinctEffects":682,"uniform":8,"pleat":8,"max":8,"mean":5.0938,"hist":{"3":40,"4":296,"5":1204,"6":452,"7":52,"8":4}}
+{"n":12,"variant":"carried","hingeSequences":126,"distinctEffects":976,"uniform":9,"pleat":9,"max":9,"mean":5.5156,"hist":{"4":160,"5":2084,"6":1488,"7":312,"8":48,"9":4}}
+{"n":13,"variant":"carried","hingeSequences":190,"distinctEffects":1706,"uniform":9,"pleat":9,"max":9,"mean":5.5200,"hist":{"3":48,"4":512,"5":3508,"6":3452,"7":604,"8":64,"9":4}}
+{"n":14,"variant":"carried","hingeSequences":254,"distinctEffects":2436,"uniform":9,"pleat":9,"max":9,"mean":5.8264,"hist":{"4":192,"5":5248,"6":8444,"7":2224,"8":264,"9":12}}
+{"n":15,"variant":"carried","hingeSequences":382,"distinctEffects":4138,"uniform":9,"pleat":9,"max":9,"mean":5.9678,"hist":{"3":32,"4":568,"5":6944,"6":18768,"7":5808,"8":632,"9":16}}
+{"n":16,"variant":"carried","hingeSequences":510,"distinctEffects":5840,"uniform":10,"pleat":10,"max":10,"mean":6.2947,"hist":{"4":128,"5":6632,"6":35720,"7":20124,"8":2720,"9":208,"10":4}}
+{"n":17,"variant":"carried","hingeSequences":766,"distinctEffects":9898,"uniform":10,"pleat":10,"max":10,"mean":6.3576,"hist":{"3":32,"4":768,"5":11608,"6":64604,"7":48304,"8":5464,"9":284,"10":8}}
