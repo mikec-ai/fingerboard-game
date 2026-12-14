@@ -1,0 +1,273 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.99in,bottom=1.01in,left=1.02in,right=1.02in,headheight=15pt,footskip=24pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,booktabs,microtype,xcolor,fancyhdr,tikz}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier}
+\definecolor{ink}{HTML}{152E34}
+\definecolor{sea}{HTML}{006F68}
+\definecolor{rust}{HTML}{A34221}
+\definecolor{wet}{HTML}{E4F1ED}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,pdftitle={Optimal-order all-layer folding at logarithmic height}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} CREASE\quad / \quad SIGNALS}
+\fancyhead[R]{\small\sffamily\color{ink} GLOBAL STACK HEIGHT}
+\fancyfoot[L]{\small\itshape Research manuscript for review\quad\textperiodcentered\quad 14 December 2026}
+\fancyfoot[R]{\small\thepage\quad/\quad\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.2pt plus .6pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#1. #2}{sec#1}%
+{\color{sea}\sffamily\bfseries\small SECTION #1\par}\nobreak
+{\fontsize{21}{24}\selectfont#2\par}\nobreak\vspace{1pt}}
+\newcommand{\subh}[1]{\par\addvspace{5pt}{\large\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\cl}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\half}{\tfrac12}
+\newcommand{\eps}{\varepsilon}
+\renewcommand{\lg}{\log_2}
+\newcommand{\sq}{\hfill$\square$}
+\begin{document}\color{ink}
+\pdfbookmark[1]{The result}{title}
+{\sffamily\bfseries\small\color{sea} COMBINATORICS\quad / \quad COMPUTATIONAL ORIGAMI\par}
+\vspace{6pt}
+{\fontsize{30}{33}\selectfont Optimal-order all-layer folding\\at logarithmic height\par}
+\vspace{7pt}
+{\large Can a strip carry an arbitrary binary pattern in $O(n/\lg n)$ folds without ever stacking more than $O(\lg n)$ layers? We give a construction under strict all-layer folds with complete resets.\par}
+
+\subh{Theorem 1}
+Let $n\ge2$. Bound the height over every open unit interval after every turn by $R\ge2$ and the number of straight material crossings at each hinge by $K\ge1$. The worst minimum turn count over all $n$-bit patterns is
+\[
+ \boxed{\displaystyle\quad\Theta\!\left(\frac{n}{\lg n}+\frac{n}{R}+\frac{n}{K}\right).\quad}
+\]
+The constants are absolute. Omit $n/K$ if there is no separate hinge cap. In particular logarithmic global height is both necessary and sufficient for the optimal order of growth. We make no claim of a sharp leading constant under these caps.
+
+\subh{Why the height bound changes}
+To amortize the turns that build a stack, use two small folding programs in succession at different distances from one endpoint. A previous construction for arbitrary data sacrificed one arm at each branching level. Each sacrifice doubled the required height per useful mark.
+
+Here we select \emph{pairs of sites with one common midpoint}. We need many close pairs and many far pairs, with prescribed narrow ranges of separations. We prove that some scale supplies both. Then we choose a smaller symmetric set among the left endpoints in each range. The fold makes its translated copy on the right. Symmetry makes that copy exactly the reflection we need.
+
+\begin{center}\begin{tikzpicture}[x=.73cm,y=.62cm]
+\draw[ink!45](-.1,0)--(15.8,0);
+\draw[ink!45,dashed](7.85,-.52)--(7.85,1.83);
+\foreach \x/\c in {.45/sea,.9/sea,1.7/sea,2.15/sea,5.55/rust,5.9/rust,6.55/rust,6.9/rust}{
+\fill[\c](\x,0) circle (2.6pt);
+\draw[\c,thick,fill=white](15.7-\x,0) circle (2.6pt);}
+\foreach \x/\h/\c in {1.3/1.48/sea,6.22/.84/rust}{
+\draw[\c,thick,->](\x,.22)--(\x,\h)--(15.7-\x,\h)--(15.7-\x,.22);}
+\node[below,font=\small] at (7.85,-.28){common midpoint};
+\node[font=\small,sea,anchor=west] at (.1,2){Selected left endpoints};
+\node[font=\small,sea,anchor=east] at (15.6,2){Translated copies};
+\end{tikzpicture}\par
+{\small Two different left subtrees suffice. Schematic positions, with gaps compressed.}
+\end{center}
+
+\cl{Proof status}This is a hand proof with finite controls. The separate Study 019 Lean result concerns the uncapped sharp constant. Neither theorem models finite material thickness or actuator time.
+
+\sect{1}{Geometry and the lower bounds}
+The infinite ideal strip starts flat with world coordinate $f(x)=x$ and blank memory. A paid turn at integer $b$ reflects a whole open half-line about $b$, including all its layers. For example, moving the right side replaces $f$ by $b-|f-b|$. The hinge must have a nonempty preimage, all in $\{1,\ldots,n\}$. Each such site $x$ must be a straight crossing, so $f(x-1)\ne f(x+1)$. Contact with an earlier bent tip is forbidden.
+
+A crossing writes the chosen sign on an increasing arm and the opposite sign on a decreasing arm. A free complete reset restores the identity map and preserves memory. The last sign at each site must equal the target. A phase is the sequence between resets. Unit edges always have slopes $\pm1$. The height of an open unit interval counts the material edges over it, including those of both exterior rays.
+
+\subh{Three obstructions}
+Each site requires a write. If a turn has $k$ straight crossings, it stacks at least $2k$ layers immediately next to the hinge. Thus at least $n/K$ and $2n/R$ turns are needed. A turn can be recorded by one material crossing, side, sign and a bit indicating an initial reset. The current map then determines its hinge. At most $\sum_{i=0}^t(8n)^i$ words cost at most $t$ turns. Covering $2^n$ targets forces $\Omega(n/\lg n)$ turns. The maximum of these three lower bounds is within a constant of their sum.
+
+\subh{One geometric operation}
+Start with a right-side turn at $c$. The image is a leftward ray. Write depth $z$ down from its endpoint. A later right-side fold at depth $h$ maps depths to $h+|z-h|$. A call with extent $S$ uses increasing positive hinge depths and finishes at $S$, relative to the endpoint at the start of the call. After any prefix finishing at $u$, positions initially deeper than $2u$ stay fixed and $[0,2u]$ maps into itself, by induction.
+
+Suppose the input band $[0,2S]$ is clean. Its only tips are its centers $C$ at depth zero. At positive depth $z\le2S$ the preimages are precisely the straight arms $x-z,x+z$ for $x\in C$, with world slopes $+1,-1$ respectively. The input height is $B=2|C|$. The first turn supplies this property at all depths with $C=\{c\}$.
+
+\cl{Leaf}Turn once at depth 1, so $S=1$. Give this turn the opposite of the requested sign. This writes the desired sign on every $x+1$ and the opposite on every $x-1$, with peak height $2B$ inside the band. Both signs can be selected by the choice of sense.
+
+\sect{2}{Two children, both arms}
+An internal node with two equal-depth child trees of extents $s_1,s_2$ uses positive integer radii $g_1,g_2$ satisfying
+\[
+        8s_i\le g_i,\qquad 4g_1\le g_2,\qquad S=g_2+s_2.
+\]
+Open at depth $g_1$ from the original endpoint, run the first child from there, then open at depth $g_2$ from the \emph{original} endpoint and run the second child. In particular the jump between calls is $g_2-g_1-s_1$.
+
+\cl{Lemma 2}Each child starts on a clean band with centers $x\pm g_i$ for all $x\in C$ and height $2B$. A depth-$d$ call (leaf depth zero) uses peak height at most $(3\cdot2^d-1)B$ within its band. All hinges are productive and strict.
+
+\cl{Proof}The first opening acts on clean material. At any positive depth $v\le2s_1$ from the new endpoint its two predecessor levels are $g_1-v$ and $g_1+v$, both strictly positive in the original clean band. The inversion gives the required arms, including their slopes. At the end of the first call put $u=g_1+s_1$. As $2u\le9g_2/16<g_2-2s_2$, the second opening also acts on clean material. Previous tips are strictly clear.
+
+The entire changed profile from the first child lies in $[u,2u]$ before the second opening. It moves to $[2g_2-2u,2g_2-u]$, outside the reach of the second child. There it gains exactly $B$ layers from the stationary side. Elsewhere outside the new child band the height is at most $2B$. Material beyond the parent band never moves. Thus the peak multiplier satisfies $H_0=2$, $H_d\le 2H_{d-1}+1$, including all intermediate stages. This proves the claim.\sq
+
+\subh{The numerical benefit}
+Starting from the full strip and including the first turn at $c$, count two children per node and twice as many centers per opening. At depth $d$ there are $2^d$ leaf turns, each with $2^d$ centers and $2^{d+1}$ straight crossings.
+\[
+\begin{array}{lr}
+\text{Paid turns} &3\cdot 2^d-1\\
+\text{Maximum hinge load} &2\cdot 2^d\\
+\text{Peak stack, upper bound} &6\cdot 2^d-2\\
+\text{Selected sites} &4^d
+\end{array}
+\]
+All final centers are symmetric about $c$. Their extreme displacements are $\pm(S-1)$, by induction. No bend occurs beyond $[c-S,c+S]$. The remaining problem is to place the centers one unit to the left of requested sites in an arbitrary set.
+
+\sect{3}{Finding a useful midpoint}
+\cl{Lemma 3}Let $A$ be a nonempty subset of $W$ consecutive integers. Set $\alpha=|A|/W$ and $a=\lg(1/\alpha)$. If $\lg W\ge 16+2^{30}(a+1)$, there is a half-integral $\mu$ and a scale
+\[
+          W2^{-2^{30}(a+1)}\le S\le W
+\]
+such that each of $[.10S,.11S]$ and $[.80S,.90S]$ contains at least $2^{-40}\alpha^2 S$ distinct radii $r$ with $\mu-r,\mu+r\in A$. Integers are allowed as half-integral values. In Sections 3--4, $S$ denotes a scale in lane indices.
+
+\subh{Counting equal sums}
+Call an ordered quadruple coherent when the first two entries sum to the last two. An interval of $l$ consecutive integers has
+\[
+                 D_l=l^2+2\sum_{i=1}^{l-1}i^2=(2l^3+l)/3
+\]
+coherent quadruples, by counting representations of each sum. Let $M_l$ be the largest number of coherent quadruples from $A$ in an interval of length $l$, divided by $D_l$. Then $M_l\le1$. At length $W$, Cauchy--Schwarz on the fewer than $2W$ possible sums gives $M_W\ge\alpha^4/2$. More generally,
+\[
+                       M_l\ge\alpha^4/32\qquad(1\le l\le W).
+\]
+Indeed, partition the $W$ sites into intervals of length $l$, padding the last one. The total length is at most $2W$, so some interval has density at least $\alpha/2$. We will not assume monotonicity in $l$.
+
+\cl{Mixed bound}Take four finite sets of integers, each with at most $M_mD_m$ coherent quadruples of its own. Then the number of coherent quadruples drawn one entry from each set is at most $M_mD_m$.
+
+To verify this, let $p_{AB}$ count the representations of each sum from sets $A,B$ and let $q_A$ count the representations of each difference within $A$. Rearranging the equality of two sums gives
+\[
+ \sum_x p_{AB}(x)^2=\sum_y q_A(y)q_B(y)
+ \le \Big(\sum_y q_A(y)^2\sum_y q_B(y)^2\Big)^{1/2}.
+\]
+Each squared difference norm is the corresponding coherent quadruple count. Apply Cauchy--Schwarz once more to $\sum_x p_{AB}(x)p_{CD}(x)$ for the four sets $A,B,C,D$. This proves the bound with no additional factor.
+
+\subh{Choose a scale}
+Set $\eta=10^{-6}$, $J=\lceil2^{22}(a+1)\rceil$ and $l_j=\lfloor W/2^{24j}\rfloor$. There is a $j<J$ such that for $l=l_j$ and $m=l_{j+1}$ we have $M_l>(1-\eta)M_m$. Otherwise $M_W\le\exp(-\eta J)<\alpha^4/2$. Set $S=l/2$. As $24J+2\le2^{30}(a+1)$, this gives the claimed scale range, $S\ge2^{16}$ and $1\le m\le l/2^{24}$.
+
+\sect{4}{Forcing both ranges at once}
+Translate the part of $A$ in a maximizing length-$l$ interval into $A'\subseteq\{0,\ldots,l-1\}$. For each coherent quadruple $X$ in $A'$ count decompositions
+\[
+                            X=Y+Z ,
+\]
+where $Z$ is any coherent quadruple in $\{0,\ldots,m-1\}$. There are exactly $M_lD_lD_m$ decompositions. The vector $Y$ is coherent and lies in $\{1-m,\ldots,l-1\}^4$.
+
+For a fixed such $Y$, the $i$-th coordinate of $Z$ belongs to $(A'-Y_i)\cap\{0,\ldots,m-1\}$. This is a translate of a subset of the original $A$ inside a length-$m$ interval. The mixed bound allows at most $M_mD_m$ choices of $Z$. Enlarging the interval for $Y$ has a controlled cost,
+\[
+ \frac{D_{l+m-1}}{D_l}\le(1+m/l)^3\le1+4m/l<1+\eta .
+\]
+Hence $M_l\le(1+\eta)M_m$. More importantly the sum, over all $Y$, of the deficits below the bound $M_mD_m$ is less than $2\eta M_mD_mD_l$.
+
+\subh{Spend the deficit on a prescribed set}
+Restrict to $Y=(z-t,z+t,z-u,z+u)$ for integers satisfying
+\[
+ .47l\le z\le .53l,\qquad .051l\le t\le .054l,\qquad .41l\le u\le .44l .
+\]
+These vectors lie inside the permitted window. There are at least $(.05l)(.0025l)(.025l)>3\eta D_l$ of them since $l\ge2^{17}$. Even charging all deficits to this set leaves more than $\eta M_mD_mD_l$ decompositions. Each $X$ occurs at most $D_m$ times. The two increasing pairs of $X$ have radii differing from $t,u$ by at most $m/2$. Because $S=l/2$, these lie in the two required ranges.
+
+\subh{One sum with many representations of both kinds}
+Let $H_i(v)$ count increasing pairs from $A'$ with sum $v$ and radius in range $i$. We have shown
+\[
+ \sum_v H_1(v)H_2(v)>\eta M_mD_l\ge(\eta/2) M_lD_l,
+ \qquad \sum_v H_i(v)^2\le M_lD_l.
+\]
+Put $B=(\eta/8)l\sqrt{M_l}$. If at every sum one of the counts were below $B$, then by Cauchy--Schwarz the product sum would be at most
+\[
+ B\sum_v(H_1(v)+H_2(v))\le2B\sqrt{2lM_lD_l}
+ \le(\sqrt3\,\eta/4)M_lD_l,
+\]
+a contradiction. Thus one sum has at least $B\ge2^{-40}\alpha^2 S$ pairs in each range. Distinct pairs at this sum have distinct radii. Undo the translation and take half the common sum for $\mu$. This proves Lemma 3.\sq
+
+\sect{5}{The symmetric recursion}
+Work in a lane of material sites $\beta+6i$, where $\beta=3$ or $6$ and $i\ge0$. Each index in $A$ requests the same sign. Arrange \emph{final centers} at $\beta+6i-1$. Each leaf turn applies the unit displacement to its own centers.
+
+\cl{Lemma 4}For $d\ge1$, put $k_d=2^{31}(2^d-1)$. A sufficient condition to serve $4^d$ requests in a single depth-$d$ phase is
+\[
+                        \lg W\ge16+k_d(a+40).                    \tag{1}
+\]
+A depth-zero tree only requires one index. The selected indices are symmetric about a midpoint $m\in\tfrac12\mathbb Z$. The root in material coordinates is $\beta+6m-1$, and the tree has extent $3$ times the selected index diameter plus one.
+
+\cl{Proof}The leaf is immediate. In Lemma 3 take the \emph{left endpoints} of pairs in each range, forming two subproblems. Each fits in $W'=\lfloor S\rfloor$ consecutive indices. Each has density at least $2^{-40}\alpha^2$ there, so
+\[
+  a'+40\le2(a+40),\qquad \lg W'\ge\lg W-2^{30}(a+1)-1 .
+\]
+Since $k_d-2k_{d-1}=2^{31}$, condition (1) holds in both children when needed. The density cost compounds down one path, irrespective of the number of paths.
+
+Let $m_i$ be the two returned midpoints. At parent $m=\mu$, choose $g_i=6(\mu-m_i)$, positive multiples of three. The left arm aligns the child exactly. The right arm translates it by $2g_i$ in material units. Since the selected set $B_i$ in lane indices satisfies $2m_i-B_i=B_i$, its translated copy is
+\[
+                 B_i+2(\mu-m_i)=2\mu-B_i\subset A .
+\]
+All four sets are disjoint, and their union is symmetric about $\mu$. In the near range $g_1\ge .60S$ and $s_1\le .03S+1$. In the far range $g_2\ge4.8S$ and $s_2\le .30S+1$. Also $g_1\le .66S$. These give the guards of Lemma 2. The extreme centers give the extent formula.
+
+All starting and opening centers are $-1\bmod3$. The positive terminal displacement writes exactly the selected requests in class zero. The negative displacement writes class one. Every bend lies between the first selected target minus two and the last selected target, hence inside the subproblem. This completes the induction.\sq
+
+\cl{Why the pairing matters}The claim would fail if arbitrary asymmetric offsets were translated and treated as their own reflections. It is the symmetry of the \emph{selected child}, rather than symmetry of all input sites, that ensures compatibility.
+
+\sect{6}{From one phase to every word}
+In a subproblem of length $m$ finish the sites divisible by three using the two stride-six lanes in Section 5. Process each sign separately. If the lane has $N$ positions and $i$ requests of this sign remain, use $W=N$, $a=\lg(N/i)$, $Q=\min(R,K)$, or $Q=R$ without a hinge cap.
+
+Choose the largest $d\ge2$ satisfying (1), $6\cdot2^d-2\le R$ and $2\cdot2^d\le K$ when imposed. If none fits, handle the remaining requests singly. A single write is one turn from flat. No phase disturbs another chosen sign in the finished class. Reset after each phase.
+
+\subh{Amortized cost}
+For $N\ge2$ the cost per served request at this step is bounded by
+\[
+                 C\left(\frac1Q+\frac{1+\lg(N/i)}{\lg N}\right).
+\]
+Indeed a batch costs at most $3/2^d$ per request, and the next depth fails a cap or (1). For singletons use failure at depth two. The bound increases as requests are removed, so charge each request its own decreasing rank. Since $\sum_{i=1}^N \lg(N/i)\le N/\ln 2$ by integral comparison, both signs together cost $O(N/Q+N/\lg N)$.
+
+Solve the other two residue classes recursively in their own coordinates. Replace each hinge $h$ by $3h-2$ or $3h-1$ respectively. Positive affine conjugation sends every bend and tip to its scaled image. No additional material point can hit a scaled hinge. The constant-slope edges are lengthened without changing maximum multiplicity, and the crossing signs are preserved. Different phases never add their heights.
+
+Stop after $J=\lfloor\half\log_3 n\rfloor$ splits. At level $j$ lengths are $n/3^j+O(1)$ by rounding, so every lane processed has $\lg N=\Omega(\lg n)$ for large $n$. The processed lane lengths sum to at most $n$. Remaining sites number at most $n(2/3)^J+O(2^J)=O(n/\lg n)$ and can be written singly. Absorb finitely many small lengths in the constants. Together with Section 1 this proves Theorem 1.\sq
+
+\subh{Constructive scope}
+Enumerate the possible integer sums of two indices. For each sum sort the positive doubled radii. Enumerate two disjoint consecutive windows of radii with the separation and width guards, checking (1) on the two child sets before descending. Lemma 3 guarantees success. One may test the minimal bounding width, since for child depth $j\ge1$ and size $b$ the condition reads
+\[
+         W^{k_j-1}2^{16+40 k_j}\le b^{k_j}.
+\]
+The test is trivial to reject when $\lg W<16+40k_j$. Otherwise the powers have polynomial bit length. A successful split creates two subproblems whose feasibility is already guaranteed. This gives a polynomial search in $n$, albeit with extremely large sufficient size thresholds.
+
+\sect{7}{A refinement for unbalanced words}
+\cl{Corollary 5}Let $1\le Q\le n^{1/9}$ and prescribe exactly $b=pn$ valley sites, $0\le p\le1/2$. Over this class the worst minimum cost is
+\[
+             \Theta\!\left(\frac{n}{Q}+\frac{nH_2(p)}{\lg n}\right),
+\]
+where $H_2$ is binary entropy in bits. Complementing all signs gives the other half of the range.
+
+\cl{Proof}The lower bound combines the crossing count and a count of $\binom nb$ targets. For $b>0$, $\binom nb\ge(n/b)^b$ by comparing factors, and $p\lg(1/p)$ is within an absolute factor of $H_2(p)$ on this range. For bounded $Q$ the upper bound follows from singleton writes. Otherwise we first paint the global majority sign at every processing node and then apply Lemma 4 only to the minority.
+
+\subh{Uniform background}
+In a subproblem of length $m$, set all multiples of three to the majority sign at cost $O(m/Q+Q^6)$. Here is the tiling argument. Choose $d$ maximal with $6\cdot2^d\le Q$. Starting with a leaf, at step $i=0,\ldots,d-1$ use two copies of the previous tree under radii $12\cdot64^i$ and $60\cdot64^i$. The new extent is at most $64^{i+1}$, so the guards hold. For $c\equiv-1\pmod3$ the desired writes are
+\[
+ c+1+12\sum_{i=0}^{d-1} a_i64^i,\qquad a_i\in\{-5,-1,1,5\}.
+\]
+These signed digits together with $b_i\in\{8j,8j+1:0\le j<8\}$ give every residue modulo 64 uniquely as $a_i+b_i$. Indeed the first digits give the odd residues modulo eight, and the second digits supply parity and quotient. Thus each integer $z$ has a unique expansion $\sum_i(a_i+b_i)64^i+k64^d$ by successive division. Write every multiple of three as $r+12z$ for $r\in\{0,3,6,9\}$. Holding $r,b_i,k$ fixed gives disjoint tiles by choosing $c+1=r+12(\sum_i b_i64^i+k64^d)$. Use each complete tile. Every other desired site lies within $O(64^d)$ of an end and is written singly. All other bends miss the desired residue.
+
+\subh{Cost of the repairs}
+Stop at $J=\lceil\log_{3/2}Q\rceil$ splits. There are $O(2^J)=O(Q^{1.71})$ nodes, each processed lane has log length $\Omega(\lg n)$ since $3^J=O(Q^{2.71})$, and leftovers cost $O(n/Q)$. The background overhead is $O(Q^{7.71})=O(n/Q)$. For $b_i'$ repairs in a lane of length $N_i$, Section 6 charges $O(b_i'/Q+b_i'(1+\lg(N_i/b_i'))/\lg n)$. By concavity the logarithmic sum with its linear terms is at most $b(1+\lg(n/b))$ as $\sum N_i\le n$, $\sum b_i'\le b$ and $x(1+\lg(n/x))$ increases up to $n/2$. Zero counts contribute zero. This proves the bound.\sq
+
+\sect{8}{Checks and limitations}
+\subh{A small asymmetric witness}
+Use a center at lane index $8580$. Pick displacements $\pm1050$ followed by either $\pm5$ or $\pm40$, and $\pm8500$ followed by either $\pm10$ or $\pm80$. These are two different subtrees. With $\beta=3$ this selects 16 sites on a strip of length $102{,}963$. All turns move the right side. The world hinges are
+\[
+\begin{array}{rrrrrrrrrrr}
+51482&45182&45152&45151&44942&44941&482&422&421&2&1 .
+\end{array}
+\]
+The four leaf turns at $45151,44941,421,1$ use valley sense and the others mountain sense. The desired mountain signs are all correct. There are 53 writes, at most eight crossings per hinge and a peak of 22 layers. Reversing the last sign preserves the counts and spoils four requested marks. This is a partial phase, not a full word.
+
+\subh{Finite comparisons}
+The companion scripts test all 20,475 four-point subsets of $0,\ldots,27$, planted depth-one through depth-six groups and an independent unit-edge replay. A depth-six test placed 4,096 requested signs in 191 turns at height 382.
+
+The sufficient width in (1) is far beyond useful test sizes. A limited search tried three sums per call, using single-site completion when necessary. Here are paid turns for signed, independently replayed $100{,}000$-site programs with $R=128$, $K=64$. The comparison uses the project's earlier segmentation algorithm.
+\begin{center}
+\begin{tabular}{lrr}
+\toprule
+Input & Paired search & Segmentation\\\midrule
+Constant & 92,955 & 55,126\\
+Alternating & 92,955 & 55,126\\
+Regular paperfolding word & 94,455 & 6,254\\
+SHAKE fixture & 96,400 & 42,196\\
+\bottomrule
+\end{tabular}
+\end{center}
+Segmentation wins all four. Even scanning every sum with the sufficient window guards can miss legal trees. The result concerns the asymptotic order of the optimum. Whether logarithmic stack height also suffices for the uncapped leading constant one remains open in this study.
+
+\subh{Relation to earlier work}
+\small
+J. Cardinal et al., \href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf}{\emph{Algorithmic Folding Complexity}}, Graphs and Combinatorics. See the model, the discussion of layer limits and the question following Theorem 4. Here height bounds all open intervals at all times, even away from the working hinge. The restriction to strict complete resets is explicit.
+
+The \href{https://github.com/mikec-ai/fingerboard-game/tree/ec16e34d06da678489d49ac011e19b085d5c099c/crease/signals/stack}{preceding project notes} give the two-child geometry, periodic tiling and the former loss of $2^{\lg^* R}$ in the height term. The separate \href{https://github.com/mikec-ai/fingerboard-game/tree/0db6b732ba4fa55b91a4c22a721e1abe53f18136/crease/credits}{Study 019} proves the uncapped result in Lean. The present selection lemma and its assembly require independent review. No priority claim is made.
+\label{lastpage}
+\end{document}

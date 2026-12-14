@@ -4,7 +4,7 @@
 
 A separate [Lean compiler and classifier bound](readout/README.md) and [error-tolerant extension](readout/distortion.md) use Study 019 without imposing a height cap.
 
-Every fixed repeating pattern can be folded in O(n/log₂ n) turns with O(log n) layers anywhere in the strip. A uniform target therefore cannot force an extra log log n factor in height. For unrestricted target words the current necessary and sufficient bounds remain separated by a slowly growing factor.
+Every fixed repeating pattern can be folded in O(n/log₂ n) turns with O(log n) layers anywhere in the strip. A uniform target therefore cannot force an extra log log n factor in height. For unrestricted target words the bounds in this earlier study differ by a slowly growing factor. The [14 December follow-up](../height/README.md) gives a hand proof removing this factor. The results below describe the earlier construction.
 
 ## Two different limits
 

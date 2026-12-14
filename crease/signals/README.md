@@ -6,7 +6,7 @@
 
 ## How much height does fast folding need?
 
-[Stack bounds, proof review and reproducible programs](stack/README.md). At 100,000 identical marks, the new planner uses 9,248 turns with at most 32 bends at a hinge and 256 layers anywhere. The exact threshold for arbitrary targets remains open.
+[Stack bounds, proof review and reproducible programs](stack/README.md). At 100,000 identical marks, the new planner uses 9,248 turns with at most 32 bends at a hinge and 256 layers anywhere. The [new hand proof for arbitrary targets](height/README.md) reaches logarithmic height at optimal order. It also includes the [Study 019 manuscript](height/paper/README.md) and [pickup certificates](height/atoms/README.md).
 
 ## How much structure can a short test miss?
 
