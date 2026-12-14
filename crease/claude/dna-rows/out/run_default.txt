@@ -186,3 +186,52 @@ q=2 n=14: 233472 allowed words of length n-1 (states), 503808 of length n (edges
   BOUND3 q=2 n=14: u=0.289164 v=(1.216153,1)  Lambda<=0.605126376692 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.08470677   [best possible for this window at these parameters: 2.08470677]
 q=2 n=16: 1081344 allowed words of length n-1 (states), 2310144 of length n (edges)
   BOUND3 q=2 n=16: u=0.312407 v=(1.208639,1)  Lambda<=0.652665467126 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.08790431   [best possible for this window at these parameters: 2.08790431]
+q=2 n=18: 4915200 allowed words of length n-1 (states), 10420224 of length n (edges)
+  BOUND3 q=2 n=18: u=0.332641 v=(1.197568,1)  Lambda<=0.692543788973 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.09082890   [best possible for this window at these parameters: 2.09082890]
+q=3 n=6: 2970 allowed words of length n-1 (states), 10935 of length n (edges)
+  BOUND3 q=3 n=6: u=0.321027 v=(1.524399,0.716250,1)  Lambda<=0.760180874458 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.46799338   [best possible for this window at these parameters: 2.46799338]
+q=3 n=8: 38880 allowed words of length n-1 (states), 134865 of length n (edges)
+  BOUND3 q=3 n=8: u=0.381079 v=(1.422523,0.753904,1)  Lambda<=0.923887097007 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.48995973   [best possible for this window at these parameters: 2.48995973]
+q=3 n=10: 459270 allowed words of length n-1 (states), 1541835 of length n (edges)
+  BOUND3 q=3 n=10: u=0.416328 v=(1.378764,0.773862,1)  Lambda<=1.025232711818 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.49988091   [best possible for this window at these parameters: 2.49988091]
+q=3 n=11: 1541835 allowed words of length n-1 (states), 5117580 of length n (edges)
+  BOUND3 q=3 n=11: u=0.426279 v=(1.363594,0.781160,1)  Lambda<=1.053778274139 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.50341032   [best possible for this window at these parameters: 2.50341032]
+q=4 n=5: 2576 allowed words of length n-1 (states), 13440 of length n (edges)
+  BOUND3 q=4 n=5: u=0.371399 v=(1.578152,0.471239,0.695424,1)  Lambda<=0.805826787477 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.90231168   [best possible for this window at these parameters: 2.90231168]
+q=4 n=6: 13440 allowed words of length n-1 (states), 66304 of length n (edges)
+  BOUND3 q=4 n=6: u=0.413863 v=(1.444943,0.511486,0.706717,1)  Lambda<=0.933223648911 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.93131218   [best possible for this window at these parameters: 2.93131218]
+q=4 n=7: 66304 allowed words of length n-1 (states), 315392 of length n (edges)
+  BOUND3 q=4 n=7: u=0.450652 v=(1.393762,0.543607,0.732286,1)  Lambda<=1.067015180599 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.94621282   [best possible for this window at these parameters: 2.94621282]
+q=4 n=8: 315392 allowed words of length n-1 (states), 1462272 of length n (edges)
+  BOUND3 q=4 n=8: u=0.468458 v=(1.356671,0.565086,0.746257,1)  Lambda<=1.133795064696 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.95688870   [best possible for this window at these parameters: 2.95688870]
+q=4 n=9: 1462272 allowed words of length n-1 (states), 6651904 of length n (edges)
+  BOUND3 q=4 n=9: u=0.488364 v=(1.337700,0.584688,0.756895,1)  Lambda<=1.213143116937 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.96365350   [best possible for this window at these parameters: 2.96365350]
+== 8. LCS-type reductions (exhaustive, L=7)
+L=7: all 16384 pairs.  R >= 2*LCS(x, complement y) - 1 violated 0 times; max slack 6;  E[R]=10.3904, E[2 LCS(x,cy) - 1]=8.4429
+   LCS(x, complement y)                      : does not determine R (6 of 8 values ambiguous, spread up to 5)
+   LCS(x, y)                                 : does not determine R (7 of 8 values ambiguous, spread up to 12)
+   LCS(diff x, diff y)                       : does not determine R (7 of 7 values ambiguous, spread up to 13)
+   LCS(diff x, complement diff y)            : does not determine R (7 of 7 values ambiguous, spread up to 13)
+   (LCS(x,cy), LCS(x,y))                     : does not determine R (19 of 35 values ambiguous, spread up to 5)
+   (LCS(x,cy), LCS(dx,dy), LCS(dx,c dy))     : does not determine R (58 of 102 values ambiguous, spread up to 5)
+== 9. three strands
+three_check.py: 3-strand DP recurrence = brute force on 150 tiny instances
+three_check.py: C three-strand DP agrees with the Python recurrence on 400 random triples (L=7, q=2,3)
+3 strands, binary, window w=1: optimal slots/symbol in [1.166666667, 1.166666667] => lim E[T*_3]/L <= 3.5000000
+3 strands, binary, window w=2: optimal slots/symbol in [1.100000000, 1.100000000] => lim E[T*_3]/L <= 3.3000000
+3 strands, binary, window w=3: optimal slots/symbol in [1.076990376, 1.076990376] => lim E[T*_3]/L <= 3.2309711
+3 strands, binary, window w=4: optimal slots/symbol in [1.064792919, 1.064792919] => lim E[T*_3]/L <= 3.1943788
+3 strands, binary, window w=5: optimal slots/symbol in [1.057572051, 1.057572051] => lim E[T*_3]/L <= 3.1727162
+3 strands, binary, window w=6: optimal slots/symbol in [1.053004571, 1.053004571] => lim E[T*_3]/L <= 3.1590137
+three strands q=2 L=50 n=400: E[T*]/L = 3.21395 +- 0.00741 ;  LF3 (no look-ahead) E[T]/L = 3.51260 +- 0.00677
+three strands q=2 L=100 n=200: E[T*]/L = 3.14570 +- 0.00660 ;  LF3 (no look-ahead) E[T]/L = 3.50810 +- 0.00647
+three strands q=2 L=200 n=100: E[T*]/L = 3.11510 +- 0.00689 ;  LF3 (no look-ahead) E[T]/L = 3.51495 +- 0.00703
+== 10. layout freedom
+q=2 L=100 strands=4 trials=100 | pair T*: mean 222.23 sd 6.27 (strand-effect sd 2.86) | mean row time/L: random 2.2188(+-0.0045) -> min-sum matching 2.1932(+-0.0039) | slowest row/L: random 2.2510(+-0.0061) -> bottleneck matching 2.2172(+-0.0046)
+q=2 L=100 strands=8 trials=100 | pair T*: mean 222.35 sd 6.20 (strand-effect sd 2.62) | mean row time/L: random 2.2219(+-0.0031) -> min-sum matching 2.1701(+-0.0019) | slowest row/L: random 2.2807(+-0.0046) -> bottleneck matching 2.2043(+-0.0025)
+q=2 L=100 strands=16 trials=100 | pair T*: mean 222.40 sd 6.24 (strand-effect sd 2.79) | mean row time/L: random 2.2266(+-0.0023) -> min-sum matching 2.1547(+-0.0013) | slowest row/L: random 2.3252(+-0.0054) -> bottleneck matching 2.1964(+-0.0023)
+q=2 L=100 strands=20 trials=100 | pair T*: mean 222.38 sd 6.20 (strand-effect sd 2.70) | mean row time/L: random 2.2262(+-0.0020) -> min-sum matching 2.1473(+-0.0010) | slowest row/L: random 2.3376(+-0.0053) -> bottleneck matching 2.1931(+-0.0020)
+q=2 L=400 strands=16 trials=50 | pair T*: mean 873.34 sd 10.41 (strand-effect sd 4.89) | mean row time/L: random 2.1828(+-0.0013) -> min-sum matching 2.1546(+-0.0008) | slowest row/L: random 2.2205(+-0.0024) -> bottleneck matching 2.1743(+-0.0013)
+q=2 L=1600 strands=16 trials=20 | pair T*: mean 3462.30 sd 16.93 (strand-effect sd 7.95) | mean row time/L: random 2.1627(+-0.0008) -> min-sum matching 2.1522(+-0.0008) | slowest row/L: random 2.1774(+-0.0015) -> bottleneck matching 2.1599(+-0.0009)
+q=4 L=100 strands=16 trials=100 | pair T*: mean 314.34 sd 8.69 (strand-effect sd 4.58) | mean row time/L: random 3.1427(+-0.0032) -> min-sum matching 3.0587(+-0.0024) | slowest row/L: random 3.2638(+-0.0061) -> bottleneck matching 3.1327(+-0.0032)
+done.
