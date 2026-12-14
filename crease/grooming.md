@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-14T14:56:40.290Z'
+  at: '2026-12-14T17:22:00.818Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -47,3 +47,9 @@ Small forced Grid runs can emit only singleton corrections. An earlier external 
 [Internal review](017/review.md) · [Lead synthesis](017/golden.md) · [Challenge and outcome](study-017.md)
 
 The binary construction in the upper note alone leaves the gap open. The final result comes from the independent Fibonacci route with the simplified five-height invariant and two endings. The early negative result applies to its own method. Kept the historical decision in 016, promoted the new result in the atlas, and updated the recipe to v0.15. The lower-bound and geometric Lean files verify different statements. Neither supplies the all-length rotation schedule. Keep that boundary explicit in future summaries and leave the active signals notes to their owners.
+
+## 018 · Separate the proofs
+
+[Study 018](study-018.md) · [Model check](018/model.md) · [Other referee](claude/allwords-referee.md)
+
+The original binary coefficient 1.8, the subsequent signals coefficient one via Fourier analysis, and the alternate coefficient one via weighted pairs are separate hand arguments. The external-to-this-branch Fable review covers the first. The alternate derivation does not rely on the Fourier smoothing lemma. No external peer review or priority determination occurred. The printed reference compiler uses the first-success credit argument. Sections 3–6 of the earlier tilt note and the selector comparison scripts explore a different route. Keep these distinctions when reporting results. See [recipe v0.16](project.md).

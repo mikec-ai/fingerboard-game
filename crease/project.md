@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.15
+title: Crease · Research recipe v0.16
 generated:
   by: openai/codex
-  at: '2026-12-14T14:56:37.529Z'
+  at: '2026-12-14T17:22:00.198Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.15
+# Crease · Research recipe v0.16
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -141,3 +141,11 @@ Before optimizing a solver again, look for a named gap with a precise shared set
 When a construction uses many related placements, prove both directions. Every selected placement must be harmless. Every requested site needs an actual selected witness with the right sign, including both clipped boundaries. Move each fit threshold by one, remove a member of each union and corrupt the decisive sign. Distinguish genuine failure from surplus work. Compare actual emitted turns with an independent reconstruction. For a sparse large-instance audit state exactly which geometric facts are supplied by proof. Keep the practical winner and the asymptotic construction in separate columns.
 
 [Study 017](study-017.md) reduced several candidate endings to two. Keeping just the last one broke the density guarantee. Changing a final gap by one kept the motion legal but defeated the sign guarantee.
+
+## v0.16 · Check whether the proof ever runs on the benchmark
+
+Before reporting a successful replay, count how often the mechanism carrying the mathematical bound actually ran. Find a necessary input size from its stopping rules. If possible, construct a witness at that threshold, check its predecessor and verify the individual turn sequence with an independent oracle. State precisely how a compressed test changes storage or control flow. Label scaled controls separately.
+
+For a claimed resolution of a published question, record the literal numerical threshold and model bridge. Separate the claims of each revision, including a later simpler derivation. A challenge to one proof need not invalidate another. For a selection rule that counts hypothetical outcomes before discarding illegal ones, challenge the provisional multiplicities, the cost of exclusion and what happens after the first successful prefix.
+
+[Study 018](study-018.md) reproduced all 26 frozen rows, yet zero minority batches fired under the original proof policy. The earliest possible batch was far outside directly storable inputs. This changed the recommended audit.

@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T14:56:39.122Z'
+  at: '2026-12-14T17:22:01.259Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -97,3 +97,9 @@ Use the existing center generator and section arithmetic in Anchor, optional spl
 [Guide](https://github.com/mikec-ai/fingerboard-game/tree/7a16d17bc4947d787af4f253b10ca85c4164d29e/crease/strict) · [Architecture experiments](017/architecture.md) · [Method](017/golden.md)
 
 compile(n,motif,{policy}) exposes the existing world-turn arrays. The order policy uses Anchor for the fast class, a direct Fibonacci program for uniform or alternating targets and residue lifting for the remaining motifs. The practical policy uses the cheaper of Packet and Coupled for uniform or alternating targets and the earlier Anchor solver elsewhere. The verifier imports neither center enumeration nor the proof planner. Keep this duplication. The independent floor-sum route detects missing centers and clipped edge repairs, which a shared iterator could hide. A new planner need only emit ordinary phases. A large-program shortcut needs its own justification and adversarial comparison to site replay.
+
+## 018 · Preserve independent checks and a narrow output format
+
+[Code audit](018/implementation.md) · [Geometry](018/geometry.md) · [Reference](study-018.md)
+
+The new proof implementation composes three operations. Choose centers with a guaranteed number of new sites. Preserve enough of those centers through binary refinement. Emit a phase of ordinary world turns. The solver has no access to the frozen verifier. Replaying the output caught signs and forbidden contacts that the cost proof alone cannot address. The schedule hook makes smaller finite controls possible without modifying reference geometry. Keep the asymptotic and scaled settings in separate result columns. The two moment implementations remain optional adversarial comparisons. Resist introducing new solver-wide state until a second planner needs that interface.

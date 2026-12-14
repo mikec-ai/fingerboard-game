@@ -8,7 +8,7 @@
 * [Crease · Experiment log](experiments.md)
 * [Crease · Keeping parallel studies coherent](grooming.md)
 * [Crease · Primary sources examined](literature.md)
-* [Crease · Research recipe v0.15](project.md)
+* [Crease · Research recipe v0.16](project.md)
 * [Crease · Retrospective after ten studies](retro-010.md)
 * [Crease · Study 007 · Mixed strips](study-007.md)
 * [Foundation milestone](foundation.md)
@@ -24,6 +24,7 @@
 * [Study 015 · What survives a stricter rule?](study-015.md)
 * [Study 016 · The universal folding compiler](study-016.md)
 * [Study 017 · Can strict folding match the cost of carrying tips?](study-017.md)
+* [Study 018 · Independent challenge to universal folding](study-018.md)
 * [Where methods disagree](comparison.md)
 
 # Subdirectories
@@ -39,6 +40,7 @@
 * [015](015/index.md)
 * [016](016/index.md)
 * [017](017/index.md)
+* [018](018/index.md)
 * [claude](claude/index.md)
 * [code](code/index.md)
 * [papers](papers/index.md)

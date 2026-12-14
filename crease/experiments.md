@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T14:57:35.892Z'
+  at: '2026-12-14T17:21:25.997Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -206,3 +206,13 @@ Frozen source 2776b5b, initial board 77075f4, review 9eb6506. Independent materi
 On 27 lengths, Coupled beat Packet 15 times and lost 12. At 2^50−1, 11,287 turns fell to 9,561, while Fibonacci took 1,263,330 turns in 55,576 phases. At 2^50, counts in the same order were 11,288, 9,467 and 1,263,459. At 31 the practical alternative regressed from 19 to 31. The selector takes the cheaper program. Fibonacci lost against Packet on all 27 inputs. This is evidence about constants only. Counts.csv and Support.csv retain the measured data.
 
 The proposed general obstruction to quadratic strict cost is false by construction. Retain the conditional growth theorem, signed cubes and mirror correction as separate statements. Next, formalize the schedule and reduce the constant. See [recipe v0.15](project.md).
+
+## 018 · Paying only for new creases · 2026-12-14
+
+[Study and digests](study-018.md) · [Source and guide](https://github.com/mikec-ai/fingerboard-game/tree/dc32e06afb75c5fd62094e982d934165e880bd62/crease/referee)
+
+Frozen 345f0e3 from signals, 7a16d17 on research-lab. The original long suite regenerated 26 rows across four policies with independent replay. Zero proof-policy minority batches fired there. Under ideal memory the first possible batch is at n=2,003,859,941,621,760,006. A run-encoded first packet makes 72 corrections in 38 turns. A depth-two threshold witness resolves 196 requests in 52 turns. These tests have no physical implication.
+
+The alternate construction passed replay through length ten including the empty word, 2,047 targets. Two complete scaled tests include 12,288 and 73,728 marks. At the smaller size the third selected correction batch resolves 15 new sites and reuses three. The larger case has three radii, one binary split and two tail turns. The finite programs cost 3,845 and 15,060 turns in total. The shorter settings are for control flow coverage only. An initially random binary test never fired inside the margins. A structured minority lane under the same guards exercised 265 binary packets. The final drift suite tested 448,676 arithmetic cases with 66,314 overshoots. All 12 Lean reserve reports, separate packet proof, 21 repository tests and 126 browser states passed. See the individual reports for scope and falsifiers.
+
+The new results partially supersede the first note's approach. A group must have enough pending sites but their identities may vary. Greedy frozen-prefix selection avoids the need for the comparison probability table. The evidence links on the [study page](study-018.md) distinguish formal, replayed and written results.

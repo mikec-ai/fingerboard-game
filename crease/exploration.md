@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T14:56:39.743Z'
+  at: '2026-12-14T17:22:01.889Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -95,3 +95,9 @@ A positive transfer uses the same exact ordered-write checker for fold programs 
 [Rotation construction](017/golden.md) · [Related mathematics and signed cubes](017/transfer.md) · [Obstructions](017/lower.md)
 
 Aperiodic order supplies a useful representation. A short interval after an irrational rotation selects many widely separated material sites. Fibonacci gaps induce small shifts in that coordinate and large travel in the actual material. That combination resolves the upper-bound problem. It also defeats the proposed universal superquadratic obstruction. Retain the repeated-difference and signed-cube restrictions as tests for prospective lower constants. Try a different quadratic irrational only with a finite tip invariant, a proof of density of fresh sites, a nonempty safe translation band and a measurable cost advantage.
+
+## 018 · Reuse and weighted counting
+
+[Symmetric pairs](018/radii.md) · [Renewal checks](018/renewal.md) · [Credits](018/tilt.md) · [Integration](study-018.md)
+
+The two-color selection problem led from a triangular difference distribution through a tilted renewal process to an elementary greedy credit. An unrestricted hypothetical draw can contain duplicate endpoints. The proof discounts forbidden draws before taking a deterministic maximizer. A center that succeeds early keeps its credit forever. Grouping the winners by first-hit prefix gives a single realizable set of radii. The exact binomial identity prices all ranks. These reusable ideas deserve a future transfer test only where a measured application has the same constraints. The current claims concern folding.

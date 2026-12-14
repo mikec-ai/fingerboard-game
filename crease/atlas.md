@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T15:01:06.233Z'
+  at: '2026-12-14T17:21:25.241Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -170,8 +170,18 @@ Attack the strict gap by tracking the entire touched support in reverse, countin
 
 The strict order gap from Study 016 closes in a written proof. Strict uniform and alternating signs cost Θ(log²(n+1)) paid turns on the whole line with full resets. The same programs are allowed under tip contact. Together with Study 016 this gives Θ(log² n / log log n) when both parity subsequences of a fixed repeated motif contain both signs and Θ(log² n) otherwise. The upper bound in the latter case can also be applied separately to fixed residue classes. Constant factors remain unresolved.
 
-### Current decision
+### Decision at the end of 017
 
 Formalize the all-length schedule, especially the existence and enumeration of each translation, before seeking an external referee with permission. Continue reducing the large finite overhead separately. Investigate which dispersed supports enable cheaper reuse. The [signals track](signals/astra.md) is a separate nonperiodic challenge on another branch.
 
 See the [handoff after Study 017](../context-notes/crease-after-017.md) for starting revisions, parallel assignments and verification criteria.
+
+## Study 018 · Paying only for new creases
+
+[Integrated verdict](study-018.md) · [Model review](018/model.md) · [Earliest batch](018/implementation.md) · [Deterministic credits](018/tilt.md) · [Signals sharp proposal](signals/frontier.md)
+
+The original universal 1.8 bound survived internal review. The signals team proposed coefficient one. A second written argument here gives the same candidate rate by a different method. It uses shortest intervals, weighted symmetric pairs and the exact cost of descending ranks. For every binary target the proposed upper cost is (1+o(1)) n/log₂ n. Counting gives the matching lower term for almost all binary targets. Study 017 still matters for inexpensive fixed motifs. No finite optimum or practical constant follows.
+
+### Current decision
+
+Independently attack the weighted selection and its connection to geometric coverage. Formalize the per-center credit and the first-hit partition in Lean. Index claims by proof, meaning the original 1.8, the signals Fourier proposal, or the separate credit proof. The old 017 scheduling gap in formalization remains live. Coordinate finite experiments with [signals](signals/next.md).
