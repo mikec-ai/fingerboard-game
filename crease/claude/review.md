@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T04:02:14.912Z'
+  at: '2026-12-14T04:11:00.664Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -18,7 +18,7 @@ superbee_updated_by: anthropic/claude
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `ca2bab5`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `84346e7`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -33,6 +33,10 @@ superbee_updated_by: anthropic/claude
 
 Each track writes a report with a one-command rerun. A result is listed here as established only after the lead reviewer has rerun it.
 
+## Running now
+
+Seven tracks are in progress and will be added here as they report: the red team (independent oracle against every solver); a Lean formalisation of the Study 012 full-reset geometry; a novelty search for that bound; an attempt to extend the lower bound to the some-layers model of Cardinal et al.; an attempt to pin the exact constant for the uniform string; and an attack on the some-layers fold-minimisation problem left open in Arkin et al. §8.
+
 ## Findings so far
 
 ### Study 012 full-reset lower bound: checked, not broken
@@ -44,7 +48,7 @@ See [the independent check](reset-review.md). The model matches Cardinal et al. 
 - Study 009's O(N log² N) argument was refereed step by step and holds. No adversarial family exceeded any claimed bound.
 - New exact solver `anchored` for unit strips: O(N log N · α(N)) time, O(N log N) space, by hand proof. The lead reviewer's separate script confirms its optimum against `crease/oracle.mjs` on all 131,070 words with 1–16 marks and against `quadratic` and `sparse` on 15,020 larger words, with every plan replayed.
 - It beats `dyadic` in every measured cell but is 4–25 times slower than `sparse` on unstructured inputs. `sparse` remains the practical default.
-- The proof is by the agent that wrote the code and is not machine-checked. Formalising its Theorem A is the obvious next step.
+- Its recurrence (Theorem A), the two-choice recurrence, closure of the stored states and an explicit 8N(⌊log₂ N⌋ + 3) bound on their number are now machine-checked in Lean and rebuilt by the lead reviewer. The running-time accounting on top of that is still a hand proof.
 
 ### Shortest program with unknown signs
 

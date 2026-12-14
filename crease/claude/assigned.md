@@ -9,7 +9,7 @@ description: >-
   reviewer.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T03:58:28.427Z'
+  at: '2026-12-14T04:11:00.177Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Fixed-sign shortest program: referee report and an O(N log N α(N)) solver
@@ -35,7 +35,19 @@ Source: [`crease/claude/assigned/`](https://github.com/mikec-ai/fingerboard-game
 - Restriction and a 1-Lipschitz property of the optimum hold on 80,740,350 intervals.
 - No adversarial family exceeded a claimed bound. Fitted exponents on the worst families: `sparse` 1.50, `dyadic` 1.23 (N log² N alone gives 1.18 at these sizes), `anchored` 1.11 (N log N gives 1.09). Hill-climbing at N = 256 raised `dyadic` work only 8% above the worst family.
 
-**Hand proof only, written by the same agent that wrote the code, not machine-checked:**
+**Now machine-checked in Lean 4.19.0** ([`crease/claude/proof-anchored/`](https://github.com/mikec-ai/fingerboard-game/blob/crease/claude-review/crease/claude/proof-anchored); `sh crease/claude/proof-anchored/rebuild.sh --check`, about 26 seconds; rebuilt by the lead reviewer: 22 new theorems, standard axioms only, no `sorry`). Stated over the existing `History` with `AllMarked`, with F defined as the least program length and no hinge in its definition:
+
+- `two_choice`: F(l,r) = 1 + min(F(hL,r), F(l,hR)) for the deepest left and right hinges. Not previously stated in Lean by anyone.
+- `F_layered`: F is also the optimum of the layered coordinate model.
+- `theoremA`: F ≤ Q and F = min(1 + F(hL,r), Q), exactly as written in `PROOF.md`.
+- `valid_iff`: a turn is legal exactly when its size is at most the radius of its hinge. `lemma5`: a critical landing y has y − l < 2·rad(y).
+- `anchored_recurrence`: both values the recurrence reads lie on right-anchored intervals, so that set is closed.
+- `anchored_count`: the number of right-anchored intervals is at most 8N(⌊log₂ N⌋ + 3), from `Ordinal.density`.
+- The Lean definitions, transliterated, agree with `crease/oracle.mjs` on all 647,166 intervals of words through 12 marks.
+
+No statement in `PROOF.md` sections 0–2 was found false or under-hypothesised. **Not formalised:** section 3 onward, that is the scale lemma (Lemma 6), the destination bound (Lemma 8) and Theorem B. So the state space is proved closed and of size O(N log N), but the claimed running time still rests on a hand proof, and no Lean statement is about `anchored.mjs` itself.
+
+**Hand proof (sections 0–2 now machine-checked as above; section 3 onward is not):**
 
 - *Theorem A (one-sided recurrence).* F(l,r) = min(1 + F(hL(l,r), r), Q(l,r)), where Q follows the forced right run and stops at the first landing y whose next left hinge falls inside the mirror image of the part just folded. Such a landing has y − l < 2·rad(y).
 - *Consequence.* Exact values are needed only on right-anchored intervals with r − l < 4·rad(r). The density lemma leaves O(N log N) of them.
