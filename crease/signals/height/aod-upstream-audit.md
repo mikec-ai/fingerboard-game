@@ -6,12 +6,12 @@ description: >-
   lower-bound spot check.
 generated:
   by: openai/dot
-  at: '2026-12-14T19:58:10.336Z'
+  at: '2026-12-14T19:58:18.648Z'
 superbee_updated_by: openai/dot
 ---
 # Neutral-atom benchmark: audit against the original files
 
-14 December 2026 · Independent follow-up to the [certificate report](height/atoms.md) and [Claude's independent solver check](../claude/aod-check.md). The latter started from the encoded matrices. This audit starts from the [original benchmark tree at 2b395db](https://github.com/fradeca01/Min-AOD-cover/tree/2b395db866e8517cf50a978849065cb9cdb01e87) and does not import either optimizer or existing checker. It uses the pinned [Crease output and certificate archive at 4bb1bfb](https://github.com/mikec-ai/fingerboard-game/tree/4bb1bfbac19709ddec4307fddfcb2b3ee5248f96/crease/signals/height/atoms). The scope is the static [AOD-Cover benchmark](https://ceur-ws.org/Vol-4269/paper47.pdf#page=9), not a hardware run.
+14 December 2026 · Independent follow-up to the [certificate report](atoms.md) and [Claude's independent solver check](../../claude/aod-check.md). The latter started from the encoded matrices. This audit starts from the [original benchmark tree at 2b395db](https://github.com/fradeca01/Min-AOD-cover/tree/2b395db866e8517cf50a978849065cb9cdb01e87) and does not import either optimizer or existing checker. It uses the pinned [Crease output and certificate archive at 4bb1bfb](https://github.com/mikec-ai/fingerboard-game/tree/4bb1bfbac19709ddec4307fddfcb2b3ee5248f96/crease/signals/height/atoms). The scope is the static [AOD-Cover benchmark](https://ceur-ws.org/Vol-4269/paper47.pdf#page=9), not a hardware run.
 
 ## Result
 
