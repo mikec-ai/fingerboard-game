@@ -3,8 +3,8 @@
 Run python3 -B crease/entropy/verify.py --output /tmp/entropy-std
 Optionally repeat --require Namespace.theorem to enforce named checkpoints.
 Use the new directory on LEAN_PATH for downstream imports. Add --mathlib
-/path/to/built/mathlib4 to include mathlib/*.lean. Only Std declarations
-receive a second kernel replay. The external library build is trusted.
+/path/to/built/mathlib4 to include mathlib/*.lean. Replay all safe local
+declarations. The external library build is trusted.
 """
 import argparse
 from hashlib import sha256
@@ -108,6 +108,82 @@ CHECK_LOCAL = """
 """
 
 
+# The finite replay above cannot use any Mathlib fact. For the second pass,
+# get the direct external imports from the compiled project modules themselves.
+# No local .olean is imported into the fresh base, even for the finite layer.
+REPLAY_MATH = """
+  let mut deps : Array Name := #[]
+  let mut mathFacts : Std.HashMap Name ConstantInfo := {}
+  let mut omitted := 0
+  let mut seen := 0
+  for (m, data) in env.header.moduleNames.zip env.header.moduleData do
+    unless math.contains m.toString do continue
+    seen := seen + 1
+    for imp in data.imports do
+      let d := imp.module
+      if d == `Init || d == `Std || localModules.contains d.toString ||
+          math.contains d.toString then continue
+      unless d.getRoot == `Mathlib do throwError "unexpected external import {d}"
+      unless deps.contains d do deps := deps.push d
+    for info in data.constants do
+      if info.isPartial || info.isUnsafe then
+        if let .thmInfo _ := info then throwError "unsafe theorem {info.name}"
+        omitted := omitted + 1
+        continue
+      if let .axiomInfo _ := info then throwError "local axiom {info.name}"
+      if facts.contains info.name || mathFacts.contains info.name then
+        throwError "duplicate local declaration {info.name}"
+      mathFacts := mathFacts.insert info.name info
+  unless seen == math.length && !deps.isEmpty do throwError "missing Mathlib inputs"
+  let imports : Array Import := (#[`Init, `Std] ++ deps).map fun m => {module := m}
+  let clean ← Lean.importModules imports {}
+  for m in clean.header.moduleNames do
+    if localModules.contains m.toString || math.contains m.toString then
+      throwError "local module leaked into Mathlib base {m}"
+  let checkedStd ← Environment.replay facts clean
+  for name in mathFacts.keys do
+    if checkedStd.contains name then throwError "preloaded declaration {name}"
+  let checkedAll ← Environment.replay mathFacts checkedStd
+  -- Compare to the independent list used by the axiom walk.
+  for name in roots do
+    unless checkedAll.contains name do throwError "missing replayed declaration {name}"
+  logInfo m!"Mathlib layer replay {mathFacts.size} safe declarations, omitted {omitted} code-generation declarations"
+  logInfo m!"Mathlib roots {String.intercalate \", \" ((deps.qsort Name.lt).toList.map Name.toString)}"
+"""
+
+
+def audit_source(credits, files, std, math, required):
+    audit = ''.join(f'import {name}\n' for name in sorted(files))
+    audit += credits.AUDIT.replace('[@MODULES@]', json.dumps(sorted(files.keys() - set(math))))
+    audit += CHECK_LOCAL.replace('@FINITE@', json.dumps(std)).replace(
+        '@MATH@', json.dumps(math)).replace('@REQUIRED@', json.dumps(required, ensure_ascii=False))
+    return audit + (REPLAY_MATH if math else '')
+
+
+def parse_audit(credits, result, math):
+    """Require both passes in combined mode. Report each declaration once."""
+    match = re.fullmatch(
+        r'kernel replay (\d+) safe declarations, omitted (\d+) code-generation declarations\s+'
+        r'checked (\d+) theorems:\s*\[([^]]*)\]\s+'
+        r'Study 020 (\d+) Std, (\d+) Mathlib theorems\s+'
+        r'combined dependencies\s*\[([^]]*)\]\s*'
+        + (r'Mathlib layer replay ([1-9]\d*) safe declarations, omitted (\d+) code-generation declarations\s+'
+           r'Mathlib roots ([^\n]+)\s*' if math else ''), result)
+    if not match:
+        raise ValueError(f'unexpected audit output\n{result}')
+    credits.accepted(match[4])
+    credits.accepted(match[7])
+    replay_math, omit_math = (int(match[8]), int(match[9])) if math else (0, 0)
+    if bool(math) != bool(int(match[6])) or replay_math < int(match[6]):
+        raise ValueError('inconsistent count of Mathlib declarations')
+    return dict(replayed=int(match[1]) + replay_math, omitted=int(match[2]) + omit_math,
+                replayedTheorems=int(match[3]) + int(match[6]),
+                stdTheorems020=int(match[5]), mathlibTheorems020=int(match[6]),
+                mathlibReplayed020=replay_math, mathlibOmitted020=omit_math,
+                mathlibRoots=match[10].split(', ') if math else [],
+                axioms=sorted(x.strip() for x in match[7].split(',')))
+
+
 def verify(args, work):
     credits, files, std, math = snapshot(bool(args.mathlib))
     lean = shutil.which(args.lean)
@@ -144,36 +220,22 @@ def verify(args, work):
         if credits.dependencies(files[name].decode()).intersection(math):
             raise ValueError(f'{name} imports a Mathlib-dependent module')
     logs, printed = credits.compile_all(graph, run, args.jobs)
-    names = sorted(files)
-    audit = ''.join(f'import {name}\n' for name in names)
-    audit += credits.AUDIT.replace('[@MODULES@]', json.dumps(sorted(files.keys() - set(math))))
-    audit += CHECK_LOCAL.replace('@FINITE@', json.dumps(std)).replace(
-        '@MATH@', json.dumps(math)).replace('@REQUIRED@', json.dumps(args.require, ensure_ascii=False))
+    audit = audit_source(credits, files, std, math, args.require)
     result = run(['--stdin'], audit)
-    match = re.fullmatch(
-        r'kernel replay (\d+) safe declarations, omitted (\d+) code-generation declarations\s+'
-        r'checked (\d+) theorems:\s*\[([^]]*)\]\s+'
-        r'Study 020 (\d+) Std, (\d+) Mathlib theorems\s+'
-        r'combined dependencies\s*\[([^]]*)\]\s*', result)
-    if not match:
-        raise ValueError(f'unexpected audit output\n{result}')
-    credits.accepted(match[4])
-    credits.accepted(match[7])
+    counts = parse_audit(credits, result, math)
     print(f'{printed} explicit reports, {result.strip()}')
 
     if args.output:
         log = version + '\n' + logs + result
         manifest = dict(lean=version, modules=len(files), printed=printed,
-                        replayed=int(match[1]), omitted=int(match[2]), replayedTheorems=int(match[3]),
-                        std020=std, stdTheorems020=int(match[5]), required=args.require,
-                        mathlib=MATHLIB if math else None, mathlib020=math, mathlibTheorems020=int(match[6]),
-                        axioms=sorted(x.strip() for x in match[7].split(',')),
+                        std020=std, required=args.require, **counts,
+                        mathlib=MATHLIB if math else None, mathlib020=math,
                         sha256={**hashes(files), 'credits/verify.py': DRIVER_HASH,
                                 'entropy/verify.py': sha256(Path(__file__).read_bytes()).hexdigest(),
                                 'build.log': sha256(log.encode()).hexdigest(),
                                 'replay.lean': sha256(audit.encode()).hexdigest()})
         args.output.mkdir(parents=True, exist_ok=False)
-        for name in names:
+        for name in sorted(files):
             shutil.copyfile(work / (name + '.olean'), args.output / (name + '.olean'))
         (args.output / 'replay.lean').write_text(audit)
         (args.output / 'build.log').write_text(log)
