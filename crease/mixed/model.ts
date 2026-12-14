@@ -1,0 +1,19 @@
+// Study 007. Boundary i separates gaps i-1 and i in the initial sheet.
+// The longer side stays fixed, so surviving hinges retain their indices.
+export type Strip = { readonly gaps: readonly number[], readonly signs: string }
+export type Move = { at: number, left: boolean, sense: 'M' | 'V' }
+export type Answer = { foldable: boolean, moves: Move[] }
+
+export function validate(strip: Strip): void {
+  if (typeof strip?.signs !== 'string' || /[^MV?]/.test(strip.signs))
+    throw new TypeError('Expected M, V or ? at every hinge')
+  if (!Array.isArray(strip.gaps) || strip.gaps.length !== strip.signs.length + 1)
+    throw new RangeError('Expected one more gap than hinges')
+  let length = 0
+  for (const gap of strip.gaps) {
+    if (!Number.isSafeInteger(gap) || gap <= 0)
+      throw new RangeError('Gaps must be positive safe integers')
+    length += gap
+    if (!Number.isSafeInteger(length)) throw new RangeError('Strip length exceeds safe integers')
+  }
+}

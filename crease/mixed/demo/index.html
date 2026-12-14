@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crease · The mirror test</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ea;color:#132e30;font:16px/1.45 system-ui,sans-serif}
+main{max-width:990px;margin:auto;padding:20px 3%}
+header,.line,.controls,.marks,nav{display:flex;align-items:center;gap:10px}
+header,.line,nav{justify-content:space-between}
+header{border-bottom:1.5px solid;padding-bottom:10px}
+strong{font:italic bold 30px Georgia;letter-spacing:-1.8px}
+small,label{font:600 11px/1.35 monospace;letter-spacing:.09em;text-transform:uppercase}
+h1{font:normal clamp(39px,6vw,63px)/1.1 Georgia;letter-spacing:-.055em;margin:20px 0 6px}
+p{margin:6px 0 16px;max-width:68ch}nav{flex-wrap:wrap}
+button,select{min-height:44px;border:1px solid #18353740;background:transparent;border-radius:30px;padding:9px 15px;font:600 14px system-ui;color:inherit;cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{border-color:currentColor}button:disabled{opacity:.35}
+#stage{background:radial-gradient(#ffffff14 1px,transparent 1px) 0 0/18px 18px,radial-gradient(ellipse at 50% 30%,#1a4747,#102a2d);color:#fffdf3;border-radius:13px;margin:18px 0;padding:16px 20px 12px}
+#state{color:#9cf4cd}#stage.failed #state{color:#ffae94}
+svg{width:100%;display:block;overflow:visible;max-height:330px}
+.controls{border-top:1px solid #ffffff35;padding-top:11px}
+.controls button{border-color:#ffffff4f}
+#play{background:#d2f2d9;color:#0c3633;min-width:88px;border:none}
+input{accent-color:#d2f2d9;flex:1;min-width:20px}
+output{font:14px monospace}
+.editor{display:grid;grid-template-columns:auto 1fr;gap:30px}
+.marks{gap:6px;margin-top:8px}
+.marks button{display:flex;flex-direction:column;align-items:center;justify-content:center;width:46px;min-height:60px;padding:4px 0;border:0;border-radius:7px;font:600 20px monospace;background:#e2ded0}
+.marks button[data-sign="M"]{background:#ffb28d;color:#652c15}
+.marks button[data-sign="V"]{background:#a4d2ec;color:#123850}
+.marks button:hover{outline:2px solid}
+.marks span{font:500 12px monospace}
+#lesson{border-left:2px solid #427863;padding-left:16px}
+#lesson p{margin:5px 0 0}
+footer{border-top:1px solid #c6cbc2;padding-top:16px;margin-top:22px;font-size:14px;color:#395755}
+#legend{font-size:13px;margin-top:8px}
+@media(max-width:760px){main{padding:12px 3%}header small{font-size:10px}.editor{display:block}.marks{gap:4px}.marks button{flex:1;max-width:58px}#lesson{margin-top:15px}#stage{padding:12px 10px 9px;margin:14px 0}.controls{gap:5px}button,select{padding:8px 10px;font-size:13px}#play{min-width:65px}output{font-size:12px}.line small{font-size:10px}svg{margin:12px 0}p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+.meter{background:#dedfd5;height:12px;margin:6px 0 16px}
+.meter div{background:#b95432;height:100%}#indexed-bar{background:#11725c}
+#bench{border-top:1px solid #b9c4b9;margin-top:20px}
+#bench h2{font:normal 32px Georgia;letter-spacing:-1px;margin:18px 0 8px}
+#bench input{accent-color:#11725c;min-height:32px}
+#bench label{display:flex;align-items:center;gap:8px}
+#uniform{flex:none;width:18px}#size{width:100%}
+</style>
+</head>
+<body><main>
+<header><strong>Crease</strong><small>Folding laboratory / Study 007</small></header>
+<h1>The mirror test</h1>
+<p>A single mark can make a whole strip impossible to fold. Watch what happens when two marks meet.</p>
+<nav>
+<select id="preset" aria-label="Strip geometry">
+<option value="0">01 · The hidden valley</option>
+<option value="1">02 · Two pairs</option>
+<option value="2">03 · A delayed conflict</option>
+</select>
+<button id="switch">Make it fail</button>
+</nav>
+<section id="stage">
+<div class="line"><small id="state" aria-live="polite"></small><small id="step"></small></div>
+<svg viewBox="0 0 800 315" role="img" aria-label="Animated paper strip. Arcs connect marks that will land together.">
+<defs>
+<linearGradient id="front" x2="0.15" y2="1"><stop stop-color="#fffdf1"/><stop offset="1" stop-color="#ddd8c5"/></linearGradient>
+<linearGradient id="back" x2="1" y2=".05"><stop stop-color="#f1a76b"/><stop offset="1" stop-color="#fce3b1"/></linearGradient>
+</defs>
+<g id="drawing"></g></svg>
+<div class="controls">
+<button id="play">Play</button>
+<button id="prev" aria-label="Previous fold">←</button>
+<button id="next" aria-label="Next fold">→</button>
+<input type="range" min="0" step="0.001" id="time" aria-label="Fold position">
+<output id="count"></output>
+</div></section>
+<section class="editor">
+<div><label>Tap a mark to change it</label>
+<div class="marks" id="marks"></div>
+<div id="legend">M mountain &nbsp; V valley &nbsp; ? undecided</div><small style="display:block;margin-top:10px" id="solutions"></small></div>
+<div id="lesson" aria-live="polite"><small id="headline"></small><p id="why"></p></div>
+</section>
+<footer><small>Same paper, different answers</small>
+<p id="gaps"></p>
+<p>Each turn bends every layer crossing one hinge. No unfolding. The drawing compresses height and shows coincident panels together. The search checks feasibility on ideal paper. It does not measure physical clearance or minimize turns.</p></footer>
+<section id="bench">
+<h2>What does the index save?</h2>
+<p>Try a longer strip with double-width end panels. Each change runs both algorithms. The bars count comparisons of panel widths, including the work to build the index.</p>
+<div class="line"><small id="size-value"></small><label><input type="checkbox" id="uniform">Equal widths</label></div>
+<input type="range" id="size" min="4" max="13" value="10" aria-label="Number of marks, powers of two">
+<div class="line"><small>Direct scan</small><output id="direct"></output></div>
+<div class="meter"><div id="direct-bar"></div></div>
+<div class="line"><small>Mirror index</small><output id="indexed"></output></div>
+<div class="meter"><div id="indexed-bar"></div></div>
+<p id="effect"></p></section>
+<script type="module" src="./main.ts"></script>
+</main></body></html>

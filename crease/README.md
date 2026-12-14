@@ -39,3 +39,7 @@ const alternative = verify(word, search(word).program(1))
 ## Extending the lab
 
 A new planner implements `(pattern: string) => Program`. Check a saved witness with the verifier, and compare optima to an independent oracle. A rule that changes valid histories needs its own model and checker. [The capacity experiment](probes/capacity.mjs) shows why a different policy cannot add a tool limit to A1. [Spacing](probes/spacing.mjs) and [sharing](probes/shared.test.mjs) have separate tests. [Lean](proof/Strip.lean) proves spacing, Fibonacci growth, executable predicate equivalence, parity and window transfer. It does not prove the full optimizer, the TypeScript implementation, the physical model or originality.
+
+## Study 007 · Mixed, uneven strips
+
+[Read the method and limitations](mixed/README.md). Open `/crease/mixed/demo/` on the development server. This is a separate decision problem. The A1 optimum and its verifier do not apply.
