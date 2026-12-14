@@ -7,11 +7,11 @@
 //      solved more exactly than the caller's remaining budget requires;
 //   3. lower bound = max(capacity bound, pattern database over all factors of
 //      length <= K), the latter sound by the restriction lemma;
-//   3b. the transfer-free relaxation bound of relax.mjs;
+//   3b. the deep-recursion bound of relax.mjs (with pinned-run maximum);
 //   4. same-end dominance as in the paper (re-implemented).
 import { capacityBound } from '../../review/explore/span.mjs'
 import { buildTable } from './table.mjs'
-import { relaxBound } from './relax.mjs'
+import { boundWithRuns } from './relax.mjs'
 const flip = c => c === 'M' ? 'V' : c === 'V' ? 'M' : '?'
 export function canon(s) {
   const a = [...s]
@@ -61,7 +61,7 @@ export function solve(word, { pdb = 12, relax = true, dominance = true, cap = In
   if (pdb) loadPDB(pdb)
   const stats = { states: 0, expansions: 0, rounds: 0 }
   const memo = new Map() // key -> {lo, hi, h, left}
-  const lower = s => Math.max(capacityBound(s), pdb ? pdbBound(s) : 0, relax ? relaxBound(s) : 0)
+  const lower = s => Math.max(capacityBound(s), pdb ? pdbBound(s) : 0, relax ? boundWithRuns(s) : 0)
   function get(s) {
     const k = key(s); let e = memo.get(k)
     if (!e) { e = s.length ? { lo: lower(s), hi: s.length } : { lo: 0, hi: 0 }; memo.set(k, e) }

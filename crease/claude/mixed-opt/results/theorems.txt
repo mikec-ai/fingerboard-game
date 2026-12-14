@@ -1,0 +1,33 @@
+== Theorem 1 (sandwich): lg N <= opt <= lg N + max(p-1,0); exhaustive n<=14
+words 7174452 violations 0; words attaining the upper bound by p: {"0":14,"1":210,"2":24}
+== Theorem 2 (power-of-two characterisation), exhaustive N=4,8 (and N=16 if table allows)
+N 4 all 27 words agree; 21 fold in lg N turns
+N 8 all 2187 words agree; 651 fold in lg N turns
+N 16 random words checked with solver 4000
+== Theorem 4 (gap of the walk/capacity/singleton bounds)
+n  opt  span capacity singleton relax | mixed variant (every 5th mark free): opt>=ceil(n/4)  opt  span capacity singleton relax
+8 5 2 4 4 5 | 2 4 2 4 4 4
+16 9 2 5 5 9 | 4 6 2 5 5 6
+32 17 2 6 6 17 | 8 11 2 6 6 11
+64 33 2 7 7 33 | 16 21 2 7 7 21
+128 65 2 8 8 65 | 32 - 2 8 8 40
+256 129 2 9 9 129 | 64 - 2 9 9 78
+== Proposition 6 (deep-recursion bound with pinned runs): soundness and tightness, exhaustive n<=14
+{"words":7174452,"violations":0,"tight":{"relax":4791836,"capacity":4087466,"singleton":4775872,"max(relax,capacity)":5707260,"max(relax,singleton)":5855532},"maxGapOfBest":3,"example":"VM?MMMM?MVM?MM"}
+== Restriction and pin monotonicity (Lemma R), exhaustive n<=12
+checks 7705884 violations 0
+== Theorem 5 (two rigid runs): opt(M^a ?^g (MV)^(a/2)) >= 2a-2; measured optimum and bounds
+a g n opt 2a-2 deepBound capacity singleton
+4 0 8 7 6 7 6 6
+4 1 9 8 6 7 7 7
+4 3 11 6 6 4 5 5
+6 0 12 11 10 11 9 9
+6 5 17 10 10 6 8 8
+8 2 18 14 14 13 12 12
+4 4 12 6 6 4 4 4
+6 6 18 10 10 6 7 7
+8 8 24 14 14 8 8 8
+10 10 30 18 18 10 11 11
+12 12 36 22 22 12 12 12
+14 14 42 26 26 14 15 15
+16 16 48 30 30 16 16 16

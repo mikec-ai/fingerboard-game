@@ -1,0 +1,4 @@
+n=16 best gap found 3 (opt 9, bound 6) MMM??VV?VMVM?MMV
+n=24 best gap found 5 (opt 13, bound 8) VVVMM??MMMMMMM???VVMVMVM
+n=32 best gap found 8 (opt 17, bound 9) MMMVMVMVM???????VVMMVMVVVVVVV?VM
+n=40 best gap found 10 (opt 18, bound 8) VVVVM?MMV?M?MMMMVMVV?VM????M?VVVVVVV?MVM

@@ -1,4 +1,4 @@
-// Deep differential test at 10..22 panels (Codex's own exhaustive checks stop
+// Deep differential test at 8..22 panels (Codex's own exhaustive checks stop
 // at 7 panels for the cut index and 8 unit marks for shortestMixed).
 // Reference: wordtables.mjs = exact min-turn table for every complete word on
 // every cut. Counts and mixed optima follow by enumerating completions.
@@ -7,19 +7,19 @@
 // option sets), shortestAssigned / shortestIndex, spanBound & co (unit).
 import { wordTables } from './wordtables.mjs';
 import { tables } from './tables.mjs';
-import { replayPlan, randWord, unfoldStrip, reporter, rng, flip, widthVecs, words } from './lib.mjs';
-import { mixedIndex } from '../../frontier/mixed.mjs';
-import { cutIndex } from '../../lab/cuts.mjs';
-import { schedule } from '../../review/scan.mjs';
-import { ordinal } from '../../mixed/ordinal.ts';
-import { assignments } from '../../mixed/assignments.ts';
-import { repair } from '../../mixed/repair.ts';
-import { shortestMixed } from '../../review/mixed.mjs';
-import { shortestAssigned, shortestIndex } from '../../lab/assigned.mjs';
-import { spanBound, capacityBound, singletonBound } from '../../review/explore/span.mjs';
+import { replayPlan, nestedGeometry, randWord, unfoldStrip, reporter, rng, flip, widthVecs, words , ROOT } from './lib.mjs';
+const { mixedIndex } = await import(ROOT + '/frontier/mixed.mjs');
+const { cutIndex } = await import(ROOT + '/lab/cuts.mjs');
+const { schedule } = await import(ROOT + '/review/scan.mjs');
+const { ordinal } = await import(ROOT + '/mixed/ordinal.ts');
+const { assignments } = await import(ROOT + '/mixed/assignments.ts');
+const { repair } = await import(ROOT + '/mixed/repair.ts');
+const { shortestMixed } = await import(ROOT + '/review/mixed.mjs');
+const { shortestAssigned, shortestIndex } = await import(ROOT + '/lab/assigned.mjs');
+const { spanBound, capacityBound, singletonBound } = await import(ROOT + '/review/explore/span.mjs');
 
 const LONG = process.argv.includes('--long');
-const rep = reporter('deep test, 10..22 panels' + (LONG ? ' (long)' : ''));
+const rep = reporter('deep test, 8..22 panels' + (LONG ? ' (long)' : ''));
 const tryCall = (name, input, f) => { try { return f(); } catch (e) { rep.fail('crash', { solver: name, input, error: String(e).slice(0, 200) }); return undefined; } };
 const R = rng(20261213);
 const combos = [];
@@ -50,6 +50,7 @@ function geometries(N) {
     ['mostly unit', Array.from({ length: N }, () => (R() < 0.15 ? 2 : 1))],
   ];
   const p = unfoldStrip(R, N, { maxW: 3 }).gaps; p[Math.floor(R() * N)]++; out.push(['unfolded, one panel widened', p]);
+  for (let j = 0; j < 6; j++) out.push(['nested windows', nestedGeometry(R, N, 3 + (j % 3))]);
   return out;
 }
 
@@ -71,13 +72,15 @@ function signWords(W, N) {
   }
   out.push(base.join(''));
   out.push(randWord(R, m, 'MV????????'), randWord(R, m, 'MV??'), randWord(R, m, 'MMMV??'));
-  // exactly two pins
-  const two = Array(m).fill('?'); two[Math.floor(R() * m)] = 'M'; two[Math.floor(R() * m)] = R() < 0.5 ? 'M' : 'V'; out.push(two.join(''));
+  // exactly 2, 3, 4 pins at random places (conflicts then come only from parity chains)
+  for (const k of [2, 2, 2, 3, 3, 4, 5]) { const a = Array(m).fill('?'); for (let j = 0; j < k; j++) a[Math.floor(R() * m)] = R() < 0.5 ? 'M' : 'V'; out.push(a.join('')); }
+  // a foldable word with exactly two marks revealed, and the same with one of them flipped
+  for (let j = 0; j < 3; j++) { const a = Array(m).fill('?'); const p1 = Math.floor(R() * m), p2 = Math.floor(R() * m); a[p1] = base[p1]; a[p2] = base[p2]; out.push(a.join('')); a[p2] = flip(a[p2]); out.push(a.join('')); }
   return out;
 }
 
-const sizes = LONG ? [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] : [10, 12, 13, 15, 16, 17, 19];
-const ROUNDS = LONG ? 6 : 1;
+const sizes = LONG ? [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22] : [8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20];
+const ROUNDS = LONG ? 40 : 5;
 for (const N of sizes) for (let round = 0; round < ROUNDS; round++) for (const [gname, gaps] of geometries(N)) {
   const W = wordTables(gaps);
   rep.tick('geometries');
@@ -130,6 +133,14 @@ for (const N of sizes) for (let round = 0; round < ROUNDS; round++) for (const [
       rep.tick('cut queries');
     }
     if (idx && idx.count !== feasibleSections) rep.fail('wrong feasible-section count', { ...info, got: String(idx.count), want: String(feasibleSections) });
+    // README recipe: "to list all minimal obstructions call blocker(0,r) for every r and keep results ending at r"
+    for (const [name, ix] of [['mixedIndex', idx], ['cutIndex', cidx]]) if (ix) {
+      const listed = new Set(), want = new Set();
+      for (let r = 1; r <= N; r++) { const b = ix.blocker(0, r); if (b && b.r === r) listed.add(b.l + ',' + b.r); }
+      for (let l = 0; l < N; l++) for (let r = l + 2; r <= N; r++) if (!ok(l, r) && ok(l + 1, r) && ok(l, r - 1)) want.add(l + ',' + r);
+      if (listed.size !== want.size || [...want].some((k) => !listed.has(k))) rep.fail('minimal-obstruction listing recipe wrong', { solver: name, ...info, listed: [...listed], want: [...want] });
+      rep.tick('minimal-obstruction listings');
+    }
     // --- whole-strip decision / schedule / exponent, plus a few random cuts as stand-alone strips
     const cutsToTry = [[0, N]];
     for (let j = 0; j < 3; j++) { const l = Math.floor(R() * (N - 1)), r = l + 2 + Math.floor(R() * (N - l - 1)); cutsToTry.push([l, r]); }

@@ -6,9 +6,9 @@
 // any bound value > T is a counterexample. Exhaustive for T <= 6 (all unit words
 // with optimum <= 6, up to 63 marks; T <= 7 and 127 marks with --long), random for larger T, plus random
 // replacement of pins by '?' (which can only lower the optimum).
-import { reporter, rng, flip } from './lib.mjs';
-import { spanBound, capacityBound, singletonBound } from '../../review/explore/span.mjs';
-import { shortestMixed } from '../../review/mixed.mjs';
+import { reporter, rng, flip , ROOT } from './lib.mjs';
+const { spanBound, capacityBound, singletonBound } = await import(ROOT + '/review/explore/span.mjs');
+const { shortestMixed } = await import(ROOT + '/review/mixed.mjs');
 
 const LONG = process.argv.includes('--long');
 const rep = reporter('lower-bound attack by unfolding' + (LONG ? ' (long)' : ''));

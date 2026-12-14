@@ -2,11 +2,12 @@
 //   review/mixed.mjs shortestMixed, all 12 option combinations
 //   review/explore/span.mjs spanBound, capacityBound, singletonBound (unit words):
 //   a lower bound must never exceed the true optimum.
-import { tables, untern } from './tables.mjs';
-import { replayPlan as replayMoves, words, widthVecs, randWord, unfoldStrip, reporter, rng, U, flip } from './lib.mjs';
+import { tables, untern, tern } from './tables.mjs';
+import { replayPlan as replayMoves, words, widthVecs, randWord, unfoldStrip, reporter, rng, U, flip , ROOT } from './lib.mjs';
 import { solve } from './oracle.mjs';
-import { shortestMixed } from '../../review/mixed.mjs';
-import { spanBound, capacityBound, singletonBound } from '../../review/explore/span.mjs';
+const { shortestMixed, canonical, project } = await import(ROOT + '/review/mixed.mjs');
+const { fits, radii } = await import(ROOT + '/mixed/linear.ts');
+const { spanBound, capacityBound, singletonBound } = await import(ROOT + '/review/explore/span.mjs');
 
 const LONG = process.argv.includes('--long');
 const rep = reporter('shortest mixed program and lower bounds' + (LONG ? ' (long)' : ''));
@@ -25,6 +26,50 @@ function check(gaps, signs, want, opts, replayGaps = gaps) {
     if (a.moves.length !== want) rep.fail('plan length differs from stated cost', { gaps, signs, o });
     const r = replayMoves(replayGaps, signs, a.moves);
     if (!r.ok) rep.fail('illegal plan', { gaps, signs, o, reason: r.reason });
+  }
+}
+
+// 0. the two claims underneath the search, tested directly (not through the memo):
+//    (a) quotient: canonical(s) has the same optimum as s;
+//    (b) recurrence: optimum(s) = 1 + min over legal (hinge, side) of optimum(project(s)).
+{
+  const maxN = LONG ? 12 : 10;
+  for (let n = 1; n <= maxN; n++) {
+    const T = tables(U(n + 1));
+    for (let t = 0; t < 3 ** n; t++) {
+      const w = untern(t, n), opt = T.turns[t];
+      const c = canonical(w);
+      if (T.turns[tern(c)] !== opt) rep.fail('quotient changes the optimum', { w, canonical: c, opt, other: T.turns[tern(c)] });
+      let best = 255;
+      for (let h = 1; h <= n; h++) for (const left of [true, false]) {
+        const k = left ? h : n + 1 - h;
+        if (2 * k > n + 1) continue;
+        const ch = project(w, h, left);
+        if (!ch) continue;
+        const v = 1 + tables(U(ch.signs.length + 1)).turnsOf(ch.signs);
+        if (v < best) best = v;
+      }
+      if (best !== opt) rep.fail('projection recurrence disagrees with the oracle', { w, opt, best });
+    }
+    rep.tick(`unit words: quotient invariance + projection recurrence (1..${maxN} marks)`, 3 ** n);
+  }
+  for (let N = 2; N <= (LONG ? 7 : 6); N++) for (const g of widthVecs(N, 3)) {
+    const T = tables(g), rad = radii(g), n = N - 1;
+    for (let t = 0; t < 3 ** n; t++) {
+      const w = untern(t, n), opt = T.turns[t];
+      if (T.turns[tern(canonical(w))] !== opt) rep.fail('quotient changes the optimum', { g, w });
+      let best = 255;
+      for (let h = 1; h <= n; h++) for (const left of [true, false]) {
+        const k = left ? h : N - h;
+        if (!fits(g, rad, h, left, k, N - k)) continue;
+        const ch = project(w, h, left);
+        if (!ch) continue;
+        const v = 1 + tables(left ? g.slice(h) : g.slice(0, h)).turnsOf(ch.signs);
+        if (v < best) best = Math.min(v, 255);
+      }
+      if (best !== opt) rep.fail('projection recurrence disagrees with the oracle', { g, w, opt, best });
+      rep.tick('width strips: quotient invariance + projection recurrence');
+    }
   }
 }
 
@@ -99,6 +144,42 @@ function check(gaps, signs, want, opts, replayGaps = gaps) {
     check(gaps, signs, want, [combos[t % 12], combos[0]]);
     if (t % 9 === 0) check(gaps.map((x) => BigInt(x) * 2n ** 80n), signs, want, [combos[0]], gaps);
     rep.tick('random strips, 9..16 marks, vs vertex oracle');
+  }
+}
+// 5. beyond any oracle (17..40 marks): the twelve option sets must agree with each other
+//    (the plain search has no quotient, no dominance and only the width bound),
+//    every plan must replay, and every lower bound must stay <= the common answer.
+{
+  const R = rng(1812);
+  const T = LONG ? 20000 : 2500;
+  let maxStates = 0;
+  for (let t = 0; t < T; t++) {
+    const N = 18 + Math.floor(R() * (t % 4 === 0 ? 23 : 12));
+    let gaps, signs;
+    if (t % 3 === 0) { gaps = U(N); signs = randWord(R, N - 1, ['MV?', 'MV??', 'MMV', 'MV???????'][t % 4]); }
+    else {
+      ({ gaps, signs } = unfoldStrip(R, N, { maxW: 1 + Math.floor(R() * 3), unit: t % 3 === 1 }));
+      const a = [...signs];
+      for (let j = 0; j < a.length; j++) if (R() < [0.15, 0.4, 0.7][t % 3]) a[j] = '?';
+      if (t % 4 === 1) { const p = Math.floor(R() * a.length); a[p] = flip(a[p]); }
+      signs = a.join('');
+    }
+    const first = tryCall('shortestMixed', { gaps, signs }, () => shortestMixed({ gaps, signs }));
+    if (!first) continue;
+    maxStates = Math.max(maxStates, first.stats.states);
+    if (first.stats.states > 3000) { rep.tick('skipped as too slow for the plain search'); continue; }
+    for (const o of combos) {
+      const a = o === combos[0] ? first : tryCall('shortestMixed', { gaps, signs, o }, () => shortestMixed({ gaps, signs }, o));
+      if (!a) continue;
+      if (a.turns !== first.turns) rep.fail('option sets disagree', { gaps: gaps.join(','), signs, o, got: a.turns, default: first.turns });
+      if (a.turns !== Infinity) { const r = replayMoves(gaps, signs, a.moves); if (!r.ok || a.moves.length !== a.turns) rep.fail('illegal plan', { gaps: gaps.join(','), signs, o, reason: r.reason }); }
+      rep.tick('shortestMixed runs');
+    }
+    if (gaps.every((x) => x === 1) && first.turns !== Infinity) for (const [bn, bf] of [['spanBound', spanBound], ['capacityBound', capacityBound], ['singletonBound', singletonBound]]) {
+      // first.turns is an upper bound on the optimum (the plan replays), so a larger "lower bound" is unsound
+      if (bf(signs) > first.turns) rep.fail('unsound bound', { bound: bn, word: signs, value: bf(signs), upper: first.turns });
+    }
+    rep.tick('strips with 17..40 marks: twelve option sets cross-checked');
   }
 }
 const fails = rep.done();

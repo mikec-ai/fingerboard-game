@@ -1,0 +1,256 @@
+random n=1023 turns=445 =dyadic =quadratic =sparse
+random n=1024 turns=445 =dyadic =quadratic =sparse
+random n=1061 turns=468 =dyadic =quadratic =sparse
+random n=4095 turns=1800 =dyadic =quadratic =sparse
+random n=4096 turns=1800 =dyadic =quadratic =sparse
+random n=4133 turns=1817 =dyadic =quadratic =sparse
+random n=16383 turns=7148 =dyadic =quadratic =sparse
+random n=16384 turns=7148 =dyadic =quadratic =sparse
+random n=16421 turns=7168 =dyadic =quadratic =sparse
+random n=65535 turns=28836 =dyadic =sparse
+random n=65536 turns=28836 =dyadic =sparse
+random n=65573 turns=28847 =dyadic =sparse
+random n=262143 turns=114959 =sparse
+random n=262144 turns=114960 =sparse
+random n=262181 turns=114980 =sparse
+equal n=1023 turns=1023 =dyadic =quadratic =sparse
+equal n=1024 turns=1024 =dyadic =quadratic =sparse
+equal n=1061 turns=1061 =dyadic =quadratic =sparse
+equal n=4095 turns=4095 =dyadic =quadratic =sparse
+equal n=4096 turns=4096 =dyadic =quadratic =sparse
+equal n=4133 turns=4133 =dyadic =quadratic =sparse
+equal n=16383 turns=16383 =dyadic =quadratic =sparse
+equal n=16384 turns=16384 =dyadic =quadratic =sparse
+equal n=16421 turns=16421 =dyadic =quadratic =sparse
+equal n=65535 turns=65535 =dyadic =sparse
+equal n=65536 turns=65536 =dyadic =sparse
+equal n=65573 turns=65573 =dyadic =sparse
+equal n=262143 turns=262143 =sparse
+equal n=262144 turns=262144 =sparse
+equal n=262181 turns=262181 =sparse
+alternating n=1023 turns=1023 =dyadic =quadratic =sparse
+alternating n=1024 turns=1024 =dyadic =quadratic =sparse
+alternating n=1061 turns=1061 =dyadic =quadratic =sparse
+alternating n=4095 turns=4095 =dyadic =quadratic =sparse
+alternating n=4096 turns=4096 =dyadic =quadratic =sparse
+alternating n=4133 turns=4133 =dyadic =quadratic =sparse
+alternating n=16383 turns=16383 =dyadic =quadratic =sparse
+alternating n=16384 turns=16384 =dyadic =quadratic =sparse
+alternating n=16421 turns=16421 =dyadic =quadratic =sparse
+alternating n=65535 turns=65535 =dyadic =sparse
+alternating n=65536 turns=65536 =dyadic =sparse
+alternating n=65573 turns=65573 =dyadic =sparse
+alternating n=262143 turns=262143 =sparse
+alternating n=262144 turns=262144 =sparse
+alternating n=262181 turns=262181 =sparse
+period4 n=1023 turns=512 =dyadic =quadratic =sparse
+period4 n=1024 turns=513 =dyadic =quadratic =sparse
+period4 n=1061 turns=531 =dyadic =quadratic =sparse
+period4 n=4095 turns=2048 =dyadic =quadratic =sparse
+period4 n=4096 turns=2049 =dyadic =quadratic =sparse
+period4 n=4133 turns=2067 =dyadic =quadratic =sparse
+period4 n=16383 turns=8192 =dyadic =quadratic =sparse
+period4 n=16384 turns=8193 =dyadic =quadratic =sparse
+period4 n=16421 turns=8211 =dyadic =quadratic =sparse
+period4 n=65535 turns=32768 =dyadic =sparse
+period4 n=65536 turns=32769 =dyadic =sparse
+period4 n=65573 turns=32787 =dyadic =sparse
+period4 n=262143 turns=131072 =sparse
+period4 n=262144 turns=131073 =sparse
+period4 n=262181 turns=131091 =sparse
+paperfold n=1023 turns=10 =dyadic =quadratic =sparse
+paperfold n=1024 turns=11 =dyadic =quadratic =sparse
+paperfold n=1061 turns=11 =dyadic =quadratic =sparse
+paperfold n=4095 turns=12 =dyadic =quadratic =sparse
+paperfold n=4096 turns=13 =dyadic =quadratic =sparse
+paperfold n=4133 turns=13 =dyadic =quadratic =sparse
+paperfold n=16383 turns=14 =dyadic =quadratic =sparse
+paperfold n=16384 turns=15 =dyadic =quadratic =sparse
+paperfold n=16421 turns=15 =dyadic =quadratic =sparse
+paperfold n=65535 turns=16 =dyadic =sparse
+paperfold n=65536 turns=17 =dyadic =sparse
+paperfold n=65573 turns=17 =dyadic =sparse
+paperfold n=262143 turns=18 =sparse
+paperfold n=262144 turns=19 =sparse
+paperfold n=262181 turns=19 =sparse
+paperflipMid n=1023 turns=10 =dyadic =quadratic =sparse
+paperflipMid n=1024 turns=20 =dyadic =quadratic =sparse
+paperflipMid n=1061 turns=22 =dyadic =quadratic =sparse
+paperflipMid n=4095 turns=12 =dyadic =quadratic =sparse
+paperflipMid n=4096 turns=24 =dyadic =quadratic =sparse
+paperflipMid n=4133 turns=26 =dyadic =quadratic =sparse
+paperflipMid n=16383 turns=14 =dyadic =quadratic =sparse
+paperflipMid n=16384 turns=28 =dyadic =quadratic =sparse
+paperflipMid n=16421 turns=30 =dyadic =quadratic =sparse
+paperflipMid n=65535 turns=16 =dyadic =sparse
+paperflipMid n=65536 turns=32 =dyadic =sparse
+paperflipMid n=65573 turns=34 =dyadic =sparse
+paperflipMid n=262143 turns=18 =sparse
+paperflipMid n=262144 turns=36 =sparse
+paperflipMid n=262181 turns=38 =sparse
+paperflipThird n=1023 turns=21 =dyadic =quadratic =sparse
+paperflipThird n=1024 turns=21 =dyadic =quadratic =sparse
+paperflipThird n=1061 turns=21 =dyadic =quadratic =sparse
+paperflipThird n=4095 turns=26 =dyadic =quadratic =sparse
+paperflipThird n=4096 turns=26 =dyadic =quadratic =sparse
+paperflipThird n=4133 turns=26 =dyadic =quadratic =sparse
+paperflipThird n=16383 turns=31 =dyadic =quadratic =sparse
+paperflipThird n=16384 turns=31 =dyadic =quadratic =sparse
+paperflipThird n=16421 turns=31 =dyadic =quadratic =sparse
+paperflipThird n=65535 turns=36 =dyadic =sparse
+paperflipThird n=65536 turns=36 =dyadic =sparse
+paperflipThird n=65573 turns=36 =dyadic =sparse
+paperflipThird n=262143 turns=41 =sparse
+paperflipThird n=262144 turns=41 =sparse
+paperflipThird n=262181 turns=41 =sparse
+paperNoise n=1023 turns=72 =dyadic =quadratic =sparse
+paperNoise n=1024 turns=78 =dyadic =quadratic =sparse
+paperNoise n=1061 turns=75 =dyadic =quadratic =sparse
+paperNoise n=4095 turns=116 =dyadic =quadratic =sparse
+paperNoise n=4096 turns=118 =dyadic =quadratic =sparse
+paperNoise n=4133 turns=113 =dyadic =quadratic =sparse
+paperNoise n=16383 turns=169 =dyadic =quadratic =sparse
+paperNoise n=16384 turns=163 =dyadic =quadratic =sparse
+paperNoise n=16421 turns=189 =dyadic =quadratic =sparse
+paperNoise n=65535 turns=229 =dyadic =sparse
+paperNoise n=65536 turns=226 =dyadic =sparse
+paperNoise n=65573 turns=255 =dyadic =sparse
+paperNoise n=262143 turns=317 =sparse
+paperNoise n=262144 turns=327 =sparse
+paperNoise n=262181 turns=326 =sparse
+genfold n=1023 turns=10 =dyadic =quadratic =sparse
+genfold n=1024 turns=11 =dyadic =quadratic =sparse
+genfold n=1061 turns=11 =dyadic =quadratic =sparse
+genfold n=4095 turns=12 =dyadic =quadratic =sparse
+genfold n=4096 turns=13 =dyadic =quadratic =sparse
+genfold n=4133 turns=13 =dyadic =quadratic =sparse
+genfold n=16383 turns=14 =dyadic =quadratic =sparse
+genfold n=16384 turns=15 =dyadic =quadratic =sparse
+genfold n=16421 turns=15 =dyadic =quadratic =sparse
+genfold n=65535 turns=16 =dyadic =sparse
+genfold n=65536 turns=17 =dyadic =sparse
+genfold n=65573 turns=17 =dyadic =sparse
+genfold n=262143 turns=18 =sparse
+genfold n=262144 turns=19 =sparse
+genfold n=262181 turns=19 =sparse
+toeplitzShift n=1023 turns=11 =dyadic =quadratic =sparse
+toeplitzShift n=1024 turns=11 =dyadic =quadratic =sparse
+toeplitzShift n=1061 turns=11 =dyadic =quadratic =sparse
+toeplitzShift n=4095 turns=13 =dyadic =quadratic =sparse
+toeplitzShift n=4096 turns=13 =dyadic =quadratic =sparse
+toeplitzShift n=4133 turns=13 =dyadic =quadratic =sparse
+toeplitzShift n=16383 turns=15 =dyadic =quadratic =sparse
+toeplitzShift n=16384 turns=15 =dyadic =quadratic =sparse
+toeplitzShift n=16421 turns=15 =dyadic =quadratic =sparse
+toeplitzShift n=65535 turns=17 =dyadic =sparse
+toeplitzShift n=65536 turns=17 =dyadic =sparse
+toeplitzShift n=65573 turns=17 =dyadic =sparse
+toeplitzShift n=262143 turns=19 =sparse
+toeplitzShift n=262144 turns=19 =sparse
+toeplitzShift n=262181 turns=19 =sparse
+fibword n=1023 turns=244 =dyadic =quadratic =sparse
+fibword n=1024 turns=245 =dyadic =quadratic =sparse
+fibword n=1061 turns=253 =dyadic =quadratic =sparse
+fibword n=4095 turns=969 =dyadic =quadratic =sparse
+fibword n=4096 turns=969 =dyadic =quadratic =sparse
+fibword n=4133 turns=978 =dyadic =quadratic =sparse
+fibword n=16383 turns=3870 =dyadic =quadratic =sparse
+fibword n=16384 turns=3871 =dyadic =quadratic =sparse
+fibword n=16421 turns=3879 =dyadic =quadratic =sparse
+fibword n=65535 turns=15474 =dyadic =sparse
+fibword n=65536 turns=15474 =dyadic =sparse
+fibword n=65573 turns=15482 =dyadic =sparse
+fibword n=262143 turns=61886 =sparse
+fibword n=262144 turns=61887 =sparse
+fibword n=262181 turns=61895 =sparse
+thuemorse n=1023 turns=343 =dyadic =quadratic =sparse
+thuemorse n=1024 turns=343 =dyadic =quadratic =sparse
+thuemorse n=1061 turns=356 =dyadic =quadratic =sparse
+thuemorse n=4095 turns=1367 =dyadic =quadratic =sparse
+thuemorse n=4096 turns=1367 =dyadic =quadratic =sparse
+thuemorse n=4133 turns=1380 =dyadic =quadratic =sparse
+thuemorse n=16383 turns=5463 =dyadic =quadratic =sparse
+thuemorse n=16384 turns=5463 =dyadic =quadratic =sparse
+thuemorse n=16421 turns=5476 =dyadic =quadratic =sparse
+thuemorse n=65535 turns=21847 =dyadic =sparse
+thuemorse n=65536 turns=21847 =dyadic =sparse
+thuemorse n=65573 turns=21860 =dyadic =sparse
+thuemorse n=262143 turns=87383 =sparse
+thuemorse n=262144 turns=87383 =sparse
+thuemorse n=262181 turns=87396 =sparse
+fibhinge n=1023 turns=14 =dyadic =quadratic =sparse
+fibhinge n=1024 turns=14 =dyadic =quadratic =sparse
+fibhinge n=1061 turns=14 =dyadic =quadratic =sparse
+fibhinge n=4095 turns=16 =dyadic =quadratic =sparse
+fibhinge n=4096 turns=16 =dyadic =quadratic =sparse
+fibhinge n=4133 turns=16 =dyadic =quadratic =sparse
+fibhinge n=16383 turns=19 =dyadic =quadratic =sparse
+fibhinge n=16384 turns=19 =dyadic =quadratic =sparse
+fibhinge n=16421 turns=19 =dyadic =quadratic =sparse
+fibhinge n=65535 turns=22 =dyadic =sparse
+fibhinge n=65536 turns=22 =dyadic =sparse
+fibhinge n=65573 turns=22 =dyadic =sparse
+fibhinge n=262143 turns=25 =sparse
+fibhinge n=262144 turns=25 =sparse
+fibhinge n=262181 turns=25 =sparse
+blockSqrt n=1023 turns=44 =dyadic =quadratic =sparse
+blockSqrt n=1024 turns=44 =dyadic =quadratic =sparse
+blockSqrt n=1061 turns=45 =dyadic =quadratic =sparse
+blockSqrt n=4095 turns=90 =dyadic =quadratic =sparse
+blockSqrt n=4096 turns=91 =dyadic =quadratic =sparse
+blockSqrt n=4133 turns=91 =dyadic =quadratic =sparse
+blockSqrt n=16383 turns=186 =dyadic =quadratic =sparse
+blockSqrt n=16384 turns=186 =dyadic =quadratic =sparse
+blockSqrt n=16421 turns=186 =dyadic =quadratic =sparse
+blockSqrt n=65535 turns=369 =dyadic =sparse
+blockSqrt n=65536 turns=369 =dyadic =sparse
+blockSqrt n=65573 turns=369 =dyadic =sparse
+blockSqrt n=262143 turns=744 =sparse
+blockSqrt n=262144 turns=744 =sparse
+blockSqrt n=262181 turns=744 =sparse
+blockQuart n=1023 turns=150 =dyadic =quadratic =sparse
+blockQuart n=1024 turns=150 =dyadic =quadratic =sparse
+blockQuart n=1061 turns=155 =dyadic =quadratic =sparse
+blockQuart n=4095 turns=458 =dyadic =quadratic =sparse
+blockQuart n=4096 turns=413 =dyadic =quadratic =sparse
+blockQuart n=4133 turns=417 =dyadic =quadratic =sparse
+blockQuart n=16383 turns=1265 =dyadic =quadratic =sparse
+blockQuart n=16384 turns=1265 =dyadic =quadratic =sparse
+blockQuart n=16421 turns=1268 =dyadic =quadratic =sparse
+blockQuart n=65535 turns=3861 =dyadic =sparse
+blockQuart n=65536 turns=3648 =dyadic =sparse
+blockQuart n=65573 turns=3650 =dyadic =sparse
+blockQuart n=262143 turns=10932 =sparse
+blockQuart n=262144 turns=10932 =sparse
+blockQuart n=262181 turns=10934 =sparse
+multiBlock n=1023 turns=214 =dyadic =quadratic =sparse
+multiBlock n=1024 turns=214 =dyadic =quadratic =sparse
+multiBlock n=1061 turns=227 =dyadic =quadratic =sparse
+multiBlock n=4095 turns=722 =dyadic =quadratic =sparse
+multiBlock n=4096 turns=722 =dyadic =quadratic =sparse
+multiBlock n=4133 turns=723 =dyadic =quadratic =sparse
+multiBlock n=16383 turns=2644 =dyadic =quadratic =sparse
+multiBlock n=16384 turns=2645 =dyadic =quadratic =sparse
+multiBlock n=16421 turns=2587 =dyadic =quadratic =sparse
+multiBlock n=65535 turns=7937 =dyadic =sparse
+multiBlock n=65536 turns=9564 =dyadic =sparse
+multiBlock n=65573 turns=7669 =dyadic =sparse
+multiBlock n=262143 turns=29004 =sparse
+multiBlock n=262144 turns=29004 =sparse
+multiBlock n=262181 turns=28082 =sparse
+nestedBlocks n=1023 turns=14 =dyadic =quadratic =sparse
+nestedBlocks n=1024 turns=14 =dyadic =quadratic =sparse
+nestedBlocks n=1061 turns=14 =dyadic =quadratic =sparse
+nestedBlocks n=4095 turns=17 =dyadic =quadratic =sparse
+nestedBlocks n=4096 turns=17 =dyadic =quadratic =sparse
+nestedBlocks n=4133 turns=17 =dyadic =quadratic =sparse
+nestedBlocks n=16383 turns=20 =dyadic =quadratic =sparse
+nestedBlocks n=16384 turns=20 =dyadic =quadratic =sparse
+nestedBlocks n=16421 turns=20 =dyadic =quadratic =sparse
+nestedBlocks n=65535 turns=23 =dyadic =sparse
+nestedBlocks n=65536 turns=23 =dyadic =sparse
+nestedBlocks n=65573 turns=23 =dyadic =sparse
+nestedBlocks n=262143 turns=26 =sparse
+nestedBlocks n=262144 turns=26 =sparse
+nestedBlocks n=262181 turns=26 =sparse
+{"mode":"large","cases":255,"result":"all equal, witnesses replayed"}

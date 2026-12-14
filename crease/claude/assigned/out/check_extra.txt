@@ -1,0 +1,1 @@
+{"unequalWidthInputs":167958,"infeasible":135736,"maxMarks":6,"substripQueries":647166,"maxUnit":12,"result":"all equal"}

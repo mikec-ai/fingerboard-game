@@ -2,7 +2,7 @@
 import { buildTable, decode, encode } from './table.mjs'
 import { fixedOpt, rng } from './lib.mjs'
 import { solve } from './solver.mjs'
-import { relaxBound } from './relax.mjs'
+import { boundWithRuns as relaxBound } from './relax.mjs'
 import { spanBound, capacityBound, singletonBound } from '../../review/explore/span.mjs'
 import assert from 'node:assert/strict'
 const NB = +(process.argv[2] ?? 14)
@@ -42,7 +42,7 @@ for (const n of [8, 16, 32, 64, 128, 256]) {
   console.log(n, o, spanBound(w), capacityBound(w), singletonBound(w), relaxBound(w), '|', Math.ceil(n / 4), mo, spanBound(u), capacityBound(u), singletonBound(u), relaxBound(u))
 }
 
-console.log('== Proposition 6 (transfer-free relaxation bound): soundness and tightness, exhaustive n<=' + NB)
+console.log('== Proposition 6 (deep-recursion bound with pinned runs): soundness and tightness, exhaustive n<=' + NB)
 { let tot = 0, rT = 0, cT = 0, sT = 0, rcT = 0, rsT = 0, maxgap = 0, ex = ''
   for (let n = 1; n <= NB; n++) for (let c = 0; c < 3 ** n; c++) { const w = decode(c, n), o = T[n][c], r = relaxBound(w), cp = capacityBound(w), sg = singletonBound(w); tot++
     assert(r <= o && cp <= o && sg <= o, w)
@@ -56,3 +56,11 @@ console.log('== Restriction and pin monotonicity (Lemma R), exhaustive n<=' + Ma
     assert(T[n - 1][encode(w.slice(1))] <= o && T[n - 1][encode(w.slice(0, -1))] <= o); checks += 2
     for (let i = 0; i < n; i++) if (w[i] !== '?') { assert(T[n][encode(w.slice(0, i) + '?' + w.slice(i + 1))] <= o); checks++ } }
   console.log('checks', checks, 'violations 0') }
+
+console.log('== Theorem 5 (two rigid runs): opt(M^a ?^g (MV)^(a/2)) >= 2a-2; measured optimum and bounds')
+console.log('a g n opt 2a-2 deepBound capacity singleton')
+for (const [a, g] of [[4, 0], [4, 1], [4, 3], [6, 0], [6, 5], [8, 2], [4, 4], [6, 6], [8, 8], [10, 10], [12, 12], [14, 14], [16, 16]]) {
+  const w = 'M'.repeat(a) + '?'.repeat(g) + 'MV'.repeat(a / 2), o = solve(w).turns
+  assert(o >= 2 * a - 2, w)
+  console.log(a, g, w.length, o, 2 * a - 2, relaxBound(w), capacityBound(w), singletonBound(w))
+}

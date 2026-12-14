@@ -1,0 +1,16 @@
+mutant: mixedIndex: right-hand class representative never learns its sign
+   frontier/check.mjs   killed (suite red)  0s  AssertionError [ERR_ASSERTION]: {"ok":false,"seed":1293083,"trial":0,"original":{"gaps":[1,3,1,1,2,2,1,1,3],"signs":"VM???V??","prices":[[4,3],[5,2],[6,6],[3,0],[4,3],[3,4],[0,5],[0,1]]},"strip":{"gaps":[3,1,1,2,2,1,1,3]
+   review/check.mjs     killed (suite red)  6s  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal: |   code: 'ERR_ASSERTION',
+   lab/check.mjs        SURVIVED (suite green)  0s  
+mutant: mixedIndex: left-hand class representative never learns its sign
+   frontier/check.mjs   killed (suite red)  3s  node:internal/errors:999 |   const err = new Error(message);
+   review/check.mjs     killed (suite red)  2s      throw new Error(JSON.stringify({row,parent}),{cause}) | Error: {"row":{"family":"grown","gaps":[168,135,8,8,31,31,8,8,135,211,211],"words":["VVMMMVVMMM","??????????","VMVVMVMVMV","V??M?V?MM?","V??V?V?MM?","V??M?VVMMM
+   lab/check.mjs        SURVIVED (suite green)  0s  
+mutant: rank: price delta not negated on the right representative
+   frontier/check.mjs   killed (suite red)  3s  node:internal/errors:999 |   const err = new Error(message);
+   review/check.mjs     killed (suite red)  2s      throw new Error(JSON.stringify({row,parent}),{cause}) | Error: {"row":{"family":"grown","gaps":[168,135,8,8,31,31,8,8,135,211,211],"words":["VVMMMVVMMM","??????????","VMVVMVMVMV","V??M?V?MM?","V??V?V?MM?","V??M?VVMMM
+   lab/check.mjs        SURVIVED (suite green)  0s  
+mutant: control: equal panel does not end visibility
+   frontier/check.mjs   killed (suite red)  0s  AssertionError [ERR_ASSERTION]: {"ok":false,"seed":1293083,"trial":0,"original":{"gaps":[1,3,1,1,2,2,1,1,3],"signs":"VM???V??","prices":[[4,3],[5,2],[6,6],[3,0],[4,3],[3,4],[0,5],[0,1]]},"strip":{"gaps":[2,1,1],"signs":"
+   review/check.mjs     killed (suite red)  3s      throw new Error(JSON.stringify({row,parent}),{cause}) | Error: {"row":{"family":"grown","gaps":[211,144,144,211,211,211,211,122,122],"words":["VVMVVMVV","????????","VMMMMVVM","???VVMV?","???VMMV?","VV??V???","VV??M??
+   lab/check.mjs        SURVIVED (suite green)  0s  

@@ -1,0 +1,76 @@
+### diff-deep --long
+== deep test, 10..22 panels (long)
+   wordTables validated against vertex oracle (geometries, N<=7): 1220
+   geometries: 5200
+   sign words: 71580
+   priced cut queries: 4079456
+   cut queries: 10266736
+   decision/schedule runs: 858960
+   shortestMixed runs: 1004092
+   bound evaluations (unit): 85776
+   assignment states: 71580
+   repair states: 49385
+   shortestIndex cut costs: 861719
+real 151.02
+user 154.69
+sys 0.29
+### diff-mixed --long
+== mixed decision / schedule / exponent (long)
+   solver runs: 37212830
+   common-schedule replays: 3981222
+   exhaustive strips (plan [[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,2],[9,2],[5,5],[6,4]]): 6961170
+   exhaustive unit mixed words: 797160
+   minimumPins targets: 15845
+   assignment edits: 58920
+   medium strips (N 9..88, <=10 free marks) vs enumerated interval DP: 2500
+   long-strip replays: 750
+   long pinned strips vs interval DP: 24
+   long strips cross-compared: 150
+real 71.64
+user 72.79
+sys 0.30
+### diff-cuts --long
+== cut indices (long)
+   cut queries: 199448076
+   fixed strips through cutIndex: 414569
+   exhaustive strips through mixedIndex (plan [[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,2],[9,2],[5,5],[6,4]]): 4441746
+   priced cut queries: 14790441
+   exhaustive unit mixed words: 265719
+   medium strips (N 11..129, <=7 free marks): 400
+   pinned strips (N 2..301) through both indices: 300
+real 84.20
+user 84.67
+sys 0.33
+### diff-repair --long
+== repair and peak load (long)
+   repair states checked: 166009
+   repair geometries: 4049
+   peak strips checked: 40332
+real 2.67
+user 2.87
+sys 0.06
+### diff-shortmixed --long
+   [info] capacityBound tight on 12663731 of 21523359 unit words
+== shortest mixed program and lower bounds (long)
+   unit words with all bounds checked (1..15 marks): 21523359
+   shortestMixed runs: 14149885
+   unit mixed words (all 12 option sets through 11 marks, defaults through 13): 2391483
+   width strips (plan [[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,2],[9,2],[5,5]]): 1672554
+   random strips, 9..16 marks, vs vertex oracle: 6000
+real 86.21
+user 86.65
+sys 0.27
+### attack-bounds --long
+== lower-bound attack by unfolding (long)
+   T=1: all distinct words reachable by 1 unfoldings: 2
+   shortestMixed on unfolded words: 11836
+   T=2: all distinct words reachable by 2 unfoldings: 8
+   T=3: all distinct words reachable by 3 unfoldings: 60
+   T=4: all distinct words reachable by 4 unfoldings: 808
+   T=5: all distinct words reachable by 5 unfoldings: 20864
+   T=6: all distinct words reachable by 6 unfoldings: 1041936
+   T=7: words reachable by 7 unfoldings (not deduplicated): 137911552
+   random unfoldings, T 3..11: 2000000
+real 154.15
+user 154.14
+sys 0.24

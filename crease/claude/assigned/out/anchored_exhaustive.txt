@@ -1,0 +1,1 @@
+{"mode":"exhaustive","maxMarks":20,"words":2097150,"result":"all optimal, all witnesses replayed"}

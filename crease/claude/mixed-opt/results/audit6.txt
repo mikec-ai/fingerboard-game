@@ -1,0 +1,27 @@
+{
+ "NB": 14,
+ "NS": 11,
+ "res": {
+  "boundsWords": 7174452,
+  "span": 0,
+  "cap": 0,
+  "single": 0,
+  "spanTight": 2746950,
+  "capTight": 4087466,
+  "singleTight": 4775872,
+  "widthTight": 907100,
+  "canonViol": 0,
+  "parityViol": 0,
+  "domPairs": 1093530,
+  "domViol": 0,
+  "restrViol": 0,
+  "solverWords": 265719,
+  "solverViol": 0,
+  "maxGapCap": 4,
+  "maxGapSingle": 4
+ },
+ "first": {
+  "maxGapCap": "MV?VVVVMVM?MM",
+  "maxGapSingle": "MV?VVVVMVM?MM"
+ }
+}

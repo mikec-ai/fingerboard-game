@@ -1,0 +1,16 @@
+m=2 n=56 scripts=2 illegal=0 distinctCanonicalWordsOn[L,N]=2
+m=3 n=108 scripts=4 illegal=0 distinctCanonicalWordsOn[L,N]=4
+m=4 n=176 scripts=8 illegal=0 distinctCanonicalWordsOn[L,N]=8
+m=5 n=260 scripts=16 illegal=0 distinctCanonicalWordsOn[L,N]=16
+m=6 n=360 scripts=32 illegal=0 distinctCanonicalWordsOn[L,N]=32
+m=7 n=476 scripts=64 illegal=0 distinctCanonicalWordsOn[L,N]=64
+m=8 n=608 scripts=128 illegal=0 distinctCanonicalWordsOn[L,N]=128
+m=9 n=756 scripts=256 illegal=0 distinctCanonicalWordsOn[L,N]=256
+m=10 n=920 scripts=512 illegal=0 distinctCanonicalWordsOn[L,N]=512
+m=11 n=1100 scripts=1024 illegal=0 distinctCanonicalWordsOn[L,N]=1024
+context: the searches do NOT visit these states (their bounds certify early):
+m=2 n=56 opt=6 states: shortestMixed 6, budgeted 5
+m=3 n=108 opt=7 states: shortestMixed 7, budgeted 6
+m=4 n=176 opt=8 states: shortestMixed 8, budgeted 6
+m=5 n=260 opt=9 states: shortestMixed 9, budgeted 7
+m=6 n=360 opt=9 states: shortestMixed 9, budgeted 8

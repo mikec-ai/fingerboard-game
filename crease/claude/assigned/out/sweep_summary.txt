@@ -1,0 +1,35 @@
+solver family | exponent(work, lg 14..18) | at N=2^18: work/norm, slots or states /(N lg N), max level slots/N, maxHeavy, turns, ms
+dyadic alternating       1.174 lg=18 work/(N lg^2)=1.6729 slots/(N lg)=1.6667 maxLvl/N=2 maxHeavy=0 alloc/(N lg)=78.5 turns=262143 ms=1388
+dyadic blockQuart        1.144 lg=18 work/(N lg^2)=4.5851 slots/(N lg)=2.4237 maxLvl/N=5.979 maxHeavy=4 alloc/(N lg)=85.314 turns=10932 ms=2696
+dyadic blockSqrt         1.157 lg=18 work/(N lg^2)=5.7136 slots/(N lg)=2.6435 maxLvl/N=5.235 maxHeavy=5 alloc/(N lg)=87.292 turns=744 ms=3314
+dyadic equal             1.174 lg=18 work/(N lg^2)=1.6729 slots/(N lg)=1.6667 maxLvl/N=2 maxHeavy=0 alloc/(N lg)=78.5 turns=262143 ms=1392
+dyadic fibhinge          1.227 lg=18 work/(N lg^2)=28.7929 slots/(N lg)=5.7285 maxLvl/N=7.524 maxHeavy=7 alloc/(N lg)=115.057 turns=25 ms=17227
+dyadic fibword           1.164 lg=18 work/(N lg^2)=4.6508 slots/(N lg)=3.0761 maxLvl/N=4.446 maxHeavy=4 alloc/(N lg)=91.186 turns=61886 ms=2505
+dyadic genfold           1.207 lg=18 work/(N lg^2)=15.3505 slots/(N lg)=4.3164 maxLvl/N=5.429 maxHeavy=4 alloc/(N lg)=102.348 turns=18 ms=9938
+dyadic multiBlock        1.166 lg=18 work/(N lg^2)=5.7102 slots/(N lg)=2.9194 maxLvl/N=4.457 maxHeavy=6 alloc/(N lg)=89.774 turns=29004 ms=3254
+dyadic nestedBlocks      1.209 lg=18 work/(N lg^2)=14.9568 slots/(N lg)=4.2412 maxLvl/N=5.818 maxHeavy=5 alloc/(N lg)=101.671 turns=26 ms=10981
+dyadic paperNoise        1.223 lg=18 work/(N lg^2)=13.0519 slots/(N lg)=4.1182 maxLvl/N=5.313 maxHeavy=5 alloc/(N lg)=100.564 turns=317 ms=9351
+dyadic paperflipMid      1.207 lg=18 work/(N lg^2)=15.0508 slots/(N lg)=4.2735 maxLvl/N=5.323 maxHeavy=4 alloc/(N lg)=101.961 turns=18 ms=11361
+dyadic paperflipThird    1.209 lg=18 work/(N lg^2)=14.8431 slots/(N lg)=4.2602 maxLvl/N=5.322 maxHeavy=4 alloc/(N lg)=101.842 turns=41 ms=11208
+dyadic paperfold         1.207 lg=18 work/(N lg^2)=15.0504 slots/(N lg)=4.2735 maxLvl/N=5.323 maxHeavy=4 alloc/(N lg)=101.961 turns=18 ms=10894
+dyadic period4           1.176 lg=18 work/(N lg^2)=3.2531 slots/(N lg)=3.3334 maxLvl/N=4 maxHeavy=2 alloc/(N lg)=93.5 turns=131072 ms=2213
+dyadic random            1.173 lg=18 work/(N lg^2)=4.0638 slots/(N lg)=2.7055 maxLvl/N=3.583 maxHeavy=6 alloc/(N lg)=87.849 turns=114959 ms=2605
+dyadic thuemorse         1.173 lg=18 work/(N lg^2)=4.0435 slots/(N lg)=3.0556 maxLvl/N=4 maxHeavy=3 alloc/(N lg)=91 turns=87383 ms=2083
+dyadic toeplitzShift     1.205 lg=18 work/(N lg^2)=15.2445 slots/(N lg)=4.3112 maxLvl/N=5.324 maxHeavy=4 alloc/(N lg)=102.301 turns=19 ms=11098
+sparse alternating       1.000 lg=18 work/N^1.5=0.0059 b=1 heavy=0 allocWords=1048572 turns=262143 ms=53
+sparse blockQuart        1.219 lg=18 work/N^1.5=0.0957 b=24 heavy=0 allocWords=13105931 turns=10932 ms=135
+sparse blockSqrt         1.481 lg=18 work/N^1.5=1.035 b=9 heavy=510 allocWords=272594876 turns=744 ms=5392
+sparse equal             1.000 lg=18 work/N^1.5=0.0059 b=1 heavy=0 allocWords=1048572 turns=262143 ms=56
+sparse fibhinge          1.502 lg=18 work/N^1.5=2.6783 b=377 heavy=620 allocWords=521086316 turns=25 ms=11566
+sparse fibword           1.000 lg=18 work/N^1.5=0.0215 b=5 heavy=0 allocWords=3145656 turns=61886 ms=75
+sparse genfold           1.504 lg=18 work/N^1.5=2.739 b=512 heavy=382 allocWords=467147771 turns=18 ms=10622
+sparse multiBlock        1.363 lg=18 work/N^1.5=0.7182 b=129 heavy=109 allocWords=125158856 turns=29004 ms=1164
+sparse nestedBlocks      1.504 lg=18 work/N^1.5=2.4906 b=512 heavy=254 allocWords=400562683 turns=26 ms=7699
+sparse paperNoise        1.518 lg=18 work/N^1.5=2.6869 b=512 heavy=355 allocWords=453102479 turns=317 ms=7609
+sparse paperflipMid      1.504 lg=18 work/N^1.5=2.739 b=512 heavy=382 allocWords=467147771 turns=18 ms=7726
+sparse paperflipThird    1.506 lg=18 work/N^1.5=2.7352 b=512 heavy=380 allocWords=466107379 turns=41 ms=7688
+sparse paperfold         1.504 lg=18 work/N^1.5=2.739 b=512 heavy=382 allocWords=467147771 turns=18 ms=7395
+sparse period4           1.000 lg=18 work/N^1.5=0.0098 b=2 heavy=0 allocWords=1572849 turns=131072 ms=59
+sparse random            1.082 lg=18 work/N^1.5=0.0684 b=17 heavy=0 allocWords=9436524 turns=114959 ms=88
+sparse thuemorse         1.000 lg=18 work/N^1.5=0.0176 b=4 heavy=0 allocWords=2621391 turns=87383 ms=71
+sparse toeplitzShift     1.503 lg=18 work/N^1.5=2.741 b=512 heavy=383 allocWords=467668987 turns=19 ms=7515

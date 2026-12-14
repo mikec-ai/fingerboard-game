@@ -4,6 +4,12 @@
 // generators and a tiny reporter.
 import { initial, isStraight, straightMarks, rng } from './oracle.mjs';
 export { rng };
+import nodePath from 'node:path';
+import { fileURLToPath } from 'node:url';
+// Root of the code under test. CREASE_ROOT lets controls.mjs point the same
+// harness at deliberately broken copies (negative controls).
+export const ROOT = process.env.CREASE_ROOT ? nodePath.resolve(process.env.CREASE_ROOT) : nodePath.resolve(nodePath.dirname(fileURLToPath(import.meta.url)), '../..');
+const FAILFAST = !!process.env.CREASE_FAILFAST;
 
 const S = { M: 1, V: -1, '?': 0 };
 
@@ -16,7 +22,7 @@ const S = { M: 1, V: -1, '?': 0 };
 // Returns {ok, reason, turns, bent:[[marks]...]}.
 export function replayMoves(widths, signs, moves, { checkSense = true, requireShort = true, complete = true } = {}) {
   let pos = initial(widths);
-  const N = pos.length - 1, bentAll = [];
+  const orig = pos, N = pos.length - 1, bentAll = [];
   if (!Array.isArray(moves)) return { ok: false, reason: 'moves not an array' };
   for (let t = 0; t < moves.length; t++) {
     const mv = moves[t];
@@ -25,6 +31,8 @@ export function replayMoves(widths, signs, moves, { checkSense = true, requireSh
       return { ok: false, reason: `move ${t}: malformed ${JSON.stringify(mv)}` };
     if (!isStraight(pos, at)) return { ok: false, reason: `move ${t}: mark ${at} already bent` };
     const h = pos[at];
+    // Codex's stated convention: the longer side stays put, so a named hinge is still at its original coordinate
+    if (requireShort && h !== orig[at]) return { ok: false, reason: `move ${t}: mark ${at} has moved; moves must name a stationary hinge` };
     let lo = Infinity, hi = -Infinity;
     for (let i = 0; i < N; i++) {
       const a = Math.min(pos[i], pos[i + 1]), b = Math.max(pos[i], pos[i + 1]);
@@ -185,7 +193,9 @@ export function reporter(name) {
   const counts = {}, fails = [];
   return {
     tick(k, n = 1) { counts[k] = (counts[k] ?? 0) + n; },
-    fail(kind, detail) { if (fails.length < 50) fails.push({ kind, ...detail }); counts['FAIL ' + kind] = (counts['FAIL ' + kind] ?? 0) + 1; },
+    fail(kind, detail) {
+      if (FAILFAST) { console.log('FAILFAST ' + kind + ' ' + JSON.stringify(detail, (k, v) => (typeof v === 'bigint' ? v + 'n' : v)).slice(0, 300)); process.exit(1); }
+      if (fails.length < 50) fails.push({ kind, ...detail }); counts['FAIL ' + kind] = (counts['FAIL ' + kind] ?? 0) + 1; },
     done() {
       console.log(`== ${name}`);
       for (const [k, v] of Object.entries(counts)) console.log(`   ${k}: ${v}`);
@@ -238,4 +248,63 @@ export function replayPlan(widths, signs, moves, opts = {}) {
     return v;
   }
   return red;
+}
+
+// Nested "visibility window" geometries: a window is [a, interior, b] with a, b
+// taller than everything inside and a mirror-symmetric interior made of
+// smaller windows and single panels. These are the shapes on which the cut
+// index's class bookkeeping (frontier/mixed.mjs) does real work; random
+// widths almost never produce two nesting levels with several children.
+export function nestedGeometry(R, target, maxH = 4) {
+  // returns a symmetric interior of roughly `budget` panels with heights < H
+  function interior(budget, H) {
+    if (budget <= 0 || H <= 1) return [];
+    const half = [];
+    let used = 0;
+    const wantMiddle = R() < 0.5 ? 1 : 0;
+    while (2 * used + wantMiddle < budget) {
+      const room = Math.floor((budget - wantMiddle) / 2) - used;
+      if (room <= 0) break;
+      if (room >= 3 && H > 2 && R() < 0.6) {
+        const size = 3 + Math.floor(R() * Math.min(room - 2, 8));
+        const h = 2 + Math.floor(R() * (H - 2)); // window end height in 2..H-1
+        const inner = interior(size - 2, h);
+        const blk = [h, ...inner, R() < 0.8 ? h : Math.max(Math.max(1, ...inner) + 1, 2 + Math.floor(R() * (H - 2)))];
+        half.push(blk); used += blk.length;
+      } else { half.push([1 + Math.floor(R() * (H - 1))]); used += 1; }
+    }
+    const left = half.flat(), right = half.slice().reverse().map((b) => b.slice().reverse()).flat();
+    const mid = wantMiddle ? (R() < 0.5 && H > 2 ? (() => { const m = interior(Math.min(5, budget - 2 * used), H); return m.length ? m : [1]; })() : [1 + Math.floor(R() * (H - 1))]) : [];
+    return [...left, ...mid, ...right];
+  }
+  const H = 3 + Math.floor(R() * (maxH - 2));
+  let g = [H, ...interior(target - 2, H), H];
+  if (R() < 0.3) g = g.slice(1);          // drop an outer wall: cuts still contain windows
+  if (R() < 0.2) g = [...g, ...interior(Math.max(0, target - g.length), H)];
+  while (g.length < target) g.push(1 + Math.floor(R() * H));
+  return g.slice(0, target);
+}
+
+// World-coordinate replay for the unit "A1" move format of strip/program.ts:
+// `at` is a coordinate in the initial frame, either side may move.
+export function replayWorld(widths, signs, moves) {
+  let pos = initial(widths);
+  const N = pos.length - 1;
+  if (!Array.isArray(moves)) return { ok: false, reason: 'moves not an array' };
+  for (let t = 0; t < moves.length; t++) {
+    const { at: h, left, sense } = moves[t] ?? {};
+    if (!Number.isInteger(h) || typeof left !== 'boolean' || (sense !== 'M' && sense !== 'V')) return { ok: false, reason: `move ${t}: malformed` };
+    for (let i = 0; i < N; i++) { const a = Math.min(pos[i], pos[i + 1]), b = Math.max(pos[i], pos[i + 1]); if (a < h && h < b) return { ok: false, reason: `move ${t}: panel across` }; }
+    let any = false;
+    for (let j = 1; j < N; j++) {
+      if (pos[j] !== h || !isStraight(pos, j)) continue;
+      any = true;
+      const sgn = S[signs[j - 1]];
+      if (sgn && sgn * (pos[j] - pos[j - 1] > 0 ? 1 : -1) !== S[sense]) return { ok: false, reason: `move ${t}: sense clash at mark ${j}` };
+    }
+    if (!any) return { ok: false, reason: `move ${t}: no straight mark at ${h}` };
+    pos = pos.map((p) => ((left ? p < h : p > h) ? 2 * h - p : p));
+  }
+  const rest = straightMarks(pos);
+  return rest.length ? { ok: false, reason: 'unfinished' } : { ok: true, turns: moves.length };
 }

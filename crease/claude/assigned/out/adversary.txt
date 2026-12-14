@@ -1,0 +1,7 @@
+{"exhaustiveThrough":15,"maxLvl":3.25,"maxHeavy":4,"argLvl":"MMMVVVMMMVVVMMM","argHeavy":"MMMVVVMMM"}
+{"start":"fibhinge","N":256,"iters":3000,"startWork":15.81,"finalWorkPerNlog2":17.15,"maxLevelSlotsPerN":6.02,"maxHeavy":8}
+{"start":"paperfold","N":256,"iters":3000,"startWork":9.4,"finalWorkPerNlog2":13.76,"maxLevelSlotsPerN":5.38,"maxHeavy":7}
+{"start":"genfold","N":256,"iters":3000,"startWork":9.53,"finalWorkPerNlog2":13.01,"maxLevelSlotsPerN":5.27,"maxHeavy":6}
+{"start":"random","N":256,"iters":3000,"startWork":3.6,"finalWorkPerNlog2":12.54,"maxLevelSlotsPerN":5.44,"maxHeavy":5}
+{"start":"nestedBlocks","N":256,"iters":3000,"startWork":9.08,"finalWorkPerNlog2":11.36,"maxLevelSlotsPerN":4.96,"maxHeavy":5}
+{"worstWord":"MVVMVMMVVVMMMVVMMMVVVMMVVVMMVVVMMMVVMMMVVMMMVVVMMVVVMMMVVMMMVVMMMVVVMMVVVMMMVVMMMVVMMMVVVMMVVVMMVVVMMMVVMMMVVVMMVVVMMVVVMMMVVMMMVVMMMVVVMMVVVMMMVVMMMVVMMMVVVMMVVVMMVVVMMMVVMMMVVVMMVVVMMVVVMMMVVMMMVVMMMVVVMMVVVMMMVVMMMVVMMMVVVMMVVVMMVVVMMMVVMMMVVVMMVVVMMVV"}

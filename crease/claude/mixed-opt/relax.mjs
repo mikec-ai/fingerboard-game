@@ -1,10 +1,16 @@
-// Transfer-free relaxation bound R(w) <= opt(w).
-// Relaxed game: same intervals and turns, but a turn is illegal only when two
-// ORIGINAL pins at mirrored positions are equal; nothing is transferred.
-// Every real program is a relaxed program (its completion W extends the pins, so
-// mirrored original pins are opposite), hence R <= opt.  In the relaxed game the
-// child of a deeper same-end turn is a restriction of the shallower child, so
-// only the deepest legal turn at each end matters: R(l,r)=1+min(R(cL,r),R(l,cR)).
+// Deep-recursion lower bound B(w) <= opt(w)  (REPORT.md, Proposition 6).
+// Call a turn "pin-legal" when no two ORIGINAL pins at mirrored positions are
+// equal (transfers are ignored).  Every legal turn is pin-legal.  Define
+//   B(I) = 1 + min( B(I restricted to [cL,r]), B(I restricted to [l,cR]) )
+// where cL / cR is the deepest pin-legal hinge whose left / right side moves and
+// "restricted" keeps only the original pins.  Soundness (induction on width):
+// a real optimal first turn at c (left side moving, say) has c <= cL, its child
+// has at least the pins of w restricted to [c,r] (pin monotonicity), and [cL,r]
+// is a sub-interval of [c,r] (restriction lemma), so
+//   opt(I) >= 1 + opt(I|[cL,r]) >= 1 + B(I|[cL,r]).
+// B is exact on fully pinned words.  NOTE: B is NOT the optimum of a relaxed
+// game and is not monotone under restriction (B(M^a ?^a) < B(M^a)); therefore
+// boundWithRuns also takes the maximum over maximal '?'-free factors.
 export function relaxBound(s) {
   const n = s.length, N = n + 1
   if (n === 0) return 0
@@ -26,4 +32,10 @@ export function relaxBound(s) {
     memo.set(k, best); return best
   }
   return R(0, N)
+}
+
+export function boundWithRuns(s) {
+  let best = relaxBound(s)
+  if (s.includes('?')) for (const f of s.split('?')) if (f.length > best) { const v = relaxBound(f); if (v > best) best = v }
+  return best
 }

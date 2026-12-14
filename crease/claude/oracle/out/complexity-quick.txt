@@ -286,6 +286,15 @@
    comb 2,1                     8.00    8.00    8.00    8.00    8.00    8.00    8.00   last-doubling exponent 1.00
    staircase blocks             9.26    9.29    9.30    9.32    9.31    9.34    9.33   last-doubling exponent 1.00
    worst normalised growth over the last three doublings: x1.05 (unfolded widths)
-(node:57880) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
+
+== shortestIndex.cost(l,r): work per query (claimed O(log N)); mean and max over 20000 random cuts
+   unfolded widths 1..3           37/109    41/112    42/103    46/126    44/110
+   unfolded unit                  37/105    38/108    43/119    50/126    46/115
+   unit accordion sqrt(2n)        33/105     28/88    36/133     30/98    40/168
+   unit paperfold                  42/83     47/88     51/93     54/98    58/103
+   ruler + paperfold                5/15      4/16      4/17      4/18      4/19
+   tent + random                   12/15     13/16     14/17     14/18     15/19
+   comb 2,1 + accordion             5/14      4/15      4/16      4/17      4/18
+(node:67348) ExperimentalWarning: stripTypeScriptTypes is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
-node complexity.mjs  48.30s user 0.81s system 104% cpu 47.181 total
+node complexity.mjs  56.73s user 1.19s system 104% cpu 55.507 total

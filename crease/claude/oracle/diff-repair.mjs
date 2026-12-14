@@ -2,9 +2,9 @@
 // at/target/conflict) and mixed/load.ts (minimumPeak and top-k load sums).
 import { programs } from './oracle.mjs';
 import { tables, untern } from './tables.mjs';
-import { replayPlan as replayMoves, words, widthVecs, reporter, rng, U } from './lib.mjs';
-import { repair } from '../../mixed/repair.ts';
-import { minimumPeak } from '../../mixed/load.ts';
+import { replayPlan as replayMoves, words, widthVecs, reporter, rng, U , ROOT } from './lib.mjs';
+const { repair } = await import(ROOT + '/mixed/repair.ts');
+const { minimumPeak } = await import(ROOT + '/mixed/load.ts');
 
 const LONG = process.argv.includes('--long');
 const rep = reporter('repair and peak load' + (LONG ? ' (long)' : ''));
@@ -22,7 +22,8 @@ function checkRepair(g, steps) {
     if (s > 0 && n > 0) {
       const i = 1 + Math.floor(R() * n);
       const style = R();
-      const draw = () => (style < 0.25 ? (R() < 0.35 ? null : 0) : style < 0.6 ? Math.floor(R() * 3) : style < 0.8 ? BigInt(Math.floor(R() * 5)) : (R() < 0.2 ? null : Math.floor(R() * 4)));
+      const hugeSet = [0, 1, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER - 1, 2n ** 70n, 2n ** 70n + 1n];
+      const draw = () => (style > 0.92 ? hugeSet[Math.floor(R() * 6)] : style < 0.25 ? (R() < 0.35 ? null : 0) : style < 0.6 ? Math.floor(R() * 3) : style < 0.8 ? BigInt(Math.floor(R() * 5)) : (R() < 0.2 ? null : Math.floor(R() * 4)));
       let m = draw(), v = draw();
       if (m === null && v === null) v = 0;
       const ok = tryCall('repair.set', { g, i, m: String(m), v: String(v) }, () => (ed.set(i, m, v), true));
@@ -36,7 +37,7 @@ function checkRepair(g, steps) {
       if (bad) continue;
       if (best === null || c < best) { best = c; opt.length = 0; opt.push(w); } else if (c === best) opt.push(w);
     }
-    const info = { g, prices: JSON.stringify(prices, (k, v) => (typeof v === 'bigint' ? Number(v) : v)) };
+    const info = { g, prices: JSON.stringify(prices, (k, v) => (typeof v === 'bigint' ? String(v) : v)) };
     const got = tryCall('repair.optimum', info, () => ed.optimum());
     if (got === undefined) return;
     if (best === null) { if (got !== null) rep.fail('repair optimum on infeasible', info); }

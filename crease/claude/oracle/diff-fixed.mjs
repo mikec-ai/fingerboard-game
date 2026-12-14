@@ -4,14 +4,14 @@
 // References: the vertex oracle (small), then the all-hinges interval DPs of
 // lib.mjs (validated here against the vertex oracle first).
 import { solve, maskAfter } from './oracle.mjs';
-import { replayPlan as replayMoves, intervalDP, unitCubic, words, widthVecs, randWord, paperfold, fibWord, thueMorse, unfoldStrip, reporter, rng, U, flip } from './lib.mjs';
-import { sparse } from '../../lab/sparse.mjs';
-import { dyadic } from '../../lab/dyadic.mjs';
-import { quadratic, families } from '../../lab/quadratic.mjs';
-import { shortestAssigned, shortestIndex } from '../../lab/assigned.mjs';
-import { twoEnds } from '../../strip/two-ends.ts';
-import { search } from '../../strip/search.ts';
-import { batch } from '../../strip/shared.ts';
+import { replayPlan as replayMoves, intervalDP, unitCubic, words, widthVecs, randWord, paperfold, fibWord, thueMorse, unfoldStrip, reporter, rng, U, flip , ROOT } from './lib.mjs';
+const { sparse } = await import(ROOT + '/lab/sparse.mjs');
+const { dyadic } = await import(ROOT + '/lab/dyadic.mjs');
+const { quadratic, families } = await import(ROOT + '/lab/quadratic.mjs');
+const { shortestAssigned, shortestIndex } = await import(ROOT + '/lab/assigned.mjs');
+const { twoEnds } = await import(ROOT + '/strip/two-ends.ts');
+const { search } = await import(ROOT + '/strip/search.ts');
+const { batch } = await import(ROOT + '/strip/shared.ts');
 
 const LONG = process.argv.includes('--long');
 const rep = reporter('fixed-sign shortest program' + (LONG ? ' (long)' : ''));
@@ -180,7 +180,7 @@ function checkAssigned(gaps, signs, ref, allCuts, rg = gaps) {
   for (let N = 1; N <= maxN; N++) for (const g of widthVecs(N, N <= 6 ? 3 : (N <= 7 ? 3 : 2))) for (const w of words(N - 1, 'MV')) {
     if (N === 7 && !LONG && (g[0] + g[3] + w.length) % 3) continue; // thin the largest layer in the quick run
     checkAssigned(g, w, (l, r) => solve(g.slice(l, r), w.slice(l, r - 1), false).turns, N <= 6);
-    rep.tick(`exhaustive width strips vs vertex oracle (N<=${maxN}, widths 1..3)`);
+    rep.tick(`exhaustive width strips vs vertex oracle (N<=${maxN}; widths 1..3 through 7 panels, 1..2 at 8)`);
   }
   // random: mostly foldable-by-construction, perturbed; against interval DP
   const R = rng(777);

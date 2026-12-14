@@ -30,3 +30,9 @@ if(import.meta.main){
     if(illegal||seen.size!==2**(m-1)) throw Error('family check failed')
   }
 }
+if(import.meta.main){
+  const { solve } = await import('./solver.mjs'); const { shortestMixed } = await import('../../review/mixed.mjs')
+  console.log('context: the searches do NOT visit these states (their bounds certify early):')
+  for(let m=2;m<=6;m++){const f=family(m); const a=shortestMixed({gaps:Array(f.n+1).fill(1),signs:f.word}), b=solve(f.word)
+    console.log(`m=${m} n=${f.n} opt=${b.turns} states: shortestMixed ${a.stats.states}, budgeted ${b.stats.states}`)}
+}

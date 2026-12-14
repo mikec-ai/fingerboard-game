@@ -1,0 +1,1 @@
+solver agrees with table on 759200 (word, option) runs: all words n<=10, every 7th word n=11,12; 7848 plans replayed on two oracles

@@ -5,9 +5,9 @@
 // interval DP (medium, few free marks).
 import { completions } from './oracle.mjs';
 import { tables } from './tables.mjs';
-import { intervalDP, words, widthVecs, randWord, unfoldStrip, reporter, rng, U, flip } from './lib.mjs';
-import { cutIndex } from '../../lab/cuts.mjs';
-import { mixedIndex } from '../../frontier/mixed.mjs';
+import { intervalDP, words, widthVecs, randWord, unfoldStrip, reporter, rng, U, flip , ROOT } from './lib.mjs';
+const { cutIndex } = await import(ROOT + '/lab/cuts.mjs');
+const { mixedIndex } = await import(ROOT + '/frontier/mixed.mjs');
 
 const LONG = process.argv.includes('--long');
 const rep = reporter('cut indices' + (LONG ? ' (long)' : ''));
@@ -85,8 +85,10 @@ const tableCnt = (gaps, signs) => (l, r) => tables(gaps.slice(l, r)).countOf(sig
       const priced = N <= 6 && R() < (LONG ? 0.5 : 0.15);
       let prices;
       if (priced) {
-        const style = Math.floor(R() * 4);
-        prices = Array.from({ length: N - 1 }, () => style === 0 ? [Math.floor(R() * 3), Math.floor(R() * 3)] : style === 1 ? [Math.floor(R() * 2), Math.floor(R() * 2)] : style === 2 ? [BigInt(Math.floor(R() * 4)), BigInt(Math.floor(R() * 4))] : [0, 0]);
+        const style = Math.floor(R() * 5);
+        const hugeSet = [0, 1, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER - 1, 2n ** 70n, 2n ** 70n + 1n];
+        const huge = () => hugeSet[Math.floor(R() * hugeSet.length)];
+        prices = Array.from({ length: N - 1 }, () => style === 4 ? [huge(), huge()] : style === 0 ? [Math.floor(R() * 3), Math.floor(R() * 3)] : style === 1 ? [Math.floor(R() * 2), Math.floor(R() * 2)] : style === 2 ? [BigInt(Math.floor(R() * 4)), BigInt(Math.floor(R() * 4))] : [0, 0]);
         if (style === 3 && N > 1) prices[Math.floor(R() * (N - 1))] = [1, 0];
       }
       const idx = tryCall('mixedIndex', info, () => mixedIndex(strip, priced ? { prices } : { counts: true }));

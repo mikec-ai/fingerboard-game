@@ -110,3 +110,22 @@ table('frontier mixedIndex build (plain)', 'O(N)', (n) => n, big, mixedFamilies,
 table('frontier mixedIndex build (counts) + 1000 exponent/blocker queries', 'O(N) + 1000 O(1)', (n) => n, big, mixedFamilies, (s, N, R) => { const ix = mixedIndex(s, { counts: true }); for (let q = 0; q < 1000; q++) { const l = Math.floor(R() * N), r = l + 1 + Math.floor(R() * (N - l)); ix.exponent(l, r); ix.blocker(l, r); } });
 table('frontier mixedIndex build (prices)', 'O(N)', (n) => n, pow2(10, LONG ? 18 : 16), mixedFamilies, (s, N, R) => mixedIndex(s, { prices: Array.from({ length: N - 1 }, () => [Math.floor(R() * 3), Math.floor(R() * 3)]) }));
 table('mixed assignments() build + N edits', 'O(N) + N O(1)', (n) => n, pow2(10, LONG ? 18 : 16), gapFamilies, (g, N, R) => { const ed = assignments(g); for (let i = 0; i < N; i++) { ed.set(1 + Math.floor(R() * (N - 1)), 'MV?'[Math.floor(R() * 3)]); ed.exponent(); } });
+
+// per-query work of the online optimiser: claimed O(log N) per cost query
+{
+  console.log('\n== shortestIndex.cost(l,r): work per query (claimed O(log N)); mean and max over 20000 random cuts');
+  for (const [name, gen] of Object.entries(fixedFamilies)) {
+    const row = [];
+    for (const N of pow2(10, LONG ? 16 : 14)) {
+      const R = rng(4000 + N), s = gen(N, R), ix = shortestIndex(s);
+      let sum = 0, max = 0;
+      for (let q = 0; q < 20000; q++) {
+        const l = Math.floor(R() * N), r = l + 1 + Math.floor(R() * (N - l) * (q % 2 ? 1 : 0.1));
+        globalThis.__c.n = 0; ix.cost(l, Math.min(N, r));
+        sum += globalThis.__c.n; if (globalThis.__c.n > max) max = globalThis.__c.n;
+      }
+      row.push(`${(sum / 20000).toFixed(0)}/${max}`);
+    }
+    console.log(`   ${name.padEnd(26)} ${row.map((x) => x.padStart(10)).join('')}`);
+  }
+}

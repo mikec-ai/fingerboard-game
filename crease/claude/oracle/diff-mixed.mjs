@@ -3,12 +3,12 @@
 // mixed/linear.ts, mixed/baseline.ts, mixed/assignments.ts (+ minimumPins).
 import { foldable, completions, longest } from './oracle.mjs';
 import { tables } from './tables.mjs';
-import { replayPlan as replayMoves, intervalDP, words, widthVecs, randWord, unfoldStrip, reporter, rng, U, flip } from './lib.mjs';
-import { schedule, scan } from '../../review/scan.mjs';
-import { ordinal } from '../../mixed/ordinal.ts';
-import { linear } from '../../mixed/linear.ts';
-import { baseline } from '../../mixed/baseline.ts';
-import { assignments } from '../../mixed/assignments.ts';
+import { replayPlan as replayMoves, intervalDP, words, widthVecs, randWord, unfoldStrip, reporter, rng, U, flip , ROOT } from './lib.mjs';
+const { schedule, scan } = await import(ROOT + '/review/scan.mjs');
+const { ordinal } = await import(ROOT + '/mixed/ordinal.ts');
+const { linear } = await import(ROOT + '/mixed/linear.ts');
+const { baseline } = await import(ROOT + '/mixed/baseline.ts');
+const { assignments } = await import(ROOT + '/mixed/assignments.ts');
 
 const LONG = process.argv.includes('--long');
 const rep = reporter('mixed decision / schedule / exponent' + (LONG ? ' (long)' : ''));

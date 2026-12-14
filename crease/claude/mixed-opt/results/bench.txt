@@ -1,0 +1,12 @@
+== frozen 40 inputs of review/ablation.json (states = nonterminal states expanded)
+{"codex":535,"budget only":215,"budget+relax":186,"budget+relax+pdb12":174}
+== random unit words, seed 77, 10 per cell, free-mark probability q; all optima agree; plans replayed
+n q | codex: total max ms | budget only: total max ms | budget+relax: total max ms | budget+relax+pdb12: total max ms
+40 0.3 | 11793 3434 37 | 1815 646 39 | 791 333 23 | 689 289 20
+40 0.5 | 13654 3101 42 | 402 149 5 | 192 60 6 | 171 55 5
+56 0.3 | 41235 12757 185 | 6547 1688 195 | 1706 490 55 | 1652 487 52
+56 0.5 | 399572 137103 1780 | 6913 2907 177 | 3124 1449 135 | 2967 1404 134
+72 0.3 | 66247 13539 379 | 17898 2795 762 | 8166 1615 329 | 7983 1606 331
+72 0.5 | 1206077 484567 7578 | 42256 12388 1529 | 10755 2465 561 | 10629 2460 569
+88 0.3 | 251413 63416 1743 | 56882 11112 3048 | 20414 4449 1075 | 20265 4393 1088
+88 0.5 | 2294942 870114 15798 | 91207 21739 4095 | 30052 11972 1783 | 29756 11768 1805

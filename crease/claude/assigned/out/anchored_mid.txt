@@ -1,0 +1,1 @@
+{"mode":"mid","trials":4000,"seed":2026,"alsoCubic":992,"result":"all equal, witnesses replayed"}

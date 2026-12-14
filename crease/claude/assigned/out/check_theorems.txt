@@ -1,0 +1,1 @@
+{"maxMarks":14,"words":32766,"thmA":3014654,"lemma5":356220,"lemma6":3014654,"density":9732104,"lemma8max":1.6666666666666667,"result":"Theorem A, Lemmas 4,5,6 hold on every interval of every word"}
