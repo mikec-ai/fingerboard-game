@@ -1,0 +1,3 @@
+n=12: 2048 patterns, 27.6s
+n=13: 4096 patterns, 55.9s
+n=14: 8192 patterns, 241.0s

@@ -1,0 +1,105 @@
+1. "top/bottom l layers" == "arbitrary subset + collision rule": 34454 reachable states compared, mismatches 0
+2. Corollary 3.6 on 1500 random spaced patterns (n<=7, lengths 1..3): foldable 954, not 546, mismatches 0
+3. Theorem 3.5: crimps and end folds replayed as l=1 folds on 3000 random patterns: completed 1951, stuck (and not flat-foldable) 1049, mismatches 0
+4. simulator restricted to all-layers folds vs crease/oracle.mjs minimum(), all 1022 unit patterns n<=9: mismatches 0
+5. lenient vs strict treatment of old folds lying exactly on the fold point, unit n<=9: 136 of 1022 patterns differ (first: VVMMMM: lenient 4, strict 5)
+validate: all checks passed
+n=1: 1 patterns, 0.0s
+n=2: 2 patterns, 0.0s
+n=3: 4 patterns, 0.0s
+n=4: 8 patterns, 0.0s
+n=5: 16 patterns, 0.0s
+n=6: 32 patterns, 0.0s
+n=7: 64 patterns, 0.1s
+n=8: 128 patterns, 0.2s
+n=9: 256 patterns, 0.6s
+n=10: 512 patterns, 1.7s
+n=11: 1024 patterns, 6.5s
+n=12: 2048 patterns, 28.9s
+n=1 dist(some)={"1":2} gap(all-some)={"0":2} maxgap@ | need n: 2 | =ceil(lg(n+1)): 2 | h1!=some: 0  | max h1-some: 0 | oneOrAll!=some: 0  | pos!=some: 0  | h1<some: 0 | some=lb<all: 0 | max all/some: M 1/1
+n=2 dist(some)={"2":4} gap(all-some)={"0":4} maxgap@ | need n: 4 | =ceil(lg(n+1)): 4 | h1!=some: 0  | max h1-some: 0 | oneOrAll!=some: 0  | pos!=some: 0  | h1<some: 0 | some=lb<all: 0 | max all/some: MM 2/2
+n=3 dist(some)={"2":4,"3":4} gap(all-some)={"0":8} maxgap@ | need n: 4 | =ceil(lg(n+1)): 4 | h1!=some: 0  | max h1-some: 0 | oneOrAll!=some: 0  | pos!=some: 0  | h1<some: 0 | some=lb<all: 0 | max all/some: MMM 3/3
+n=4 dist(some)={"3":12,"4":4} gap(all-some)={"0":16} maxgap@ | need n: 4 | =ceil(lg(n+1)): 12 | h1!=some: 0  | max h1-some: 0 | oneOrAll!=some: 0  | pos!=some: 0  | h1<some: 0 | some=lb<all: 0 | max all/some: MMMM 4/4
+n=5 dist(some)={"3":16,"4":12,"5":4} gap(all-some)={"0":32} maxgap@ | need n: 4 | =ceil(lg(n+1)): 16 | h1!=some: 0  | max h1-some: 0 | oneOrAll!=some: 0  | pos!=some: 0  | h1<some: 0 | some=lb<all: 0 | max all/some: MMMMM 5/5
+n=6 dist(some)={"3":16,"4":28,"5":16,"6":4} gap(all-some)={"0":64} maxgap@ | need n: 4 | =ceil(lg(n+1)): 16 | h1!=some: 0  | max h1-some: 0 | oneOrAll!=some: 0  | pos!=some: 0  | h1<some: 0 | some=lb<all: 0 | max all/some: MMMMMM 6/6
+n=7 dist(some)={"3":8,"4":64,"5":32,"6":20,"7":4} gap(all-some)={"0":128} maxgap@ | need n: 4 | =ceil(lg(n+1)): 8 | h1!=some: 0  | max h1-some: 0 | oneOrAll!=some: 0  | pos!=some: 2 VMVMMMM some=6 pos=5 | h1<some: 0 | some=lb<all: 0 | max all/some: MMMMMMM 7/7
+n=8 dist(some)={"4":92,"5":88,"6":48,"7":24,"8":4} gap(all-some)={"0":256} maxgap@ | need n: 4 | =ceil(lg(n+1)): 92 | h1!=some: 0  | max h1-some: 0 | oneOrAll!=some: 0  | pos!=some: 8 MMMMVMVM some=7 pos=6 | h1<some: 0 | some=lb<all: 0 | max all/some: MMMMMMMM 8/8
+n=9 dist(some)={"4":112,"5":188,"6":116,"7":64,"8":28,"9":4} gap(all-some)={"0":504,"1":8} maxgap@VMVMVVMMM | need n: 4 | =ceil(lg(n+1)): 112 | h1!=some: 2 VMVMVVMMM some=5 h1=6 | max h1-some: 1 | oneOrAll!=some: 0  | pos!=some: 26 MMMMMVMVM some=8 pos=7 | h1<some: 0 | some=lb<all: 0 | max all/some: VMVMVVMMM 6/5
+n=10 dist(some)={"4":124,"5":316,"6":304,"7":158,"8":86,"9":32,"10":4} gap(all-some)={"0":1002,"1":22} maxgap@MMMMVMVVVM | need n: 4 | =ceil(lg(n+1)): 124 | h1!=some: 4 MMMVVMVMVM some=6 h1=7 | max h1-some: 1 | oneOrAll!=some: 0  | pos!=some: 84 MMMMMMVMVM some=9 pos=8 | h1<some: 0 | some=lb<all: 0 | max all/some: MMMMVMVVVM 7/6
+n=11 dist(some)={"4":112,"5":536,"6":612,"7":424,"8":216,"9":108,"10":36,"11":4} gap(all-some)={"0":1964,"1":80,"2":4} maxgap@VVVVMVMMMMM | need n: 4 | =ceil(lg(n+1)): 112 | h1!=some: 18 MMMMVVMVMVM some=7 h1=8 | max h1-some: 1 | oneOrAll!=some: 0  | pos!=some: 220 MMMMMMMVMVM some=10 pos=9 | h1<some: 0 | some=lb<all: 0 | max all/some: VVVVMVMMMMM 9/7
+n=12 dist(some)={"4":96,"5":772,"6":1190,"7":972,"8":600,"9":286,"10":136,"11":40,"12":4} gap(all-some)={"0":3856,"1":226,"2":14} maxgap@MMMMMVMVVVVM | need n: 4 | =ceil(lg(n+1)): 96 | h1!=some: 51 MMMMMVVMVMVM some=8 h1=9 | max h1-some: 1 | oneOrAll!=some: 0  | pos!=some: 548 MMMMMMMMVMVM some=11 pos=10 | h1<some: 0 | some=lb<all: 0 | max all/some: MMMMMVMVVVVM 9/7
+n=13 dist(some)={"4":64,"5":1044,"6":2132,"7":2106,"8":1438,"9":820,"10":376,"11":164,"12":44,"13":4} gap(all-some)={"0":7518,"1":618,"2":52,"3":4} maxgap@VVVVVMVMMMMMM | need n: 4 | =ceil(lg(n+1)): 64 | h1!=some: 141 MMMMMMVVMVMVM some=9 h1=10 | max h1-some: 1 | oneOrAll!=some: 2 MMMVVMVMVMMVM some=6 oneOrAll=7 | pos!=some: n/a  | h1<some: 0 | some=lb<all: 0 | max all/some: VVVVVMVMMMMMM 11/8
+n=14 dist(some)={"4":32,"5":1292,"6":3468,"7":4354,"8":3290,"9":2118,"10":1098,"11":482,"12":198,"13":48,"14":4} gap(all-some)={"0":14722,"1":1500,"2":148,"3":14} maxgap@MMMMMMVMVVVVVM | need n: 4 | =ceil(lg(n+1)): 32 | h1!=some: 340 MMMMMMMVVMVMVM some=10 h1=11 | max h1-some: 1 | oneOrAll!=some: 10 MMMMVVMVMVMMVM some=7 oneOrAll=8 | pos!=some: n/a  | h1<some: 0 | some=lb<all: 0 | max all/some: MMMMMMVMVVVVVM 11/8
+substring monotonicity violations: 0 
+n=1: LB violated 0, tight 1/1, max gap 0 
+n=2: LB violated 0, tight 2/2, max gap 0 
+n=3: LB violated 0, tight 4/4, max gap 0 
+n=4: LB violated 0, tight 8/8, max gap 0 
+n=5: LB violated 0, tight 16/16, max gap 0 
+n=6: LB violated 0, tight 30/32, max gap 1 MMVVMM some=4 lb=3
+n=7: LB violated 0, tight 52/64, max gap 1 MMMVVMM some=4 lb=3
+n=8: LB violated 0, tight 108/128, max gap 1 MMMMVMVM some=7 lb=6
+n=9: LB violated 0, tight 184/256, max gap 2 MMMMVVMVM some=6 lb=4
+n=10: LB violated 0, tight 300/512, max gap 2 MMMMMVVMVM some=7 lb=5
+n=11: LB violated 0, tight 466/1024, max gap 2 MMMMMMVVMVM some=8 lb=6
+n=12: LB violated 0, tight 728/2048, max gap 3 MMMMVMVVMMMM some=8 lb=5
+n=13: LB violated 0, tight 1115/4096, max gap 3 MMMMMMVVMMMMM some=9 lb=6
+n=14: LB violated 0, tight 1685/8192, max gap 4 MMMMMMVVMMMMMM some=10 lb=6
+some(M^a V^b) rows a=0.., cols b=0..  [value / all-layers]
+ 0 0 1 2 3 4 5 6 7 8 9 10 11 12 13
+ 1 1 2 2 3 4 5 6 7 8 9 10 11 12
+ 2 2 2 3 3 4 5 6 7 8 9 10 11
+ 3 3 3 3 4 4 5 6 7 8 9 10
+ 4 4 4 4 4 5 5 6 7 8 9
+ 5 5 5 5 5 5 6 6 7 8
+ 6 6 6 6 6 6 6 7 7
+ 7 7 7 7 7 7 7 7
+ 8 8 8 8 8 8 8
+ 9 9 9 9 9 9
+10 10 10 10 10
+11 11 11 11
+12 12 12
+13 13
+(n-1)-fold construction replayed for all 16332 non-period-2 unit patterns with 3<=n<=13: failures 0; period-2 patterns skipped: 44
+crimp+all-layers strategy replayed in the simulator for all 4094 unit patterns n<=11: rejected or wrong length 0
+family(k=4, j=1) N=23: replayed valid sequence of 11 folds (bound k+sum L = 12), ceil(lg(N+1))=5
+family(k=5, j=2) N=55: replayed valid sequence of 29 folds (bound k+sum L = 29), ceil(lg(N+1))=6
+D_5 with one crimp (N=33): replayed 7 folds
+n=3: reachable states 72, dead ends 2 MMM after folding creases {2}
+n=4: reachable states 306, dead ends 24 MMMM after folding creases {2,4}
+n=5: reachable states 1208, dead ends 146 MMMMM after folding creases {2,4,5}
+n=6: reachable states 4998, dead ends 894 MMMMMM after folding creases {2,4,5,6}
+n=7: reachable states 19648, dead ends 4412 MMMMMMM after folding creases {2,4,5,6,7}
+per-fold lemma, k=6 j=2 (N=87): 17394 allowable (interval,fold) pairs checked, violations 0, least slack 5
+per-fold lemma, k=7 j=3 (N=175): 77602 allowable (interval,fold) pairs checked, violations 0, least slack 6
+per-fold lemma, k=8 j=3 (N=303): 303697 allowable (interval,fold) pairs checked, violations 0, least slack 6
+per-fold lemma, k=9 j=4 (N=591): 1310069 allowable (interval,fold) pairs checked, violations 0, least slack 5
+k=8 j=1 N=263: all-layers exact=21  proved lower bound=8  some-layers<=16  ratio>=1.31 (from bound 0.50)
+k=12 j=2 N=4119: all-layers exact=51  proved lower bound=21  some-layers<=36  ratio>=1.42 (from bound 0.58)
+k=16 j=2 N=65559: all-layers exact=67  proved lower bound=33  some-layers<=40  ratio>=1.68 (from bound 0.82)
+k=16 j=3 N=65583: all-layers exact=98  proved lower bound=44  some-layers<=64  ratio>=1.53 (from bound 0.69)
+k=18 j=2 N=262167: all-layers exact=75  proved lower bound=39  some-layers<=42  ratio>=1.79 (from bound 0.93)
+k=18 j=4 N=262223: all-layers exact=175  proved lower bound=65  some-layers<=98  ratio>=1.79 (from bound 0.66)
+k=36 j=3 (not constructed): proved lower bound>=124  some-layers<=84  ratio>=1.48
+k=64 j=4 (not constructed): proved lower bound>=295  some-layers<=144  ratio>=2.05
+k=144 j=6 (not constructed): proved lower bound>=966  some-layers<=312  ratio>=3.10
+k=400 j=10 (not constructed): proved lower bound>=4323  some-layers<=840  ratio>=5.15
+allFast vs plain recursion on 3000 random strings: mismatches 0
+k=6 n=63: j=1: all=11, some<=8, ratio>=1.38 | j=2: all=15, some<=10, ratio>=1.50 | j=3: all=18, some<=12, ratio>=1.50 | j=6: all=23, some<=18, ratio>=1.28 | j=12: all=31, some<=30, ratio>=1.03
+k=8 n=255: j=1: all=17, some<=10, ratio>=1.70 | j=2: all=23, some<=12, ratio>=1.92 | j=4: all=34, some<=16, ratio>=2.13 | j=8: all=46, some<=24, ratio>=1.92 | j=16: all=61, some<=40, ratio>=1.52
+k=10 n=1023: j=1: all=21, some<=12, ratio>=1.75 | j=2: all=31, some<=14, ratio>=2.21 | j=5: all=55, some<=20, ratio>=2.75 | j=10: all=88, some<=30, ratio>=2.93 | j=20: all=137, some<=50, ratio>=2.74
+k=12 n=4095: j=1: all=27, some<=14, ratio>=1.93 | j=2: all=40, some<=16, ratio>=2.50 | j=6: all=83, some<=24, ratio>=3.46 | j=12: all=135, some<=36, ratio>=3.75 | j=24: all=221, some<=60, ratio>=3.68
+k=14 n=16383: j=1: all=31, some<=16, ratio>=1.94 | j=2: all=46, some<=18, ratio>=2.56 | j=7: all=115, some<=28, ratio>=4.11 | j=14: all=195, some<=42, ratio>=4.64 | j=28: all=336, some<=70, ratio>=4.80
+k=16 n=65535: j=1: all=36, some<=18, ratio>=2.00 | j=2: all=55, some<=20, ratio>=2.75 | j=8: all=151, some<=32, ratio>=4.72 | j=16: all=266, some<=48, ratio>=5.54 | j=32: all=468, some<=80, ratio>=5.85
+random spaced instances: 4000, flat-foldable 2035; of those: not all-layers foldable 1063; all-layers foldable but strictly worse 5; some<n in 1065
+savings n-some histogram {"0":970,"1":785,"2":221,"3":47,"4":7,"5":5}; example with all=inf and some<n: MMVMV lengths 2,3,2,1,2,1: some=4, n=5, all-layers impossible
+"l=1 or l=all" normal form fails on 27 instances MMVVMVVM lengths 1,1,2,3,2,1,1,1,2: some=5 oneOrAll=7; sub-strip monotonicity violations 0
+unit n<=7, every maximal fold sequence: 108159 sequences, later folds meeting a loop interior: 808, odd intersections: 0 
+random spacing n<=6: 27552 sequences, later folds meeting a loop interior: 18, odd intersections: 0 
+a=[3,3] balanced=true n=7 pattern VVMVMVM lengths 1,21,3,7,3,7,35,1: position-only optimum 6, true some-layers optimum 7
+a=[3,5] balanced=false n=7 pattern VVMVMVM lengths 1,27,3,9,5,9,45,1: position-only optimum 7, true some-layers optimum 7
+a=[1,3,5,7] balanced=true n=11 pattern VVMVMVMVMVM lengths 1,85,1,17,3,17,5,17,7,17,153,1: position-only optimum 10, true some-layers optimum 11
+a=[1,3,5,11] balanced=false n=11 pattern VVMVMVMVMVM lengths 1,105,1,21,3,21,5,21,11,21,189,1: position-only optimum 11, true some-layers optimum 11
+a=[3,5,9,11] balanced=true n=11 pattern VVMVMVMVMVM lengths 1,145,3,29,5,29,9,29,11,29,261,1: position-only optimum 10, true some-layers optimum 11
+a=[1,1,3,7] balanced=false n=11 pattern VVMVMVMVMVM lengths 1,65,1,13,1,13,3,13,7,13,117,1: position-only optimum 11, true some-layers optimum 11
+sh run.sh  496.49s user 5.34s system 526% cpu 1:35.30 total
