@@ -1,0 +1,188 @@
+== 1. reproduce: DP vs brute force, policies
+Example 1 T* = 11 (paper exhibits a schedule of length 11)
+ref.py: all 3683 cross-checks passed (brute force = slot DP = interleaving DP = binary identity)
+check_c_dp.py: C DP agrees with the paper's slot DP on 1600 random instances (q=2..5, L<=80)
+LF  q=2 L=2000 n=300: E[T]/L = 2.4993 +- 0.0010   (paper: 2.5000)
+LF1 q=2 L=2000 n=300: E[T]/L = 2.3335 +- 0.0010   (paper: 2.3333)
+LF  q=3 L=2000 n=300: E[T]/L = 2.9994 +- 0.0014   (paper: 3.0000)
+LF  q=4 L=2000 n=300: E[T]/L = 3.4997 +- 0.0018   (paper: 3.5000)
+== 2. exact rational window-MDP optima (w<=4), LF and LF1 as exact Markov chains
+LF  (w=1), exact Markov chain: slots/symbol = 5/4  => E[T_LF]/L -> 5/2   optimality slack 0
+LF1 (w=2), exact Markov chain: slots/symbol = 7/6  => E[T_LF1]/L -> 7/3   optimality slack 0  (LF1 is optimal among one-symbol look-ahead policies)
+optimal w=1: tau = 5/4 = 1.250000000000; lim E[T*]/L <= 2 tau = 5/2 = 2.500000000000; min optimality slack = 0 (EXACT OPTIMUM)
+optimal w=2: tau = 7/6 = 1.166666666667; lim E[T*]/L <= 2 tau = 7/3 = 2.333333333333; min optimality slack = 0 (EXACT OPTIMUM)
+optimal w=3: tau = 8/7 = 1.142857142857; lim E[T*]/L <= 2 tau = 16/7 = 2.285714285714; min optimality slack = 0 (EXACT OPTIMUM)
+optimal w=4: tau = 3311909/2927177 = 1.131434484488; lim E[T*]/L <= 2 tau = 6623818/2927177 = 2.262868968976; min optimality slack = 0 (EXACT OPTIMUM)
+== 3. numpy cross-check of the MDP, unequal windows
+wx= 1 wy= 1: tau in [1.2500000000, 1.2500000000]   2*tau = 2.50000000
+wx= 2 wy= 2: tau in [1.1666666667, 1.1666666667]   2*tau = 2.33333333
+wx= 3 wy= 3: tau in [1.1428571429, 1.1428571429]   2*tau = 2.28571429
+wx= 4 wy= 4: tau in [1.1314344845, 1.1314344845]   2*tau = 2.26286897
+wx= 5 wy= 5: tau in [1.1251034494, 1.1251034494]   2*tau = 2.25020690
+wx= 6 wy= 6: tau in [1.1209524189, 1.1209524189]   2*tau = 2.24190484
+wx= 7 wy= 5: tau in [1.1210825904, 1.1210825904]   2*tau = 2.24216518
+wx= 8 wy= 4: tau in [1.1220986134, 1.1220986134]   2*tau = 2.24419723
+wx= 9 wy= 3: tau in [1.1244842723, 1.1244842723]   2*tau = 2.24896854
+wx=10 wy= 2: tau in [1.1292972246, 1.1292972246]   2*tau = 2.25859445
+wx= 7 wy= 7: tau in [1.1177317326, 1.1177317326]   2*tau = 2.23546347
+wx= 8 wy= 6: tau in [1.1179047267, 1.1179047267]   2*tau = 2.23580945
+wx= 9 wy= 5: tau in [1.1186178475, 1.1186178475]   2*tau = 2.23723570
+wx=10 wy= 4: tau in [1.1202597246, 1.1202597246]   2*tau = 2.24051945
+== 4. certified window-MDP bounds (upper bounds on c_q)
+q=2 w=1 states=4 iters=12 float bracket for optimal cost/symbol: [1.2499999997500, 1.2500000002550]
+  CERT q=2 w=1: tau_lo = 2684354560/(2*2^30) = 1.250000000000 ; tau_hi = 2684354560/(2*2^30) = 1.250000000000 ; span(H)/S = 1.500000
+  => every 1-window policy needs >= 2.5000000000*L slots asymptotically; lim E[T*]/L <= 2.5000000000
+q=2 w=2 states=16 iters=37 float bracket for optimal cost/symbol: [1.1666666662168, 1.1666666671165]
+  CERT q=2 w=2: tau_lo = 2505397589/(2*2^30) = 1.166666666511 ; tau_hi = 2505397590/(2*2^30) = 1.166666666977 ; span(H)/S = 3.000000
+  => every 2-window policy needs >= 2.3333333330*L slots asymptotically; lim E[T*]/L <= 2.3333333340
+q=2 w=3 states=64 iters=80 float bracket for optimal cost/symbol: [1.1428571424087, 1.1428571433601]
+  CERT q=2 w=3: tau_lo = 2454267025/(2*2^30) = 1.142857142258 ; tau_hi = 2454267027/(2*2^30) = 1.142857143190 ; span(H)/S = 4.428571
+  => every 3-window policy needs >= 2.2857142845*L slots asymptotically; lim E[T*]/L <= 2.2857142864
+q=2 w=4 states=256 iters=115 float bracket for optimal cost/symbol: [1.1314344841678, 1.1314344850297]
+  CERT q=2 w=4: tau_lo = 2429737053/(2*2^30) = 1.131434483919 ; tau_hi = 2429737055/(2*2^30) = 1.131434484851 ; span(H)/S = 5.966215
+  => every 4-window policy needs >= 2.2628689678*L slots asymptotically; lim E[T*]/L <= 2.2628689697
+q=2 w=5 states=1024 iters=146 float bracket for optimal cost/symbol: [1.1251034491286, 1.1251034499956]
+  CERT q=2 w=5: tau_lo = 2416141258/(2*2^30) = 1.125103448518 ; tau_hi = 2416141261/(2*2^30) = 1.125103449915 ; span(H)/S = 7.495065
+  => every 5-window policy needs >= 2.2502068970*L slots asymptotically; lim E[T*]/L <= 2.2502068998
+q=2 w=6 states=4096 iters=170 float bracket for optimal cost/symbol: [1.1209524187358, 1.1209524196344]
+  CERT q=2 w=6: tau_lo = 2407226988/(2*2^30) = 1.120952418074 ; tau_hi = 2407226991/(2*2^30) = 1.120952419471 ; span(H)/S = 9.044739
+  => every 6-window policy needs >= 2.2419048361*L slots asymptotically; lim E[T*]/L <= 2.2419048389
+q=2 w=7 states=16384 iters=192 float bracket for optimal cost/symbol: [1.1177317324414, 1.1177317333937]
+  CERT q=2 w=7: tau_lo = 2400310617/(2*2^30) = 1.117731731851 ; tau_hi = 2400310621/(2*2^30) = 1.117731733713 ; span(H)/S = 10.595732
+  => every 7-window policy needs >= 2.2354634637*L slots asymptotically; lim E[T*]/L <= 2.2354634674
+q=2 w=8 states=65536 iters=216 float bracket for optimal cost/symbol: [1.1151502066657, 1.1151502076513]
+  CERT q=2 w=8: tau_lo = 2394766833/(2*2^30) = 1.115150206257 ; tau_hi = 2394766836/(2*2^30) = 1.115150207654 ; span(H)/S = 12.162591
+  => every 8-window policy needs >= 2.2303004125*L slots asymptotically; lim E[T*]/L <= 2.2303004153
+q=2 w=9 states=262144 iters=237 float bracket for optimal cost/symbol: [1.1129939925558, 1.1129939935244]
+  CERT q=2 w=9: tau_lo = 2390136398/(2*2^30) = 1.112993991934 ; tau_hi = 2390136402/(2*2^30) = 1.112993993796 ; span(H)/S = 13.746998
+  => every 9-window policy needs >= 2.2259879839*L slots asymptotically; lim E[T*]/L <= 2.2259879876
+q=2 w=10 states=1048576 iters=257 float bracket for optimal cost/symbol: [1.1111496868015, 1.1111496877851]
+  CERT q=2 w=10: tau_lo = 2386175782/(2*2^30) = 1.111149686389 ; tau_hi = 2386175785/(2*2^30) = 1.111149687786 ; span(H)/S = 15.336982
+  => every 10-window policy needs >= 2.2222993728*L slots asymptotically; lim E[T*]/L <= 2.2222993756
+q=2 w=11 states=4194304 iters=277 float bracket for optimal cost/symbol: [1.1095439002804, 1.1095439012290]
+  CERT q=2 w=11: tau_lo = 2382727381/(2*2^30) = 1.109543899540 ; tau_hi = 2382727385/(2*2^30) = 1.109543901403 ; span(H)/S = 16.934117
+  => every 11-window policy needs >= 2.2190877991*L slots asymptotically; lim E[T*]/L <= 2.2190878028
+q=2 w=12 states=16777216 iters=295 float bracket for optimal cost/symbol: [1.1081278506270, 1.1081278516247]
+  CERT q=2 w=12: tau_lo = 2379686438/(2*2^30) = 1.108127850108 ; tau_hi = 2379686442/(2*2^30) = 1.108127851970 ; span(H)/S = 18.536407
+  => every 12-window policy needs >= 2.2162557002*L slots asymptotically; lim E[T*]/L <= 2.2162557039
+q=3 w=1 states=9 iters=15 float bracket for optimal cost/symbol: [1.4999999997538, 1.5000000000828]
+  CERT q=3 w=1: tau_lo = 4831838208/(3*2^30) = 1.500000000000 ; tau_hi = 4831838208/(3*2^30) = 1.500000000000 ; span(H)/S = 3.000000
+  => every 1-window policy needs >= 3.0000000000*L slots asymptotically; lim E[T*]/L <= 3.0000000000
+q=3 w=2 states=81 iters=46 float bracket for optimal cost/symbol: [1.4026893130893, 1.4026893140854]
+  CERT q=3 w=2: tau_lo = 4518378544/(3*2^30) = 1.402689312895 ; tau_hi = 4518378548/(3*2^30) = 1.402689314137 ; span(H)/S = 5.924628
+  => every 2-window policy needs >= 2.8053786258*L slots asymptotically; lim E[T*]/L <= 2.8053786283
+q=3 w=3 states=729 iters=77 float bracket for optimal cost/symbol: [1.3748973603910, 1.3748973611872]
+  CERT q=3 w=3: tau_lo = 4428854397/(3*2^30) = 1.374897359870 ; tau_hi = 4428854401/(3*2^30) = 1.374897361112 ; span(H)/S = 8.867504
+  => every 3-window policy needs >= 2.7497947197*L slots asymptotically; lim E[T*]/L <= 2.7497947222
+q=3 w=4 states=6561 iters=96 float bracket for optimal cost/symbol: [1.3616339157187, 1.3616339166883]
+  CERT q=3 w=4: tau_lo = 4386129851/(3*2^30) = 1.361633915144 ; tau_hi = 4386129856/(3*2^30) = 1.361633916696 ; span(H)/S = 11.855230
+  => every 4-window policy needs >= 2.7232678303*L slots asymptotically; lim E[T*]/L <= 2.7232678334
+q=3 w=5 states=59049 iters=112 float bracket for optimal cost/symbol: [1.3528266343033, 1.3528266352365]
+  CERT q=3 w=5: tau_lo = 4357759612/(3*2^30) = 1.352826633801 ; tau_hi = 4357759617/(3*2^30) = 1.352826635353 ; span(H)/S = 14.898807
+  => every 5-window policy needs >= 2.7056532676*L slots asymptotically; lim E[T*]/L <= 2.7056532707
+q=3 w=6 states=531441 iters=128 float bracket for optimal cost/symbol: [1.3466769232297, 1.3466769241456]
+  CERT q=3 w=6: tau_lo = 4337950006/(3*2^30) = 1.346676922714 ; tau_hi = 4337950011/(3*2^30) = 1.346676924266 ; span(H)/S = 17.931632
+  => every 6-window policy needs >= 2.6933538454*L slots asymptotically; lim E[T*]/L <= 2.6933538485
+q=3 w=7 states=4782969 iters=143 float bracket for optimal cost/symbol: [1.3419329608763, 1.3419329617556]
+  CERT q=3 w=7: tau_lo = 4322668633/(3*2^30) = 1.341932960165 ; tau_hi = 4322668638/(3*2^30) = 1.341932961717 ; span(H)/S = 20.974889
+  => every 7-window policy needs >= 2.6838659203*L slots asymptotically; lim E[T*]/L <= 2.6838659234
+q=4 w=1 states=16 iters=13 float bracket for optimal cost/symbol: [1.7499999998776, 1.7500000001644]
+  CERT q=4 w=1: tau_lo = 7516192768/(4*2^30) = 1.750000000000 ; tau_hi = 7516192768/(4*2^30) = 1.750000000000 ; span(H)/S = 4.500000
+  => every 1-window policy needs >= 3.5000000000*L slots asymptotically; lim E[T*]/L <= 3.5000000000
+q=4 w=2 states=256 iters=46 float bracket for optimal cost/symbol: [1.6568472119887, 1.6568472129882]
+  CERT q=4 w=2: tau_lo = 7116104589/(4*2^30) = 1.656847211765 ; tau_hi = 7116104594/(4*2^30) = 1.656847212929 ; span(H)/S = 8.855545
+  => every 2-window policy needs >= 3.3136944235*L slots asymptotically; lim E[T*]/L <= 3.3136944259
+q=4 w=3 states=4096 iters=69 float bracket for optimal cost/symbol: [1.6232397584438, 1.6232397593005]
+  CERT q=4 w=3: tau_lo = 6971761674/(4*2^30) = 1.623239757959 ; tau_hi = 6971761679/(4*2^30) = 1.623239759123 ; span(H)/S = 13.319845
+  => every 3-window policy needs >= 3.2464795159*L slots asymptotically; lim E[T*]/L <= 3.2464795182
+q=4 w=4 states=65536 iters=83 float bracket for optimal cost/symbol: [1.6076550988110, 1.6076550997436]
+  CERT q=4 w=4: tau_lo = 6904826070/(4*2^30) = 1.607655098196 ; tau_hi = 6904826076/(4*2^30) = 1.607655099593 ; span(H)/S = 17.784199
+  => every 4-window policy needs >= 3.2153101964*L slots asymptotically; lim E[T*]/L <= 3.2153101992
+q=4 w=5 states=1048576 iters=96 float bracket for optimal cost/symbol: [1.5976502584451, 1.5976502592355]
+  CERT q=4 w=5: tau_lo = 6861855608/(4*2^30) = 1.597650257871 ; tau_hi = 6861855614/(4*2^30) = 1.597650259268 ; span(H)/S = 22.322164
+  => every 5-window policy needs >= 3.1953005157*L slots asymptotically; lim E[T*]/L <= 3.1953005185
+q=4 w=6 states=16777216 iters=108 float bracket for optimal cost/symbol: [1.5904193405543, 1.5904193414766]
+  CERT q=4 w=6: tau_lo = 6830799052/(4*2^30) = 1.590419339947 ; tau_hi = 6830799058/(4*2^30) = 1.590419341344 ; span(H)/S = 26.862623
+  => every 6-window policy needs >= 3.1808386799*L slots asymptotically; lim E[T*]/L <= 3.1808386827
+== 4b. simulation of the two-phase policy built from the w=8 optimum (end effect ~ sqrt(L))
+q=2 w=8 states=65536 iters=239 float bracket for optimal cost/symbol: [1.1151502068441, 1.1151502069382]
+  SIM two-phase greedy/mirror policy: L=2000 n=2000  E[T]/L = 2.24937 +- 0.00049 ; phase-1 slots per symbol = 1.11508 +- 0.00025 (tau = 1.11515); fraction of x-advances in phase 1 = 0.5053
+  CERT q=2 w=8: tau_lo = 2394766833/(2*2^30) = 1.115150206257 ; tau_hi = 2394766836/(2*2^30) = 1.115150207654 ; span(H)/S = 12.162591
+  => every 8-window policy needs >= 2.2303004125*L slots asymptotically; lim E[T*]/L <= 2.2303004153
+q=2 w=8 states=65536 iters=239 float bracket for optimal cost/symbol: [1.1151502068441, 1.1151502069382]
+  SIM two-phase greedy/mirror policy: L=50000 n=300  E[T]/L = 2.23421 +- 0.00022 ; phase-1 slots per symbol = 1.11533 +- 0.00011 (tau = 1.11515); fraction of x-advances in phase 1 = 0.5052
+  CERT q=2 w=8: tau_lo = 2394766833/(2*2^30) = 1.115150206257 ; tau_hi = 2394766836/(2*2^30) = 1.115150207654 ; span(H)/S = 12.162591
+  => every 8-window policy needs >= 2.2303004125*L slots asymptotically; lim E[T*]/L <= 2.2303004153
+== 5. exact enumeration over all pairs
+q=2 L=2 pairs=16 sumT=84 E[T*]=5.2500000000 E[T*]/L=2.62500000  sumR=34 E[R_L]=2.1250000000  gamma>=(E[R_L]+1/2)/(2L)=0.65625000  => lim E[T*]/L <= 2.68750000
+q=2 L=4 pairs=256 sumT=2582 E[T*]=10.0859375000 E[T*]/L=2.52148438  sumR=1376 E[R_L]=5.3750000000  gamma>=(E[R_L]+1/2)/(2L)=0.73437500  => lim E[T*]/L <= 2.53125000
+q=2 L=6 pairs=4096 sumT=60524 E[T*]=14.7763671875 E[T*]/L=2.46272786  sumR=35652 E[R_L]=8.7041015625  gamma>=(E[R_L]+1/2)/(2L)=0.76700846  => lim E[T*]/L <= 2.46598307
+q=2 L=8 pairs=65536 sumT=1271562 E[T*]=19.4024963379 E[T*]/L=2.42531204  sumR=792044 E[R_L]=12.0856323242  gamma>=(E[R_L]+1/2)/(2L)=0.78660202  => lim E[T*]/L <= 2.42679596
+q=2 L=10 pairs=1048576 sumT=25149820 E[T*]=23.9847373962 E[T*]/L=2.39847374  sumR=16260308 E[R_L]=15.5070381165  gamma>=(E[R_L]+1/2)/(2L)=0.80035191  => lim E[T*]/L <= 2.39929619
+q=2 L=12 pairs=16777216 sumT=478751792 E[T*]=28.5358304977 E[T*]/L=2.37798587  sumR=318061292 E[R_L]=18.9579303265  gamma>=(E[R_L]+1/2)/(2L)=0.81074710  => lim E[T*]/L <= 2.37850581
+q=2 L=14 pairs=268435456 sumT=8875356218 E[T*]=33.0632784143 E[T*]/L=2.36166274  sumR=6021458968 E[R_L]=22.4316826761  gamma>=(E[R_L]+1/2)/(2L)=0.81898867  => lim E[T*]/L <= 2.36202267
+q=3 L=8 pairs=43046721 sumT=1010840824 E[T*]=23.4824116801 E[T*]/L=2.93530146  => lim E[T*]/L <= (E[T*]+q-1)/L = 3.18530146
+q=4 L=6 pairs=16777216 sumT=356592120 E[T*]=21.2545466423 E[T*]/L=3.54242444  => lim E[T*]/L <= (E[T*]+q-1)/L = 4.04242444
+   Monte Carlo at the same L (must agree with the exact E[T*] above within ~3 s.e.)
+   MC q=2 L=14: E[T*] = 33.0607 +- 0.0045
+   MC q=3 L=8: E[T*] = 23.4847 +- 0.0045
+   MC q=4 L=6: E[T*] = 21.2606 +- 0.0050
+== 6. Monte Carlo and extrapolation
+q=2
+   L=    100 n=  40000  E[T*]/L = 2.22347 +- 0.00031   sd(T*) = 6.19 = 0.619*sqrt(L)
+   L=    300 n=  20000  E[T*]/L = 2.18878 +- 0.00022   sd(T*) = 9.13 = 0.527*sqrt(L)
+   L=   1000 n=   8000  E[T*]/L = 2.16859 +- 0.00016   sd(T*) = 14.13 = 0.447*sqrt(L)
+   L=   3000 n=   2000  E[T*]/L = 2.15983 +- 0.00016   sd(T*) = 21.50 = 0.393*sqrt(L)
+   L=  10000 n=    800  E[T*]/L = 2.15495 +- 0.00013   sd(T*) = 35.69 = 0.357*sqrt(L)
+   fit p=0.500 (L>=300): c = 2.14742 +- 0.00014, a = 0.700, chi2/dof = 80.3/2
+   fit p=0.667 (L>=300): c = 2.15155 +- 0.00012, a = 1.679, chi2/dof = 8.1/2
+   fit p=0.750 (L>=300): c = 2.15291 +- 0.00011, a = 2.634, chi2/dof = 68.3/2
+   fit p=1.000 (L>=300): c = 2.15557 +- 0.00010, a = 10.399, chi2/dof = 516.7/2
+   best free p = 0.63: c = 2.15083 +- 0.00012 (chi2 0.5); p within chi2+1: [0.62, 0.64]
+   statistical one-sided bound (largest L=10000): lim E[T*]/L <= 2.15768 with failure probability <= 1e-06 (assuming ideal random bits)
+   statistical one-sided bound (largest L=10000): lim E[T*]/L <= 2.15877 with failure probability <= 1e-12 (assuming ideal random bits)
+q=3
+   L=    100 n=  40000  E[T*]/L = 2.66142 +- 0.00035   sd(T*) = 6.94 = 0.694*sqrt(L)
+   L=    300 n=  20000  E[T*]/L = 2.62157 +- 0.00025   sd(T*) = 10.46 = 0.604*sqrt(L)
+   L=   1000 n=   8000  E[T*]/L = 2.60045 +- 0.00019   sd(T*) = 16.96 = 0.536*sqrt(L)
+   L=   3000 n=   2000  E[T*]/L = 2.59101 +- 0.00020   sd(T*) = 27.25 = 0.498*sqrt(L)
+   L=  10000 n=    400  E[T*]/L = 2.58624 +- 0.00024   sd(T*) = 48.70 = 0.487*sqrt(L)
+   fit p=0.500 (L>=300): c = 2.57764 +- 0.00022, a = 0.748, chi2/dof = 52.1/2
+   fit p=0.667 (L>=300): c = 2.58266 +- 0.00018, a = 1.751, chi2/dof = 3.3/2
+   fit p=0.750 (L>=300): c = 2.58434 +- 0.00017, a = 2.719, chi2/dof = 33.9/2
+   fit p=1.000 (L>=300): c = 2.58768 +- 0.00015, a = 10.482, chi2/dof = 268.5/2
+   best free p = 0.63: c = 2.58178 +- 0.00019 (chi2 0.4); p within chi2+1: [0.62, 0.65]
+   statistical one-sided bound (largest L=10000): lim E[T*]/L <= 2.59388 with failure probability <= 1e-06 (assuming ideal random bits)
+   statistical one-sided bound (largest L=10000): lim E[T*]/L <= 2.59695 with failure probability <= 1e-12 (assuming ideal random bits)
+q=4
+   L=    100 n=  40000  E[T*]/L = 3.14752 +- 0.00043   sd(T*) = 8.67 = 0.867*sqrt(L)
+   L=    300 n=  20000  E[T*]/L = 3.10183 +- 0.00032   sd(T*) = 13.59 = 0.785*sqrt(L)
+   L=   1000 n=   8000  E[T*]/L = 3.07700 +- 0.00026   sd(T*) = 23.17 = 0.733*sqrt(L)
+   L=   3000 n=   2000  E[T*]/L = 3.06617 +- 0.00029   sd(T*) = 38.97 = 0.712*sqrt(L)
+   L=  10000 n=    400  E[T*]/L = 3.06044 +- 0.00034   sd(T*) = 67.45 = 0.674*sqrt(L)
+   fit p=0.500 (L>=300): c = 3.05039 +- 0.00030, a = 0.877, chi2/dof = 40.0/2
+   fit p=0.667 (L>=300): c = 3.05630 +- 0.00025, a = 2.046, chi2/dof = 1.7/2
+   fit p=0.750 (L>=300): c = 3.05828 +- 0.00024, a = 3.174, chi2/dof = 22.8/2
+   fit p=1.000 (L>=300): c = 3.06222 +- 0.00021, a = 12.208, chi2/dof = 189.7/2
+   best free p = 0.64: c = 3.05556 +- 0.00026 (chi2 0.0); p within chi2+1: [0.62, 0.65]
+   statistical one-sided bound (largest L=10000): lim E[T*]/L <= 3.07189 with failure probability <= 1e-06 (assuming ideal random bits)
+   statistical one-sided bound (largest L=10000): lim E[T*]/L <= 3.07651 with failure probability <= 1e-12 (assuming ideal random bits)
+== 7. first-moment lower bounds from locally canonical interleavings
+soundness q=2: canonical optimal interleavings of all 1024 pairs of length 5 contain 0 forbidden windows (length <= 8)
+soundness q=3: canonical optimal interleavings of all 729 pairs of length 3 contain 0 forbidden windows (length <= 6)
+q=2 n=4 u=0.3 v=(1.3, 1.0): brute-force growth rate (Aitken-extrapolated Z_K/Z_(K-1), K=15): 0.6789809   canon3 Lambda: 0.67899684
+q=2 n=5 u=0.2 v=(0.8, 1.0): brute-force growth rate (Aitken-extrapolated Z_K/Z_(K-1), K=14): 0.3540467   canon3 Lambda: 0.35400011
+q=3 n=4 u=0.4 v=(1.5, 0.7, 1.0): brute-force growth rate (Aitken-extrapolated Z_K/Z_(K-1), K=10): 1.0611627   canon3 Lambda: 1.06122816
+canon_check.py: OK
+q=2 n=12: 49152 allowed words of length n-1 (states), 107520 of length n (edges)
+  BOUND q=2 n=12: u=0.253969  Lambda<=0.483149366278 (iters 72) =>  lim E[T*]/L >= 2.07301475   [not a bound: value this window could give at best at this u: 2.07301475]
+q=2 n=8: 1920 allowed words of length n-1 (states), 4416 of length n (edges)
+  BOUND3 q=2 n=8: u=0.192127 v=(1.268181,1)  Lambda<=0.408275918864 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.07050542   [best possible for this window at these parameters: 2.07050542]
+q=2 n=10: 9984 allowed words of length n-1 (states), 22272 of length n (edges)
+  BOUND3 q=2 n=10: u=0.234482 v=(1.248784,1)  Lambda<=0.495797101359 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.07645482   [best possible for this window at these parameters: 2.07645482]
+q=2 n=12: 49152 allowed words of length n-1 (states), 107520 of length n (edges)
+  BOUND3 q=2 n=12: u=0.264558 v=(1.229683,1)  Lambda<=0.555927131081 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.08114467   [best possible for this window at these parameters: 2.08114467]
+q=2 n=14: 233472 allowed words of length n-1 (states), 503808 of length n (edges)
+  BOUND3 q=2 n=14: u=0.289164 v=(1.216153,1)  Lambda<=0.605126376692 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.08470677   [best possible for this window at these parameters: 2.08470677]
+q=2 n=16: 1081344 allowed words of length n-1 (states), 2310144 of length n (edges)
+  BOUND3 q=2 n=16: u=0.312407 v=(1.208639,1)  Lambda<=0.652665467126 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.08790431   [best possible for this window at these parameters: 2.08790431]

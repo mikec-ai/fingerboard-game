@@ -1,0 +1,93 @@
+== reference output of the heavy runs (author's machine, 2026-12-14) ==
+-- window MDP, large windows
+q=2 w=13 states=67108864 iters=314 float bracket for optimal cost/symbol: [1.1068534134651, 1.1068534144219]
+  CERT q=2 w=13: tau_lo = 2376949605/(2*2^30) = 1.106853412930 ; tau_hi = 2376949609/(2*2^30) = 1.106853414793 ; span(H)/S = 20.140865
+  => every 13-window policy needs >= 2.2137068259*L slots asymptotically; lim E[T*]/L <= 2.2137068296
+q=2 w=14 states=268435456 iters=332 float bracket for optimal cost/symbol: [1.1057139210857, 1.1057139220294]
+  CERT q=2 w=14: tau_lo = 2374502564/(2*2^30) = 1.105713920668 ; tau_hi = 2374502568/(2*2^30) = 1.105713922530 ; span(H)/S = 21.753674
+  => every 14-window policy needs >= 2.2114278413*L slots asymptotically; lim E[T*]/L <= 2.2114278451
+q=2 w=15 states=1073741824 iters=349 float bracket for optimal cost/symbol: [1.1046667491338, 1.1046667501156]
+  CERT q=2 w=15: tau_lo = 2372253779/(2*2^30) = 1.104666748550 ; tau_hi = 2372253783/(2*2^30) = 1.104666750412 ; span(H)/S = 23.370918
+  => every 15-window policy needs >= 2.2093334971*L slots asymptotically; lim E[T*]/L <= 2.2093335008
+q=3 w=8 states=43046721 iters=157 float bracket for optimal cost/symbol: [1.3381312859765, 1.3381312868320]
+  CERT q=3 w=8: tau_lo = 4310422581/(3*2^30) = 1.338131285273 ; tau_hi = 4310422587/(3*2^30) = 1.338131287135 ; span(H)/S = 24.030541
+  => every 8-window policy needs >= 2.6762625705*L slots asymptotically; lim E[T*]/L <= 2.6762625743
+q=4 w=7 states=268435456 iters=120 float bracket for optimal cost/symbol: [1.5848799835501, 1.5848799844223]
+  CERT q=4 w=7: tau_lo = 6807007694/(4*2^30) = 1.584879982751 ; tau_hi = 6807007702/(4*2^30) = 1.584879984614 ; span(H)/S = 31.401657
+  => every 7-window policy needs >= 3.1697599655*L slots asymptotically; lim E[T*]/L <= 3.1697599692
+q=3 w=9 states=387420489 iters=170 float bracket for optimal cost/symbol: [1.3349513261708, 1.3349513270590]
+  CERT q=3 w=9: tau_lo = 4300179214/(3*2^30) = 1.334951325630 ; tau_hi = 4300179220/(3*2^30) = 1.334951327493 ; span(H)/S = 27.089710
+  => every 9-window policy needs >= 2.6699026513*L slots asymptotically; lim E[T*]/L <= 2.6699026550
+-- canonical windows (canon3). q=2 n<=18, q=3 n<=11, q=4 n<=9 from the optimising driver; larger n single certified evaluations
+  BOUND3 q=2 n=14: u=0.289978 v=(1.216306,1)  Lambda<=0.606938939756 (iters 11) =>  lim E[T*]/L >= 2.08470697   [best possible for this window at these parameters: 2.08470697]
+  BOUND3 q=2 n=16: u=0.312225 v=(1.206710,1)  Lambda<=0.651748660782 (iters 11) =>  lim E[T*]/L >= 2.08790450   [best possible for this window at these parameters: 2.08790450]
+  BOUND3 q=2 n=18: u=0.332865 v=(1.198701,1)  Lambda<=0.693358711454 (iters 123) =>  lim E[T*]/L >= 2.09082947   [best possible for this window at these parameters: 2.09082947]
+  BOUND3 q=3 n=6: u=0.321072 v=(1.525598,0.716563,1)  Lambda<=0.760622113879 (iters 30) =>  lim E[T*]/L >= 2.46799281   [best possible for this window at these parameters: 2.46799281]
+  BOUND3 q=3 n=8: u=0.356895 v=(1.448227,0.745703,1)  Lambda<=0.853782194656 (iters 11) =>  lim E[T*]/L >= 2.48920451   [best possible for this window at these parameters: 2.48920451]
+  BOUND3 q=3 n=10: u=0.396715 v=(1.395455,0.767011,1)  Lambda<=0.966431664486 (iters 53) =>  lim E[T*]/L >= 2.49944230   [best possible for this window at these parameters: 2.49944230]
+  BOUND3 q=3 n=11: u=0.422941 v=(1.363978,0.778201,1)  Lambda<=1.042256156667 (iters 11) =>  lim E[T*]/L >= 2.50336773   [best possible for this window at these parameters: 2.50336773]
+  BOUND3 q=4 n=5: u=0.375463 v=(1.589537,0.488882,0.707737,1)  Lambda<=0.831457593893 (iters 19) =>  lim E[T*]/L >= 2.90201392   [best possible for this window at these parameters: 2.90201392]
+  BOUND3 q=4 n=6: u=0.412761 v=(1.459598,0.514850,0.710372,1)  Lambda<=0.934656820782 (iters 26) =>  lim E[T*]/L >= 2.93133452   [best possible for this window at these parameters: 2.93133452]
+  BOUND3 q=4 n=7: u=0.450770 v=(1.393978,0.543889,0.732910,1)  Lambda<=1.067831313494 (iters 32) =>  lim E[T*]/L >= 2.94621685   [best possible for this window at these parameters: 2.94621685]
+  BOUND3 q=4 n=8: u=0.468044 v=(1.357963,0.564050,0.744521,1)  Lambda<=1.131411302215 (iters 38) =>  lim E[T*]/L >= 2.95687399   [best possible for this window at these parameters: 2.95687399]
+  BOUND3 q=4 n=9: u=0.487515 v=(1.334538,0.583815,0.756316,1)  Lambda<=1.208643646714 (iters 44) =>  lim E[T*]/L >= 2.96359966   [best possible for this window at these parameters: 2.96359966]
+  BOUND3 q=3 n=12: u=0.443922 v=(1.338796,0.787153,1)  Lambda<=1.103258198203 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.50662680   [best possible for this window at these parameters: 2.50662680]
+  BOUND3 q=3 n=13: u=0.464903 v=(1.313615,0.796105,1)  Lambda<=1.164827769242 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.50927110   [best possible for this window at these parameters: 2.50927110]
+  BOUND3 q=3 n=14: u=0.485883 v=(1.288433,0.805057,1)  Lambda<=1.226895347094 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.51132186   [best possible for this window at these parameters: 2.51132186]
+  BOUND3 q=4 n=10: u=0.503092 v=(1.315798,0.599627,0.765752,1)  Lambda<=1.272107812515 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.96847236   [best possible for this window at these parameters: 2.96847236]
+  BOUND3 q=4 n=11: u=0.518669 v=(1.297058,0.615439,0.775188,1)  Lambda<=1.337248129512 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.97244073   [best possible for this window at these parameters: 2.97244073]
+  BOUND3 q=2 n=20: u=0.349377 v=(1.192294,1)  Lambda<=0.726400539043 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.09345112   [best possible for this window at these parameters: 2.09345112]
+  BOUND3 q=2 n=22: u=0.365889 v=(1.185887,1)  Lambda<=0.759421658964 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.09581126   [best possible for this window at these parameters: 2.09581126]
+  BOUND3 q=2 n=24: u=0.382401 v=(1.179479,1)  Lambda<=0.792400198093 (iters 11, upward rounding) =>  lim E[T*]/L >= 2.09796636   [best possible for this window at these parameters: 2.09796636]
+-- exact enumeration
+q=2 L=14 pairs=268435456 sumT=8875356218 E[T*]=33.0632784143 E[T*]/L=2.36166274  sumR=6021458968 E[R_L]=22.4316826761  gamma>=(E[R_L]+1/2)/(2L)=0.81898867  => lim E[T*]/L <= 2.36202267
+q=2 L=16 pairs=4294967296 sumT=161370513044 E[T*]=37.5720004188 E[T*]/L=2.34825003  sumR=111341664816 E[R_L]=25.9237514846  gamma>=(E[R_L]+1/2)/(2L)=0.82574223  => lim E[T*]/L <= 2.34851553
+q=3 L=8 pairs=43046721 sumT=1010840824 E[T*]=23.4824116801 E[T*]/L=2.93530146  => lim E[T*]/L <= (E[T*]+q-1)/L = 3.18530146
+q=4 L=6 pairs=16777216 sumT=356592120 E[T*]=21.2545466423 E[T*]/L=3.54242444  => lim E[T*]/L <= (E[T*]+q-1)/L = 4.04242444
+q=2 L=18 pairs=68719476736 sumT=2890714814572 E[T*]=42.0654369310 E[T*]/L=2.33696872  sumR=2022474320260 E[R_L]=29.4308748600  gamma>=(E[R_L]+1/2)/(2L)=0.83141319  => lim E[T*]/L <= 2.33717362
+-- Monte Carlo up to L=10^5 (raw sums in out/mc_long.txt)
+q=2
+   L=    100 n= 200000  E[T*]/L = 2.22350 +- 0.00014   sd(T*) = 6.20 = 0.620*sqrt(L)
+   L=    300 n= 100000  E[T*]/L = 2.18855 +- 0.00010   sd(T*) = 9.11 = 0.526*sqrt(L)
+   L=   1000 n=  40000  E[T*]/L = 2.16875 +- 0.00007   sd(T*) = 14.04 = 0.444*sqrt(L)
+   L=   3000 n=  10000  E[T*]/L = 2.15981 +- 0.00007   sd(T*) = 21.08 = 0.385*sqrt(L)
+   L=  10000 n=   4000  E[T*]/L = 2.15500 +- 0.00005   sd(T*) = 34.25 = 0.343*sqrt(L)
+   L=  30000 n=   1024  E[T*]/L = 2.15284 +- 0.00005   sd(T*) = 51.84 = 0.299*sqrt(L)
+   L= 100000 n=    320  E[T*]/L = 2.15181 +- 0.00005   sd(T*) = 89.95 = 0.284*sqrt(L)
+   fit p=0.500 (L>=300): c = 2.14887 +- 0.00004, a = 0.659, chi2/dof = 1085.8/4
+   fit p=0.667 (L>=300): c = 2.15125 +- 0.00003, a = 1.697, chi2/dof = 158.8/4
+   fit p=0.750 (L>=300): c = 2.15204 +- 0.00003, a = 2.730, chi2/dof = 1070.2/4
+   fit p=1.000 (L>=300): c = 2.15356 +- 0.00003, a = 11.285, chi2/dof = 6920.6/4
+   best free p = 0.62: c = 2.15072 +- 0.00003 (chi2 4.2); p within chi2+1: [0.62, 0.62]
+   statistical one-sided bound (largest L=100000): lim E[T*]/L <= 2.15313 with failure probability <= 1e-06 (assuming ideal random bits)
+   statistical one-sided bound (largest L=100000): lim E[T*]/L <= 2.15368 with failure probability <= 1e-12 (assuming ideal random bits)
+q=3
+   L=    100 n= 200000  E[T*]/L = 2.66150 +- 0.00016   sd(T*) = 6.94 = 0.694*sqrt(L)
+   L=    300 n= 100000  E[T*]/L = 2.62161 +- 0.00011   sd(T*) = 10.49 = 0.606*sqrt(L)
+   L=   1000 n=  40000  E[T*]/L = 2.60040 +- 0.00009   sd(T*) = 17.16 = 0.543*sqrt(L)
+   L=   3000 n=  10000  E[T*]/L = 2.59097 +- 0.00009   sd(T*) = 27.36 = 0.500*sqrt(L)
+   L=  10000 n=   4000  E[T*]/L = 2.58614 +- 0.00008   sd(T*) = 47.61 = 0.476*sqrt(L)
+   L=  30000 n=   1024  E[T*]/L = 2.58403 +- 0.00008   sd(T*) = 79.71 = 0.460*sqrt(L)
+   fit p=0.500 (L>=300): c = 2.57884 +- 0.00006, a = 0.718, chi2/dof = 596.6/3
+   fit p=0.667 (L>=300): c = 2.58238 +- 0.00005, a = 1.769, chi2/dof = 25.8/3
+   fit p=0.750 (L>=300): c = 2.58355 +- 0.00005, a = 2.801, chi2/dof = 336.1/3
+   fit p=1.000 (L>=300): c = 2.58586 +- 0.00005, a = 11.250, chi2/dof = 2773.5/3
+   best free p = 0.64: c = 2.58194 +- 0.00006 (chi2 1.7); p within chi2+1: [0.64, 0.64]
+   statistical one-sided bound (largest L=30000): lim E[T*]/L <= 2.58678 with failure probability <= 1e-06 (assuming ideal random bits)
+   statistical one-sided bound (largest L=30000): lim E[T*]/L <= 2.58789 with failure probability <= 1e-12 (assuming ideal random bits)
+q=4
+   L=    100 n= 200000  E[T*]/L = 3.14724 +- 0.00019   sd(T*) = 8.69 = 0.869*sqrt(L)
+   L=    300 n= 100000  E[T*]/L = 3.10161 +- 0.00014   sd(T*) = 13.61 = 0.786*sqrt(L)
+   L=   1000 n=  40000  E[T*]/L = 3.07726 +- 0.00012   sd(T*) = 23.09 = 0.730*sqrt(L)
+   L=   3000 n=  10000  E[T*]/L = 3.06644 +- 0.00013   sd(T*) = 38.41 = 0.701*sqrt(L)
+   L=  10000 n=   4000  E[T*]/L = 3.06072 +- 0.00011   sd(T*) = 67.89 = 0.679*sqrt(L)
+   L=  30000 n=   1024  E[T*]/L = 3.05819 +- 0.00012   sd(T*) = 114.11 = 0.659*sqrt(L)
+   fit p=0.500 (L>=300): c = 3.05222 +- 0.00009, a = 0.833, chi2/dof = 365.2/3
+   fit p=0.667 (L>=300): c = 3.05641 +- 0.00008, a = 2.041, chi2/dof = 32.1/3
+   fit p=0.750 (L>=300): c = 3.05780 +- 0.00007, a = 3.223, chi2/dof = 285.6/3
+   fit p=1.000 (L>=300): c = 3.06055 +- 0.00007, a = 12.882, chi2/dof = 2089.2/3
+   best free p = 0.63: c = 3.05568 +- 0.00008 (chi2 0.3); p within chi2+1: [0.62, 0.63]
+   statistical one-sided bound (largest L=30000): lim E[T*]/L <= 3.06232 with failure probability <= 1e-06 (assuming ideal random bits)
+   statistical one-sided bound (largest L=30000): lim E[T*]/L <= 3.06398 with failure probability <= 1e-12 (assuming ideal random bits)
+-- three strands
+three strands q=2 L=400 n=100: E[T*]/L = 3.08582 +- 0.00488 ;  LF3 (no look-ahead) E[T]/L = 3.50022 +- 0.00487
