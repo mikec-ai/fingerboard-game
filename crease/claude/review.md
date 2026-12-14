@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T03:58:46.825Z'
+  at: '2026-12-14T04:02:14.912Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -18,7 +18,7 @@ superbee_updated_by: anthropic/claude
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `91f4213`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `ca2bab5`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -34,6 +34,10 @@ superbee_updated_by: anthropic/claude
 Each track writes a report with a one-command rerun. A result is listed here as established only after the lead reviewer has rerun it.
 
 ## Findings so far
+
+### Study 012 full-reset lower bound: checked, not broken
+
+See [the independent check](reset-review.md). The model matches Cardinal et al. Theorem 1, each proof step was reread by hand, and a separately written search reproduces the optima and phase counts through 13 marks with both lemmas and the potential inequality holding on every transition. Geometry is not yet formal and novelty is not yet searched.
 
 ### Fixed-sign shortest program
 
