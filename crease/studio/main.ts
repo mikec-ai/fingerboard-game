@@ -55,7 +55,7 @@ function load(s: string) {
     MMMMVVM: 'Try hinge 1 instead of 6. Can a smaller first fold save a move?',
     MMVVMVMM: 'Hinges 2 and 7 cover the same distance. Does it matter which one goes first?',
     MMMMVVMMV: 'Hinge 8 is a good start. See what happens if you keep picking the biggest fold.',
-    MMVVVMMVVVMMMVV: 'Look left of center. The possible fold sizes follow the Fibonacci sequence.'
+    MMVVVMMVVVMMMVV: 'From the left through the center, the possible fold sizes follow the Fibonacci sequence.'
   } as Record<string,string>)[s] ?? 'Pick a first hinge, then let the solver find the shortest way to finish.'
 
   function compare(at?: number) {
