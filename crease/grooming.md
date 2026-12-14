@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-14T17:22:00.818Z'
+  at: '2026-12-14T17:52:15.389Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -53,3 +53,9 @@ The binary construction in the upper note alone leaves the gap open. The final r
 [Study 018](study-018.md) · [Model check](018/model.md) · [Other referee](claude/allwords-referee.md)
 
 The original binary coefficient 1.8, the subsequent signals coefficient one via Fourier analysis, and the alternate coefficient one via weighted pairs are separate hand arguments. The external-to-this-branch Fable review covers the first. The alternate derivation does not rely on the Fourier smoothing lemma. No external peer review or priority determination occurred. The printed reference compiler uses the first-success credit argument. Sections 3–6 of the earlier tilt note and the selector comparison scripts explore a different route. Keep these distinctions when reporting results. See [recipe v0.16](project.md).
+
+## 019 · Separate independent arguments with the same conclusion
+
+[Study](study-019.md) · [Scope review](019/review.md) · [Other referee](claude/sharp-referee.md)
+
+The signals Fourier argument has a hand referee pass. The weighted route has a Lean proof and independent model review. Do not treat one as reviewing the other. Old notes about missing assembly refer to their handoff snapshots. Use Sharp.lean for the final quantifiers. A local runtime example may exercise the selector while failing every scale budget. Report both facts. Check cold source builds, absence of holes, exact dependency lists and kernel replay separately. Preserve any omitted verification step as an explicit limitation.

@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T17:21:25.997Z'
+  at: '2026-12-14T17:52:13.784Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -216,3 +216,11 @@ Frozen 345f0e3 from signals, 7a16d17 on research-lab. The original long suite re
 The alternate construction passed replay through length ten including the empty word, 2,047 targets. Two complete scaled tests include 12,288 and 73,728 marks. At the smaller size the third selected correction batch resolves 15 new sites and reuses three. The larger case has three radii, one binary split and two tail turns. The finite programs cost 3,845 and 15,060 turns in total. The shorter settings are for control flow coverage only. An initially random binary test never fired inside the margins. A structured minority lane under the same guards exercised 265 binary packets. The final drift suite tested 448,676 arithmetic cases with 66,314 overshoots. All 12 Lean reserve reports, separate packet proof, 21 repository tests and 126 browser states passed. See the individual reports for scope and falsifiers.
 
 The new results partially supersede the first note's approach. A group must have enough pending sites but their identities may vary. Greedy frozen-prefix selection avoids the need for the comparison probability table. The evidence links on the [study page](study-018.md) distinguish formal, replayed and written results.
+
+## 019 · Sharp in the strict reset model · 2026-12-14
+
+[Release and digests](study-019.md) · [Controls](019/review.md) · [Worked phase](019/geometry.md)
+
+Two clean Lean 4.19 builds agreed. Replaying all safe declarations in a fresh standard-library environment reproduced every theorem. The 327 runtime rows matched two Python implementations. 203 produced a nonempty group, 17 winning timelines were unsorted, and 92 winners overshot by one. Reversing width ties changed 37 chronological answers. None met the asymptotic scale and probability gates. Of the 435 reported centers, 269 would lose necessary marks by deduplication outside the proof conditions. Arithmetic is tested there, and distinctness comes from the separate formal spacing proof. All 21 lab tests and the frozen census passed.
+
+Witness.html passed controls at widths 320, 390 and 1,250. Seven real turns cover eighteen valley labels in the reused example. Moving the last hinge down six units causes twelve tip contacts. The kernel proves that one specific tip already rules the move out.

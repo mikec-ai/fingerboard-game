@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T17:22:01.259Z'
+  at: '2026-12-14T17:52:14.365Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -103,3 +103,9 @@ compile(n,motif,{policy}) exposes the existing world-turn arrays. The order poli
 [Code audit](018/implementation.md) · [Geometry](018/geometry.md) · [Reference](study-018.md)
 
 The new proof implementation composes three operations. Choose centers with a guaranteed number of new sites. Preserve enough of those centers through binary refinement. Emit a phase of ordinary world turns. The solver has no access to the frozen verifier. Replaying the output caught signs and forbidden contacts that the cost proof alone cannot address. The schedule hook makes smaller finite controls possible without modifying reference geometry. Keep the asymptotic and scaled settings in separate result columns. The two moment implementations remain optional adversarial comparisons. Resist introducing new solver-wide state until a second planner needs that interface.
+
+## 019 · One proof boundary for both schedules
+
+[Selection and integration](019/selector.md) · [Module map](https://github.com/mikec-ai/fingerboard-game/blob/0db6b73/crease/credits/README.md)
+
+Share the same radius law and finite set bound. Use a triangular histogram and least common denominator for exact eligibility without allocating the repeated probability space. Preserve the independently derived rational scorer. Dense and sparse choices share Harvest, then produce the same Writes interface with exact labels and length. The common Plan compiler targets the earlier reset machine. A stride-three lift uses only unit edges, avoiding a dependency on an unrelated transfer study. Keep first-hit chronology until hinge sorting is justified. Counting cost against a hypothetical tree is now linked to a generated tree and a program with the very same cost.

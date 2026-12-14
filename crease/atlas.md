@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T17:21:25.241Z'
+  at: '2026-12-14T17:52:13.104Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -182,6 +182,16 @@ See the [handoff after Study 017](../context-notes/crease-after-017.md) for star
 
 The original universal 1.8 bound survived internal review. The signals team proposed coefficient one. A second written argument here gives the same candidate rate by a different method. It uses shortest intervals, weighted symmetric pairs and the exact cost of descending ranks. For every binary target the proposed upper cost is (1+o(1)) n/log₂ n. Counting gives the matching lower term for almost all binary targets. Study 017 still matters for inexpensive fixed motifs. No finite optimum or practical constant follows.
 
-### Current decision
+### Decision at the end of 018
 
 Independently attack the weighted selection and its connection to geometric coverage. Formalize the per-center credit and the first-hit partition in Lean. Index claims by proof, meaning the original 1.8, the signals Fourier proposal, or the separate credit proof. The old 017 scheduling gap in formalization remains live. Coordinate finite experiments with [signals](signals/next.md).
+
+## Study 019 · The sharp price of folding
+
+[Theorem and evidence](study-019.md) · [Integrated proof](019/selector.md) · [Referee](019/review.md) · [Next handoff](../context-notes/crease-after-019.md)
+
+The hard-word and almost-every-word coefficient one is now machine-checked for integer strict all-layer folds with complete resets. Both directions concern certified programs, using the same turn semantics and no exterior bends. The alternate [Claude referee report](claude/sharp-referee.md) addresses the earlier signals hand proof. The Study 019 proof avoids the Fourier lemma entirely.
+
+### Current decision
+
+Prioritize independent audit of the ideal-paper inclusion and the exact published statement. Track efficient schedules and smaller sufficient lengths separately from correctness. Author contact still needs explicit permission.

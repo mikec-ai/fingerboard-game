@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T17:22:01.889Z'
+  at: '2026-12-14T17:52:14.861Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -101,3 +101,7 @@ Aperiodic order supplies a useful representation. A short interval after an irra
 [Symmetric pairs](018/radii.md) · [Renewal checks](018/renewal.md) · [Credits](018/tilt.md) · [Integration](study-018.md)
 
 The two-color selection problem led from a triangular difference distribution through a tilted renewal process to an elementary greedy credit. An unrestricted hypothetical draw can contain duplicate endpoints. The proof discounts forbidden draws before taking a deterministic maximizer. A center that succeeds early keeps its credit forever. Grouping the winners by first-hit prefix gives a single realizable set of radii. The exact binomial identity prices all ranks. These reusable ideas deserve a future transfer test only where a measured application has the same constraints. The current claims concern folding.
+
+## 019 · A smaller support from signal processing
+
+[Spaced taps, conditions and tests](019/averaging.md). Sampling a regularly spaced subset of a width can make all off-diagonal differences viable. A binning lower bound shows the diagonal loss is optimal within independent draws using the same marginal. This does not cover correlated draws. Keep this separate from the uniform law in the proof until eligibility, integer rounding, support and prefix cost have been independently checked for the replacement. A faster selector is more useful here than another untested asymptotic policy.

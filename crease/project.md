@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.16
+title: Crease · Research recipe v0.17
 generated:
   by: openai/codex
-  at: '2026-12-14T17:22:00.198Z'
+  at: '2026-12-14T17:52:15.862Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.16
+# Crease · Research recipe v0.17
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -149,3 +149,9 @@ Before reporting a successful replay, count how often the mechanism carrying the
 For a claimed resolution of a published question, record the literal numerical threshold and model bridge. Separate the claims of each revision, including a later simpler derivation. A challenge to one proof need not invalidate another. For a selection rule that counts hypothetical outcomes before discarding illegal ones, challenge the provisional multiplicities, the cost of exclusion and what happens after the first successful prefix.
 
 [Study 018](study-018.md) reproduced all 26 frozen rows, yet zero minority batches fired under the original proof policy. The earliest possible batch was far outside directly storable inputs. This changed the recommended audit.
+
+## v0.17 · Verify that the operation reaches the claim
+
+For each mechanism, count how many fixtures activate it and how many satisfy the assumptions of the next theorem. Preserve a failing control capable of detecting a missing connection. At integration, check the final quantifiers from inputs to output on the actual machine, including the price of that same output. For formal results rebuild from pinned sources and audit theorem dependencies, then send the declarations to the kernel in a clean environment. Distinguish this replay from a second implementation of the checker.
+
+[Study 019](study-019.md) found a real tie-order difference and examples with duplicate endpoints despite identical selector logic. Its finite cost induction only became a result for every word after producing a legal program with the charged cost. The published-model inclusion is still a separate obligation.
