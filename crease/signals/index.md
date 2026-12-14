@@ -32,6 +32,7 @@
 # Subdirectories
 
 * [all](all/index.md)
+* [avoidance](avoidance/index.md)
 * [batches](batches/index.md)
 * [cubic](cubic/index.md)
 * [frontier](frontier/index.md)

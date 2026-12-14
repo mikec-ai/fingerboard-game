@@ -3,10 +3,16 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T20:30:40.571Z'
+  at: '2026-12-14T20:59:37.613Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
+
+## Salem sets from finite pattern avoidance
+
+[Six-agent review, proofs and tests](signals/avoidance.md) · [Paper](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-salem-transfer-27410f1.pdf) · [Context](../context-notes/crease-salem-transfer.md)
+
+One random construction now gives proposed answers to questions on approximate progressions and prescribed real convex equations. The digit arguments differ. A seven-window example shows the width hypothesis matters. Lean verifies the deterministic progression transfer through infinite paths. The analysis and real-coefficient proof remain internal written results.
 
 ## Manuscripts and open questions
 
