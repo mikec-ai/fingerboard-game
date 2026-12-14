@@ -2,7 +2,7 @@
 okf_version: '0.3'
 ---
 <!-- agentstate-lite:generated-index:v1 -->
-# repo
+# fingerboard-game
 
 # Design Brief
 

@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T14:56:38.328Z'
+  at: '2026-12-14T15:01:06.233Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -173,3 +173,5 @@ The strict order gap from Study 016 closes in a written proof. Strict uniform an
 ### Current decision
 
 Formalize the all-length schedule, especially the existence and enumeration of each translation, before seeking an external referee with permission. Continue reducing the large finite overhead separately. Investigate which dispersed supports enable cheaper reuse. The [signals track](signals/astra.md) is a separate nonperiodic challenge on another branch.
+
+See the [handoff after Study 017](../context-notes/crease-after-017.md) for starting revisions, parallel assignments and verification criteria.
