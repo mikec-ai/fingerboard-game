@@ -17,6 +17,7 @@
 * [Study 009 · From decisions to provable optima](study-009.md)
 * [Study 010 · Which cuts can still fold?](study-010.md)
 * [Study 011 · What survives a stronger challenge?](study-011.md)
+* [Study 012 · Can we eliminate the search?](study-012.md)
 * [Where methods disagree](comparison.md)
 
 # Subdirectories
