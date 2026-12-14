@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T04:23:10.676Z'
+  at: '2026-12-14T04:45:47.749Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -18,7 +18,7 @@ superbee_updated_by: anthropic/claude
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `76f1b81`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `0eca42f`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -35,9 +35,13 @@ Each track writes a report with a one-command rerun. A result is listed here as 
 
 ## Running now
 
-Seven tracks are in progress and will be added here as they report: the red team (independent oracle against every solver); an attempt to extend the lower bound to the some-layers model of Cardinal et al.; an attempt to pin the exact constant for the uniform string; and an attack on the some-layers fold-minimisation problem left open in Arkin et al. §8.
+Seven tracks are in progress and will be added here as they report: the red team (independent oracle against every solver); a check of the paper's algorithm and of the finite-end extension under each candidate model; an attempt to pin the exact constant for the uniform string; and an attack on the some-layers fold-minimisation problem left open in Arkin et al. §8.
 
 ## Findings so far
+
+### New: a lg² n lower bound that does not depend on the model reading
+
+[Some-layers and all-unfold](some-layers.md). In one simple fold the creases written alternate in sense along the material, so a fold writes at most one more correct crease than wrong ones. With Study 012's potential this gives at least (2/3)·Φ(n) folds, about lg² n / 3, for the uniform string and the pleat under complete unfolding, **for any layer rule and for finite or infinite strips**. That is the setting of the paper's Theorem 2 (lg² n / (4 lg lg n)). The lead reviewer checked the half-page proof line by line. On the infinite strip the constant improves to Study 012's 1/2 for some-layers folds as well. The paper's upper-bound algorithm appears to need rewinding, so the all-unfold upper bound is now the open side.
 
 ### Study 012 full-reset lower bound: proved in its stated model, but that model is not the paper's
 
