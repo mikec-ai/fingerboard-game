@@ -10,7 +10,7 @@ description: >-
   candidate (Tian–Shang), two NEAR.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T21:52:41.410Z'
+  at: '2026-12-14T21:53:02.682Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Open questions the avoidance transfer principle might settle (search results)
@@ -39,4 +39,26 @@ So the honest description of `Salem.tex` is:
 
 Checked and rejected: Green's 100 open problems (13, 16, §11), Hametner–Solymosi arXiv 2609.13972, finite-field Salem sets (Chen; J. Fraser), Burgin et al., Li–Wu–Xiong, Yavicoli 1706.08118, Elsholtz–Hunter–Proske–Sauermann, Conlon–Lim. Not searched: erdosproblems.com (blocked), Ruzsa I/II in full.
 
-**Other beats: pending.**
+## Salem sets and avoidance beat (agent 1)
+
+Scanned every paper citing Liang–Pramanik (14) and Shmerkin (about 56) on Semantic Scholar. **No answer to the irrational-weights question found up to December 2026**; it is restated as open in Pramanik's ICM 2022 survey §4.2.2 and still absent from the November 2026 lecture notes. Few new DIRECT targets: most stated questions in this literature fail a hypothesis in an identifiable way.
+
+| Candidate | Source | Fit | Rating |
+| --- | --- | --- | --- |
+| Tian–Shang (same as above, found independently) | Bull. Aust. Math. Soc. 2026 | Exact hypothesis match | DIRECT; question UNVERIFIED |
+| Salem version of Keleti's theorem for one pattern: a dimension-one Salem set containing no similar copy of a given finite set A, |A| ≥ 3, irrational ratios allowed | Keleti, Anal. PDE 1 (2008); remark in arXiv 2611.17198 §1.2 that the memory construction is hard to adapt to Fourier dimension | Avoiding similar copies of {0, t, 1} is the finite convex list {t, 1−t}; follows from Theorem 2 of `Salem.tex` | DIRECT, as a corollary of an existing target |
+| Exact Fourier dimension for intervals of forbidden t (Liang–Pramanik Thm 1.7) | arXiv 2006.10941 | Sandwich between floored window families gives sup dim_F = sup dim_H for all but countably many widths κ | NEAR; a short extension, question not stated by the authors |
+| Maximal Fourier dimension of a Sidon set in R; sharpness of 1/2 | Cruz, arXiv 2411.06302, Question 1 | Signed coefficients, exact pattern with no finite capture; discrete Sidon bound N^{1/2} caps any digit transfer at 1/2 although Hausdorff dimension 1 is possible (Keleti) | NO; a boundary example where the two suprema plausibly differ |
+| Countable subfamilies avoidable at full dimension | Pramanik ICM survey §4.2.1 | Countable list | NO |
+| Two-sided convex equations; x₃ − x₁ = (x₂ − x₁)² | Liang–Pramanik §1.1.2 | Signed / not scale-invariant | NO |
+
+Possible avenue noted: new deterministic Salem constructions (Lai–Shi–Xie, arXiv 2609.22772, September 2026) combined with shift-safe digit selection might give explicit, non-random Salem avoiders.
+
+## Running summary after two of four beats
+
+- **Direct consequences found:** (1) Salem set and integer count for Tian–Shang's finite rational approximate-zero problem; (2) a Salem version of Keleti's single-pattern theorem. Both are corollaries of what `Salem.tex` already proves, not new reach.
+- **Near:** exact Fourier dimension for intervals of forbidden weights (needs a sandwich argument).
+- **Boundaries, all consistent with the principle:** countable lists; two-sided/Sidon equations (cap 1/2); positive characteristic (cap-set bound); no width floor (the seven-window example).
+- **Reading:** in dimension one, for one-sided convex linear patterns, the principle looks close to the complete answer: wherever the hypotheses hold the two suprema agree, and at each named boundary there is a known obstruction. It is a sharp theorem about one class, not yet a tool that reaches outside it.
+
+**Remaining beats (approximate/blurred patterns; adjacent harmonic analysis): pending.**
