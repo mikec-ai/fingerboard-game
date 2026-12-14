@@ -10,6 +10,7 @@
 
 # Research Note
 
+* [All binary crease words and a blind compression test](all.md)
 * [Aperiodic targets · Fibonacci and Thue–Morse on one stride](aperiodic.md)
 * [Astra · Diagonal proof and shifted-window collisions](stride-review.md)
 * [Astra · Signed quarter blocks for Thue–Morse](challenger.md)
