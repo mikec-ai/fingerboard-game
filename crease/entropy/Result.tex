@@ -1,0 +1,150 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.93in,right=.93in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When entropy sets the cost of folding},pdfauthor={Crease research project}]{hyperref}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\definecolor{ink}{HTML}{142D31}
+\definecolor{accent}{HTML}{B14625}
+\definecolor{sea}{HTML}{086A5F}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 020 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Lean 4.19.0 \quad / \quad Carried whole-side folding with complete resets}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{endpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\src}[1]{\href{https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/entropy/#1.lean}{\texttt{\small #1}}}
+\newcommand{\mathsrc}[1]{\href{https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/entropy/mathlib/#1.lean}{\texttt{\small #1}}}
+\newcommand{\E}{\mathbb{E}}
+\linespread{1.065}
+\begin{document}
+\color{ink}
+\titleline{When entropy sets the cost of folding}
+\tagline{A SOURCE LAW FOR MOUNTAIN AND VALLEY PATTERNS}
+
+Consider two ways to request a crease at each of $n$ neighboring sites. Both give
+a mountain or a valley with equal probability at any single site. In the first,
+each sign is an independent coin toss. In the second, a single coin chooses the
+first sign and the rest alternate. How much should a folding program save by
+exploiting that difference?
+
+\begin{center}
+\begin{tikzpicture}[x=.365cm,y=.60cm,every node/.style={font=\sffamily\small}]
+\foreach \y/\name/\rate in {1/Independent/1 bit,0/Alternating/0 bits} {
+  \node[anchor=east] at (-.75,\y) {\name};
+  \node[anchor=west,text=sea] at (24,\y) {\rate\ per site};
+}
+\foreach \bit [count=\i from 0] in {1,0,0,0,1,1,0,0,1,0,1,1,0,1,0,0,1,0,0,1,1,1,0,1} {
+  \ifnum\bit=1 \fill[sea] (\i,1) circle (3.4pt);
+  \else \draw[accent,thick] (\i,1) circle (3.1pt);\fi
+  \ifodd\i \draw[accent,thick] (\i,0) circle (3.1pt);
+  \else \fill[sea] (\i,0) circle (3.4pt);\fi
+}
+\end{tikzpicture}
+\end{center}
+\vspace{-4pt}
+\head{The claim}
+For a stationary ergodic binary source, let $H_k$ be the Shannon entropy
+in bits of its first $k$ signs. Let $T_n$ be the smallest number of paid turns
+producing its first $n$ signs from blank. In the integer model below,
+\[
+  \boxed{\displaystyle
+     \lim_{n\to\infty}\frac{T_n\log_2 n}{n}
+       =\lim_{k\to\infty}\frac{H_k}{k}
+       \quad\text{almost surely}.}
+\]
+The independent source needs about $n/\log_2 n$ turns. The alternating
+source needs $o(n/\log n)$ turns. A zero limit allows the number of turns
+to grow. These are statements about large inputs. They do not predict
+the crossover for any practical strip length.
+
+\head{Which folds count?}
+The strip extends infinitely in both directions. Each turn reflects a whole
+side about an integer axis. All straight crossings receive a common world
+sense, reversed on backward layers. An old folded tip can ride along the
+axis without receiving a mark. A phase ends by unfolding completely at no
+cost. The latest sign survives. No turn may crease a site outside $1,\ldots,n$.
+
+\claim{Why the tip rule matters} Fold the right side to the left at 3 and
+then at 2. Look at the three sites now sharing position 1.
+\begin{center}\small
+\setlength{\tabcolsep}{8pt}
+\begin{tabular}{l *{7}{c}}
+\toprule
+Original site & 0 & 1 & 2 & 3 & 4 & 5 & 6 \\
+Position after two turns & 0 & \textbf{1} & 2 & \textbf{1} & 2 & \textbf{1} & 0 \\
+At the third hinge & & \textcolor{sea}{crossing} & & \textcolor{accent}{tip} & & \textcolor{sea}{crossing} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+Turn at 1. Sites 1 and 5 take opposite signs. Site 3 keeps its sign because
+both neighbors are at 2. Forbidding contact removes this construction.
+The counting lower bound still applies.
+
+\claim{Where to check} Open \mathsrc{Statement20} for the two limits and
+the minimum over legal programs. \mathsrc{Referee20} proves that a second
+simulator agrees for every program and checks the example above.
+\src{Productive20} removes idle turns by transporting later coordinates
+and signs. The model omits layer order, continuous motion and material
+thickness.
+
+\newpage
+\titleline{How the upper and lower bounds meet}
+\tagline{PROOF GUIDE \quad / \quad READ THE FINITE RESULT FIRST}
+
+\head{1. Turn a fixed code into a folding budget}
+Assign every $k$-bit word $w$ a nonnegative integer length $\ell(w)$ with
+$\sum_w 2^{-\ell(w)}\le 1$. For fixed $k\ge1$, code and integer $d\ge2$,
+\src{Upper20} gives, uniformly in the sequence $x$ for all sufficiently large $n$,
+\[
+ d\lfloor\log_2 n\rfloor\, k T_n
+ \le(d+5)\left(\sum_{i=0}^{n-1}\ell(x_i\cdots x_{i+k-1})+4n\right).
+\]
+The sum can look ahead by $k-1$ signs. The folds stay inside the target.
+In a lane of $N$ rows, writing a label at $m$ selected rows costs a main
+term of at most $m(\ell+1)+N2^{-\ell}$ in bit units. Split each class into
+two halves to keep the selector sparse enough. The second terms then
+sum to at most $2N$. The extra bit and the cost of cleaning up the
+remaining rows fit inside the displayed allowance.
+
+\claim{Geometry} Align many copies of a block with the symmetric
+selector from Study 019. Roll through the block in $k$ turns. Put accidental
+writes in columns that will be finished later. The descending sweep in
+\src{Sweep20} proves preservation, and \src{Offset20} chooses an alignment
+whose total length is at most the mean over all offsets.
+
+\head{2. Average over overlapping windows}
+Give each positive-probability word of probability $p$ length
+$1+\lceil-\log_2 p\rceil$ and each zero-probability word length $k+1$.
+The mean length is at most $H_k+2$. The one-step ergodic theorem
+in \mathsrc{Frequency} controls the sliding sum, even when shifting by
+$k$ is not ergodic. First let $n$ grow, then take $d$ large. The resulting
+upper coefficient is at most $(H_k+6)/k$. Let $k$ grow.
+
+\head{3. Rule out savings below the entropy rate}
+For this argument use natural logarithms and measure entropy in nats.
+At most $2(8n)^t$ words can cost at most $t$ turns. If the normalized cost
+had liminf strictly below the source rate with positive probability,
+ergodicity and a fixed prefix repair would give almost every path arbitrarily
+long prefixes in dictionaries $D_j$ with $|D_j|\le e^{bj}$ for some $b$ below
+that rate. See \mathsrc{Lower20}.
+
+Pick $r$ strictly between $b$ and the rate. Keep lengths $m$ through $M$
+with $m$ large enough that $\sum_j |D_j|e^{-rj}\le1/2$. Reserve weight
+$1/4$ for each raw bit. The coding inequality in \mathsrc{ConverseKraft}
+bounds block entropy by the mean charge. Count every missed start, even one skipped by
+a longer match. For fixed $M$ the end loss per sign vanishes. Then as
+$M$ grows the miss probability tends to zero. This forces the entropy
+rate to be at most $r$, a contradiction.
+
+\head{A check on the interpretation}
+\mathsrc{Examples20} constructs the random-phase alternating law,
+checks that only the one-step shift is ergodic among strides one and two,
+and derives a zero limit for each phase. The fair-coin calculation assumes
+ergodicity and the usual cylinder probabilities $2^{-k}$.\label{endpage}
+\end{document}

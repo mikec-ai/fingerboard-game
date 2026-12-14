@@ -12,11 +12,11 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 | Regenerate the method comparison | `node crease/research/compare.mjs` or add `--json` |
 | Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
 
-The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
+The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Study 020’s probability argument also uses Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
 
 ## Study 020 · Entropy and the price of a fold
 
-[Proof guide and verification](entropy/README.md). A carried-tip program can write a sequence at a cost bounded by the sliding sum of block code lengths. Lean checks this deterministic bound using the Study 019 selector. The strict no-contact rule differs at the block ending.
+[Proof guide and verification](entropy/README.md). For every stationary ergodic binary source, the minimum turn count times log₂(n)/n tends almost surely to the Shannon entropy rate in bits. Lean checks [both limits and the minimum over legal programs](entropy/mathlib/Statement20.lean). The construction permits old tips to touch a hinge. The lower bound also applies under the strict no-contact rule.
 
 ## Study 019 · The sharp price of folding
 
