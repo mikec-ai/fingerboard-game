@@ -3,7 +3,7 @@ type: Context Note
 title: 'Crease · Prescribed real averages, sharp cutoff and the Sidon question'
 generated:
   by: openai/codex
-  at: '2026-12-14T21:25:43.300Z'
+  at: '2026-12-14T21:41:59.271Z'
 superbee_updated_by: openai/codex
 timestamp: '2026-12-14T21:25:01.744Z'
 ---
@@ -18,3 +18,5 @@ The [weights paper](https://github.com/mikec-ai/fingerboard-game/blob/board/arti
 The packaged run matched all 59 Lean dependency reports, counting six inherited checks. Formal scope now reaches the construction of masks with arbitrarily high log digit ratios, all admissible weights and shifts, nonempty infinite paths, local coefficient stability and the conditional Sidon induction. The analytic conclusions remain written arguments. Both drafts received internal review. No external verification, submission or outreach. The [Claude review of the earlier draft](../crease/claude/salem-check.md) is independent.
 
 **Parallel review update.** [Claude’s referee](../crease/claude/salem-check.md) has now reported no blocking gap in the manuscript at 27410f1, including the real-weight argument and seven-window example. The follow-up drafts at 86c6cb6 were outside that review. Priority and expert verification remain open.
+
+**Follow-up after the freeze.** [Fixed linear measurements](../crease/signals/weights/linear.md) includes the proof, tests, priority comparison and the spectral application. The formula gives the exact dimension of compatible target values for matching Fourier and upper box exponents at almost every reading. The ordinary sum case is the proposed replacement for Sidon §2. The spectral obstruction requires more than mere absolute continuity. Page 6 disproves the proposed upgrade by input restrictions. No claim to have settled Ryzhikov’s question. Dot owns the separate [nonlinear observations](../crease/signals/avoidance/nonlinear-observations.md).

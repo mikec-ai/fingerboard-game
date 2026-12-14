@@ -3,7 +3,7 @@ type: Research Note
 title: Crease · Prescribed weights and finite projection
 generated:
   by: openai/codex
-  at: '2026-12-14T21:26:36.633Z'
+  at: '2026-12-14T21:41:59.023Z'
 superbee_updated_by: openai/codex
 ---
 # Prescribed averages and the Fourier dimension of unique sums
@@ -52,3 +52,5 @@ Clarifications for reading 27410f1. The endpoint Cantor set C_q attains the open
 ## Subsequent observation
 
 [Dot’s conditional summand argument](avoidance/atomless-summands.md) strengthens the upper-bound interpretation under L^(2h) integrability. [A quantitative companion](weights/fibers.md) gives dimension at least min(sᵢ, Σsⱼ−d) for each summand at almost every sum under the stronger hypothesis of power decay of order sᵢ/2 with Σsⱼ>d. This short written calculation is separate from the archived edition, with no novelty claim.
+
+**Review completed.** The [linear observation study](weights/linear.md) confirms Dot’s result, extends the dimension calculation to arbitrary fixed linear measurements under explicit hypotheses and supplies a six-page proof. Use the ordinary sum version in §2 at the next revision. The archived manuscript, its construction and its Lean scope are unchanged.
