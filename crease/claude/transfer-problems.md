@@ -10,7 +10,7 @@ description: >-
   candidate (Tian–Shang), two NEAR.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T21:53:02.682Z'
+  at: '2026-12-14T21:53:15.717Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Open questions the avoidance transfer principle might settle (search results)
@@ -61,4 +61,8 @@ Possible avenue noted: new deterministic Salem constructions (Lai–Shi–Xie, a
 - **Boundaries, all consistent with the principle:** countable lists; two-sided/Sidon equations (cap 1/2); positive characteristic (cap-set bound); no width floor (the seven-window example).
 - **Reading:** in dimension one, for one-sided convex linear patterns, the principle looks close to the complete answer: wherever the hypotheses hold the two suprema agree, and at each named boundary there is a known obstruction. It is a sharp theorem about one class, not yet a tool that reaches outside it.
 
-**Remaining beats (approximate/blurred patterns; adjacent harmonic analysis): pending.**
+## Adjacent harmonic analysis beat (agent 4): few hits
+
+Independently reached the same three items (Tian–Shang DIRECT but unverified; Liang–Pramanik interval families NEAR for two variables, needing a degenerate-shape extension for three or more; Cruz's Sidon question NO). New boundary noted: Shmerkin's own remark that it is unclear whether Keleti's dimension-one sets avoiding "rectangles" x, x+r, y, y+r can be made Salem is the same signed-coefficient obstruction. Restriction-sharpness, Diophantine-approximation and "Fourier decay forces patterns" literatures ask containment or regularity questions, not avoidance: no qualifying targets. Consistency check: the positive-characteristic analogue predicts Salem 3-AP-free sets at the cap-set exponent, compatible with R. Fraser's theorem.
+
+**Remaining beat (approximate/blurred patterns): pending.**
