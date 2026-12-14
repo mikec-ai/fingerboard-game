@@ -3,7 +3,7 @@ type: Project Plan
 title: Study 020 · Entropy rate from carried folds in Lean
 generated:
   by: openai/codex
-  at: '2026-12-14T19:01:04.353Z'
+  at: '2026-12-14T19:13:17.539Z'
 superbee_updated_by: openai/codex
 ---
 # Study 020 · Entropy rate from carried folds
@@ -29,3 +29,15 @@ A finish requires a theorem over those actual definitions with no assumed writer
 ## First decisions
 
 Reuse the exact carried program count in Study 019. Try fixed dyadic prices for every block label. An additive constant per block can disappear after taking the long-strip limit first and then increasing block length. Test k=2 against the strict rule, a reset after repeated signs and a random-phase periodic source whose sampling every k steps is not ergodic. If a proposed transfer assumes strict rolls, independent aligned blocks or a hidden writer, reject it and report the precise dependency.
+
+## First integration
+
+The deterministic upper theorem `Crease.Entropy.sliding` now elaborates with the three standard axioms. For k positive, e at least two, a fixed code with lengths ℓ and a sufficiently long bit prefix, it gives
+
+    e · floor(log₂ n) · k · T ≤ (e+5) · (sum of ℓ over n sliding k-windows + 4n).
+
+The threshold is independent of the sample. The sliding sum reads through n+k−1, but the actual program must respect 1 through n. The proof uses both arms of the verified selector, a k-turn ending and a descending sweep. Separate prices for groups of equal blocks let us avoid the earlier one-sided selector, aligned empirical histograms and telescoping integral. Dyadic rounding and the constant per block disappear as k grows. A first clean replay and independent restatement are in progress.
+
+The probability layer is still in development. The plan uses time averages of fixed block costs. For the converse, repeated cheap prefixes on a set of positive probability propagate to almost every path after discarding a finite initial segment. A variable-length dictionary would then force the source entropy down. This avoids needing a separate proof of the pointwise Shannon–McMillan–Breiman theorem.
+
+[Unit endings and controls](020/roll.md) · [Peak geometry](020/peaks.md) · [Dyadic costs and review](020/review.md) · [Frequency](020/frequency.md) · [Variable-length converse](020/converse.md) · [Verification tools](020/architecture.md).
