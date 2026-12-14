@@ -19,6 +19,7 @@
 * [Crease · Common midpoints and sharp height](midpoint.md)
 * [Crease · Manuscripts, referee checks and open problems](validation.md)
 * [Crease · Pattern avoidance and extremal dimensions](avoidance.md)
+* [Crease · Prescribed weights and finite projection](weights.md)
 * [General synthesis, approximation and explicit lower bounds](synthesis.md)
 * [Global stack limits for fast strict folding](thickness.md)
 * [Information · Counting outputs within two turns of the minimum](information.md)
