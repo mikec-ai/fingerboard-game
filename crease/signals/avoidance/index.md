@@ -5,6 +5,7 @@
 
 * [A regular Salem measure from one finite mask](analysis.md)
 * [Crease · Atomless summands under Fourier integrability](atomless-summands.md) - Written partition proof ruling out even countably many sum representations.
+* [Crease · Fourier bounds for sum fibers, slopes and subspaces](sum-fiber-extensions.md) - Three candidate extensions: conditional dimension, every slope and anisotropic atomlessness.
 * [Crease · Independent challenge to pattern avoidance](referee.md)
 * [Crease · Positive-measure neighborhoods of prescribed weights](positive-measure-weights.md) - Candidate higher-arity extension of Liang–Pramanik at every target dimension below one.
 * [Crease · Salem literature triage and gallery corollary](literature-triage.md) - Five non-matches and a candidate Fourier-dimension gap in a Furstenberg gallery.
