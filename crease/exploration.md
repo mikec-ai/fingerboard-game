@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T14:30:57.190Z'
+  at: '2026-12-14T14:56:39.743Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -89,3 +89,9 @@ A positive transfer uses the same exact ordered-write checker for fold programs 
 ## 016 · Weighted checkpointing and the return to paper
 
 [Full evidence](016/weighted.md). The Monge interval optimization and the persistence argument apply to equal saved-state sizes with nonnegative advance and occupancy prices under the specified one-register rules. Variable sizes break the cut shortcut. At eight saves weighted scheduling paid for 5,952 forward examples instead of 10,200 periodic binomial, taking more steps with cheaper inputs. Planning took more than the one-run replay savings. The return experiment improves Pebble from 31,338 to 30,568 at 2^50−1, losing to Packet's 11,287. Optimizing only Pebble splits retains a logarithmic overhead. Try repeated workloads with drifting prices, charging replanning and maximum actual bytes, before adopting the method elsewhere.
+
+## 017 · Why the dispersed repair set works
+
+[Rotation construction](017/golden.md) · [Related mathematics and signed cubes](017/transfer.md) · [Obstructions](017/lower.md)
+
+Aperiodic order supplies a useful representation. A short interval after an irrational rotation selects many widely separated material sites. Fibonacci gaps induce small shifts in that coordinate and large travel in the actual material. That combination resolves the upper-bound problem. It also defeats the proposed universal superquadratic obstruction. Retain the repeated-difference and signed-cube restrictions as tests for prospective lower constants. Try a different quadratic irrational only with a finite tip invariant, a proof of density of fresh sites, a nonempty safe translation band and a measurable cost advantage.

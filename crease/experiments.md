@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T14:30:55.715Z'
+  at: '2026-12-14T14:57:35.892Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -196,3 +196,13 @@ The clean archive checks passed including 138 Lean dependency reports, 65 Node t
 [Preregistration and reproduction](study-016.md) and [source 2776b5b](https://github.com/mikec-ai/fingerboard-game/tree/2776b5b/crease/universal). Baseline bd1ab9f. Upper coefficients compare paid turns on the same integer, whole-side reset model. For a=ceil(log₂ n) treating small lengths separately, the carried-tip hand upper is now 3a²+O(a²/log a). The executable four-preparation variant gives 3.5a²+O(a^1.75). The earlier Grid coefficient was 40. Lower T_m+m/2−25 at n≥2^m−1, with stronger small-m rounding in [the review](016/review.md). Strict uniform and pleat schedules retain the 015 order gap, with a new theorem limiting repeated concentration. The [formal results](016/lean.md) include both directions of a cost decision theorem for every fixed repeating word.
 
 At 2^50−1, strict MMVV uses 2,751 vs 14,630 in 015. The independent Lean compiler uses 14,738. Earlier strict Packet at 11,287 beats adaptive carried paired at 11,945 on M. Earlier carried Grid at the proof width recovered all 139,212,613 turns. The old unsharded Set failed at 2^44−1. Reverse differentiation, periodic gradient workload, eight saves, identical gradients, 5,952 forward examples versus 10,200 with specialized binomial, with higher planning cost. See the [application](016/weighted.md) for cases that tie or lose.
+
+## 017 · Folding by the golden ratio · 2026-12-14
+
+[Study and digests](study-017.md) · [Source and reproduction](https://github.com/mikec-ai/fingerboard-game/tree/7a16d17bc4947d787af4f253b10ca85c4164d29e/crease/strict)
+
+Frozen source 2776b5b, initial board 77075f4, review 9eb6506. Independent material reconstruction on 22 lengths and 103 active stages checked 49,806 translated copies including 6,020 deep copies and both terminal orientations. Four templates lost the required density when only the last ending was retained. Actual Lean turns for 48 phases matched direct replay at 227,872 signed or blank sites. Offline Golden.html passed 3,612 combinations and five viewports. Backwards.html passed 522 views at each of four sizes. The large transcript audit uses floor sums and the geometric proof, with exact integer arithmetic over the supported range. It does not replay 2^50 material panels one by one.
+
+On 27 lengths, Coupled beat Packet 15 times and lost 12. At 2^50−1, 11,287 turns fell to 9,561, while Fibonacci took 1,263,330 turns in 55,576 phases. At 2^50, counts in the same order were 11,288, 9,467 and 1,263,459. At 31 the practical alternative regressed from 19 to 31. The selector takes the cheaper program. Fibonacci lost against Packet on all 27 inputs. This is evidence about constants only. Counts.csv and Support.csv retain the measured data.
+
+The proposed general obstruction to quadratic strict cost is false by construction. Retain the conditional growth theorem, signed cubes and mirror correction as separate statements. Next, formalize the schedule and reduce the constant. See [recipe v0.15](project.md).

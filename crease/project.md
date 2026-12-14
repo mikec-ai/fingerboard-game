@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.14
+title: Crease · Research recipe v0.15
 generated:
   by: openai/codex
-  at: '2026-12-14T14:30:54.306Z'
+  at: '2026-12-14T14:56:37.529Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.14
+# Crease · Research recipe v0.15
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -135,3 +135,9 @@ Before optimizing a solver again, look for a named gap with a precise shared set
 3. For a structural lower bound, say exactly what is being restricted. Distinguish sites remembered by a planner from sites touched by its output. Try an independent phase shape, changing moduli and sparse exceptions. Preserve the smallest counterexample to an attractive weaker premise.
 4. Check outside applications against a specialist baseline under identical storage and replay semantics. Account for model state, planner work, occupied slots, actual recomputation and numerical accuracy separately. Recover the componentwise tradeoff where possible.
 5. Keep one human-scale trace with a short action that illustrates the theorem. Test every finite choice when feasible, including the beginning, interim errors, correction and end. Verify a large real transcript separately. [Study 016](study-016.md) demonstrates this split.
+
+## v0.15 · Challenge necessity and sufficiency separately
+
+When a construction uses many related placements, prove both directions. Every selected placement must be harmless. Every requested site needs an actual selected witness with the right sign, including both clipped boundaries. Move each fit threshold by one, remove a member of each union and corrupt the decisive sign. Distinguish genuine failure from surplus work. Compare actual emitted turns with an independent reconstruction. For a sparse large-instance audit state exactly which geometric facts are supplied by proof. Keep the practical winner and the asymptotic construction in separate columns.
+
+[Study 017](study-017.md) reduced several candidate endings to two. Keeping just the last one broke the density guarantee. Changing a final gap by one kept the motion legal but defeated the sign guarantee.

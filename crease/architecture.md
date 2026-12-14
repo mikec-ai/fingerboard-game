@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T14:30:56.597Z'
+  at: '2026-12-14T14:56:39.122Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -91,3 +91,9 @@ The second reused interface is a bounded stack with create, halve and drop event
 [Implementation handoff](016/architecture.md) · [Compiler](016/lean.md) · [Anchor](016/anchor.md). The Grid tape and sparse exact deduplication index fix the old V8 crash. Use gridProgram for a stable iterable. grid and scheduleGrid materialize arrays only through 2^22 turns inclusive. Retain the smaller array tools as independent adversaries. The verifier decodes the phase grammar instead of importing intended coverage. The only integration change after the architecture handoff to grid-large.mjs was asserting the two earlier 20 and 22 counts, final SHA-256 e1596e954fa12b2cc6b7e7f2ad37954f120891642be9400c2003f76c48cdf7f3.
 
 Use the existing center generator and section arithmetic in Anchor, optional split choice in Pebble, and a separate clipped arbitrary-count treatment in Price. Avoid merging the Lean emitter, JS planner and validators. Independent methods helped distinguish a proof of a compiler from measurements on a faster heuristic. The next abstraction worth testing is a shared interface for reverse traversal of support summaries, after a second verifier actually needs the Grid representation.
+
+## Study 017 · One turn format and two policies
+
+[Guide](https://github.com/mikec-ai/fingerboard-game/tree/7a16d17bc4947d787af4f253b10ca85c4164d29e/crease/strict) · [Architecture experiments](017/architecture.md) · [Method](017/golden.md)
+
+compile(n,motif,{policy}) exposes the existing world-turn arrays. The order policy uses Anchor for the fast class, a direct Fibonacci program for uniform or alternating targets and residue lifting for the remaining motifs. The practical policy uses the cheaper of Packet and Coupled for uniform or alternating targets and the earlier Anchor solver elsewhere. The verifier imports neither center enumeration nor the proof planner. Keep this duplication. The independent floor-sum route detects missing centers and clipped edge repairs, which a shared iterator could hide. A new planner need only emit ordinary phases. A large-program shortcut needs its own justification and adversarial comparison to site replay.

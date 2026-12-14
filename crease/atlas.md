@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T14:30:54.993Z'
+  at: '2026-12-14T14:56:38.328Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -160,6 +160,16 @@ The highest-value proof task is composition of the Lean mixed block over every c
 
 The end-to-end Lean compiler and converse now settle exactly when a fixed motif admits cost o(log² n) in either whole-side complete-reset model. Both parities must contain both signs. The universal window floor gives the matching order for that branch. The hand upper on uniform or alternating targets with carried tips now has leading coefficient 3, against the lower coefficient 1/2. Neither is a claim about selecting individual layers. The strict zero-mixed case still has the iterated-log gap. A new obstruction rules out concentrating the entire suffix history on a few regular classes at a positive fraction of middle scales.
 
-### Current decision
+### Decision at the end of 016
 
 Attack the strict gap by tracking the entire touched support in reverse, counting how a dispersed support can double. Challenge the new mirror-pair lower bound and the three-preparation construction under separate review. The candidate stronger linear correction at the end of 016/review is exploratory. Formalize the paired batch before its scheduler. Preserve Packet as the uniform practical control. Do not infer priority, physical validity or an all-model result.
+
+## Study 017 · Folding by the golden ratio
+
+[Study and release](study-017.md) · [Construction](017/golden.md) · [Independent challenge](017/review.md) · [Formal scope](017/lean.md) · [Practical comparison](017/upper.md)
+
+The strict order gap from Study 016 closes in a written proof. Strict uniform and alternating signs cost Θ(log²(n+1)) paid turns on the whole line with full resets. The same programs are allowed under tip contact. Together with Study 016 this gives Θ(log² n / log log n) when both parity subsequences of a fixed repeated motif contain both signs and Θ(log² n) otherwise. The upper bound in the latter case can also be applied separately to fixed residue classes. Constant factors remain unresolved.
+
+### Current decision
+
+Formalize the all-length schedule, especially the existence and enumeration of each translation, before seeking an external referee with permission. Continue reducing the large finite overhead separately. Investigate which dispersed supports enable cheaper reuse. The [signals track](signals/astra.md) is a separate nonperiodic challenge on another branch.

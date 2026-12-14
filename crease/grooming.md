@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-14T14:30:57.867Z'
+  at: '2026-12-14T14:56:40.290Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -41,3 +41,9 @@ Small forced Grid runs can emit only singleton corrections. An earlier external 
 ## 016 · Preserve the audit boundary
 
 [Independent review](016/review.md) checked neighboring phase geometry, whether lowering the Grid coefficient was justified by the earlier referee's finite counts, the three-preparation refinement, the strict lift and the single-class construction. [Claude's final agent report](claude/grid-referee.md) supersedes the earlier in-progress status for Grid. Its scope ends at the old carried-tip argument. The updated [recipe](project.md) adds export and replay of real Lean programs, independent comparison columns, observed support versus retained state, application accounting and the small trace. Record the candidate beyond the paper as unconfirmed until its geometric reduction is audited.
+
+## 017 · Record what the proof covers
+
+[Internal review](017/review.md) · [Lead synthesis](017/golden.md) · [Challenge and outcome](study-017.md)
+
+The binary construction in the upper note alone leaves the gap open. The final result comes from the independent Fibonacci route with the simplified five-height invariant and two endings. The early negative result applies to its own method. Kept the historical decision in 016, promoted the new result in the atlas, and updated the recipe to v0.15. The lower-bound and geometric Lean files verify different statements. Neither supplies the all-length rotation schedule. Keep that boundary explicit in future summaries and leave the active signals notes to their owners.
