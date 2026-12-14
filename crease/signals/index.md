@@ -23,6 +23,7 @@
 
 # Subdirectories
 
+* [all](all/index.md)
 * [batches](batches/index.md)
 * [cubic](cubic/index.md)
 * [hard](hard/index.md)
