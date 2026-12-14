@@ -1,0 +1,411 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.04in,vmargin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{slate}{HTML}{344963}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={How many pairs can a sum identify?}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\FF}{\dim_{\mathrm F}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\note}[1]{\smallskip\noindent\textcolor{sea}{\textbf{#1}}\enspace}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{How many pairs can a sum identify?}}
+\fancyhead[R]{\small\textcolor{sea}{\textsc{Internal proof review}}}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\textcolor{slate}{Crease \quad / \quad December 2026}}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\DeclareMathOperator{\rk}{rank}
+\newcommand{\sJ}{s(J)}
+\newcommand{\law}{\mathcal L}
+\newcommand{\boxdim}{\overline{\dim}_{\rm B}}
+\newcommand{\db}{\mathcal D}
+\newcommand{\row}{\operatorname{row}}
+\newcommand{\wh}{\widehat}
+\newcommand{\head}[2]{\par\noindent\textcolor{sea}{\small\bfseries #1}\par\vspace{5pt}\noindent{\LARGE\bfseries #2\par}\medskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\newcommand{\T}{\mathbb T}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\lam}{\lambda}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\del}{\delta}
+\newcommand{\ts}{\tau}
+\begin{document}
+\head{01 \quad / \quad ROTATIONS}{A sharp limit on recovery from a sum}
+Draw $X,Y$ independently from an atomless probability $\sigma$ on
+$\T=\R/\Z$. A decoder sees only $Z=X+Y$ and lists at most $L$ unordered
+pairs. How often must it miss $\{X,Y\}$? This question tests a proposed
+solution to the square case of
+\href{https://arxiv.org/pdf/2406.08409\#page=8}{Ryzhikov's final question}.
+The spectral target requires both exact recovery and an absolutely
+continuous sum. The next result needs no assumption on the sum law.
+
+For rotation $T_h x=x+h$, also write $T_h$ for pushforward. Define
+\[
+ \alpha(h)=\max\{\nu(\T):0\le\nu\le\sigma,\ T_h\nu\le\sigma\}.
+\]
+Take the minimum of the two densities of $\sigma,T_{-h}\sigma$ against
+their sum. Thus $\alpha(h)$ measures the mass shared with a rotated copy.
+
+\begin{theorem}\label{th:budget}
+If the measurable list misses with probability $e$, every finite set
+$H\subset\T$ obeys
+\[
+ \boxed{\displaystyle\sum_{h\in H}\alpha(h)^2\le L+|H|e.} \tag{1}
+\]
+For one answer this gives $e\ge\alpha(h)^2/2$ for each $h\ne0$.
+If finite lists can achieve arbitrarily small error, for every $r>0$
+only finitely many rotations have $\alpha(h)\ge r$.
+\end{theorem}
+
+\emph{Proof.} Let $A$ be the set of ordered pairs the decoder gets
+right and $M=\sigma\otimes\sigma$. Write $R_h(x,y)=(x+h,y-h)$.
+These moves preserve the sum. For almost every pair, different $h,k\in H$
+produce different unordered answers. A collision would require
+$y=x+h+k$, a null event by independence and atomlessness. Therefore
+$\sum_{h\in H}M(R_h^{-1}A)\le L$.
+
+For each $h$ choose an admissible $\nu_h$. The move takes
+$\nu_h\otimes T_h\nu_h$ to $\lambda_h=T_h\nu_h\otimes\nu_h$.
+Both are dominated by $M$. In particular
+\[
+ \sum_{h\in H}\lambda_h(A)\le L,\qquad
+ \lambda_h(A^c)\le e. \tag{2}
+\]
+Add the inequalities and use maximizing measures. For one answer include
+$0,h$ and use $\alpha(0)=1$. For the last claim take $e<r^2/2$.
+Any finite collection of such rotations has size at most $2L/r^2$.
+\hfill$\square$
+
+\note{Formal scope.} Lean checks (2), the budget for arbitrary admissible
+submeasures, the one-answer bound, finiteness at every threshold and
+countability of the positive overlaps. The proof works on measurable
+abelian groups under the hypotheses in \texttt{Overlap.lean}. The passage
+from conditional laws to lists and the next two pages are written proofs.
+
+\newpage
+\head{02 \quad / \quad A POSITIVE RESTRICTION}{When every finite list fails completely}
+\begin{theorem}\label{th:restriction}
+Suppose infinitely many distinct $h$ satisfy $\alpha(h)\ge\delta>0$.
+There is a measurable set $E$ with $\sigma(E)\ge\delta$ such that,
+drawing both inputs independently from normalized $\sigma|_E$, the
+conditional law of the pair given the sum is atomless almost surely.
+\end{theorem}
+
+This is stronger than a positive probability of failure under the
+original law. On the restricted population even a countable list of
+measurable guesses has success probability zero.
+
+\note{Detecting atoms.}
+Use representatives in $[0,1)$. Conditional on $Z=z$, the first
+coordinate determines the second. For each rational $t\in(0,1)$ take
+the lower $t$-quantile of the conditional first-coordinate distribution
+and complete the pair by subtraction from $z$. Quantiles are measurable
+by testing the distribution function at rational endpoints. Each atom
+has a jump containing some such $t$ strictly inside. Hence these countably
+many guesses cover the atoms. If the conditional law is purely atomic,
+initial finite lists have error tending to zero. Conversely, if every
+measurable single guess has zero success, the conditional law is atomless.
+The argument works equally for ordered pairs by allowing both orientations.
+
+\note{Proof of Theorem \ref{th:restriction}.}
+Choose distinct $h_j$ and corresponding $\nu_j$ with mass at least
+$\delta$. By compactness pass to a subsequence with $h_j\to h_*$ and
+$\nu_j\Rightarrow\nu$. Then $\nu\le\sigma$, $\nu(\T)\ge\delta$ and
+\[
+ \lambda_j=T_{h_j}\nu_j\otimes\nu_j
+ \ \Rightarrow\ \lambda_* = T_{h_*}\nu\otimes\nu .
+\]
+Indeed translation is jointly continuous and continuous product tests
+are dense among continuous tests on $\T^2$. Every $\lambda_j$ and the
+limit are dominated by $M$. Consequently convergence holds on each
+fixed measurable set, by approximating its indicator in $L^1(M)$ by
+continuous functions.
+
+For any fixed finite decoder, (2) gives $\sum_j\lambda_j(A)\le L$.
+Thus $\lambda_*(A)=0$. Translating the first coordinate back shifts the
+observation by the known constant $-h_*$. An ordered guess for
+$\nu\otimes\nu$ would yield one for $\lambda_*$, with identical success.
+After normalization the quantile argument proves conditional atomlessness
+for $\nu\otimes\nu$.
+
+Finally put $E=\{d\nu/d\sigma>0\}$. Its $\sigma$-mass is at least
+$\nu(\T)$. The restrictions $\sigma|_E$ and $\nu$ are equivalent, so
+zero success for every guess passes to the required product law.
+\hfill$\square$
+
+\note{Useful strengthening.}
+If one can arrange $\nu\sim\sigma$ the result holds on the whole law.
+This can happen even when the repeated overlaps are small.
+
+\newpage
+\head{03 \quad / \quad SHARPNESS}{Examples that attain the bounds}
+\note{An exact code with a singular input.}
+List the nonempty finite binary words $w_j$ in order of length, breaking
+ties lexicographically. For a fair infinite binary sequence $\omega$ put
+\[
+ U(\omega)=\sum_{j\ge1}3^{-j}\ind_{\{w_j\text{ is a prefix of }\omega\}}.
+\]
+Its law $\tau$ is atomless, supported on a compact subset of $[0,1/2)$.
+The support is null. At depth $d$, at most $2^d$ intervals of length
+$3^{-(2^{d+1}-2)}$ suffice. Sums of two codes have no ternary carries
+and infinitely many zero digits. At each length the digits give the
+multiset of the two prefixes. Once the paths differ one can follow each
+branch separately. This recovers the unordered pair, including doubles.
+
+\note{Equality in (1).}
+For $m\ge2$ let $X=(U+A)/m$ with $A$ independent uniform on
+$\{0,\ldots,m-1\}$, and use an independent copy $(V,B)$ for $Y$.
+From $mZ$ modulo one we know $U+V$ without wrap and hence the unordered
+tags. Order them by size, almost surely strictly. The residual information
+is precisely $A+B\bmod m$. All $m$ assignments consistent with it are
+equiprobable. For $H=\{k/m:0\le k<m\}$ every rotation preserves the law,
+and for $1\le L\le m$ an optimal list has $e=1-L/m$. Thus both sides
+of (1) equal $m$. In particular $m=2$ attains the factor two.
+These examples establish sharpness in the general theorem. Their sum
+laws are singular by the same covers with $4^d$ in place of $2^d$.
+
+\note{Equality in the restriction mass.}
+For $0<\delta<1$ mix $\sigma=\delta\lam+(1-\delta)\tau$, with $\lam$
+normalized length. Exact recovery for $\tau$ gives zero overlap with
+each nonzero rotation by (1). The singular parts of $\sigma$ and its
+rotate are therefore mutually singular, and their common mass is exactly
+$\delta$. The Haar part off the null code support gives a restriction
+of mass $\delta$ with uniform first-coordinate conditionals. Every larger
+restriction contains some positive $\tau$ mass. Its product would admit
+the exact tag decoder with positive success, excluding atomless fibers.
+
+\note{If we require absolutely continuous sums.}
+Assuming the earlier construction on pp.\ 7--9 of the
+\href{https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-symmetric-square-v1.pdf}{symmetric-square draft},
+replace $\tau$ in the lift by its law at tolerance $\varepsilon$.
+Now $mZ$ reveals the unordered tags except with probability at most
+$\varepsilon$. On success the real representatives give the carry, so
+one can attain success at least $(1-\varepsilon)L/m$. The uniform
+residual class makes the sum equivalent to length. Thus (1) is
+asymptotically sharp even there. In the mixture, use the same null-supported
+law. Its sum has finite fibers almost everywhere, so every positive
+restriction of it still admits a guess with positive success. This
+preserves sharpness of the mass guarantee with an absolutely continuous sum.
+
+\note{A design test.}
+Suppose $X$ is a convergent sum of independent finite-valued increments.
+At arbitrarily late indices suppose two values each have probability at
+least $c>0$ and their nonzero differences are all distinct along a
+subsequence. Take $c$ times the law with that increment forced to the
+first value. Shifting to the second value preserves domination by
+$\sigma$. The forced increment tends to zero, since convergence makes
+large increments have vanishing probability. The submeasures thus
+converge weakly to $c\sigma$. Page 2 rules out every conditional atom
+for atomless $\sigma$. A viable construction needs to address this
+obstruction when reusing independent digit choices.
+
+\newpage
+\head{04 \quad / \quad THE DELAYED CODE}{Two carry choices suffice}
+The construction in
+\href{https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-symmetric-square-v1.pdf}{Finite multiplicity in a symmetric square},
+pp.\ 2--4, changes digit coefficients with earlier symbols. Here is a
+shorter local argument and a stronger recognition statement.
+
+\note{Parameters.}
+Take $S\ge1024$, positive offsets $a,b\le A$, $|a-b|\ge S$,
+$a-b\mid b$ and $a-b\mid q-1$, with $q>S(A+1)^2$.
+Let $B=\lceil 64q/S\rceil$, $p=q+a$, $r=q+b$ and
+$\phi(u,v)=pu+rv$. Write
+\[
+ h=\frac{1-r}{a-b},\qquad c=\frac{b^2}{a-b},\qquad d=\frac{-ab}{a-b}.
+\]
+Then $w=(h,1-h)$ has value $1$ and $v=(c,q+d)$ has value $q^2$
+under $\phi$. The four quantities $h,1-h,c,d$ have absolute value at
+most $B/8$, as do $a,b$. Also $8B<q$. The verified alphabet construction
+supplies any finite number of labels simultaneously with arbitrarily
+large $q$. Adjoin a common multiple to a finite set after adding that
+multiple to each old label, then scale the set by $S$.
+
+\note{Encode.}
+For $0\le z<q^2$ take $x=zh\bmod r$ and $y=(z-px)/r$.
+These are integers with $0\le x<r$ and $-p<y<q$. Choose
+$\ell=\ind_{\{y<0\}}$. For every $t\in\{-1,0,1,2\}$ the symbol pair
+\[
+ (x,y)+\ell v-tw\in[-B,q+B]^2
+ \quad\text{has value}\quad z+q^2\ell-t .
+\]
+Indeed the correction raises a negative $y$ to at least $-a+d$ and
+at most $q+d$. The final shift changes either coordinate by at most
+$B/4$. The outgoing carry $\ell$ is fixed before the incoming $t$.
+
+\note{Recognize.}
+Compare any two allowed solutions for the same $z$ with incoming
+$t,t'$ and outgoing $\ell,\ell'$ in the four-element range. Assume only
+the first pair belongs to $[4B,q-4B]^2$. Subtract the pairs, add
+$(t-t')w$ and subtract $(\ell-\ell')v$. The resulting $(X,Y)$ has
+$\phi(X,Y)=0$. The first displacement is at most $q-3B+6B/8<r$ in
+absolute value. Since $\gcd(p,r)=1$, both coordinates vanish.
+A nonzero outgoing difference would force $|q+d|\le q-3B+3B/8$,
+impossible. Thus outgoing carries agree, and equal incoming carries
+force identical symbols. Comparison with the encoder proves the actual
+outgoing carry of any interior solution is a bit.
+
+\newpage
+\head{05 \quad / \quad FROM LOCAL TO GLOBAL}{Where the delay matters}
+\note{Schedule checked in Lean.}
+At zero-based step $n$ the ordered pair of distinct labels may depend
+on the seed and the first $\max(n-1,0)$ symbol pairs. Before committing
+symbol $n$, the tables at $n$ and $n+1$ are known. The latter supplies
+the incoming carry for $n$. This constructs a stream for every output
+valid at every continuation. The carry equations telescope after
+multiplication by the successive radix products.
+
+Conversely, from the first $N+1$ outputs recover the first $N$ symbols
+of an interior path. Inductively the earlier recovered symbols fix the
+next table. The next output fixes the carry, and the current output and
+that carry fix the current symbol. A specified terminal carry determines
+the final symbol too. Hence at most four distinct all-interior prefixes
+of length $N+1$ are possible. On an infinite interior path, even a
+competitor using boundary symbols must agree throughout the same plan.
+
+\note{Negative control.}
+In \texttt{Cut.collision} both candidates are interior. They use the
+same first table and different second tables with disjoint offset pairs
+$(12,14)S$ and $(15,16)S$. These may be selected separately using each
+path's preceding symbol. The two output digits and both outside carries
+agree, but the middle carries differ. A common continuation with
+incoming and outgoing zero can be appended, for example using both
+symbols $\lfloor q/5\rfloor$ at subsequent levels with a fixed shared
+table per level. This refutes the general guarantee with immediate
+feedback. The formal counterexample checks the two levels.
+
+\note{Simplifying the protected windows.}
+In the earlier draft, pp.\ 7--9, two unequal primary seeds have a
+protected window. Any competitor's coarse position sum is within three
+residues. Ordering its classes aligns the first table. Recognition on
+the actual interior path fixes the first outgoing carry, and the window
+then fixes the seed pair. The aligned decoder finishes. This is the
+hypothesis of \texttt{Plan.align}. For coverage, \texttt{Plan.with\_seed}
+needs just the two possible first carries.
+
+The actual sample alone must avoid the boundary. At level $n\ge1$ the
+interval $[-B,q+B]$ has at most $10B$ symbols outside the interior,
+and $B/q\le65\cdot 2^{-s-n}$. A union bound gives failure probability
+at most
+\[
+ 2\delta+1/K+1300\cdot 2^{-s}
+\]
+for auxiliary mass $\delta$ and $K$ equally likely primary positions
+conditional on being primary. This removes the competing-boundary
+density estimate for the probability bound. The separate length
+estimate still requires a covering argument.
+
+\newpage
+\head{06 \quad / \quad A DIFFERENT RESOURCE}{One radix digit can cost many bits}
+The next test concerns binary precision for a fixed input law.
+It uses the analytic argument below, outside the Lean formalization.
+
+\begin{theorem}
+Suppose $Z$ has density $f$ against normalized length. A reader stops
+almost surely on a dyadic cell $I$ of $Z$ at depth $k(I)$ and lists
+$b(I)$ possible level-$n$ cells for $X$. If the probability of missing
+tends to zero then
+\[
+ C_n=\E\big[b(I)\,2^{\max(k(I)-n,0)}\big]\longrightarrow\infty.
+\]
+The same holds along any subsequence of target depths going to infinity.
+\end{theorem}
+
+\emph{Proof.} Suppose $C_n$ stays bounded along such a subsequence.
+Refine shallow leaves to depth $n$ without changing lists. Write
+$r=2^{-n}$ and let $\tau_n$ be $\sigma$ restricted to bins of mass
+at most $K\sqrt r$. The remaining bins number at most $1/(K\sqrt r)$.
+Sums of two remaining bins occupy length at most $2/K^2$ in total.
+By absolute continuity and independence, fix $K$ with
+$\tau_n(\T)\ge1/2$ for every $n$. Pass to a weak limit
+$\tau\le\sigma$ of these submeasures.
+
+Let $u_I$ be the successful mass on $I$ under $\tau_n\otimes\tau_n$.
+Each listed bin permits at most two partner bins, by dyadic subtraction.
+Thus $u_I\le2K^2 b(I)r$. Also $u_I\le\Prb(Z\in I)$, so
+\[
+ \sum_I u_I^2/|I|\le2K^2 C_n .
+\]
+Spread each $u_I$ uniformly over $I$. The resulting measures converge
+weakly to $\tau*\tau$ because the mesh vanishes, the total trimmed
+error is bounded by the original error and product laws converge weakly.
+The displayed bound gives an $L^2$ density by weak compactness in $L^2$.
+
+Normalize $\tau$ to $\nu$ and let $\nu*\nu=g\lam$. With $\kappa_z$
+the first-input conditional given the sum, modulation and Parseval give
+\[
+ \int g^2|\widehat\kappa_z(m)|^2\,d\lam(z)
+ =\sum_j|\widehat\nu(j+m)|^2|\widehat\nu(j)|^2\longrightarrow0 .
+\]
+Here $|\widehat\nu|^2\in\ell^2$. Correlations vanish by finite-support
+approximation. Averaging $|m|\le M$ and using the normalized character
+sum on each fiber gives zero conditional collision probability by
+dominated convergence. Thus conditionals are atomless. Under $\nu^2$
+the mean list length is still bounded and the error still tends to zero
+by domination. Yet truncating the list at any fixed size gives vanishing
+success since the largest conditional bin mass tends to zero. Markov's
+inequality handles the discarded lists. This contradiction proves the claim.
+\hfill$\square$
+
+\newpage
+\head{07 \quad / \quad INTERPRETATION}{What a construction still has to do}
+\note{The unresolved circle problem.}
+A simple absolutely continuous symmetric square would combine a density
+for the sum with almost sure determination of the unordered pair.
+For the conditional multiplicity viewpoint see
+\href{https://arxiv.org/pdf/1211.4007\#page=2}{Ku\l{}aga-Przymus, criterion (1)}.
+The previous draft constructs a different law for each tolerance.
+At each tolerance both exceptional length and exceptional sampling
+probability can be made small, while multiplicity remains essentially
+unbounded. No limiting law with exact recovery has been proved.
+
+\note{Three tests.}
+Exact recovery forces singularity to every nonidentity rotation by
+Theorem 1. Absolute continuity then requires the cost in Theorem 3 to
+diverge for any sequence of increasingly reliable readers. Even on
+each positive input restriction the sum density must escape $L^2$ by
+the last paragraph of page 6. These are necessary conditions. Satisfying
+them does not prove exact recovery.
+
+\note{Where the combination does work.}
+Let $R=\mathbb F_p[[t]]$ for an odd prime $p$ and draw independent Haar
+series $U,V$. In the compact additive group $R^2$ use the graph
+$(U,U^2)$. The observations $S=U+V$, $T=U^2+V^2$ give
+$(U-V)^2=2T-S^2$. The ring is a domain, so this determines the
+unordered pair. Also $(S,U-V)$ is Haar. Conditional on the first
+nonzero coefficient of $U-V$ being at $r$, squaring after division by
+$t^r$ gives a uniform nonzero square leading coefficient and independent
+uniform later coefficients. At every step the new coefficient has an
+invertible linear coefficient twice the leading digit. Thus the squared
+difference has density $2p^r$ on the stratum of order $2r$ with square
+leading coefficient, zero elsewhere. This integrates to one and has
+infinite second moment. The change back to $(S,T)$ preserves Haar.
+
+The group has exponent $p$, so any homomorphism to the circle has image
+of size at most $p$. Direct digit interleaving also loses information
+at finite depth, as recorded by the ternary experiment. The remaining
+construction problem is to handle ordinary carries without losing
+the delayed information after the first differing digit.
+
+\note{Verification.}
+The accompanying archive includes Lean 4.19 sources, a replay script,
+finite controls and this manuscript. Theorems 2 and 3, the witnesses of
+sharpness, the compact-group example and the passage to spectral
+multiplicity are written mathematics. Independent internal review
+does not establish literature priority.
+
+\end{document}
