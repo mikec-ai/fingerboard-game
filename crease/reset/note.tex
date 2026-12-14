@@ -1,0 +1,126 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.91in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What survives a fold?},pdfauthor={Crease research project}]{hyperref}
+\definecolor{ink}{HTML}{122E27}
+\definecolor{accent}{HTML}{B5411B}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 013 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Draft for independent review \quad / \quad Full resets}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{23}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\begin{document}\color{ink}\raggedbottom
+\titleline{What survives a fold?}
+\tagline{Lower bounds for precreasing with free, complete resets}
+
+At each of $n$ equally spaced sites on a strip, the desired crease is either a mountain or a valley. How many folds are needed if every unfolding is free but must restore the entire strip to flat? A site can be written again after a reset. Only its most recent sign counts.
+
+\head{Two lower bounds}
+Write $T_m=m(m+1)/2$. For $n\ge 2^m-1$ consecutive sites, request all the same sign or alternating signs. Start with blank paper. The following are necessary costs in two discrete models.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Motion & Lower bound & 15 sites & 1,023 sites \\
+\midrule
+All layers, infinite ends, no exterior bends & $T_m$ & 10 & 55 \\
+One rigid moving color, fresh bends only & $T_m-1$ & 9 & 54 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second model drops stack accessibility, collision and endpoint checks. It even lets a turn write outside the target. The table gives \emph{lower bounds}. The exact all-layer minimum on 15 sites is 11 by search. Both rows also hold with $n$ replaced by the number of odd sites when only odd sites must have a common sign. The even sites can be unconstrained.
+
+\head{Why the second row matters}
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf#page=3}{Cardinal et al., \emph{Algorithmic Folding Complexity}, \S1 and Theorems 1--2} state an $O(\log^2 n)$ upper bound using all layers, and an $\Omega(\log^2 n/\log\log n)$ lower bound even allowing some layers. If the inclusion on page 2 holds for their simple folds, the second row closes this asymptotic gap for these targets. The published construction is used as a reference. We have not verified its leading constant.
+
+The gap is explicitly highlighted in \href{https://courses.csail.mit.edu/6.849/fall12/lectures/C09.pdf#page=4}{MIT's 2012 notes, p.~4} and \href{https://www.jaist.ac.jp/~uehara/course/2020/i628/05pleats.pdf#page=17}{Uehara's 2020 slides, p.~17}. These date the question. They cannot establish present-day priority.
+
+\head{Where to challenge the result}
+Lean 4.19.0 verifies both rows from the indicated integer rules. The source-to-model argument on page 2 needs an independent reader. Try to exhibit a legal paid turn that changes an existing bend, moves two components through different signed rotations, or assigns equal signs to consecutive new bends in material order. Any such turn calls for a closer look at that inclusion.
+
+\textbf{Scope.} This draft does not address partial rewinds, unrestricted unfolding, general target strings or exact optimization. No claim of publication priority. The full proof files and independent tests accompany this note.
+
+\page{Follow the strip through the stack}{color}
+\tagline{How a simple fold maps to a two-color trace}
+
+\href{https://erikdemaine.org/papers/MapFolding/paper.pdf#page=6}{Arkin et al., \emph{When Can You Fold a Map?}, \S2, below Fig.~5} specify new creases at a common hinge. They propagate two local colors through the material. A conflict invalidates the fold. One color rotates rigidly through a half-turn while the other stays still. The later paper adopts this simple-fold framework.
+
+\begin{center}
+\begin{tikzpicture}[x=1.32cm,y=.75cm,font=\small]
+\foreach \a/\b/\col/\word in {0/1/sea/still,1/3/accent/moving,3/4/sea/still,4/6/accent/moving,6/7/sea/still}{
+ \draw[line width=3.1pt,\col] (\a,0)--(\b,0);
+ \node[\col] at ({(\a+\b)/2},-.54){\word};}
+\foreach \a/\s in {1/+,3/-,4/+,6/-}{\fill[ink] (\a,0) circle (2.5pt);\node[ink] at (\a,.61){$\s$};}
+\end{tikzpicture}
+
+\small\itshape Original material order. Each dot is a newly bent site.
+\end{center}
+
+\claim{The sign rule} Write $u_i\in\{0,1\}$ for the color on panel $(i,i+1)$. At a switch the outgoing and incoming panel rotations differ by $\theta(u_i-u_{i-1})$, where $\theta$ is the common signed half-turn. The relative rotation uses the same convention along the entire strip. Thus the signs of consecutive switches alternate. This argument avoids assumptions about the order of the layers in the stack.
+
+\claim{The coordinate rule} Normalize each phase to start flat at integer coordinates. For a world hinge $h$, each point stays put or moves from $x$ to $2h-x$. At a color change the two rules agree because $x=h$. A previously bent joint cannot change color across its two incident panels without opening the joint. Complete resets are the only allowed unfolding. On finite strips continue each endpoint color outward with no more switches.
+
+\claim{What Lean assumes} In \texttt{Colors.lean}, a move supplies its hinge, a Boolean function on panels and one direction bit. Every color switch must occur at the hinge and at a site still unwritten in this phase. Each such switch writes its sign. We omit the further requirements that the chosen stack be accessible and that the rotation avoid collisions. Dropping those tests enlarges the class of traces, which is safe for a lower bound.
+
+\claim{What Lean derives} Integer reflections preserve parity. Every switch on one turn therefore requests the same sign for both the uniform and the alternating targets. On an entire chosen parity class, a turn either writes exclusively there or skips it. Within any interval the difference of good and bad writes telescopes to a difference of endpoint colors, at most one. The proof applies to all traces allowed by the discrete rules.
+
+\page{How much work can a phase erase?}{phase}
+\tagline{The two local inequalities and the asymptotic argument}
+
+Let a phase be $k\ge1$ paid turns starting from flat. Let $L$ and $M$ be the counts of wrong or blank target sites before and after it. Let $A$ and $B$ count newly written correct and incorrect sites in the phase. The last sign wins and a bent site cannot be changed within this phase. Thus $d=L-M\le A$ and $B\le M$.
+
+\claim{Capacity} After a turn, the material at any coordinate $v$ came from $v$ or $2h-v$. Multiplicity at most doubles. Turn $i$ writes at most $2^{i-1}$ marks, of which at most $\lceil2^{i-1}/2\rceil$ can be correct by the color rule. Summing over $i=1,\ldots,k$ gives $A\le 2^{k-1}$. Also $A\le B+k$. Consequently
+\[
+\boxed{\quad d\le 2^{k-1},\qquad d\le M+k.\quad}
+\]
+
+\claim{All layers} On an infinite strip the first hinge $c$ identifies the points $c-a$ and $c+a$ permanently until reset. Every later crossing therefore has an opposite twin. Both sites must be allowed, and both request the same sign. Only the first hinge can be unpaired. This improves $A\le B+k$ to $A\le B+1$ and hence $d\le M+1$.
+
+\head{A short proof of the order}
+Set $w(i)=(s+1)/2^s$ for $2^s\le i<2^{s+1}$ and $\Phi(L)=\sum_{i=1}^L w(i)$. In the all-layer case a positive drop of $d$ removes weights starting at $M+1\ge d$. The weights never increase. The drop is bounded by $A_d=\sum_{i=d}^{2d-1}w(i)$. Since
+\[
+ A_{d+1}-A_d=w(2d)+w(2d+1)-w(d)\ge0,
+\]
+we get $A_d\le A_{2^{k-1}}=k$. Summing over phases, including any that made things worse, proves a cost of at least $\Phi(n)\ge \Phi(2^m-1)=T_m$.
+
+For the color model, choose the least $q\ge0$ with $2^q\ge T_m$. A program costing more than $T_m$ already satisfies the claim about order. Otherwise add $P=2^q-1$ to every error count. Now $d\le M+k\le (M+P)+1$ in every phase. The same potential argument gives
+\[
+ C\ge\Phi(n+P)-\Phi(P)\ge T_m-T_q.
+\]
+Since $q=O(\log m)$, this already yields the quadratic logarithm. The sharper additive correction on page 1 uses the separate arithmetic proof on page 4.
+
+\page{Why the correction is just one}{sharp}
+\tagline{Proof guide for the machine-checked budget induction}
+
+Let $F(c)$ be the greatest number of errors one could clear using the two local inequalities alone. Allow arbitrary abstract phases. In reverse order they satisfy
+\[
+ F(0)=0,\qquad F(c)=\max_{1\le k\le c}\min\{F(c-k)+2^{k-1},\,2F(c-k)+k\}.
+\]
+Each branch is increasing in $F(c-k)$ and equality is permitted by the numerical rules. We only need the upper direction. For $0\le r<m$ and $c=T_m-2-r\ge0$, prove
+\[
+ F(c)+2+D(m,r)\le 2^m,\qquad
+ D(m,0)=0,\quad D(m,r)=2^{r-1}+m-1\quad(r>0).
+\]
+The kernel checks initial budgets through 13. For $m\ge6$ consider a first phase of $k$ turns, leaving $M$ errors. Use induction on the band $m$ and then on the remaining budget.
+
+\claim{Same band} If $r+k<m$, use $D(m,r+k)\ge D(m,r)+2^{k-1}$ and the capacity inequality.
+
+\claim{One band lower} If $m\le r+k<2m-1$, put $s=r+k-m$. Then $M+2+D(m-1,s)\le 2^{m-1}$. If $s=0$, use $D(m,r)+2^{k-1}\le 2^{m-1}$. If $s>0$ and $k<m$, the two powers in $D(m,r)+2^{k-1}$ sum to at most $2^{m-1}$ and $D(m-1,s)$ covers $m-1$. Otherwise $s\ge r$ and $D(m,r)+k-2\le2D(m-1,s)$. Use $L\le2M+k$.
+
+\claim{Long jump} Set $e=r+k-(2m-1)\ge0$. Prepend $e$ abstract single-error repairs to the remaining run. Then $M+e+2\le 2^{m-2}$. Use $L\le2M+k$, $k-2e\le2m-1$, $D(m,r)\le2^{m-2}+m-1$, and $3m-4\le2^{m-2}$.
+
+At $r=0$, a budget of $T_m-2$ cannot clear $2^m-1$ errors. Any cheaper run can be padded with single-error repairs. Conversely $15\to5\to1\to0$ consumes $5+3+1$ abstract turns. Prepending a full dyadic band gives equality at every $m\ge4$ under these two inequalities. This supplies no physical folding sequence.
+
+\head{Audit trail}
+Run \texttt{sh verify.sh} in the accompanying folder. Inspect \texttt{Full.lean} for the exact all-layer statement, \texttt{Colors.lean} for the switch rule and \texttt{Result.lean} for the sharp color bound. The \href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/study-013.md}{research log} separates the model, searches, proof dependencies and open questions.
+\label{lastpage}\end{document}

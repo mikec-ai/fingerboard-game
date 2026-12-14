@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opposite marks · Crease 013</title>
+<style>
+:root{--paper:#f7f5ee;--ink:#172c27;--muted:#4a5b52;--line:#c9ccc0;--accent:#b03916;--m:#baffbb;--v:#ffac87;--hinge:#f4dd85;--mono:'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,sans-serif}
+main{width:min(1170px,92%);margin:auto}
+header,.row,.brand,.legend,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{height:74px;border-bottom:1px solid}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1.6px;gap:9px}
+.eyebrow,summary,footer,.legend,.label{font:bold 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.eyebrow{color:var(--accent)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(52px,5.9vw,77px);letter-spacing:-.075em;line-height:.99;padding:0 0 16px}
+h1 em{color:var(--accent);font:italic 1.12em/.89 Georgia,serif;letter-spacing:-.07em}
+h2{font-size:clamp(25px,2.7vw,34px);letter-spacing:-.05em;line-height:1.1}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.025em;margin-bottom:6px}
+p{color:var(--muted);text-wrap:pretty}
+strong{color:var(--ink)}
+button,summary{cursor:pointer;touch-action:manipulation}
+button{color:inherit;border:1px solid #adb4a9;border-radius:8px;background:none;font:600 14px/1.2 Arial,sans-serif;padding:9px 12px;min-height:44px}
+button:hover{border-color:currentColor}
+:is(button,summary):focus-visible{outline:3px solid #5783f1;outline-offset:3px}
+button:disabled{opacity:.38;cursor:default}
+#experiment{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(25px,5vw,70px);align-items:center;padding:38px 0}
+#intro{font-size:18px;max-width:43ch}
+.tabs{gap:7px}
+.tabs button{flex:1;padding-inline:6px}
+.tabs span{display:block;font:13px var(--mono);margin-top:4px}
+#settings{margin:25px 0;display:grid;gap:15px}
+.label{display:block;margin-bottom:7px}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#story{padding:17px 0 0;border-top:1px solid var(--line);min-height:132px}
+#story h2{margin-bottom:8px}
+#story[data-blocked=true] h2{color:var(--accent)}
+figure{border-radius:19px;background:#142c27;color:var(--paper);padding:clamp(16px,2vw,26px);box-shadow:0 10px 15px -12px #04180855;min-width:0}
+figure button{border-color:#7c9186}
+figure button:hover{border-color:var(--m)}
+#play{display:flex;align-items:center;gap:9px}
+#play svg{width:12px;height:12px}
+#brow{font:bold 13px/1.6 var(--mono);text-transform:uppercase;color:var(--hinge);letter-spacing:.08em}
+#pose{font-size:clamp(22px,2.1vw,27px);letter-spacing:-.045em;font-weight:700;line-height:1.15}
+#plot{display:block;width:100%;margin:10px 0 0;background:radial-gradient(#385048 .75px,transparent .9px) center/17px 17px;overflow:visible}
+#plot text{font:bold 16px var(--mono);fill:#dee9df;text-anchor:middle}
+#plot .caption{font-size:14px;letter-spacing:1px;fill:#b2c8ba}
+#plot .M{fill:var(--m)}
+#plot .V{fill:var(--v)}
+#plot .hit{stroke:#142c27;stroke-width:2.5}
+#plot .stamp{fill:var(--ink);font-size:19px}
+#plot .axis{font-size:15px;fill:#b2c8ba}
+#plot .gold{fill:var(--hinge)}
+#plot .ghost{fill:#93a89c}
+#plot .bad{fill:#ff936f}
+#plot .track{fill:none;stroke:#f4f3e9;stroke-width:6;stroke-linejoin:round;stroke-linecap:round}
+#plot .dashed{stroke-dasharray:6 6;stroke-width:2;stroke:#9aac9e}
+.legend{justify-content:center;gap:20px;font-size:12px;letter-spacing:0;text-transform:none;color:#deeadf}
+.legend b{font:inherit;font-weight:bold}
+.mint{color:var(--m)}
+.peach{color:var(--v)}
+.gold{color:var(--hinge)}
+.controls{padding-top:15px;border-top:1px solid #526760;margin-top:15px;display:flex;align-items:center;gap:12px}
+#steps{flex:1;display:flex;gap:6px}
+#steps button{flex:1;padding:9px 5px}
+#steps [aria-current=step]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+#sense{background:#25453d;border-color:#537168;min-width:122px}
+#sense b{display:inline-block;color:var(--hinge);margin-left:4px}
+#after{font:14px/1.4 var(--mono);color:#cadbce;text-align:center;padding-top:10px}
+#after strong{color:#fff}
+details{border-top:1px solid}
+summary{padding:19px 0;font-size:13px}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;margin:3px 0 30px}
+.notes p{font-size:15px}
+#cost{display:flex;align-items:center;gap:clamp(18px,4vw,48px);padding:24px clamp(18px,3vw,35px);border-radius:12px;background:#e8ebe0;margin-bottom:30px}
+#cost p{max-width:80ch}
+#cost p+p{margin-top:9px}
+#price{flex-shrink:0;font-size:clamp(46px,6.5vw,85px);line-height:1;letter-spacing:-.07em;font-weight:bold}
+#price em{font:italic .65em Georgia,serif;color:var(--accent);letter-spacing:-.06em}
+footer{font-size:11px;letter-spacing:.05em;padding:18px 0 24px;color:var(--muted);border-top:1px solid var(--line)}
+@media (max-width:980px){
+ #experiment{grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:20px;padding:24px 0}
+ #intro{font-size:16px}
+ h1{font-size:clamp(42px,5.7vw,56px)}
+ #story{min-height:137px}
+ .controls{gap:7px}
+ #sense{min-width:100px;padding-inline:6px}
+ #settings{margin:18px 0;gap:12px}
+ .legend{gap:13px}
+ .tabs span{font-size:12px}
+ .tabs button{font-size:13px}
+ main{width:94%}
+}
+@media (max-width:760px){
+ main{width:92%;max-width:530px}
+ header{height:56px}
+ .brand{font-size:23px}
+ .eyebrow{font-size:11px}
+ #experiment{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+ #experiment>section{display:contents}
+ #intro{max-width:none}
+ #story{order:2;min-height:0;padding:0 0 0 12px;border-top:none;border-left:3px solid var(--accent)}
+ #story h2{margin-bottom:5px}
+ h1{font-size:clamp(30px,8.3vw,45px);padding:0}
+ h1 br{display:none}
+ #settings{margin:0;gap:8px}
+ .label{display:none}
+ figure{padding:14px 12px}
+ #plot{margin:5px 0 0}
+ #plot text{font-size:20px}
+ #plot .axis,#plot .caption{font-size:18px}
+ #plot .stamp{font-size:22px}
+ #brow,#after{font-size:12px;letter-spacing:0}
+ .legend{font-size:11px}
+ .controls{margin-top:10px;padding-top:10px}
+ .controls .label{display:none}
+ #steps{gap:4px}
+ #steps button{font-size:13px}
+ #play{padding-inline:10px}
+ .notes{grid-template-columns:1fr;gap:16px}
+ #cost{align-items:start;flex-direction:column}
+ footer{flex-wrap:wrap}
+}
+@media (max-width:370px){
+ .brand{gap:4px}
+ .brand svg{width:28px}
+ h1{font-size:8.2vw}
+ .eyebrow{font-size:10px}
+ #intro,#story p{font-size:14px}
+ #sense{min-width:85px;font-size:12px}
+ .legend{gap:10px}
+ #plot .caption{font-size:17px}
+ .tabs span{font-size:11px;letter-spacing:-.05em;white-space:nowrap}
+ .tabs button{padding-inline:3px}
+}
+@media (min-width:761px) and (max-height:470px){
+ main{width:97%}
+ header{height:37px}
+ .brand{font-size:20px}
+ .brand svg{width:25px}
+ #experiment{padding:8px 0;gap:12px}
+ figure{padding:9px 12px}
+ h1{font-size:29px;padding-bottom:6px}
+ h1 br{display:none}
+ #intro,#story p{font-size:13px}
+ .label{display:none}
+ #settings{gap:6px;margin:12px 0}
+ #story{min-height:88px;padding-top:9px}
+ #story h2{font-size:21px}
+ #plot{height:180px;margin:0 auto}
+ #plot .caption,#plot .axis,#plot text{font-size:20px}
+ #brow,#after{font-size:11px}
+ #pose{font-size:19px}
+ .controls{margin-top:5px;padding-top:6px}
+ #after{padding-top:3px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 38 30" width="34" aria-hidden="true"><path fill="#ed481c" d="M0 0h28L10 30z"/><path fill="#8c2611" d="M10 30 16 9h22L23 30z"/><path fill="#ff784a" d="M10 30 16 9h22z"/></svg>Crease</div>
+ <div class="eyebrow">Study 013 &nbsp;/&nbsp; Full resets</div>
+</header>
+<div id="experiment">
+ <section>
+  <h1>One hinge, <br><em>opposite marks.</em></h1>
+  <p id="intro">Five mountains in four turns? Reverse a fold and watch what happens to its twin. Then try the shortcut with and without cut ends.</p>
+  <div id="settings">
+   <div><div class="label">Hinge sequence</div><div class="tabs" id="presets" role="group" aria-label="Hinge sequence">
+    <button data-plan="0" aria-pressed="true">Centered<span>3 · 4 · 5</span></button>
+    <button data-plan="1" aria-pressed="false">Shift left<span>2 · 3 · 4</span></button>
+    <button data-plan="2" aria-pressed="false">Shortcut<span>2 · 4 · 5 ↻ 3</span></button>
+   </div></div>
+   <div><div class="label">Paper</div><div class="tabs" id="paper" role="group" aria-label="Extent of the paper">
+    <button data-cut="0" aria-pressed="true">Infinite strip</button>
+    <button data-cut="1" aria-pressed="false">Cut at 0 &amp; 6</button>
+   </div></div>
+  </div>
+  <div id="story" aria-live="polite"><h2 id="headline"></h2><p id="detail"></p></div>
+ </section>
+ <figure>
+  <div class="row">
+   <div><div id="brow"></div><div id="pose"></div></div>
+   <button id="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path fill="currentColor" d="M1 0 L12 6 L1 12Z"/></svg><span>Replay</span></button>
+  </div>
+  <svg id="plot" role="img" viewBox="0 0 580 336" aria-labelledby="plotTitle plotDesc"></svg>
+  <figcaption>
+   <div class="legend">
+    <span class="mint"><b>M</b> Mountain</span>
+    <span class="peach"><b>V</b> Valley</span>
+    <span class="gold">○ Touch</span>
+   </div>
+   <div class="controls">
+    <div id="steps" role="group" aria-label="Inspect turn"></div>
+    <button id="sense" title="Reverse this turn’s fold direction">Reverse <b></b></button>
+   </div>
+   <p id="after" aria-live="polite"></p>
+  </figcaption>
+ </figure>
+</div>
+<details open>
+ <summary>Why the shortcut fails</summary>
+ <div class="notes">
+  <article><h3>Watch the crossings</h3><p>Each column follows an original site. Height gives its position just before the turn. Replay shows how every layer below the gold hinge reflects above it. A crossing bends. A peak that only touches the line keeps its old mark. With sense M, rising crossings make mountains and falling crossings make valleys. Sense V swaps these.</p></article>
+  <article><h3>Why pairs matter</h3><p>On the infinite strip, the first turn joins sites equally far from its hinge. They remain together, facing opposite ways, until a complete reset. Each later pair earns one mountain and leaves one valley. A phase can make at most one more mountain than valley.</p></article>
+  <article><h3>What changes at an end</h3><p>A cut removes the partner outside the paper. On the finite strip the shortcut makes four mountains and one valley. The free reset ↻ flattens the strip, keeping each mark. One last fold replaces the valley. The infinite strip forbids any bend outside sites 1–5.</p></article>
+ </div>
+ <article id="cost">
+   <div id="price">4 <em>vs.</em> 5</div>
+   <div>
+    <h3>Why the infinite strip needs a fifth turn</h3>
+    <p>Call the turns between resets a phase. In one phase, the opening turn can bend one site and the next can bend at most two. Those two must be opposite. Even a longer phase can make at most three mountains among five sites, since every mountain after the first needs a valley partner.</p>
+    <p>So a phase of one, two or three turns makes at most that many mountains. A single phase of four turns still makes at most three. No split of four turns can reach five. Five turns work by marking each site separately, resetting after each turn.</p>
+    <p>On cut paper, four turns are enough. Three would fail. Without a reset, multiple crossings alternate in direction and leave a valley. With a reset, a two-turn phase and one single turn can mark at most four sites in all.</p>
+   </div>
+ </article>
+</details>
+<footer><span>Five allowed sites · All layers turn together</span><span>Integer model · No partial unfolding</span></footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s)
+const plans=[[3,4,5],[2,3,4],[2,4,5,3]]
+const settings={plan:0,cut:false,turn:2,flips:new Set()}
+let timer=0, motion=0
+
+// The plotted windows include one extra position on each side. Before any
+// turn in these three plans, both omitted rays lie strictly away from the
+// hinge. At turn one the two rays head to opposite infinities.
+function trace({plan,cut,flips}) {
+  const frames=[], marks=Array(5).fill('·')
+  let x
+  for (const [i,h] of plans[plan].entries()) {
+    const reset=plan===2 && i===3
+    if (!i || reset) x=s=>s
+    const hits=new Map(), touch=[]
+    for(let s=cut?1:0;s<=(cut?5:6);s++){
+      if(x(s)!==h) continue
+      if(x(s-1)===x(s+1)) touch.push(s)
+      else hits.set(s,(x(s-1)<x(s+1))!==flips.has(i)?'M':'V')
+    }
+    const illegal=[...hits.keys()].find(s=>s<1||s>5)
+    if(illegal===undefined) for(const [s,mark] of hits) marks[s-1]=mark
+    frames.push({x,h,reset,hits,touch,illegal,marks:marks.slice()})
+    if(illegal!==undefined) break
+    const prev=x
+    x=s=>h+Math.abs(prev(s)-h)
+  }
+  return frames
+}
+function describe({h,reset,hits,touch,illegal,marks},i){
+  const sites=[...hits.keys()], [a,b,c]=sites
+  const material=s=>hits.get(s)==='M'?'mountain':'valley'
+  if(illegal!==undefined)
+    return ['A forbidden bend', 'Site '+illegal+' crosses the hinge along with site '+b+'. Only 1–5 may bend. Cut the ends to turn site '+illegal+' into an endpoint and try this turn again.']
+  if(reset)
+    return [marks.every(m=>m==='M')?'Five in four turns':'The last mark wins',
+      'The free reset flattens the strip and keeps its marks. Hinge 3 writes a '+material(3)+' at site 3. '+(marks.every(m=>m==='M')?'All five are now mountains.':'Reverse a valley at the turn that made it.')]
+  if(!i)
+    return ['The first fold stands alone','Only site '+h+' crosses the hinge. Reflecting the left side brings sites '+(h-1)+' and '+(h+1)+' together. Their orientations are now opposite.']
+  if(c!==undefined)
+    return ['Three crossings at once','Sites '+a+' and '+c+' each take a '+material(a)+'. Site '+b+' takes a '+material(b)+'. A complete reset before turn 4 lets you change site 3 alone.']
+  if(b!==undefined)
+    return ['One of each', 'Site '+a+' gets a '+material(a)+' and site '+b+' a '+material(b)+'. '+(touch.length?'Site '+touch[0]+' only touches the hinge. Both neighbors move together, so its mark stays.':'The two slopes are opposite. Reversing this turn swaps the two marks.')]
+  return ['The missing twin','Site 0 is a cut edge. It cannot bend, so site '+a+' gets a '+material(a)+' alone.'+(touch.length?' Site '+touch[0]+' only touches the hinge.':'')]
+}
+function draw({h,x,hits,touch,illegal,marks},animate){
+  const cut=settings.cut
+  // Each original material site keeps its horizontal coordinate. Vertical
+  // position is its world coordinate, not physical thickness or height.
+  const X=s=>290+(s-3)*72
+  const centers=Array.from({length:7},(_,s)=>s)
+  const lo=Math.min(...centers.map(x)),hi=Math.max(...centers.map(x))
+  const Y=v=>136-(v-(lo+hi)/2)*Math.min(81,162/(hi-lo))
+  const y=Y(h)
+  const line=(x1,y1,x2,y2,attrs='')=>'<path d="M'+x1+' '+y1+'L'+x2+' '+y2+'" '+attrs+' />'
+  const text=(x,y,t,cls='')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'">'+t+'</text>'
+  const dot=(s,r,attrs='')=>'<circle cx="'+X(s)+'" cy="'+Y(x(s))+'" r="'+r+'" '+attrs+'/>'
+  const mixed=[...hits].map(([s,m])=>'Site '+s+' bends '+m).concat(touch.map(s=>'Site '+s+' touches'))
+  let svg='<title id="plotTitle">Before folding at '+h+'</title><desc id="plotDesc">'+mixed.join('. ')+'. Marks '+marks.join(' ')+'</desc>'
+  svg+=text(290,19,'POSITION BEFORE THE TURN','caption')
+  for(const s of centers)svg+=line(X(s),36,X(s),237,'stroke="#496155" stroke-dasharray="3 5"')
+  for(let i=lo;i<=hi;i++) svg+=text(24,Y(i)+6,i,i===h?'gold':'axis')
+  svg+=line(45,y,553,y,'stroke="#f4dd85" stroke-width="2" stroke-dasharray="9 5"')
+  svg+='<path class="track" id="profile" d="M'+centers.map(s=>X(s)+' '+Y(x(s))).join('L')+'"/>'
+  if(animate) svg+='<path id="reflection" stroke="#f4dd85" stroke-linejoin="round" stroke-linecap="round" stroke-width="5" fill="none"/>'
+  for(const s of [0,6]){
+    if(!cut){
+      const out=s?s+1:s-1
+      svg+=line(X(s),Y(x(s)),X(s)+.39*(X(out)-X(s)),Y(x(s))+.39*(Y(x(out))-Y(x(s))),'class="track dashed"')
+    }else svg+=line(X(s),Y(x(s))-10,X(s),Y(x(s))+10,'stroke="#f7f5ee" stroke-width="3"')
+  }
+  for(const s of centers){
+    const mark=hits.get(s)
+    if(mark){
+      svg+=dot(s,19,'class="hit '+(s===illegal?'bad':mark)+'" data-hit="'+s+'"')
+      svg+=text(X(s),Y(x(s))+7,s===illegal?'×':mark,'stamp')
+    }else if(touch.includes(s)) svg+=dot(s,12,'data-touch="'+s+'" stroke="#f4dd85" stroke-width="4" fill="#142c27"')
+    else svg+=dot(s,5,'stroke="#f7f5ee" stroke-width="3" fill="#142c27"')
+    svg+=text(X(s),254,s,s===illegal?'bad':s===0||s===6?'ghost':'')
+  }
+  svg+=text(290,282,illegal===undefined?'MARKS AFTER THIS TURN':'MARKS BEFORE BLOCKED TURN','caption')
+  marks.forEach((m,i)=>{
+    const center=X(i+1),fresh=hits.has(i+1)&&illegal===undefined
+    svg+='<rect x="'+(center-24)+'" y="292" width="48" height="38" rx="6" fill="#28463b" '+(fresh?'stroke="'+(m==='M'?'#baffbb':'#ffac87')+'" stroke-width="2"':'')+'/>'
+    svg+=text(center,318,m,m)
+  })
+  $('#plot').innerHTML=svg
+  cancelAnimationFrame(motion)
+  if(animate){
+    // Reflect only the moving portions of the graph, leaving the before
+    // picture in place. Interpolation illustrates a coordinate change.
+    const start=performance.now()
+    const picture=$('#reflection')
+    function tween(now){
+      const t=Math.min(1,Math.max(0,(now-start-300)/760))
+      let d=''
+      const reflect=s=>X(s)+' '+Y(h-(h-x(s))*Math.cos(Math.PI*t))
+      for(let s=0;s<6;s++)
+        if(x(s)<h || x(s+1)<h) d+='M'+reflect(s)+'L'+reflect(s+1)
+      picture.setAttribute('d',d)
+      picture.setAttribute('opacity', Math.max(0,Math.min(1,(now-start-200)/150,(1440-now+start)/230)))
+      if(now-start<1450) motion=requestAnimationFrame(tween)
+    }
+    motion=requestAnimationFrame(tween)
+  }
+}
+function render(replaying=false){
+  const frames=trace(settings)
+  const {plan,cut,flips}=settings
+  const i=settings.turn=Math.min(settings.turn,frames.length-1)
+  const frame=frames[i],blocked=frame.illegal!==undefined
+  const [title,detail]=describe(frame,i)
+  $('#headline').textContent=title
+  $('#detail').textContent=detail
+  $('#story').dataset.blocked=blocked
+  $('#brow').textContent='Turn '+(i+1)+' / '+plans[plan].length+(frame.reset?' · Reset first':'')
+  $('#pose').textContent='Hinge '+frame.h+(blocked?' · Blocked':'')
+  $('#after').innerHTML=blocked?'Turn blocked at site '+frame.illegal:'<strong>'+frame.marks.filter(m=>m==='M').length+' / 5</strong> mountains'
+  $('#after').dataset.marks=frame.marks.join('')
+  $('#play span').textContent=timer?'Pause':'Replay'
+  $('#sense b').textContent=flips.has(i)?'V':'M'
+  $('#sense').setAttribute('aria-label','Reverse turn '+(i+1)+', current sense '+(flips.has(i)?'valley':'mountain'))
+  $('#sense').disabled=blocked
+  document.querySelectorAll('[data-plan]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.plan===plan))
+  document.querySelectorAll('[data-cut]').forEach(b=>b.setAttribute('aria-pressed',Boolean(+b.dataset.cut)===cut))
+  const steps=$('#steps')
+  if(steps.children.length!==plans[plan].length){
+    steps.replaceChildren()
+    plans[plan].forEach((_,index)=>{
+      const b=document.createElement('button')
+      b.textContent=plan===2 && index===3?'↻ 4':index+1
+      b.setAttribute('aria-label','Turn '+(index+1)+(index===3?' after reset':''))
+      b.onclick=()=>{stop();settings.turn=index;render()}
+      steps.append(b)
+    })
+  }
+  Array.from(steps.children).forEach((b,index)=>{
+    b.setAttribute('aria-current',index===i?'step':'false')
+    b.disabled=index>=frames.length
+  })
+  draw(frame,replaying && !blocked && !matchMedia('(prefers-reduced-motion: reduce)').matches)
+}
+function stop(){clearInterval(timer);timer=0}
+$('#play').onclick=()=>{
+  if(timer)stop()
+  else{
+    settings.turn=0
+    timer=setInterval(()=>{
+      if(++settings.turn===trace(settings).length-1)stop()
+      render(true)
+    },1500)
+  }
+  render(Boolean(timer))
+}
+$('#sense').onclick=()=>{
+  stop()
+  const {turn,flips}=settings
+  if(flips.has(turn))flips.delete(turn)
+  else flips.add(turn)
+  render()
+}
+document.querySelectorAll('[data-plan]').forEach(b=>b.onclick=()=>{
+  stop()
+  settings.plan=+b.dataset.plan
+  settings.turn=plans[settings.plan].length-1
+  settings.flips.clear()
+  render()
+})
+document.querySelectorAll('[data-cut]').forEach(b=>b.onclick=()=>{
+  stop()
+  settings.cut=Boolean(+b.dataset.cut)
+  render()
+})
+render()
+</script>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The slanted ruler · Crease 013</title>
+<style>
+:root{--paper:#f7f5ee;--ink:#172c27;--muted:#4a5b52;--line:#c9ccc0;--accent:#b03916;--mint:#baffbb;--gold:#f4dd85;--mono:'Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Arial,sans-serif}
+main{width:min(1120px,92%);margin:auto}
+header,.brand,.row,.tabs,footer{display:flex;align-items:center;justify-content:space-between;gap:9px}
+header{height:70px;border-bottom:1px solid}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1.6px}
+.label,footer{font:bold 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.eyebrow,a{color:var(--accent)}
+a{text-underline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(44px,5.4vw,67px);letter-spacing:-.075em;line-height:.96}
+h1 em{color:var(--accent);font:italic 1.13em/.9 Georgia,serif;letter-spacing:-.07em;white-space:nowrap}
+h2{line-height:1.1;font-size:clamp(24px,2.2vw,31px);letter-spacing:-.04em}
+h3{font-size:20px;line-height:1.25;letter-spacing:-.025em;margin:8px 0}
+p{color:var(--muted);text-wrap:pretty}
+strong{color:var(--ink)}
+button,input{cursor:pointer;touch-action:manipulation}
+button{color:inherit;border:1px solid #adb4a9;border-radius:8px;background:none;font:bold 17px/1.2 Arial,sans-serif;padding:7px;min-height:44px;min-width:44px}
+button:hover{border-color:currentColor}
+:is(button,input,a):focus-visible{outline:3px solid #5783f1;outline-offset:3px}
+button:disabled{opacity:.38;cursor:default}
+#experiment{display:grid;grid-template-columns:minmax(0,46fr) minmax(0,54fr);gap:clamp(26px,6vw,84px);align-items:center;padding:32px 0}
+#intro{font-size:18px;margin:20px 0 26px;max-width:42ch}
+.tabs{margin:8px 0 20px}
+.tabs button{flex:1}
+.tabs [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+input{accent-color:var(--accent);flex:1;min-width:0;margin:0 7px;height:44px}
+#parts{font:bold 28px var(--mono)}
+#steps{margin-top:21px;border-top:1px solid var(--line);padding-top:18px;min-height:100px}
+#steps h2{margin-bottom:8px}
+figure{background:#142c27;color:var(--paper);border-radius:18px;padding:20px 24px;min-width:0}
+#plot{width:100%;display:block;margin:6px auto;max-height:494px}
+#plot text{font:bold 16px var(--mono);fill:#d1e6da;text-anchor:middle}
+#plot .letter{font:italic bold 23px Georgia,serif;fill:var(--gold)}
+#gridSize{color:var(--mint)}
+#ratio{color:var(--gold)}
+#height{border:1px solid #889c8e;color:inherit;font-size:14px;padding-inline:12px}
+#height[aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#fit{font:bold 14px var(--mono);white-space:nowrap;color:var(--mint)}
+#fit[data-fits="false"]{color:#ffac87}
+#challenge{border-top:1px solid #476055;margin-top:13px;padding-top:12px}
+#ruler{text-align:center;font:bold 14px var(--mono);color:var(--gold)}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:31px;border-top:1px solid;padding:24px 0 30px}
+.notes p{font-size:15px}
+footer{font-size:11px;color:var(--muted);border-top:1px solid var(--line);padding:18px 0 24px}
+@media (max-width:930px){
+ #experiment{gap:24px}
+ h1{font-size:5.6vw}
+ #intro{font-size:16px;margin:14px 0}
+ .tabs{margin-bottom:11px}
+ #steps{margin-top:14px;padding-top:12px}
+ figure{padding:14px}
+ figure .label{font-size:11px}
+}
+@media (max-width:740px){
+ main{max-width:510px}
+ header{height:55px}
+ .brand{font-size:23px}
+ #experiment{display:flex;flex-direction:column;align-items:stretch;gap:10px;padding:18px 0 22px}
+ #experiment>section{display:contents}
+ h1{font-size:clamp(35px,10vw,54px)}
+ h1 br{display:none}
+ #intro{margin:0;font-size:15px}
+ .tabs{margin:5px 0 4px}
+ .label{font-size:11px}
+ #parts{font-size:22px}
+ #steps{order:2;padding:0 0 0 12px;border-top:none;border-left:3px solid var(--accent);margin:4px 0 0;min-height:auto}
+ #steps h2{margin-bottom:5px}
+ #plot text{font-size:18px}
+ #plot .letter{font-size:25px}
+ #ruler{font-size:12px}
+ .notes{grid-template-columns:1fr;gap:20px}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:360px){
+ h1{font-size:9.4vw}
+ figure .label,.eyebrow{font-size:10px}
+ figure{padding:11px}
+ #fit,#height{font-size:12px}
+ #height{padding-inline:7px}
+ .brand{font-size:21px}
+ .brand svg{width:28px}
+}
+@media(min-width:741px) and (max-height:480px){
+ main{width:96%}
+ header{height:38px}
+ .brand{font-size:21px}
+ #experiment{padding:8px 0;gap:16px}
+ #plot{height:216px;margin:0 auto}
+ #challenge{margin-top:5px;padding-top:5px}
+ #plot text{font-size:19px}
+ h1{font-size:31px}
+ h1 br{display:none}
+ #intro,#steps p{font-size:13px}
+ #intro,.tabs{margin:7px 0}
+ #parts{font-size:22px}
+ #steps{margin-top:8px;padding-top:8px;min-height:83px}
+ #steps h2{font-size:21px;margin-bottom:4px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 38 30" width="34" aria-hidden="true"><path fill="#ed481c" d="M0 0h28L10 30z"/><path fill="#8c2611" d="M10 30 16 9h22L23 30z"/><path fill="#ff784a" d="M10 30 16 9h22z"/></svg>Crease</div>
+ <div class="eyebrow label">Study 013 &nbsp;/&nbsp; Row, 1893</div>
+</header>
+<div id="experiment">
+ <section>
+  <h1>The <em>slanted ruler.</em></h1>
+  <p id="intro">How do you get fifths by folding in halves? Make a grid on one sheet, then tilt the edge of another sheet across it. Try thirds and sevenths on the same grid.</p>
+  <div>
+   <div class="label">Folds to prepare the guide</div>
+   <div class="tabs" role="group" aria-label="Folds to prepare the guide">
+    <button aria-pressed="false">2</button><button aria-pressed="true">3</button>
+    <button aria-pressed="false">4</button><button aria-pressed="false">5</button>
+   </div>
+   <div class="row"><label class="label" for="q">Equal parts along AB</label><output id="parts" for="q">5</output></div>
+   <div class="row">
+    <button id="less" aria-label="One fewer part">−</button>
+    <input type="range" min="2" max="8" value="5" step="1" id="q">
+    <button id="more" aria-label="One more part">+</button>
+   </div>
+  </div>
+  <div id="steps" aria-live="polite"><h2 id="title"></h2><p id="how"></p></div>
+ </section>
+ <figure>
+  <div class="row label"><span id="gridSize"></span><span id="ratio"></span></div>
+  <svg id="plot" viewBox="0 0 468 504" role="img" aria-labelledby="plotTitle plotDescription"></svg>
+  <figcaption>
+   <div id="ruler"></div>
+   <div id="challenge" class="row">
+    <button id="height" aria-pressed="false">Trim to ¾ height</button>
+    <span id="fit" aria-live="polite"></span>
+   </div>
+  </figcaption>
+ </figure>
+</div>
+<section class="notes">
+ <article>
+  <div class="eyebrow label">01 &nbsp; / &nbsp; The source</div>
+  <h3>A second piece of paper</h3>
+  <p>T. Sundara Row describes a rectangle with equally spaced perpendiculars. Lay one end of the edge at zero and the other on a chosen perpendicular. The crossings divide the edge. Row calls for an edge longer than the span.</p>
+  <p><a href="https://archive.org/download/geometricexerci00raogoog/geometricexerci00raogoog.pdf#page=87" target="_blank" rel="noopener noreferrer"><cite>Geometrical Exercises in Paper Folding</cite>, Madras, 1893, §30, p. 71 (PDF)</a></p>
+ </article>
+ <article>
+  <div class="eyebrow label">02 &nbsp; / &nbsp; Our variation</div>
+  <h3>One grid, many divisions</h3>
+  <p>Fold a unit square in half repeatedly, turning all layers in the same direction across the width. Open it flat. Use the two edges too. A unit edge AB can also lie along the base when the span equals one. We include this case beyond Row’s slanted setup. The dots show where to mark AB. Only folds to prepare the grid count.</p>
+ </article>
+ <article>
+  <div class="eyebrow label">03 &nbsp; / &nbsp; Why it works</div>
+  <h3>Equal runs, equal lengths</h3>
+  <p>Moving along a straight line at a fixed angle, equal horizontal steps cover equal distances. Take the largest whole number of grid intervals per step that fits. This gives the lowest possible rise from A among such placements.</p>
+  <p id="math"></p>
+ </article>
+</section>
+<footer><span>Counted &nbsp; / &nbsp; Midpoint folds on the guide only</span><span>Alignment, transfer and workpiece creasing excluded</span></footer>
+</main>
+<script>
+'use strict'
+const $=s=>document.querySelector(s)
+let k=3, trimmed=false
+const size=384, x0=42, y0=420
+const point=(x,y)=>x+','+y
+const path=(d,attrs)=>'<path d="'+d+'" fill="none" '+attrs+'/>'
+const text=(x,y,t,cls='')=>'<text x="'+x+'" y="'+y+'" class="'+cls+'">'+t+'</text>'
+const circle=(x,y,r,attrs)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" '+attrs+'/>'
+function draw(q,Q,s,run,rise){
+  const xB=x0+size*run,yB=y0-size*rise
+  const spacing=size/Q, last=q*s
+  let svg='<title id="plotTitle">Divide AB into '+q+' equal lengths</title>'+
+    '<desc id="plotDescription">From the lower left corner A to guide '+last+' of '+Q+'. The '+(q-1)+' internal points divide the unit edge into equal parts.</desc>'
+  svg+='<rect x="42" y="36" width="384" height="384" fill="#1c3a32"/>'
+  for(let j=0;j<=Q;j++){
+    const x=x0+j*spacing
+    const selected=j<=last && j%s===0
+    if(j<Q && j%2===0)svg+='<rect x="'+x+'" y="36" width="'+spacing+'" height="384" fill="#25463d"/>'
+    svg+=path('M'+x+' 36V420','data-guide="'+j+'" stroke="'+(selected?'#9be3af':'#496359')+'" stroke-width="'+(selected?1.8:1)+'"')
+    // Always label B. Other guide numbers need room for two digits.
+    if(j===last || Q<=8 || (j% (Q/8)===0 && Math.abs(j-last)*spacing>=32))
+      svg+=text(x,445,j)
+  }
+  svg+=path('M42 36H426M42 420H426','stroke="#c4e7cf" stroke-width="1.5"')
+  svg+=path('M42 36A384 384 0 0 1 426 420','stroke="#c0dbce" stroke-width="2" stroke-dasharray="5 7"')
+  if(trimmed){
+    svg+='<rect x="42" y="36" width="384" height="96" fill="#142c27" opacity=".88"/>'
+    svg+=path('M42 132H426','id="cut" stroke="#ffac87" stroke-dasharray="8 5" stroke-width="3"')
+    svg+=text(18,138,'¾')
+  }
+  const edge='M'+point(x0,y0)+'L'+point(xB,yB)
+  svg+=path(edge,'stroke="#142c27" stroke-linecap="round" stroke-width="11"')
+  svg+=path(edge,'id="edge" stroke="#f4dd85" stroke-width="6" stroke-linecap="round"')
+  svg+=path('M42 485H426','stroke="#f4dd85" stroke-width="4"')
+  for(let j=0;j<=q;j++){
+    const t=j/q
+    const endpoint=j===0||j===q
+    svg+=circle(x0+t*size*run,y0-t*size*rise,endpoint?8:Math.min(7,145/q),
+      'data-mark="'+j+'" fill="'+(endpoint?'#f4dd85':'#baffbb')+'" stroke="#142c27" stroke-width="3"')
+    svg+=path('M'+(x0+t*size)+' 475v20','data-tick="'+j+'" stroke="#f4dd85" stroke-width="3"')
+  }
+  svg+=text(17,427,'A','letter')+text(xB+23,yB+7,'B','letter')
+  svg+=text(17,492,'A','letter')+text(450,492,'B','letter')
+  $('#plot').innerHTML=svg
+}
+function render(){
+  const Q=2**k, slider=$('#q')
+  slider.max=Q
+  const q=Number(slider.value)
+  const s=Math.floor(Q/q), span=q*s, run=span/Q, rise=Math.sqrt(1-run**2)
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-pressed',Number(b.textContent)===k))
+  $('#less').disabled=q===2
+  $('#more').disabled=q===Q
+  $('#parts').value=q
+  $('#gridSize').textContent=Q+' grid intervals'
+  $('#ratio').textContent='Span '+span+' / '+Q
+  $('#ruler').textContent=q+' equal lengths of 1/'+q
+  $('#title').textContent=rise?'Tilt B to line '+span+'.':'Lay AB along the base.'
+  const rule=s===1?'Use every grid line':'Count off groups of '+s+' intervals'
+  $('#how').textContent='Keep A at zero. '+rule+' up to B. '+(rise?'The dotted arc keeps AB one unit long.':'The grid already fits these divisions exactly.')
+  $('#math').textContent='Intervals per step = ⌊'+Q+'/'+q+'⌋ = '+s+'. Run = '+span+'/'+Q+'. Rise = '+(rise?'√(1 − ('+span+'/'+Q+')²) ≈ '+rise.toFixed(4):'0')+'.'
+  const fits=!trimmed || rise<=.75
+  $('#height').setAttribute('aria-pressed',trimmed)
+  $('#height').textContent=trimmed?'Restore sheet':'Trim to ¾ height'
+  $('#fit').textContent='Rise '+rise.toFixed(3)+(fits?' · Fits':' · Miss')
+  $('#fit').dataset.fits=fits
+  if(!fits){
+    $('#title').textContent='B falls outside the guide.'
+    $('#how').textContent='Even the widest possible span leaves B above the cut. Try a different number of parts or restore full height.'
+  }
+  draw(q,Q,s,run,rise)
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{k=Number(b.textContent);render()})
+$('#height').onclick=()=>{trimmed=!trimmed;render()}
+$('#q').oninput=render
+$('#less').onclick=()=>{$('#q').stepDown();render()}
+$('#more').onclick=()=>{$('#q').stepUp();render()}
+render()
+</script>
+</body>
+</html>

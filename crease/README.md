@@ -14,6 +14,10 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 013 · What survives a fold?
+
+[See the reset proofs and tests](reset/README.md), [compare an infinite strip with cut paper](reset/demo/index.html) or [try the historical ruler](reset/history/guide.html). The full-reset model permits repeated writes after unfolding and has its own isolated verification command, `sh crease/reset/verify.sh`. Earlier studies concern different objectives.
+
 ## Study 012 · Fold to one
 
 [Try the deadline puzzle and run the audit](slack/README.md). On 31 equal panels, two of 1,461,494 hinge sequences finish in five turns. The new search spends only the remaining capacity and checks partial signs. The study includes sparse and million-panel experiments, an eight-page paper, Lean proofs and two timing protocols. Run `node crease/slack/check.mjs` on Node 24 or visit `/crease/slack/demo/` in development. The combined checks now cover Studies 009–012.
