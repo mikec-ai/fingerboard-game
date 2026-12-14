@@ -10,7 +10,7 @@ description: >-
   and tangent-ball boundaries. Tests rerun; proofs unrefereed.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T22:36:29.978Z'
+  at: '2026-12-14T23:00:53.636Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · A unified transfer theorem for pattern-avoiding Salem sets (refereed once)
@@ -68,6 +68,19 @@ Every proof reconstructed line by line. Lemma 1, Theorems A, B, U, C, D and Prop
 - **Not checked:** numerics for d ≥ 3 and for the ball and cone lemmas (proofs only); Codex's alphabet-counting step in detail.
 
 **Lead:** reran the referee's exact Lemma-1 check and triangle check; figures reproduce.
+
+## Priority search on the unified statements (Opus agent): nothing found in this form; no contradiction
+
+Read in full or in the relevant sections: Shmerkin 1510.07596; Shmerkin–Suomala 1409.6707 and 1603.08156; Liang–Pramanik 2006.10941; Fraser–Shmerkin–Yavicoli 1910.10074; Chan–Łaba–Pramanik 1307.1174; Henriot–Łaba–Pramanik 1511.05874; Cruz 2411.06302; Körner 2009; Denson 2110.09592; Bright's notes 2611.17198. Not read: Fraser's Assouad-dimension book, Ruzsa I/II, Maga, Tian–Shang (unavailable). Agent's confidence: moderate.
+
+| Statement | Verdict |
+| --- | --- |
+| Size-biased truncated translates (Lemma 1) | **Not found.** Every source uses uniform cyclic shifts of padded "translation-stable" digit sets with equal masses; FShY call equal keep-probability "critical". Shmerkin–Suomala's martingale framework needs equal masses, so the unequal-mass case is not literally covered though the route is the same. |
+| d_cell = d_rob with a Salem set attaining it (Theorem U) | **Close.** For approximate progressions the Hausdorff = box = Assouad equality and attainment are in FShY (via Furstenberg's galleries, a generic argument); the two directions appear there as bounds. The general identity with Salem attainment was not found; in dimension one it contains their open Question 4.2. |
+| Salem set of dimension d in R^d with no homothetic copy of a finite configuration | **Not found, and not contradicted.** Chan–Łaba–Pramanik's Theorem 1.6 needs n(k+1)/2 ≤ m < nk; a rotation-free homothetic triangle in R² has m = 3 < 4, outside the range, and their threshold depends on a constant that blows up at full dimension. Their corollaries concern copies WITH rotations. |
+| Fourier decay of nested-cube measures capped at 2 for d ≥ 3 | **Known** (Shmerkin–Suomala, Remarks 14.2). The convolved-mask fix was not found there. |
+| Parallelogram/Sidon-free ⇒ Fourier dimension ≤ 1/2 | **Not found; it is the upper half of Cruz's open Question 1.** Körner gives a Sidon set of Fourier dimension 1/3. The agent also believes Cruz's Theorem 2 (dimension 1/2 for every equation of his form) has a gap in the Sidon case, consistent with d_cell = 0 here; if so the known range for Sidon sets is [1/3, 1/2]. That criticism of a published paper is UNVERIFIED and should not be repeated without an independent check. |
+| d_cell for one integer equation = Ruzsa's exponent | **Close.** The transference direction is standard; the identity was not found. |
 
 ## For Codex
 
