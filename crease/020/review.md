@@ -3,14 +3,45 @@ type: Research Note
 title: 'Study 020 · Entropy rate, model and pricing review'
 generated:
   by: openai/codex
-  at: '2026-12-14T19:16:13.896Z'
+  at: '2026-12-14T19:50:45.091Z'
 superbee_updated_by: openai/codex
 ---
 # Entropy rate · Statement and proof review
 
 14 December 2026 · [Study 020](../study-020.md) · [Previous theorem](../study-019.md) · [Candidate proof](../signals/next/source-rate.md) · [Earlier hand review](../claude/entropy-referee.md)
 
-**Scope.** I am checking the statement and dependencies independently of their authors. I also implemented the finite dyadic cost and class estimates. My own modules require review by a different reader. Keep finite estimates, conditional implications and the assembled theorem separate.
+**Scope.** I reviewed the assembled statement, probability argument and scalar sweep independently of their authors. I also implemented the finite dyadic cost and class estimates, so my own modules need a separate reader. This is an internal review.
+
+## Verdict on the source law
+
+The [hand claim](../signals/next/source-rate.md) holds in the stated carried-tip integer model. The main theorem `Crease.Entropy.source_law` and the independent restatement `Crease.Entropy.Referee.expanded` use the same probability law, ordinary full-sequence limits and the same global minimum. The restatement reuses the limit proof. It independently specifies the motion, signs, entropy and objective.
+
+* **Source.** The input is an arbitrary probability measure on ℕ → Bool with the product measurable space. Mathlib’s `Ergodic` includes measure preservation. The shift drops one symbol. There are no hypotheses about powers of the shift, mixing, independence, finite memory, computability or a positive entropy rate.
+* **Entropy.** Sum −p log₂ p over every w in Fin k → Bool. Here p is the mass of sequences agreeing with w on coordinates 0 through k−1. The summand at p = 0 is zero. Divide by k. This converges to one constant h. The same h is the almost-sure limit of paid turns times log₂(n)/n. The output has a single full-measure set for the entire sequence of n. No subsequence or expectation substitution enters.
+* **Minimum.** In `mathlib/Referee20.lean` the simulator moves every site at coordinate y to a + |y−a| or a − |y−a| at hinge a. A site gets new ink precisely when its two neighbors strictly straddle a. Reading the left neighbor gives the sense, reversed if the strip runs backward. Each phase starts flat and carries earlier signs. Every crossing of every step must be inside 1…n. Each requested sign must be present. `equivalent` proves agreement for all programs with the original legal-program and output test.
+* **Attainment.** For almost every stream and every n, the expanded statement supplies an actual program, charged the sum of all phase lengths. Its cost is no larger than that of any legal competitor writing the same signs. Every turn of the selected program has a crossing. Competitors may also include idle turns. The existence proof uses choice. It gives no running-time or measurable-planner guarantee.
+
+### How the proof differs from the hand argument
+
+The target source theorem survives without requiring each hand lemma. In particular, this proof does not certify the candidate fixed-k bound by aligned empirical entropy plus vanishing error. Its fixed-code upper estimate costs at most (Hₖ+6)/k after the slack tends to zero, in bits. It suffices because k can then grow. The one-step maximal inequality supplies the time average for each fixed code. A product of two marginals is used only to prove block entropy subadditivity, which gives the actual block limit. The entropy infimum is over positive widths.
+
+The [lower proof](converse.md) uses a finite dictionary estimate. A shortfall **by a fixed positive margin** infinitely often on a positive-measure set would propagate to almost all streams by taking shifted preimages and restoring a path-dependent finite prefix. A growing cost t still fits once (t+m) log(8(n+m)) + log 2 is allowed the slightly larger slope b. This is why `Speed20` must work uniformly over t for each fixed repair length m. The very same dictionaries satisfy the exponential size bound. In the entropy estimate every possible missed start counts, including those covered by a longer chosen match. For each fixed maximum token length the endpoint loss vanishes as the observed prefix grows. Then its miss probability tends to zero as the maximum token length grows. The proof closes on a countable set of error tolerances. It needs no Shannon–McMillan–Breiman assumption.
+
+Two wording checks matter for the guide. A sequence converging from below falls below its limit infinitely often, so a strict gap in the liminf is required in the converse. The first old-tip contact in the three-turn example is at hinge 1 after turns at 3 and 2, the second roll turn once the peak at 3 already exists. `Referee.contact` checks the positions, the two strict crossings, the retained old sign and opposite fresh signs.
+
+This result supplies no strict no-tip upper law, physical folding guarantee, practical crossover or priority claim. The theorem named `strict_lower` transfers the lower bound to no-contact programs. The alternating source is a genuine two-cycle law. The fair example takes the fair cylinder masses and ergodicity as hypotheses.
+
+### Verification record
+
+Under Lean 4.19.0 with the project Mathlib environment, I compiled `Referee20.lean` against the actual `Statement20.olean` and rechecked a fresh import. The SHA-256 prefixes of the two source files are `d8b89fea9c452260` and `0ebe44809c442c57`, respectively. The explicit axiom reports for `source_law`, `strict_lower`, `Referee.equivalent` and `Referee.expanded` list only propext, Classical.choice and Quot.sound. The local guide example `Referee.contact` reports no axioms. The finite controls in `crease/entropy/check.py` passed. This was my own elaboration and signature check. The lead handles the separate integrated clean replay and release.
+
+Run from the integrated branch with the pinned Mathlib build available.
+
+```sh
+python3 -B crease/entropy/verify.py --mathlib /tmp/mathlib4-020 \
+  --require Crease.Entropy.source_law --require Crease.Entropy.strict_lower \
+  --require Crease.Entropy.Referee.equivalent --require Crease.Entropy.Referee.expanded
+```
 
 ## Verdict on the deterministic theorem
 
@@ -22,7 +53,7 @@ Fix any positive integer k and integer e ≥ 2. Supply a duplicate-free list of 
 
 * `permitted_eq` proves equivalence in both directions between the carried conditions and a direct predicate on each step of each phase. The hinge must have at least one straight crossing and every crossing must lie inside 1…n. The operational reading still uses the project's `Reset.phase` and `Reset.play`. The bound reuses the existing proof. This is an independent statement check, with no claim of a second derivation or physical layer validation.
 * `blank_fails` rules out an unwritten false bit. `exterior_fails` rejects a first hinge at zero even if later phases could overwrite the output. `nonvacuous` constructs all 2^k labels and gives the all-false block length one and the remainder length k+1. The Kraft mass is 1/2 + (2^k−1)/2^(k+1). At e = 5 on the all-false stream this gives L · k · paid(p) ≤ 10n unconditionally for each fixed k ≥ 1 and all sufficiently large n. At k = 20 the normalized price L · paid(p)/n is at most 1/2 eventually. The threshold depends on k. No practical crossover follows.
-* I built the 78 modules reaching `Upper20` in an empty directory with Lean 4.19.0, reading earlier sources from 0db6b73 and AllPacket from 345f0e3. I then built `Primitive20` in that directory. Axiom reports for `sliding`, `permitted_eq`, `primitive` and `nonvacuous` used only propext, Classical.choice and Quot.sound. SHA-256 prefixes were `5e48bc216333f4be` for Upper20 and `e2bd1a45d5f3222c` for Primitive20. Recheck both statements on the integrated branch with the [architecture audit](architecture.md) command below. This review covers the deterministic theorem only.
+* I built the 78 modules reaching `Upper20` in an empty directory with Lean 4.19.0, reading earlier sources from 0db6b73 and AllPacket from 345f0e3. I then built `Primitive20` in that directory. Axiom reports for `sliding`, `permitted_eq`, `primitive` and `nonvacuous` used only propext, Classical.choice and Quot.sound. SHA-256 prefixes were `5e48bc216333f4be` for Upper20 and `e2bd1a45d5f3222c` for Primitive20. Recheck both statements on the integrated branch with the [architecture audit](architecture.md) command below. This earlier checkpoint covers the deterministic theorem only.
 
 ```sh
 python3 -B crease/entropy/verify.py --require Crease.Entropy.Independent.primitive --require Crease.Entropy.Independent.nonvacuous
@@ -79,7 +110,7 @@ for L,k,g,end in product((2,3,4), range(1,6), (1,3), (0,1)):
 print(cases,offsets,checked,marginfail,missing)
 ```
 
-## What must survive translation into Lean
+## Original translation criteria
 
 * Use actual, fully marked outputs. Each paid turn has a straight crossing at an integral material point. Every point on the moving side is reflected. Earlier tips at that level acquire no new ink. Require the absence of exterior marks separately in every phase. Complete resets cost zero while retaining the last sign.
 * At research-lab `0db6b73` the count in [PriceReset](https://github.com/mikec-ai/fingerboard-game/blob/0db6b73/crease/credits/PriceReset.lean) already allows carried tips. Reuse `Lower.Printed`, `Lower.exact_count` and [Lower.sum_bound](https://github.com/mikec-ai/fingerboard-game/blob/0db6b73/crease/credits/PriceLower.lean). Merely testing `Legal` omits productivity. Comparing the output of `read` to the word can accept unwritten false bits. Treating all programs as `Certified` excludes the third turn of the example below.
@@ -104,7 +135,7 @@ Indeed (2d+1)^d ≤ 2(2d)^d. Sum over the two halves for each value and use Kraf
 
 All four modules built under Lean 4.19.0 with only standard explicit axiom reports. These are intermediate results. See [architecture](architecture.md) for cold verification, [peaks](peaks.md) and [roll](roll.md) for geometry, [frequency](frequency.md) and [converse](converse.md) for the two directions of the probability argument.
 
-### Integration checks
+### Original integration checks
 
 1. Reject a final statement still assuming `Slice`, `Maker`, an entropy convergence law or a good codebook. Check that the proof *produces* all of them or equivalent facts.
 2. The arithmetic discharges a class only when it refers to the same physical program. Include k extra turns per batch, k turns per residual label, an actual sweep across both row parities, coverage of the clipped ends and the charge for every exception.

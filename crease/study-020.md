@@ -3,12 +3,12 @@ type: Project Plan
 title: Study 020 · Entropy rate from carried folds in Lean
 generated:
   by: openai/codex
-  at: '2026-12-14T19:46:33.437Z'
+  at: '2026-12-14T19:51:42.246Z'
 superbee_updated_by: openai/codex
 ---
 # Study 020 · Entropy rate from carried folds
 
-**Active.** Research-lab starts at 0db6b73. [Prior kernel result](study-019.md) · [Hand argument](signals/next/source-rate.md) · [Independent referee](claude/entropy-referee.md) · [Parallel approximation effort](signals/synthesis.md). No external outreach.
+**The theorem compiled. Clean replay in progress.** Research-lab [22de943](https://github.com/mikec-ai/fingerboard-game/blob/22de943dbe5f3c739b2ed72b3e322cceb34caf54/crease/entropy/README.md) builds on 0db6b73. [Prior kernel result](study-019.md) · [Hand argument](signals/next/source-rate.md) · [Independent referee](claude/entropy-referee.md) · [Parallel approximation effort](signals/synthesis.md). No external outreach.
 
 ## Goal
 
@@ -42,6 +42,20 @@ The threshold is independent of the sample. The sliding sum reads through n+k−
 
 The mixed rehearsal replayed all 3,120 safe declarations of the enlarged finite layer and 44 declarations in the first four probability modules. The verifier uses a fresh environment containing only the external imports. A deliberate deletion from the replay while leaving the axiom check intact triggered a rejection. The alternating two-phase law is ergodic but its two-step shift is provably nonergodic. This is a regression case for the alignment mistake.
 
-The probability layer is still in development. The plan uses time averages of fixed block costs. For the converse, repeated cheap prefixes on a set of positive probability propagate to almost every path after discarding a finite initial segment. A variable-length dictionary would then force the source entropy down. This avoids needing a separate proof of the pointwise Shannon–McMillan–Breiman theorem.
+## End-to-end result
+
+Lean 4.19.0 accepts [source_law](https://github.com/mikec-ai/fingerboard-game/blob/22de943dbe5f3c739b2ed72b3e322cceb34caf54/crease/entropy/mathlib/Statement20.lean). For any probability measure on one-sided binary sequences with an ergodic one-place shift, both limits exist and agree almost surely. One limit uses the Shannon entropy of the first k symbols divided by k, the other the true minimum paid turns on the first n symbols times log₂(n)/n. Inputs can have arbitrarily long memory. The proof does not require a choice of available writer, a convergent subsequence, or independent blocks.
+
+The [independent formulation](https://github.com/mikec-ai/fingerboard-game/blob/22de943dbe5f3c739b2ed72b3e322cceb34caf54/crease/entropy/mathlib/Referee20.lean) uses absolute distance to the hinge for the coordinate map, tests straddling by neighbors, and updates ink during a turn. It proves agreement with the original interpreter on every program. Its theorem `Crease.Entropy.Referee.expanded` spells out the sum over cylinder probabilities and exhibits a program for each prefix, active at every turn and no more expensive than any competitor, even those with idle turns. It shares the asymptotic proof. The reviewer checked the lead's statement and the guide. The lead in turn checked the dyadic inequality and class split. Multiplying by 2^W uses the very same denominator in pricing and accumulation. The sum for a class of two halves contributes at most two full Kraft allowances, with one further bit per selected row, not per class.
+
+### Changes from the hand argument
+
+* The deterministic bound buys two arms per peak with the prior strict selector, then uses the carried unit roll. This proves a full upper construction without relying on any of the four hand lemmas identified by the [earlier referee](claude/entropy-referee.md). It does not certify every step of that different construction.
+* The upper limit uses fixed prices on overlapping windows. [Frequency](https://github.com/mikec-ai/fingerboard-game/blob/22de943dbe5f3c739b2ed72b3e322cceb34caf54/crease/entropy/mathlib/Frequency.lean) proves the one-step pointwise ergodic theorem needed here. Subadditivity and Fekete give the block-entropy limit. [Examples](https://github.com/mikec-ai/fingerboard-game/blob/22de943dbe5f3c739b2ed72b3e322cceb34caf54/crease/entropy/mathlib/Examples20.lean) constructs the alternating random-phase law, proves the two-step shift fails ergodicity, and derives a zero coefficient for both paths. The fair-coin corollary assumes the ergodic law and its cylinder probabilities and yields coefficient one.
+* [Lower20](https://github.com/mikec-ai/fingerboard-game/blob/22de943dbe5f3c739b2ed72b3e322cceb34caf54/crease/entropy/mathlib/Lower20.lean) propagates a liminf saving by a fixed margin on a positive-probability set to arbitrarily long cheap prefixes on almost every path. Removing any fixed initial shift costs at most that many turns to repair. [Converse](https://github.com/mikec-ai/fingerboard-game/blob/22de943dbe5f3c739b2ed72b3e322cceb34caf54/crease/entropy/mathlib/Converse.lean) charges every position lacking a dictionary match, even a skipped one. Stationarity then controls the expectation. This bypasses the need to formalize Shannon–McMillan–Breiman.
+
+### Boundaries
+
+The [strict lower theorem](https://github.com/mikec-ai/fingerboard-game/blob/22de943dbe5f3c739b2ed72b3e322cceb34caf54/crease/entropy/mathlib/Statement20.lean) quantifies over every certified no-contact program. General strict achievability remains open here. The idealized integer model does not verify stack order, continuous motion, partial unfolding or material thickness. The estimates prove a limit, with no useful crossover reported. No novelty, priority, publication or external peer-review claim.
 
 [Unit endings and controls](020/roll.md) · [Peak geometry](020/peaks.md) · [Dyadic costs and review](020/review.md) · [Frequency](020/frequency.md) · [Variable-length converse](020/converse.md) · [Verification tools](020/architecture.md).
