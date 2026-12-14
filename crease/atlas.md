@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T22:22:41.180Z'
+  at: '2026-12-14T22:44:27.765Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -217,3 +217,9 @@ The two avoidance manuscripts share a choice problem. Lean proves that a single 
 [Proof, controls and next steps](study-022.md) · [Internal review](022/review.md) · [General fixed masks](022/architecture.md)
 
 The limit coefficient identification from Study 021 is complete. Under its explicit growth condition the same law on the nested intersection has subcritical power decay. For fixed masks the proof now includes critical Hausdorff measure and dimension. The base-four example has dimension 1/2 and an exclusion radius of at least one fourteenth of a three-term progression's gap. A coarse endpoint obstruction can disappear after one refinement. Preserve such cases for a two-level test. The general optimal-dimension claim is separate.
+
+## Study 023 · Which apparent progressions survive?
+
+[Results and next steps](study-023.md) · [Independent review](023/review.md) · [Search](023/exploration.md)
+
+For fixed masks with per-parent cyclic shifts, a cubic test decides universal avoidance and a positive relative gap. Lean verifies the exact threshold for masks requiring the second cut and constructs examples with dimension approaching one as the gap shrinks. At base 57 the maximum rises from six to eight retained digits. Finite maximality comes from a separate exhaustive search.

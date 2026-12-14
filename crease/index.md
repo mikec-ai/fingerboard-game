@@ -8,7 +8,7 @@
 * [Crease · Experiment log](experiments.md)
 * [Crease · Keeping parallel studies coherent](grooming.md)
 * [Crease · Primary sources examined](literature.md)
-* [Crease · Research recipe v0.17](project.md)
+* [Crease · Research recipe v0.19](project.md)
 * [Crease · Retrospective after ten studies](retro-010.md)
 * [Crease · Study 007 · Mixed strips](study-007.md)
 * [Foundation milestone](foundation.md)
@@ -29,6 +29,7 @@
 * [Study 020 · Entropy rate from carried folds in Lean](study-020.md)
 * [Study 021 · Deterministic Fourier cancellation for cyclic shifts](study-021.md)
 * [Study 022 · From Fourier coefficients to a measure](study-022.md)
+* [Study 023 · Which apparent progressions survive?](study-023.md)
 * [Where methods disagree](comparison.md)
 
 # Research Note
@@ -53,6 +54,7 @@
 * [020](020/index.md)
 * [021](021/index.md)
 * [022](022/index.md)
+* [023](023/index.md)
 * [claude](claude/index.md)
 * [code](code/index.md)
 * [papers](papers/index.md)

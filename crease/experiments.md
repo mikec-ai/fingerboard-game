@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T22:22:42.013Z'
+  at: '2026-12-14T22:44:28.491Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -248,3 +248,11 @@ All six numerical selections passed direct replay. On the 64-cell grid with 16 o
 A clean two-worker build and kernel replay passed 28 Lean modules with 240 safe declarations including 179 theorems. Required checkpoints included the old coefficient theorem, the actual limit integral, full support, density, cover, delayed safety, the factor-seven bound, fixed masks, the base-four example and the independent formulation. The source hashes agreed before and after the build. A three-module parallel smoke test passed and its variant with an incomplete proof in one branch failed. All 21 lab tests, the frozen census, the 8,190-mask cross-check and the lab UI tests passed. The offline spacing explorer passed controls at widths 320, 390 and 1100.
 
 The independent script passed 2,004 exact address checks, 26 transport comparisons and 208 Fourier comparisons. A reversed coupling preserved every marginal but broke all eleven tested transitions. In an independent enumeration, 16,808 of 3,181,650 mixed label triples met the closed-cell midpoint condition. All came from a final base-four split, repeated a middle label and shared the same parent. The resulting next-level proof permits a mask the one-level test rejects.
+
+## 023 · Which apparent progressions survive? · 14 December 2026
+
+[Study](study-023.md) · [Independent graph](023/architecture.md) · [Controls](023/review.md) · [Reproduction at d70e63b](https://github.com/mikec-ai/fingerboard-game/blob/d70e63b33f5f322122be0a664586b0964713791c/crease/survival/README.md)
+
+All 65,518 Lean decisions through base 15 matched the endpoint oracle. At bases 2 through 14 the independent graph accounted for 359 one-cut passes, 97 further passes and 32,295 failures with exact replay. Across bases 2 through 64 the second search visited 372,434 accepted anchored masks, matched 189 optima and confirmed a larger maximum at 19 bases. Base 57 permits eight digits at tolerance 1/226. The graph and finite search do not enter the analytic proof.
+
+A clean Lean replay checked 416 safe declarations including 319 theorems in 45 modules. The executable decision, gap equivalence, sharp threshold for the delayed-only class and dimensions approaching one passed. The latter uses Mathlib’s Behrend bound and a decreasing tolerance. The broader spacing formula has 333 vertex controls and a hand argument. Dilation six fails. The offline comparison passed touch checks at three widths. Recipe v0.19 records the shared-choice controls and the equal-tolerance comparison.

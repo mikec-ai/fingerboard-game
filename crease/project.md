@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.17
+title: Crease · Research recipe v0.19
 generated:
   by: openai/codex
-  at: '2026-12-14T22:22:42.742Z'
+  at: '2026-12-14T22:44:29.087Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.18
+# Crease · Research recipe v0.19
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -161,3 +161,9 @@ For each mechanism, count how many fixtures activate it and how many satisfy the
 When a local check fails on a boundary case, separate a true witness in the final object from an obstruction in the approximation. Keep the boundary values exact. Identify the shared choices a continuation must respect, then try one more refinement under all of them. A local failure can justify rejecting a construction only when the check is necessary or a violating continuation is certified. Check consistency of nested samples separately from their finite distributions.
 
 [Study 022](study-022.md) kept a base-four candidate whose first split contains an exact progression. Both possible refinements remove an endpoint the witness needs. The converse control independently permuted each uniform address list. Marginals remained correct while parent links failed. Preserve a frozen reviewed revision and continue independent work on the next missing implication.
+
+## v0.19 · Check the order of choices
+
+Before generalizing a local test, write down which choices are shared while two addresses have the same prefix, which become independent after they split, and which stay fixed across depths. Distinguish every history from one selected history. To claim necessity, construct one compatible infinite witness and replay its tail exactly. To claim sharpness, exhibit the matching target and compute its actual miss, including equality at the boundary.
+
+[Study 023](study-023.md) changed the verdict in base twelve by varying only the sharing rule. A failed first binary mask followed solely by singleton masks also defeats a proposed extension of necessity to changing schedules. Retain both controls when changing the construction. Compare dimension at the same tolerance before claiming a better tradeoff.
