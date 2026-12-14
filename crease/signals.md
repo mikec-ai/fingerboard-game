@@ -3,12 +3,18 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T17:08:59.507Z'
+  at: '2026-12-14T17:34:39.403Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
+
+## Four follow-ups completed on 14 December
+
+[Results and frozen designs](signals/next.md) · [Proof review](signals/next/challenge.md) · [Dependent sources](signals/next/entropy.md) · [Practical programs](signals/next/strictfit.md) · [Code and reproduction at 6132651](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/NEXT.md).
+
+A written argument allows any fixed number of observed bits to look independent and fair while the limiting folding coefficient spans [0,1] across different sources. Two weakened proof arguments failed. [Study 018](study-018.md) gives a separate route to coefficient one. Full independent verification remains open. In the finite strict model, 100,000 identical signs under hinge cap 32 now take 7,800 turns, down from 16,716, with a peak stack of 1,280. The [meter study](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/cadence/README.md) found that exposure to twice a held-out period can affect evaluation on real signals. Simple predictors still beat the networks.
 
 ## Three follow-ups · internal results
 

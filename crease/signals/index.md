@@ -30,3 +30,4 @@
 * [cubic](cubic/index.md)
 * [frontier](frontier/index.md)
 * [hard](hard/index.md)
+* [next](next/index.md)
