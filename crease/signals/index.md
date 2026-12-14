@@ -19,6 +19,7 @@
 * [General synthesis, approximation and explicit lower bounds](synthesis.md)
 * [Global stack limits for fast strict folding](thickness.md)
 * [Information · Counting outputs within two turns of the minimum](information.md)
+* [Optimal time at logarithmic global height](height.md)
 * [Review · Tight budgets, spectral edits and a failed shortcut](review.md)
 * [Signal design · Spectral ambiguity and complementary codes](design.md)
 * [Strict proof challenges, dependent sources, larger networks and practical programs](next.md)

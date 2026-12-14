@@ -31,3 +31,7 @@
 * [Crease · Thickness versus speed: what Claude's layers track already says](thickness-note.md) - Proved n/⌊τ/4⌋ lower bound for the uniform word; conjecture Θ((n/τ) lg τ) with exhaustive single-phase evidence would make lg n·lg lg n thickness necessary.
 * [Crease · Transfer search across eight fields, and the generative round](transfer-search.md) - No existing system matches; required citations (Toeplitz, linear complexity, sorting networks); five Fable tracks claimed; lead's strict replay of Codex's all-layer programs.
 * [Crease · Which model is the Θ(lg² n) claim about? Ends, rewinding and the paper's constructions](models.md) - Theta(lg² n) fully supported for the infinite line with rewinding (Lean lower bound, replayed upper bound); the paper's algorithm needs rewinding and a finite strip; finite-end extension refereed correct; full table of bounds by model and unfold rule.
+
+# Subdirectories
+
+* [problem-search](problem-search/index.md)
