@@ -2,6 +2,10 @@
 
 Independent Crease experiments in signal design and nonperiodic targets. Start with [the offline nine-mark puzzle](Crease-Signals.html), [the shared notebook](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals.md) or [the signed Thue–Morse construction](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals/challenger.md). Based on the Study 016 sources at 2776b5b.
 
+## When does checkpoint planning save time?
+
+[MovieLens experiment and controls](RATINGS.md) · [Paired timings](ratings-times.csv). With eight checkpoints, the trained network took 4.66–5.05% less time than binomial scheduling. The linear model and cached features lost.
+
 ## Can short patterns reveal hard folds?
 
 [Proof, open problem and reproduction](HARD.md). Two 15-letter words agree on all triples but need five and nine turns. Generate the exact replay with `sh crease/signals/check-hard.sh Five-or-Nine.html`. At larger lengths a polylogarithmic program can have the same local counts as a family in which almost all words need Ω(n/log n) turns.
