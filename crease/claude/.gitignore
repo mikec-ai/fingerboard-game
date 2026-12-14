@@ -9,3 +9,5 @@ finite-ends/exact
 finite-ends/lean/build/
 grid-referee/direct
 golden-referee/lean-build/
+fold-compress/exact
+fold-compress/data/*.bin

@@ -1,0 +1,146 @@
+== exact tables written (data/exact.log) ==
+== cross-check with the lead reviewer's independent full-line search (uniform word, n <= 11) ==
+uniform optimum and number of legal hinge sequences agree for n = 1..11
+uniform optima n = 1..13: [1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 10]
+== building blocks (Lemmas 1, 3, 4, cups-and-caps) ==
+lemma1: 2000 random phases, full-line referee == half-line normal form
+lemma1: exhaustive n<=7, number of legal creasing turn sequences (either side moving) = sum_c sum_k 2^(k+1) C(R_c,k)
+lemma4: 400 random stamp phases write exactly the arms (u right, reverse-complement left) plus grid sites
+ramsey: 300 random sets, monotone-gap chains valid and C(k+l-2,k-1) >= |X|
+lemma3: 1000 random phases equal the reverse-complement copy recursion
+== universal construction, replayed ==
+288 programs replayed: all legal (carried) and exact
+n name G chain turns turns/n stamp_phases stamps stamp_turns compactions singles
+1000 random 2 mono 1262 1.262 60 253 515 142 747
+1000 random 3 mono 1025 1.025 32 122 269 51 756
+1000 random 4 mono 971 0.971 18 63 160 25 811
+1000 uniform 2 mono 1286 1.286 70 304 590 146 696
+1000 uniform 3 mono 1026 1.026 36 164 354 82 672
+1000 uniform 4 mono 930 0.93 24 104 242 42 688
+1000 pleat 2 mono 1286 1.286 70 304 590 146 696
+1000 pleat 3 mono 1026 1.026 36 164 354 82 672
+1000 pleat 4 mono 930 0.93 24 104 242 42 688
+1000 period7 2 mono 1261 1.261 66 271 532 129 729
+1000 period7 3 mono 1009 1.009 31 116 241 32 768
+1000 period7 4 mono 956 0.956 16 54 118 0 838
+1000 thue-morse 2 mono 1236 1.236 60 258 494 116 742
+1000 thue-morse 3 mono 1018 1.018 30 133 284 61 734
+1000 thue-morse 4 mono 941 0.941 23 94 223 37 718
+1000 biased 2 mono 1290 1.29 65 284 574 160 716
+1000 biased 3 mono 1032 1.032 34 145 322 75 710
+1000 biased 4 mono 964 0.964 23 91 237 54 727
+3000 random 2 mono 4149 1.383 217 1036 2185 715 1964
+3000 random 3 mono 3175 1.058 125 526 1227 326 1948
+3000 random 4 mono 2891 0.964 76 294 773 175 2118
+3000 uniform 2 mono 4137 1.379 218 1113 2250 701 1887
+3000 uniform 3 mono 3098 1.033 117 599 1296 346 1802
+3000 uniform 4 mono 2736 0.912 85 420 996 236 1740
+3000 pleat 2 mono 4137 1.379 218 1113 2250 701 1887
+3000 pleat 3 mono 3098 1.033 117 599 1296 346 1802
+3000 pleat 4 mono 2736 0.912 85 420 996 236 1740
+3000 period7 2 mono 4105 1.368 217 1026 2131 671 1974
+3000 period7 3 mono 3051 1.017 114 484 1019 193 2032
+3000 period7 4 mono 2790 0.93 79 293 669 60 2121
+3000 thue-morse 2 mono 4067 1.356 214 1005 2072 639 1995
+3000 thue-morse 3 mono 3171 1.057 121 557 1285 365 1886
+3000 thue-morse 4 mono 2800 0.933 87 381 943 214 1857
+3000 biased 2 mono 4109 1.37 210 1057 2166 689 1943
+3000 biased 3 mono 3135 1.045 117 556 1247 340 1888
+3000 biased 4 mono 2804 0.935 78 349 851 190 1953
+strict referee rejects the construction as expected: old tip on the hinge (strict)
+prop3: fold-in-half-by-majority programs legal in the STRICT variant, exact, cost <= n/2 + log2(n+1)^2; largest cost - n/2 seen: 39.0
+== separating family (Theorem 5) ==
+k n qs F_upper=turns | d_l >= 2*prod(q)? l d_l delta>= | z z_rc repair | n/log2n
+13 8191 (5, 9) 32 | small-case True 36 4748 131.9 | 373 189 959 | 630
+15 32767 (9, 13) 37 | small-case True 52 18984 365.1 | 1137 564 2935 | 2184
+17 131071 (17, 21) 41 | small-case True 84 72678 865.2 | 2899 1411 6515 | 7710
+19 524287 (29, 33) 46 | small-case True 132 279636 2118.5 | 7341 3616 -1 | 27594
+19 524287 (5, 9, 13) 65 | small-case True 78 196594 2520.4 | 8238 4091 -1 | 27594
+19 524287 (129, 133) 41 | thm-hypotheses True 532 274778 516.5 | 4031 2018 -1 | 27594
+== exhaustive tables against compression measures ==
+## 1. Extremes and distribution
+n | cap=ceil(lg(n+1)) | counting LB | carried: min #min mean max #max | strict: min mean max #max | max|strict-carried| | hardest words (carried)
+1 | 1 | 1 | 1 2 1.000 1 2 | 1 1.000 1 2 | 0 | M V
+2 | 2 | 1 | 2 4 2.000 2 4 | 2 2.000 2 4 | 0 | MM VM MV VV
+3 | 2 | 1 | 2 4 2.500 3 4 | 2 2.500 3 4 | 0 | MMM MVM VMV VVV
+4 | 3 | 1 | 3 12 3.250 4 4 | 3 3.250 4 4 | 0 | MMMM VMVM MVMV VVVV
+5 | 3 | 2 | 3 8 3.875 5 4 | 4 4.125 5 4 | 1 | MMMMM MVMVM VMVMV VVVVV
+6 | 3 | 2 | 4 36 4.500 6 4 | 4 4.625 6 4 | 1 | MMMMMM VMVMVM MVMVMV VVVVVV
+7 | 3 | 2 | 3 8 4.562 6 8 | 3 4.625 6 8 | 1 | MMMMMMM MMMVMMM MVMMMVM MVMVMVM VMVMVMV VMVVVMV VVVMVVV VVVVVVV
+8 | 4 | 2 | 4 32 5.141 7 4 | 4 5.203 7 4 | 1 | MMMMMMMM VMVMVMVM MVMVMVMV VVVVVVVV
+9 | 4 | 2 | 4 24 5.648 8 4 | 5 5.859 8 4 | 1 | MMMMMMMMM MVMVMVMVM VMVMVMVMV VVVVVVVVV
+10 | 4 | 2 | 5 148 6.168 9 4 | 5 6.414 9 4 | 1 | MMMMMMMMMM VMVMVMVMVM MVMVMVMVMV VVVVVVVVVV
+11 | 4 | 2 | 4 32 6.266 9 8 | 6 6.990 9 24 | 2 | MMMMMMMMMMM MMMMMVMMMMM MVMVMMMVMVM MVMVMVMVMVM VMVMVMVMVMV VMVMVVVMVMV VVVVVMVVVVV VVVVVVVVVVV
+12 | 4 | 3 | 5 128 6.757 10 4 | 6 7.385 10 4 | 2 | MMMMMMMMMMMM VMVMVMVMVMVM MVMVMVMVMVMV VVVVVVVVVVVV
+13 | 4 | 3 | 4 16 6.961 10 8 | 6 7.788 11 4 | 2 | MMMMMMMMMMMMM MMMMMMVMMMMMM MVMVMVMVMVMVM MVMVMVVVMVMVM VMVMVMMMVMVMV VMVMVMVMVMVMV VVVVVVMVVVVVV VVVVVVVVVVVVV
+14 | 4 | 3 | 5 64 7.384 11 4 | 6 8.174 12 4 | 2 | MMMMMMMMMMMMMM VMVMVMVMVMVMVM MVMVMVMVMVMVMV VVVVVVVVVVVVVV
+15 | 4 | 3 | 4 16 7.526 11 8 | 4 7.902 11 8 | 2 | MMMMMMMMMMMMMMM MMMMMMMVMMMMMMM MVMVMVMMMVMVMVM MVMVMVMVMVMVMVM VMVMVMVMVMVMVMV VMVMVMVVVMVMVMV VVVVVVVMVVVVVVV VVVVVVVVVVVVVVV
+16 | 5 | 3 | 5 64 7.956 12 4 | 5 8.265 12 4 | 2 | MMMMMMMMMMMMMMMM VMVMVMVMVMVMVMVM MVMVMVMVMVMVMVMV VVVVVVVVVVVVVVVV
+17 | 5 | 3 | 5 144 8.228 13 4 | 6 8.629 13 4 | 3 | MMMM...
+18 | 5 | 3 | 6 704 8.639 13 4 | 6 9.052 13 20 | 3 | MMMM...
+
+## 2. Symmetries and closure properties (carried unless stated)
+F(reverse w) = F(complement w) = F(w): verified for every word, n <= 16, both variants
+pleat twist F(w) = F(w xor MVMV...): verified for every word, n <= 18, both variants
+subadditivity F(uv) <= F(u)+F(v): 0 violations in 393220 (word, split) pairs, n <= 14; equality in 55444; largest slack 6
+prefix monotonicity F(w[1..n-1]) <= F(w) (carried): violated by 14080 of 131068 words, n <= 16; worst drop (2, 'VMMVVVMMVMMMMMM')
+prefix monotonicity F(w[1..n-1]) <= F(w) (strict): violated by 22176 of 131068 words, n <= 16; worst drop (4, 'VVMVVMMMVVMMVMM')
+one-site edit, n=8: max |F(w) - F(w with one sign flipped)| = 1
+one-site edit, n=12: max |F(w) - F(w with one sign flipped)| = 1
+one-site edit, n=16: max |F(w) - F(w with one sign flipped)| = 1
+squares |w|=1: F(ww)-F(w) ranges 1..1; max F(ww)/F(w) = 2.00
+squares |w|=2: F(ww)-F(w) ranges 2..2; max F(ww)/F(w) = 2.00
+squares |w|=3: F(ww)-F(w) ranges 1..3; max F(ww)/F(w) = 2.00
+squares |w|=4: F(ww)-F(w) ranges 2..3; max F(ww)/F(w) = 1.75
+squares |w|=5: F(ww)-F(w) ranges 1..4; max F(ww)/F(w) = 2.00
+squares |w|=6: F(ww)-F(w) ranges 2..4; max F(ww)/F(w) = 1.75
+squares |w|=7: F(ww)-F(w) ranges 1..5; max F(ww)/F(w) = 2.00
+squares |w|=8: F(ww)-F(w) ranges 2..5; max F(ww)/F(w) = 1.80
+fold closure |u|=1: F(rc(u) s u) - 2F(u) <= 0 (Prop 7 says <= 0);  F(rc(u) s u) - F(u) >= 1
+fold closure |u|=2: F(rc(u) s u) - 2F(u) <= 0 (Prop 7 says <= 0);  F(rc(u) s u) - F(u) >= 1
+fold closure |u|=3: F(rc(u) s u) - 2F(u) <= 0 (Prop 7 says <= 0);  F(rc(u) s u) - F(u) >= 1
+fold closure |u|=4: F(rc(u) s u) - 2F(u) <= 0 (Prop 7 says <= 0);  F(rc(u) s u) - F(u) >= 1
+fold closure |u|=5: F(rc(u) s u) - 2F(u) <= 0 (Prop 7 says <= 0);  F(rc(u) s u) - F(u) >= 0
+fold closure |u|=6: F(rc(u) s u) - 2F(u) <= 0 (Prop 7 says <= 0);  F(rc(u) s u) - F(u) >= 0
+fold closure |u|=7: F(rc(u) s u) - 2F(u) <= 0 (Prop 7 says <= 0);  F(rc(u) s u) - F(u) >= 0
+fold closure |u|=8: F(rc(u) s u) - 2F(u) <= 0 (Prop 7 says <= 0);  F(rc(u) s u) - F(u) >= -1
+
+## 3. Fold complexity against compression measures (carried)
+n | Spearman(F, runs) (F, z) (F, z_rc) (F, delta) (F, delta_rc) (F, repair) (F, min over twist of z) (same, z_rc) (same, repair) | same nine for strict
+6 | +0.000 -0.564 -0.291 -0.333 -0.233 -0.478 -0.667 -0.339 -0.478 | +0.000 -0.309 -0.127 -0.328 -0.138 -0.471 -0.314 -0.213 -0.471
+7 | +0.000 -0.207 -0.048 -0.226 -0.056 -0.163 -0.226 +0.018 -0.058 | +0.000 -0.273 -0.102 -0.230 -0.184 -0.253 -0.295 -0.082 -0.228
+8 | +0.000 -0.417 -0.301 -0.176 -0.173 -0.423 -0.485 -0.311 -0.421 | +0.000 -0.373 -0.265 -0.170 -0.192 -0.426 -0.440 -0.291 -0.488
+9 | +0.000 -0.308 -0.126 -0.060 -0.086 -0.224 -0.338 -0.105 -0.064 | +0.000 -0.455 -0.256 -0.143 -0.187 -0.237 -0.448 -0.242 -0.210
+10 | +0.000 -0.374 -0.257 -0.093 -0.150 -0.386 -0.455 -0.266 -0.282 | +0.000 -0.434 -0.333 -0.122 -0.231 -0.336 -0.494 -0.337 -0.376
+11 | +0.000 -0.256 -0.147 -0.085 -0.077 -0.165 -0.284 -0.133 -0.070 | +0.000 -0.362 -0.239 -0.118 -0.121 -0.204 -0.412 -0.231 -0.179
+12 | +0.000 -0.317 -0.223 -0.125 -0.071 -0.256 -0.377 -0.221 -0.176 | +0.000 -0.336 -0.229 -0.090 -0.067 -0.240 -0.386 -0.227 -0.179
+13 | +0.000 -0.260 -0.151 -0.092 -0.038 -0.095 -0.293 -0.165 +0.032 | +0.000 -0.311 -0.198 -0.110 -0.076 -0.141 -0.357 -0.217 -0.025
+
+n = 13: mean of each measure by F (carried)
+F count runs z z_rc delta repair
+4 16 7.00 6.62 5.50 2.06 11.00
+5 248 7.00 6.73 5.84 2.21 11.05
+6 1760 7.00 6.62 5.91 2.22 11.10
+7 4372 7.00 6.50 5.90 2.23 11.19
+8 1616 7.00 6.02 5.62 2.18 10.96
+9 172 7.00 5.00 4.92 2.02 10.19
+10 8 7.00 3.50 3.50 1.75 8.75
+
+n = 13: largest disagreements
+runs: hardest-to-fold word with smallest runs: MMMMMMMMMMMMM F=10 runs=1.00;  easiest-to-fold word with largest runs: VVMVVMMVMMVMM F=4 runs=8.00
+z: hardest-to-fold word with smallest z: MMMMMMMMMMMMM F=10 z=2.00;  easiest-to-fold word with largest z: VMMVVVMMMMVVM F=4 z=8.00
+z_rc: hardest-to-fold word with smallest z_rc: MMMMMMMMMMMMM F=10 z_rc=2.00;  easiest-to-fold word with largest z_rc: VVMVVMMVMMVMM F=4 z_rc=6.00
+delta: hardest-to-fold word with smallest delta: MMMMMMMMMMMMM F=10 delta=1.00;  easiest-to-fold word with largest delta: VMMVVVMMMMVVM F=4 delta=2.25
+repair: hardest-to-fold word with smallest repair: MMMMMMMMMMMMM F=10 repair=8.00;  easiest-to-fold word with largest repair: VMMVVVMMMMVVM F=4 repair=12.00
+
+## 4. Named families, exact F (carried / strict)
+family | 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18
+uniform M^n | 1/1 2/2 3/3 4/4 5/5 6/6 6/6 7/7 8/8 9/9 9/9 10/10 10/11 11/12 11/11 12/12 13/13 13/13
+pleat (MV)^* | 1/1 2/2 3/3 4/4 5/5 6/6 6/6 7/7 8/8 9/9 9/9 10/10 10/11 11/12 11/11 12/12 13/13 13/13
+two runs M^a V^b | 1/1 2/2 2/2 3/3 3/4 4/4 4/5 5/6 5/6 6/7 6/7 7/8 7/8 8/9 8/8 9/9 8/9 9/10
+MMV period 3 | 1/1 2/2 2/2 3/3 4/4 4/4 4/4 5/5 5/5 6/6 7/7 6/7 6/7 7/8 7/8 8/9 9/10 8/10
+Thue-Morse | 1/1 2/2 2/2 3/3 3/4 4/4 5/5 5/6 5/5 6/6 6/7 7/7 7/8 7/8 7/8 7/7 7/8 8/9
+Fibonacci | 1/1 2/2 3/3 3/3 3/4 4/4 4/5 5/5 6/6 6/7 7/8 7/7 7/7 7/8 6/8 7/8 8/9 8/10
+period-doubling | 1/1 2/2 3/3 3/3 4/4 5/5 6/6 6/6 7/7 8/8 8/9 8/8 8/9 9/10 9/9 9/9 10/10 10/10
+paperfolding | 1/1 2/2 2/2 3/3 4/4 4/4 3/3 4/4 5/5 6/6 6/6 6/7 6/6 6/7 4/4 5/5 6/6 7/7
+THREADS=12 sh run.sh  459.31s user 1.06s system 330% cpu 2:19.43 total
