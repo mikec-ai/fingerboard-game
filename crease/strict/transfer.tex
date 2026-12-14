@@ -1,0 +1,41 @@
+\page{Every large phase contains cubes}{cubephase}
+\tagline{A constraint on dispersed suffixes, even when tip contact is allowed}
+
+Call $\{c\pm d_1\pm\cdots\pm d_j\}$ a signed Hilbert cube when the signs vary independently, $c$ is integral and each positive integer $d_i$ exceeds the sum of all later generators. Thus all $2^j$ points are distinct. We use the singleton convention at $j=0$. Work backwards from an all-M program. Every V in the phase under consideration must be touched by the remaining suffix.
+
+\claim{Paired decomposition} Let $h$ be the first material bend and $L$ the number of subsequent turns of this phase. Apart from $h$, partition the V sites into disjoint cubes and the M sites into their mirrors about $h$. Each cube and its mirror are bent together on one turn. They form a cube of one higher dimension by appending a smallest generator. At most $\binom{L}{j+1}$ V cubes have dimension $j$.
+
+\head{Reading a binary tree from the material}
+The first turn pairs the two halves with reversed orientation. On the right half start with the open interval $(h+1/4,n+3/4)$. In a nonempty interval $(l,u)$ take the earliest interior bend $x$. It is unique because that interval was straight until this turn. Put $D=\min(x-l,u-x)$. The two intervals of length $D$ adjacent to $x$ have identical future crossings under reflection about $x$, with opposite signs. Record $x$ itself. Recurse on $(x-D,x-1/4)$, rebuilding its mirror for free. Recurse separately on the leftover interval outside $(x-D,x+D)$ if present. All boundaries stay nonintegral. The trim by $1/4$ omits no integer and avoids ambiguities even with carried tips.
+
+At a recorded bend $x_{j+1}$, list just the ancestors $x_1,\ldots,x_j$ where we took the mirrored child, and put $x_0=h$. Write $d_i=|x_i-x_{i-1}|$. Since $x_1>\cdots>x_{j+1}>h$ and $x_{j+1}>2x_i-x_{i-1}$ for $2\le i\le j$, each $d_i$ exceeds the remaining sum. To restore all copies reflect independently, from the inside out, at each selected ancestor and finally at $h$. The sign on each displacement $x_i-x_{i-1}$ is multiplied by the product of the reflection signs at $x_0,\ldots,x_{i-1}$. These successive products vary independently. The sign on the bend itself changes by the final product alone. Hence the V sites fix just the last choice and yield the stated cube.
+
+A recorded bend has a strictly increasing sequence of turn numbers along its recursion path. For fixed path length $s$ at most $\binom{s}{j}$ paths select $j$ mirrored children. Equivalently the counts obey Pascal's recursion with a single root added at rank zero. With $L$ available turns this gives $\binom{L}{j+1}$.
+
+The material test in \texttt{transfer.test.mjs} checks 5,240 strict and 25,984 additional contact histories through eleven sites. One turn can need several cubes. Left folds at $10,14,17,19$ on nineteen sites give V sites $1,7,15$ on the last turn.
+
+\page{The price of avoiding cubes}{cubefloor}
+\tagline{A quadratic plan can pass through only a bounded number of sparse scales}
+
+Fix $m=\lceil\log_2 n\rceil$ large. Set $k=\lfloor m/(60\log_2 m)\rfloor$. For any set $A$ write $V(A)$ for the maximum total size of disjoint $k$-cubes in $[1,n]$ each with more than half its sites in $A$. In particular $V(A)\le 2|A|$. A cube of larger dimension can always be partitioned into $k$-cubes.
+
+\claim{Growth bound} At a suffix let $A$ be \emph{all} sites already touched, with $U\le|A|<2U$ and $2^{m/3}\le U\le2^{2m/3}$. Continue backwards to at least $4U$ sites. If total cost is at most $m^3$, and $q$ phases during this growth cost at least $m/8$ turns each, then
+\[
+                    2U \le 3^q\big(V(A)+2^{m/6}\big).
+\]
+Indeed the number of V sites in components below dimension $k$ in one phase is at most
+$\sum_{j<k}2^j\binom{m^3}{j+1}\le2^{m/8}$ for large $m$. Let $E$ count touched sites outside the fixed $A$. Among the larger components split into $k$-cubes, the dense cubes account for at most $V(A)$ sites. The others use at least half their size from $E$. Thus at most $V(A)+2E+2^{m/8}$ paired V sites are available. Only their M partners and possibly the first bend can increase coverage. For a long phase this gives
+\[
+                    E'\le3E+V(A)+2^{m/8}+1.
+\]
+A shorter phase adds at most $2^{m/8}$ sites by doubling. Iterate from zero, absorbing the contributions of at most $m^3$ phases into the displayed slack. At the end $E\ge2U$.
+
+\head{A test for proposed constructions}
+If $V(A)\le U2^{-\delta m}$ for fixed $\delta>0$, growth costs $\Omega_\delta(m^2)$. Thus in any quadratic program only $O_\delta(1)$ dyadic ranges $[U,2U)$ in this band can have such a witness. Even and odd exponents separately give disjoint growth intervals. As a comparison, a uniform random set of $U$ sites has $V(A)=0$ with probability tending to one. There are at most $n^{k+1}$ choices of center and generators. A union bound gives failure probability at most
+\[
+            n^{k+1} 2^{2^k}(U/n)^{2^{k-1}}=o(1).
+\]
+\head{Why a rotation window passes}
+Let $A=\{1\le x\le n:\|x\theta\|\le w\}$, where $\|\cdot\|$ is distance to the nearest integer, $0<w<1/2$ and $nw$ is in the same middle band. Then $V(A)=\Omega(nw)$ for \emph{any} real $\theta$.
+
+Group the first $\lfloor n/2\rfloor$ rotations into $\lceil2/w\rceil$ equal bins. Cauchy--Schwarz gives $\Omega(n^2w)$ pairs in common bins. Taking positive differences gives $\Omega(nw)$ distinct starts $x\le n/2$ with $\|x\theta\|\le w/2$. Write $D=2^k$. Pigeonholing $\lceil4D/w\rceil+1$ rotations gives $1\le d\le\lceil4D/w\rceil$ with $\|d\theta\|\le w/(4D)$. All points $x+2ds$, $0\le s<D$ integral, belong to $A$, since $2dD=o(n)$. These form a cube with generators $d,2d,\ldots,Dd/2$ in reverse order. Each start conflicts with fewer than $2D$ others, so greedy packing proves the bound.

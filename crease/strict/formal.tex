@@ -1,0 +1,21 @@
+\page{A checked carrier}{formal}
+\tagline{Lean 4.19.0 \enspace / \enspace integer world turns \enspace / \enspace no old tip at a later hinge}
+
+\claim{What the kernel checks}
+In \texttt{Crease.Strict.Fib.carrier}, take $i\ge10$, $d=F_{i-8}$ and any number of complete pairs before the last pair. Let $D$ be the sum of all the pair gaps and choose $H$ with $[H-D-d,H+D+d]\subseteq[1,n]$. Start each copy at $H$. Stop one after $2F_i$ and the other after the following $F_{i+1}$. Extend each by $d$. Both copies respect the exterior and tip constraints. A prefix of $k$ gaps costs $k+2$ turns including the initial and terminal turns.
+
+\head{Why a finite set of tip heights suffices}
+Measure heights from the latest hinge. A left fold with gap $q$ takes $z$ to $|z-q|$ and adds new tips at zero. Write $f=F_j$, $g=F_{j+1}$ at a pair. The sets below contain all old and new tip heights, regardless of multiplicity.
+\[
+\begin{array}{ll}
+\text{Entry} & 0,\ f,\ g,\ 2g,\ f+2g\\
+\text{After }2f & 0,\ 2f,\ f,\ 2f-g,\ 2g-2f,\ 2g-f\\
+\text{After }g & 0,\ 2f-g,\ g-f,\ 2g-2f,\ g
+\end{array}
+\]
+Neither next gap is present. The third row is the first at $j-2$. After any prefix every positive height exceeds $d$. Unit edges in this empty band force the terminal turn to write precisely $y-d$ and $y+d$ for each site $y$ freshly bent by the preceding turn. The right arm receives the chosen bit, the left its opposite. These outputs are disjoint.
+
+\head{The two copies give a net}
+At entry to the last pair, a site bends in that pair exactly at heights $2f-g,2f,2f+g$. The material endpoints $H\pm D$ attain the last level. Suppose no bend lies within $g$ of an interior point. Over those $2g$ steps the heights stay in a band of width less than $g$. Each $g$-step walk must turn at a height different from its start. Applying this twice finds two tips of different heights less than $g$ apart. Only $f,g$ can both lie in the same band. Both tips predate the preceding pair, whose distinct heights differ by at least $g$. Unit edges rule this out. With no preceding pair only the initial tip exists.
+
+The rotation windows and global scheduling require separate arguments. A second checked theorem sharpens the single-lattice obstruction of Study 016 to $S\max(0,H'-10H)^2\le6H(n+1)$, where $H$ here counts off-lattice suffix sites plus one.

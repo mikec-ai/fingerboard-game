@@ -14,6 +14,10 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 017 · Folding by the golden ratio
+
+[Proof, implementation and replay guide](strict/README.md). A Fibonacci sequence of whole-side folds and an irrational rotation give a proposed strict Θ(log² n) construction for uniform and alternating signs with complete resets. Lean verifies the two geometric endings. The rotation and scheduling proof is written separately. Build the viewer with `node crease/strict/golden/build.mjs /tmp/Golden.html` and run `sh crease/strict/verify.sh` for the combined audit.
+
 ## Study 016 · The last writer
 
 [Explore the decision theorem and reproduce the results](universal/README.md). Run `sh crease/universal/verify.sh` for the combined audit or `node crease/universal/demo/build.mjs /tmp/Last-fold.html` for the offline interactive strip. The proof identifies exactly which periodic targets have cost below squared-log order with complete resets. The strict uniform and alternating cases remain open.

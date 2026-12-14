@@ -1,0 +1,31 @@
+\page{How dispersed are the last touches?}{support}
+\tagline{Exact minimization over suffixes, periods and residue classes}
+
+For $n=2^m-1$ take each dyadic $2^{m/3}\le U\le 2^{2m/3}$. Read whole phases in reverse. Let $S$ be every site touched so far. For $U\le |S|<2U$, find the fewest sites left outside $K$ residue classes of one common integer period $P\ge(n+1)/(KU)$. Both the period and the classes may change at every scale.
+
+\head{Three reductions}
+Each newly exposed site except possibly the first hinge has a distinct reflected partner with opposite sign, already touched by the suffix. Thus $|S|$ grows to at most $2|S|+1$ and cannot skip a range. For each fixed cover the number of exceptions never decreases as $S$ grows. The minimum of these counts is also nondecreasing. Only the first crossing of $U$ matters within this range.
+
+For each odd $b$ test just the smallest admissible $P=b2^j$ with $j\ge0$. Every larger period with this odd part refines the tested classes. For fixed $P$ choose the $K$ largest residue counts. A run of length $L$ and stride $d$ cycles through $P/\gcd(P,d)$ residues, so complete cycles and one remainder suffice.
+
+On dyadic strides the cycle length is at least $b$. The sum of $\min(L,K\lceil L/b\rceil)$ over disjoint runs bounds the hits for this and every larger odd part. Stop when that sum cannot beat the incumbent. Singletons work as well.
+
+\head{What the schedules actually touched}
+The table counts ranges with at most $U/m$ exceptions. We reconstruct signed writes from world hinges. The compact check accepts dyadic runs from left-moving halving preparations with strict sweeps. A binary tree partitions residues by low bits and stores disjoint intervals at each leaf. Only previously covered sites can tolerate wrong writes. For Chunks and Fibonacci we invert the hinges explicitly at smaller sizes.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Program & $m$ & Ranges & $K=1$ & $K=2$ & $K=4$ & $K=8$\\
+\midrule
+Packet & 14 & 5 & 0 & 0 & 5 & 5\\
+Chunks & 14 & 5 & 0 & 0 & 1 & 3\\
+Fibonacci & 14 & 5 & 0 & 0 & 0 & 4\\
+Packet & 30 & 11 & 0 & 0 & 5 & 11\\
+Packet & 50 & 17 & 0 & 0 & 5 & 15\\
+Coupled & 50 & 17 & 0 & 0 & 5 & 10\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For Packet at $m=50$, eight classes miss 262,162 sites at both $U=2^{22}$ and $2^{23}$, then only 18 at $2^{24}$. A change in scale changes the admissible covers. These finite observations establish no asymptotic frequency.

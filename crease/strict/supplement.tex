@@ -1,0 +1,45 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.91in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Bounds and practical schedules},pdfauthor={Crease research project}]{hyperref}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\definecolor{ink}{HTML}{122E27}
+\definecolor{accent}{HTML}{B5411B}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 017 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Draft for independent review \quad / \quad Technical supplement}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{23}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\begin{document}\color{ink}\raggedbottom
+\titleline{Bounds and practical schedules}
+\tagline{Technical supplement to Folding by the golden ratio}
+
+The main paper gives a construction with optimal asymptotic order. This supplement asks three separate questions about the same model, each with an independent check. Take the infinite line with marks at $1,\ldots,n$. Every paid fold moves an entire half. An integer world axis marks straight crossings in opposite senses depending on orientation. A bend persists as a folded tip until the phase ends. No exterior bends are permitted. Complete resets retain the last sign at each site.
+
+\head{How much slack does reflection force?}
+Pages 2--5 examine two successive phases on uniform or alternating targets. A phase gaining nearly as many sites as possible produces a pattern of mistakes that is hard for a single following phase to mirror. A finite enumeration of 4,352 alignments gives a larger additive correction to the triangular lower bound. The argument permits tips on an axis. It is independent of the strict upper bound.
+
+\head{What does a fast program have to remember?}
+Pages 6--9 give necessary structure in the set of \emph{all} sites touched by a suffix. One condition uses differences with many representations. Another decomposes writes into disjoint signed Hilbert cubes, explaining a limitation of random dispersed sets. Page 10 computes the best approximation by a small number of residue classes at selected scales. Open \texttt{Backwards.html} to explore two examples.
+
+\head{Which program should we use at current sizes?}
+Pages 11--13 show how one strict preparation can handle both center parities. In a comparison on $2^{50}-1$ sites this method uses 9,561 turns, down from 11,287 for Packet. At 31 sites the new method loses, 31 to 19. Use the smaller certified program. The main paper gives the complete table and distinguishes this binary method from its asymptotically faster Fibonacci construction.
+
+All proofs here are hand arguments. The exact computer checks and regression tests are included with the archive. Formal proofs for selected geometry and for a different single-class growth bound are described in the main paper.
+
+\input{referee}
+\input{lower}
+\input{transfer}
+\input{support}
+\input{upper}
+\label{lastpage}\end{document}

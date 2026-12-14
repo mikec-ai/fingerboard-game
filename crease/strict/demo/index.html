@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Read the folds backwards · Crease 017</title>
+<style>/* style */</style>
+</head>
+<body>
+<header>
+  <strong><svg width="39" height="24" viewBox="0 0 39 24" aria-hidden="true"><path fill="#21685e" d="M0 20L10 3h19L19 20z"/><path fill="#103e3a" d="M10 3l10 17h19L29 3z"/><path fill="#ea774d" d="M29 3L19 20h20z"/></svg>CREASE</strong>
+  <small>Study 017 &nbsp; / &nbsp; Strict folding</small>
+</header>
+<main>
+  <h1>Read the folds <em>backwards.</em></h1>
+  <p class="intro">Two programs leave the same 255 mountain creases. Start at the end. When do their last touches fall into a repeating pattern?</p>
+  <div class="controls">
+    <div><small>Jump both to at least</small><div class="group" id="jump">
+      <button>8</button><button>16</button><button>32</button><button>64</button><button>128</button>
+    </div></div>
+    <div><small>Allowed classes</small><div class="group" id="classes">
+      <button>1</button><button>2</button><button>4</button>
+    </div></div>
+    <p id="summary" aria-live="polite"></p>
+  </div>
+  <div class="legend"><span><i></i>In the pattern</span><span><i class="out"></i>Outside</span><span><i class="new"></i>Newly exposed</span></div>
+  <div class="boards"></div>
+  <section class="notes">
+    <div><small>01 &nbsp; Last touches</small><p>Each phase starts flat and folds every layer on one side. No old tip touches a later hinge. Step backwards one phase at a time. A ring marks each site whose final sign we just found.</p></div>
+    <div><small>02 &nbsp; A repeating pattern</small><p>Number sites 1 to 255 along the strip. We wrap every 16 for display. A class repeats at a fixed interval. For example, class 3 with period 8 includes 3, 11 and 19. Class 0 starts at 8.</p></div>
+    <div><small>03 &nbsp; Fair comparison</small><p>Round the exposed count down to a power of two, <i>U</i>. With <i>K</i> classes, the period must be at least 256 / (<i>K</i> × <i>U</i>). Below that, a few classes could cover too much of the strip. We find the best fit over all allowed periods.</p></div>
+  </section>
+</main>
+<template id="panel">
+  <section class="card">
+    <div class="line"><h2></h2><small class="cost"></small></div>
+    <div class="line metric"><b class="number"></b><span class="fit"></span></div>
+    <div class="meter"><span></span></div>
+    <div class="map" role="img"></div>
+    <div class="detail"><button class="prev">←</button><input type="range" min="0" step="1"><button class="next">→</button></div>
+    <div class="line"><small class="progress"></small><strong class="gain"></strong></div>
+    <p class="phase"></p>
+    <details>
+      <summary>Inspect this phase</summary>
+      <p class="rule"></p><p class="touch"></p><p class="fresh"></p>
+    </details>
+  </section>
+</template>
+<script id="data" type="application/json">/* data */</script>
+<script>/* player */</script>
+</body>
+</html>

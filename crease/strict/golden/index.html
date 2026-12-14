@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The golden window · Crease 017</title>
+<style>/* style */</style>
+</head>
+<body>
+<header>
+  <strong><svg width="39" height="24" viewBox="0 0 39 24" aria-hidden="true"><path fill="#a0ddcb" d="M0 20L10 3h19L19 20z"/><path fill="#276c60" d="M10 3l10 17h19L29 3z"/><path fill="#ffd482" d="M29 3L19 20h20z"/></svg>CREASE</strong>
+  <small>Study 017 &nbsp; / &nbsp; A single phase</small>
+</header>
+<main>
+  <div class="lead">
+    <div><h1>The golden <em>window.</em></h1>
+      <p>One fold writes mountains and valleys together. How can it help us make a strip of <em>only mountains?</em></p></div>
+    <div class="count"><b id="earned"></b><span id="metric"></span></div>
+  </div>
+  <section class="lab">
+    <div class="plot">
+      <div class="line"><small>01 &nbsp; Along the strip</small><span id="extent"></span></div>
+      <canvas aria-label="Each curve links a physical mark to the same mark sorted by its golden coordinate."></canvas>
+      <div class="line"><small>02 &nbsp; Golden coordinate</small><span id="band"></span></div>
+      <div class="key">
+        <span><i></i>Preparation</span><span><i></i>Valley</span><span><i></i>Mountain</span>
+        <button id="focus" aria-pressed="false">Isolate pair</button>
+      </div>
+      <p class="message" aria-live="polite" id="story"></p>
+    </div>
+    <aside>
+      <small>Try the final gap</small>
+      <div class="buttons" id="delta">
+        <button>3 sites</button><button>4 sites</button>
+      </div>
+      <p>Change the last hinge by one site. Watch where the valleys land.</p>
+      <div class="line"><small>Target mark</small><strong id="target"></strong></div>
+      <div class="buttons" id="goal"><button>Near</button><button>Middle</button><button>Far</button></div>
+      <div class="line"><small>Align a tip</small><span id="index"></span></div>
+      <input id="tip" type="range" aria-label="Tip aligned with the target" min="1">
+      <div class="line"><small>Fibonacci start</small><span>m</span></div>
+      <div class="buttons" id="start"><button>16</button><button>18</button><button>20</button></div>
+      <button id="half" aria-pressed="false">Stop mid-pair</button>
+    </aside>
+  </section>
+  <div class="explanation">
+    <section><small>Why a window?</small><p>Suppose later phases already put mountains on the green band. A valley here is harmless. The later folds overwrite it. The gold band is where we want to extend that guarantee.</p></section>
+    <section><small>Why the golden ratio?</small><p>Multiply a mark by φ ≈ 1.618 and subtract the nearest integer. Scale by φ¹² to see the detail. Fibonacci gaps keep the preparation tightly grouped. Moving three sites left adds about 47 on this wrapped scale.</p></section>
+    <section><small>What is checked?</small><p>Every mark in the diagram comes from a whole-side fold. The last hinge clears the older tips. This example tests a single phase, assuming later coverage of the green band.</p></section>
+  </div>
+  <details><summary>Inspect the phase and coordinates</summary>
+    <p id="program"></p><p id="geometry"></p><p id="local"></p><p id="numbers"></p>
+  </details>
+</main>
+<script type="application/json" id="data">/* data */</script>
+<script>/* script */</script>
+</body>
+</html>

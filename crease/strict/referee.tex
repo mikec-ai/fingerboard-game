@@ -1,0 +1,92 @@
+\page{A full extra turn per scale}{mirror-cost}
+\tagline{Uniform and alternating targets, even if old tips may touch later hinges}
+
+\claim{Bound} For $n\ge 2^m-1$, an initially blank strip and $T_m=m(m+1)/2$, the cost under either contact convention is at least
+\[
+                          T_m+m-258 .
+\]
+This improves the linear term in Study 016's $T_m+m/2-25$. Keep its bounds as well, especially for smaller $m$. The leading coefficient stays $1/2$. The argument uses complete resets and a finite exact certificate. It does not address partial rewinds.
+
+\head{A constraint on the next phase, whatever its price}
+Use the all-M target. Negating every sense or those at even hinges transfers this proof by parity. Discard empty phases. In a phase of $k$ paid turns let $T$ be the sites bent, $B\subseteq T$ the sites given V, and $L,M$ the initial and final counts of errors, including blanks. Put
+\[
+ X=L+3,\quad Y=M+3,\quad d=X-Y,\quad u=2Y-X,\quad
+ N=2^{k-1},\quad \alpha=N-d .
+\]
+A tip's neighbors coincide thereafter in the phase. The open intervals cut by the tips, including the exterior rays, remain straight until split. They at most double in number at each turn. Thus $\beta=2N-1-|T|\ge0$. The first hinge pairs all later writes with opposite signs, since it identifies their reversed neighborhoods. Hence $d\le |T|-|B|\le |B|+1$, giving $\beta\le2\alpha$.
+
+For the initial error set $E$, there are $|T|-|B|-d$ previously correct sites in $T$, and $M-|B|$ untouched errors. Thus $|T\triangle E|\le u-2$ and $u\ge2$. The new errors are $B\cup(E\setminus T)$. Using primes for the next phase gives $|B\triangle T'|\le u+u'$. But $T'$ is invariant under reflection $F$ in its first hinge, so
+\[
+                       |B\triangle F(B)|\le 2(u+u').
+\]
+
+\claim{Mirror inequality} For every $k\ge5$ followed by a nonempty phase,
+\[
+                 N\le64\alpha+32(u+u').
+\]
+Even a long second phase cannot hide a lack of symmetry in the first.
+
+\claim{Baseline for the tail} Give error $i$ weight $w(i)=(j+1)/2^j$ for $2^j\le i<2^{j+1}$. The sum $\Phi(L)$ of the first $L$ weights drops by at most $k$. Indeed for $d>0$, $M+1\ge d$, so the drop is at most the sum on $[d,2d)$. This increases with $d$ as $w(2d)+w(2d+1)>w(d)$, and equals $k$ at $d=N$.
+
+\page{A reflected sequence that cannot fit}{mirror-tile}
+\tagline{Four positive clearances inside a full interval and one at its boundary}
+
+Stop just before the final five turns. There are $r\le N/16$ open intervals between the $r-1$ old tips. Each interval gains at most 31 bends. Call it full if it gains all 31. Since $\beta$ is the sum of the shortfalls and $32(N/16-r)$, there are at least $N/16-\beta$ full intervals and at most $\beta$ others. Assume a full one exists, since otherwise the mirror inequality already follows.
+
+\head{What the five turns can see}
+Extend each straight interval affinely to a line for these five turns. For sites strictly inside the interval this does not change the writes. Even the immediate neighbors of such a site lie in the original closure. All extensions encounter the same five world hinges, starting with slope $+1$ or $-1$. Their full 31-site patterns coincide up to translation, except possibly the first sign. In fact, after the first split the flanks map by distance to its hinge on the same chosen side. Every later split therefore occurs on both flanks at the same distance and with opposite signs, in the same order for every split of a given depth.
+
+Call the first split the root. The pattern is symmetric in positions about the root. Write $R$ for its radius. Starting with radius zero at the last split, build upwards four times. At each step place two copies of the previous pattern, of radius $D$, at centers $\pm(D+e)$ around the new root. The clearance $e$ is positive because no copy reaches its parent. Assign the two child roots opposite signs and leave all lower signs unchanged. The new radius is $2D+e$.
+
+\head{The finite obstruction}
+Keep the wrong positions, including the root if wrong. There are 15 or 16. Take two copies of the entire pattern with centers separated by $2(R+f)$, $f>0$. Their root signs are free and we may also put a wrong position at the common midpoint.
+
+\claim{Certificate} The wrong positions of a single copy, in reverse order and reflected, cannot occur up to translation as a consecutive list of wrong positions in this combined pattern. This holds for all five positive clearances and all sign choices shared below the roots. A single target copy is covered by padding.
+
+The next page gives a finite proof. With just four turns a match exists. In the order in which the clearances were introduced, try $2,6,2$ with midpoint clearance $5$. The test suite includes this negative control.
+
+\page{Five columns of small integers}{mirror-check}
+\tagline{An exhaustive proof with a witness of contradiction for every alignment}
+
+Number the combined positions from 1 through 63, including the midpoint at 32. Write $\nu(i)$ for the exponent of two dividing $i$. The roots are 16 and 48. At each depth $\nu(i)<4$ choose whether odd or even $\lfloor i/2^{\nu(i)+1}\rfloor$ means wrong. This alternates the signs within each sibling pair. Each elementary gap has one even endpoint rank $i$. Its length is clearance $e_{\nu(i)}$, with $e_1$ introduced first and $e_5=f$. Indeed the gap is from that parent to the closest descendant on the corresponding flank.
+
+\head{Reproduce the certificate}
+Enumerate the 16 depth choices and independently all 16 choices of wrong or correct at the source root, the two target roots and their midpoint. Form a list $A$ of wrong ranks in a single copy, descending, and $D$ in the combined pattern, ascending. Compare $A$ to every consecutive length-$|A|$ slice of $D$.
+
+For each pair of aligned gaps make a row of five integers. Count the elementary gaps of each clearance between the two ranks in $A$, and subtract the analogous counts in the slice. A match makes every row vanish against the positive clearance vector. The following checks use only integer addition and comparison.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}\toprule
+All alignments & 4,352\\
+A nonzero row has all entries nonnegative or all nonpositive & 4,088\\
+Remaining cases where a sum of two rows has that property & 264\\
+\bottomrule\end{tabular}
+\end{center}
+Thus every match is impossible. See \texttt{referee.test.mjs} for the full enumeration.
+
+\head{From the certificate to the mirror inequality}
+Call an old tip clear if both incident extensions place their roots on their own sides farther than $R$ from it. The distances agree by reflection at the tip. Every finite endpoint of a full interval is clear. Hence there are at most $\beta$ other tips, charging each to its interval on the right.
+
+Reflect the span of the wrong sites of each full interval by $F$. These closed spans are disjoint, with lengths at most $2R$. At most $2(u+u')$ contain a disagreement of $B$ and $F(B)$. Every other span must contain a tip that is not clear. Otherwise it sees at most one clear tip, since consecutive clear tips are more than $2R$ apart. The extensions would then give exactly the forbidden match in one or two copies. Thus $N/16-\beta\le 2(u+u')+\beta$, proving the inequality.
+
+\page{Charging an entire turn}{mirror-sum}
+\tagline{Counting errors plus three absorbs a one-turn repair}
+
+Let $X=2^j(1+x)$, $0\le x<1$, $j\ge254$. Put $h(x)=\max(0,64x-63)$ and
+\[
+             H(X)=T_j+j+256x+(j-254)h(x).
+\]
+This function is continuous and increasing. For $j\ge255$ its drop to $X/2$ is $j+1+h(x)$. Its slopes on $[X/2,X]$ lie between $256/2^j$ and $128(j+2)/2^j$.
+
+\head{When does a phase cost less than the drop?}
+Write the deficit as $H(X)-H(Y)-k$. For $r=j-k\ge1$, $Y-X/2\ge2^{j-2}$ by $d\le N$. Thus the deficit is at most $r+2-64$, sufficient for $r\le10$. Otherwise the drop is at most $64(j+2)2^{-r}$ by the upper slope. For $k\ge2$ this is at most $k-1$, and for $k=1$ below one.
+
+Set $D=H(Y)-H(X/2)\ge0$. For $k\ge j$ the deficit is at most $1-D$ except when $k=j$ and $h(x)>0$. Then $Y-X/2\ge 2^{j-1}x$ gives $D\ge128x$, so the deficit is below $-1$. Consequently a positive deficit requires either $k=j$ and $h(x)=0$, or $k=j+1$ and $h(x)>0$.
+
+\head{Charge the next phase in those two cases}
+Start at $j\ge256$. A positive deficit implies $D<1$, $Y<X$ and $Y<2N$. Indeed for $k=j$, $D\ge128x$ and $D\ge128u/2^j$, so $Y=(X+u)/2<2^j$. Put $z=\max(0,1-X/(2N))$. The deficit is exactly $1-128z-D$. The next phase exists since $Y\ge X/2$. If it has one turn then $Z$, its final count plus three, satisfies $Z\ge Y-1\ge X/2$ by $u\ge2$. This pays the pair.
+
+Otherwise we need consider only $Z<Y$ with next deficit greater than $-1$. The single-phase estimates give deficit at most $1-D'$ where $D'=H(Z)-H(Y/2)$. On both intervals the slopes are at least $256/N$ since $Y<2N$. As $\alpha\le Nz+u/2$, the mirror inequality gives
+\[
+ D+D'\ge128(u+u')/N\ge 2-128z .
+\]
+Thus the pair pays. Repeat until $j<256$. On this tail the old weight sum $\Phi(L)$ from Study 016 is at least $T_j+(j+1)x-2\ge H(X)-258$, since $L=X-3$ and each weight is at most one. This proves the bound, using $\Phi(n)\ge T_m$ directly for $m\le258$.

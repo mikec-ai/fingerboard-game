@@ -1,0 +1,50 @@
+\page{One phase for both center parities}{uppercouple}
+\tagline{A practical strict program for the two uniform words and both pleats}
+
+To double a power, Study 015 Packet handles even and odd center indices separately. A second terminal turn can replace the whole second preparation. This reduces the leading price of a practical binary method. Its logarithmic overhead remains. The Fibonacci construction in the main paper gives a better asymptotic order.
+
+\head{Preparing a dyadic block}
+For $2^k$ centers spaced $2P$ apart, fold at their midpoint then advance through the midpoints of the successive right halves, ending at the rightmost center. Each reflection identifies two equal lists, leaving the distance to the nearest center as height. All setup bends lie on their common residue modulo $P$. Gaps halve down to $P$, clearing old tips. At increasing radii below $P$ with strictly increasing gaps from zero, each turn hits just the two fresh arms per center, rising on the right. The already processed arms stay within the previous gap above the last hinge.
+
+\head{The coupling rule}
+Work backwards for all M, tracking classes known to be corrected by the suffix. All coordinates below are relative to a fixed integer origin. A known class refers to every site in range in that class. Suppose $0,z$ are known modulo $P$, with $0<|z|<P/3$. Prepare centers $z+2kP$ with radius $P$. The two requested offsets from each center are
+\[
+                    z,\qquad z-\operatorname{sgn}(z)P .
+\]
+Their absolute gaps from zero are $|z|$ and $P-2|z|>|z|$, strictly increasing. Put M on the requested arm. The opposite arms both hit zero modulo $P$. The two outputs cover $2z$ modulo $P$. Shifting the centers by $P$ works as well.
+
+Use all centers whose extreme arms lie in the strip, covered by at most two dyadic blocks from opposite ends. Each missing edge center costs at most one singleton per requested arm. There are at most two such centers since the radius used is strictly below $P$. One may also replace a block by singletons for its uncovered targets.
+
+\head{The binary search tree}
+Let $a=\max(2,\lceil\log_2 n\rceil)$. Initially know $0,1$ modulo $2^a$ by singleton repairs. Visit exponents in $[0,a-1)$ in descending order. At entry to $[i,j)$ the period is $P=2^{j+1}$. Zero, the starting power $2^i$, and lower saved powers are known. A nonsingleton node splits at $k$, $i<k<j$. Double from $2^i$ through $2^k$ by coupling, save $2^i$ and visit $[k,j)$ first. This returns with the saved power known modulo $2^{k+1}$, ready to visit $[i,k)$. An optional sign change below only affects a power already about to be consumed. The split fractions used are $0.4,0.5,0.56$, rounding the lower length down with minimum one.
+
+\page{Retire a power}{upperretire}
+\tagline{Recover reflected sources after gaining the central class}
+
+At a leaf the current power is $c=P/4$. Its known sign choice in the coordinates is $z=c$ or $-c$. All other saved powers are positive and smaller. Couple $z$ to gain $P/2$. Now zero and $P/2$ are paired axes. That is, we can prepare centers $kP$ with radius $P/2$ since both classes of preparation bends are known.
+
+\head{Prepare the transfers}
+At zero reflect $z$ and all saved powers except $2$. The distances, in increasing order, are distinct powers of two. If at least two occur and $c>2$, the first is $1$ and the next at least $4$, since the original power $1$ is always saved until its own leaf. Every subsequent gap exceeds the preceding gap. At $c=2$ use separate preparations for $1$ and $2$.
+
+The axes $c,-c$ are now paired as well. To preserve a saved power $x\ne2$ after halving, gain $P/2+x$ from $-x$ by reflection in $c$. Either paired axis gives the same target class. For $x=2$ instead use the already transferred $1$, reflecting $P/2$ in $1+P/2$. This is why we skipped the source $2$.
+
+\head{Optional sign switch}
+If $x=c/2>2$ is saved, carry it together with $1$. At $c$ request offsets $c-x,c+1$. The gaps $c/2,c/2+1$ increase strictly. The sources are $x,-1$, the gains $P/2-x,P/2+1$. Since $-x$ was already produced, the next leaf has $-x$ as its known top. This power is never needed for doubling in between since it is next in descending order. The switch saves a preparation but can worsen clipping, so test both policies.
+
+\head{Termination}
+Halve $P$. Every retained record now holds on both lifts. Zero survives because $P/2$ was gained by coupling. At $c=1$ the paired axes already supply every odd site. This proves the program. Flip senses globally or at even world hinges for the other targets.
+
+\page{Price of the binary method}{upperprice}
+\tagline{Compare the isolated algorithm before choosing the cheaper program}
+
+For $n=2^a-1$ the proposed method costs $\tfrac12 a^2\log_2 a+O(a^2)$. Study 015 Packet requires at least $0.72a^2\log_2 a-O(a^2)$. These statements extend the specified rules mathematically beyond the JavaScript limit.
+
+\head{Why the coefficient drops}
+Write $t=a-1-j$ at node $[i,j)$, so $n+1=2^t P$. Use origin $-1$ and disable sign switches. Each doubling uses centers $P+z+2kP$ of radius $P$ with outer distance $P-z$. For $t\ge1$ exactly $2^{t-1}$ complete cells cover both target classes, from left extreme $2z-1$ to right extreme $n$. For $t=0$ use single sites. At a leaf carry $x\ne2$ about $3P/4$ with radius $P/2$ and distance $P/4-x$. For $2$ use $P/2+1$ with distance one. Both give $2^t$ complete cells. Thus each doubling or carry costs at most $t+O(1)$. All other leaf work totals $O(a^2)$.
+
+Conversely each such operation costs at least $t-O(1)$ at any origin. A full list misses at most two centers, so the first dyadic block alone costs this much, including when replaced by individual targets. A switch saves at most one carry per leaf. Packet uses two such lists per doubling and at least one per carry. Its Fibonacci alternative eventually costs more.
+
+\head{Charge the branches}
+Charge each leaf $e$ weight $w_e=a-2-e$ times one per upper branch (a carry), and $D$ per lower branch (a doubling), $D=1$ here or $2$ for Packet. Replacing the lower charge $Dt$ by $Dw_e$ costs $O((j-i)^2)$ per node, summing to $O(a^2)$ by geometric shrinkage. For lower fraction $p$ the weighted charge is
+$\frac{1+(D-1)p}{H_2(p)}\sum_e w_e\log_2(a-1)+O(a^2)$
+with binary entropy $H_2$. Indeed replace each edge charge by this coefficient times the logarithm of parent length over child length. The sums agree for constant weights up to rounding. Weight variation costs $O((j-i)^2)$ per node, rounding costs $O(a)$. Telescope along each path. Take $p=1/2$ for the best new coefficient and $p=0.4$ for Packet.

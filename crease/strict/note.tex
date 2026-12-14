@@ -1,0 +1,261 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.91in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Folding by the golden ratio},pdfauthor={Crease research project}]{hyperref}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\definecolor{ink}{HTML}{122E27}
+\definecolor{accent}{HTML}{B5411B}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 017 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Draft for independent review \quad / \quad Complete resets and strict folds}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{23}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\begin{document}\color{ink}\raggedbottom
+\titleline{Folding by the golden ratio}
+\tagline{Quadratic logarithmic cost without ever folding through an old tip}
+
+How can one new fold put thousands of mountains in the right places when it also creates thousands of valleys? Work backwards. Place the valleys where a later part of the program will overwrite them. The hard part is arranging all the folds that bring the right points together.
+
+\begin{center}
+\begin{tikzpicture}[x=.092cm,y=.8cm]
+\fill[sea!10] (-56,0) rectangle (56,1.35);
+\draw[sea!55] (-56,0) -- (-56,1.35) (56,0) -- (56,1.35);
+\draw[ink!60] (-91,0) -- (91,0);
+\foreach \x in {-56,0,56}{\draw (\x,0)--(\x,-.1) node[below,font=\small] {\x};}
+\foreach \x in {-3,-1.7,-.6,.4,1,2.7}{
+\fill[accent] ({73+\x},.36) circle (2pt);
+\fill[sea] ({26+\x},.36) circle (2pt);
+\fill[sea] ({-21+\x},.36) circle (2pt);}
+\node[text=sea,font=\small] at (-21,.87){Valleys};
+\node[text=sea,font=\small] at (26,.87){Setup};
+\node[text=accent,font=\small] at (73,.87){Mountains};
+\end{tikzpicture}
+
+{\small Schematic positions after sorting marks by an irrational rotation.\\
+Green marks already have a later owner. Orange marks extend coverage.}
+\end{center}
+
+\claim{Theorem} Start from blank paper on the whole line. Require mountains at $1,\ldots,n$ and forbid exterior bends. A turn folds every layer on one side of an integer axis. Only complete resets to flat are free. Signs persist. Even if no existing folded tip may touch a subsequent axis in that phase, the minimum number of paid turns is
+\[
+                         \Theta\big(\log_2^2(n+1)\big).
+\]
+This holds for either uniform sign and both alternating targets. The upper bound is a new construction within this project. The lower bound already permits contact.
+
+\head{What makes the construction work}
+Write $\varphi=(1+\sqrt5)/2$. Sort integer sites by the fractional part of $\varphi x$, centered at zero. A growing interval in this coordinate gives a scattered, highly structured set of physical sites. A short sequence of Fibonacci folds brings many of them together without collision at any old tip. Two possible endings are enough to cover a whole new band.
+
+Pages 2--6 give the full argument. The general upper bound is a hand proof with machine-checked geometric components. The supplement challenges the lower bound and presents a different, much cheaper program at the tested sizes. This research draft makes no claim of priority or validation on paper of positive thickness.
+
+\page{Rules and the target order}{rules}
+\tagline{The world coordinate of a hinge differs from the label of a material point}
+
+Identify paper with the real line, with integer sites. A turn chooses an integer world hinge $h$, a moving side and an M or V sense. Reflect that whole side by $z\mapsto 2h-z$. At any material site on the hinge whose two neighbors are at $h-1,h+1$ in that order, record the chosen sense. If their order is reversed, record its opposite. A site whose neighbors coincide is a folded tip. We forbid such a site anywhere on the hinge. Every phase begins straight. Between phases unfold completely without erasing the latest signs. No site outside $[1,n]$ may bend, even temporarily.
+
+After bending, the two neighbors stay together for the rest of the phase. Thus each site bends at most once per phase. All turns in the construction move the left side. Integer reflection preserves parity. Flipping the sense at every even world hinge exchanges uniform and alternating targets, and flipping all senses negates a target. It suffices to consider all M.
+
+\head{A lower bound in a few lines}
+Let $L,M$ be the counts of blanks and wrong signs before and after a $k$-turn phase. The first fold identifies all later crossings in pairs with reversed orientation, hence opposite signs. There are at most $2^k-1$ bends since each straight segment splits at most once per turn. Consequently the decrease $d=L-M$ is at most $2^{k-1}$ and at most $M+1$.
+
+For $2^{j-1}\le i<2^j$ set $w(i)=j/2^{j-1}$ and put $\Phi(L)=\sum_{i=1}^L w(i)$. The weights are nonincreasing. For $d>0$ the drop in potential is at most $\sum_{i=d}^{2d-1}w(i)$ since $M\ge d-1$. This last sum increases with $d$, as $w(2d)+w(2d+1)>w(d)$. At $d=2^{k-1}$ it equals $k$. Telescoping yields
+\[
+           C\ge\Phi(n)\ge m(m+1)/2\quad\text{if } n\ge 2^m-1.
+\]
+For $d\le0$ no charge is needed. This argument, also formalized in earlier studies, uses no restriction on old tips.
+
+\head{Ownership}
+A suffix owns a set if it touches every site of the set and leaves every site it touches correct. It can absorb earlier mistakes on that set. We construct a larger owner by prepending phases whose only possible mistakes lie inside the smaller one. This invariant keeps the proof independent of the initial ink.
+
+\page{A fold sequence with five possible tip heights}{machine}
+\tagline{Fibonacci geometry in ordinary physical coordinates}
+
+Take $F_0=0,F_1=1,F_{j+2}=F_{j+1}+F_j$. Fix $i\ge10$ and $m\ge i$ of the same parity. Begin by folding left at $H$. Then advance the hinge by
+\[
+              2F_j,\quad F_{j+1}\qquad(j=m,m-2,\ldots,i)
+\]
+in that order. Call this sequence the preparation. Let $D$ be the sum of its advances. A point at height $z$ above the previous hinge has height $|z-b|$ above the next after advance $b$. Initially the height is $|x-H|$.
+
+\head{Why no tip meets an axis}
+Entering pair $j$, put $f=F_j$, $g=F_{j+1}$. Then $f<g<2f$. All old tips have heights in the first row below. Initially there is just one, at zero. Apply the absolute difference rule, adding zero for fresh bends.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Before the pair & $0, f, g, 2g, f+2g$\\
+After $2f$ & $0, 2f, f, 2f-g, 2g-2f, 2g-f$\\
+After $g$ & $0, 2f-g, g-f, 2g-2f, g$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first row excludes $2f$, the second excludes $g$. The third row is the first row for $j-2$ since $F_{j-2}=2f-g$ and $F_{j-1}=g-f$. This proves the invariant. The leftmost and rightmost material sites bent are $H-D$ and $H+D$, by following the two outer rays. Replace $D$ by the partial sum for any prefix.
+
+\head{The final short turn}
+In the last pair take either ending, just after $2F_i$ or just after $F_{i+1}$. Always reset fully between programs using different endings. In either case every positive tip height is at least $F_{i-2}$. Append one more turn at gap
+\[
+                                      d=F_{i-8}.
+\]
+This hits exactly the sites $H+r\pm d$ for each newly bent site $H+r$ of the chosen ending. Indeed just those fresh tips are zero, and every straight segment has slope $\pm1$ with its other endpoint above $d$ or on an unbounded ray. Near each zero the height is absolute distance. The right arm receives the chosen sign, the left its opposite. No contact is possible.
+
+\page{Why just two endings cover the strip}{net}
+\tagline{A density lemma with a uniform bound on the distance to the next bend}
+
+Fix $f=F_i$ and $g=F_{i+1}$ from now on. Let $R$ be the union of fresh material offsets $r$ from the two turns of the last pair, before appending any short turn.
+
+\claim{Coverage lemma} Every point of $[-D,D]$ lies within distance $g$ of some $r\in R$.
+
+\head{First bound the length of a straight segment}
+After the last pair every tip has height in $[0,g]$. Both extreme offsets $\pm D$ are tips made by the last turn. Between consecutive tips the map is straight, with slope $+1$ or $-1$. So the entire height profile between the extremes is bounded by $g$, and consecutive tips are at most $g$ apart in the material.
+
+We must still exclude a long succession of old tips. Before the last pair, take any two adjacent tips, with distinct heights from
+\[
+                             0,\ f,\ g,\ 2g,\ f+2g.
+\]
+A fresh bend between them occurs if their heights strictly straddle any of
+\[
+                                  2f-g,\quad 2f,\quad 2f+g.
+\]
+These are the preimages of the two axes, since the second turn bends at $|z-2f|=g$. The only pair of distinct heights that does not straddle a listed value is $f,g$.
+
+\head{Why the exceptional pair cannot occur}
+If $m=i$, there is just one previous tip. Otherwise the preceding pair $i+2$ made tips now at heights zero or $F_{i+3}=f+2g$. A tip at $f$ or $g$ must therefore be older than this preceding pair. When that pair began, consecutive tips had material separation at least $g$. Indeed the five entry heights for $i+2$ have minimum positive difference $F_{i+1}=g$, and between tips the map was straight. Distinct old material sites retain that separation. Two adjacent sites of heights $f,g$ now would be only $g-f<g$ apart. This is impossible.
+
+Thus every old interval receives at least one new tip and the extremes are new. Every final straight segment has at least one new endpoint. The segment length bound proves the lemma. Using only the very last turn would fail this particular argument. At $i=10,m=16$, direct replay finds a point at distance 157 from its nearest such hit, while $g=89$.
+
+\page{Put all mistakes in an earlier window}{window}
+\tagline{A single band of translations works for both endings}
+
+Write $[x]$ for $\varphi x$ minus its nearest integer, $\|x\|_\varphi=|[x]|$, $\delta=\varphi^{-i}$ and
+\[
+            W_i=\{x\in[1,n]\cap\mathbb Z:\|x\|_\varphi\le56\delta\}.
+\]
+Suppose the suffix owns $W_i$. Our job is to prepend phases extending ownership to $W_{i-1}$. Since $56\varphi^{-9}>1/2$, reaching $W_9$ solves the whole strip.
+
+\head{Bound every setup bend}
+By the Fibonacci recurrence, $\varphi F_j-F_{j+1}=(-1)^{j+1}\varphi^{-j}$. Every bend offset $r$ from $H$ is a signed sum of an initial list of advances, by inverting the absolute differences. This includes the empty sum. Therefore
+\[
+  \|r\|_\varphi\le \sum_{j=i,i+2,\ldots}(2+\varphi^{-1})\varphi^{-j}
+               =\varphi^3\delta.
+\]
+The final short displacement $d$ instead has $|[d]|=\rho\delta$, where $\rho=\varphi^8$ lies between 46 and 47. Even at $i=10$ its rotation error is below $1/2$.
+
+\head{A translated phase}
+Take any integer $H$ with $4\delta\le|[H]|\le49\delta$. Choose $s\in\{-1,1\}$ so that $[sd]$ has the sign of $[H]$. Make $H+r+sd$ the M arm by taking rising sense M for $s=1$ and V for $s=-1$. Give every setup turn rising sense M. All setup sites have rotation distance at most $(49+\varphi^3)\delta<56\delta$. The V arms have distance at most
+\[
+          (\max_{4\le t\le49}|t-\rho|+\varphi^3)\delta<56\delta .
+\]
+All possible mistakes thus belong to $W_i$ once both guards are respected.
+
+\head{Find the right translation for a desired site}
+For $x\in W_{i-1}\setminus W_i$, take $s$ so $[sd]$ has the sign of $[x]$. For \emph{any} chosen $r\in R$ put $H=x-r-sd$. In units of $\delta$ its signed rotation, oriented toward $[x]$, lies between $56-\rho-\varphi^3>4$ and $56\varphi-\rho+\varphi^3<49$. There is no wrap since $49\delta<1/2$. Thus this translation works. The choice of $r$ will keep it inside a short list.
+
+\page{Clipping, counting and the base case}{count}
+\tagline{Constant many preparations per Fibonacci scale}
+
+Fix $i$ and let $b=g+2d$. Take $m$ maximal of the required parity with $2(D+b)+1\le n$. First suppose such $m$ exists. Take integer reference positions from $1+D+b$ to $n-D-b$, advancing by $2D$ and including the right endpoint if the last step falls short. There are $O(1)$ positions. Increasing $m$ by two would add $2F_{m+2}+F_{m+3}<3D$ to $D$, so maximality gives $n=O(D)$.
+
+\head{Actual phases}
+At each reference $A$, use every integer $H$ with $|H-A|\le g+d$ in the two rotation bands on page 5. For each $H$ run both endings with their final short turns, each from flat. Duplicate phases within this stage may be omitted. Since $|H-A|+D+d\le D+b$, every bend is in range. Also give a singleton M phase to every site of $W_{i-1}$ in the first and last $b$ positions.
+
+Every remaining $x\in W_{i-1}\setminus W_i$ lies in some $[A-D,A+D]$. Use page 4 to pick $r\in R$ within $g$ of $x-A$. The translation $H=x-r-sd$ from page 5 then has $|H-A|\le g+d$, so its phase really occurs. Every such phase puts all mistakes inside $W_i$. Consequently the order within this stage is immaterial. The enlarged suffix owns $W_{i-1}$.
+
+\head{Count actual turns}
+For nonzero integer $q$ let $p$ be nearest to $q\varphi$. The integer $(p-q\varphi)(p-q(1-\varphi))=p^2-pq-q^2$ is nonzero. The second factor has magnitude below $3|q|$. Hence $\|q\|_\varphi>1/(3|q|)$. Within any interval of $O(\varphi^i)$ integers only $O(1)$ can have rotation distance $O(\varphi^{-i})$, by applying this estimate to differences. This bounds both the translations per reference and the edge repairs by absolute constants.
+
+If no $m$ fits, then $n=O(\varphi^i)$ by testing $m=i$. Write $W_{i-1}$ singly and stop. In forward order start at $i=10$, increase $i$ one at a time and end with that base. Since $F_j$ grows as $\Theta(\varphi^j)$, both the number of stages and the longest phase are $O(\log(n+1))$ for $n\ge1$. The total price is $O(\log^2(n+1))$. The empty strip takes zero turns. This proves the upper bound.
+
+\page{A complete order classification}{periodic}
+\tagline{Any fixed repeating binary word, with either tip convention}
+
+Let $w$ be a fixed nonempty word of mountains and valleys. Repeat it from position 1, including only the first $n$ sites. Put $a=\max(2,\lceil\log_2 n\rceil)$ for $n\ge1$. Read odd positions and even positions separately, repeating an odd-length word twice. Call a reading mixed if it contains both signs.
+
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Mixed readings & Example & Strict & Contact permitted\\
+\midrule
+Two & MMVV & $\Theta(a^2/\log_2 a)$ & $\Theta(a^2/\log_2 a)$\\
+One & MMMV & $\Theta(a^2)$ & $\Theta(a^2)$\\
+Zero & M or MV & $\Theta(a^2)$ & $\Theta(a^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\head{Derivation from the earlier kernel results}
+Study 016, included with the source, proves the fast construction and its matching floor in Lean for two mixed readings. Otherwise one parity is monochromatic. The earlier theorem \texttt{Fast.rejected} gives a lower bound of $j(j+1)/2$ whenever $2^j-1\le\lfloor n/2\rfloor$, even permitting contacts. We need only the strict upper bound.
+
+Let $p$ be the word length. Solve each nonempty progression $r+p(h-1)$ in $[1,n]$, $1\le r\le p$, by the new uniform program for its own sign. Lift each local world hinge by the same affine formula. Off this lattice reflection negates the material residue relative to $r$, keeping it nonzero. Thus such sites never meet an axis and cannot form tips. On the lattice the folded intervals are simply expanded by $p$, preserving the orientation and tip status at every local site. No exterior bend appears. Concatenation costs $O(p a^2)$, which suffices for fixed $w$. The two policies in \texttt{compile.mjs} expose the proof schedules and a separate practical choice.
+
+\head{Why regular intermediate grids were misleading}
+Study 016 also shows that repeatedly concentrating almost all touched sites in a fixed number of residue classes at many middle scales would contradict quadratic strict cost. An interval in the rotation coordinate can be tiny while its members are dispersed in material coordinates. The new program has enough internal structure to fold cheaply. The supplement gives two necessary conditions on that structure, and a separate finite comparison.
+
+\page{From an existence proof to integer code}{arithmetic}
+\tagline{The verifier reads world turns without planner annotations}
+
+\head{Enumerating translations}
+The implementation accepts $0\le n\le2^{50}$. A naive search over all possible positions would make even the first few phases impractical. To list window hits in $[l,r]$, split it into blocks of at most $f=F_i$ integers starting at $a$. Put $g=F_{i+1}$ and $z=\operatorname{round}(fa\varphi)$. For $x=a+t$ with $0\le t<f$, the expression $z+tg$ differs from $fx\varphi$ by at most $1/2+f\varphi^{-i}$.
+
+If $\|x\|_\varphi\le b\varphi^{-i}$, then $z+tg$ modulo $f$ has a representative between $-(b+2)$ and $b+2$, since $f\varphi^{-i}<1$. Try these representatives once each modulo $f$. Cassini's identity gives $g^{-1}\equiv(-1)^i g\pmod f$. This recovers a short candidate list. Test both inclusive bounds exactly by comparing quadratic integers $u+v\varphi$ using $2u+v$ and $v\sqrt5$ with their signs. A rational seed for rounding is corrected until both half-integer inequalities hold.
+
+\head{Counting instead of listing}
+The checker uses the different rational $K/Q=F_{201}/F_{200}$. Put $u_x$ equal to the centered residue of $xK$ modulo $Q$. Replace $[x]$ by $u_x/Q$ and $\varphi^{-i}$ by $|u_{F_i}|/Q$. In this domain $F_i\le 2^{50}$ at every used scale, by the preceding fit or the initial index. Comparisons reduce to signs of $u\varphi-v$ with $|u|<2^{56}$. For $u\ne0$ the norm bound on page 6 gives magnitude above $2^{-58}$. The perturbation is below $2^{-218}$ since $|\varphi-K/Q|<1/Q^2$. Exact ties have $u=0$ and stay ties.
+
+For $2B<Q$ the count with $|u_x|\le B$ is a sum over the interval of
+\[
+ \left\lfloor\frac{xK+B}{Q}\right\rfloor-
+ \left\lfloor\frac{xK-B-1}{Q}\right\rfloor.
+\]
+Evaluate the two sums by Euclidean recursion. Require each admissible center and ending exactly once, checking all actual gaps, final senses, both guards and every repair. This sufficient certificate uses the coverage proof and is specific to the prescribed construction.
+
+\page{What happened on real inputs?}{evidence}
+\tagline{Strict whole-side turns for uniform signs on $n=2^j-1$ sites}
+
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$j$ & Packet & Coupled & Fibonacci & Centers & Stages\\
+\midrule
+5&19&31&31&0&0\\
+8&87&157&255&0&0\\
+10&231&270&4,310&469&2\\
+14&656&596&30,022&2,324&7\\
+20&1,478&1,309&96,621&4,514&16\\
+30&3,659&3,159&358,619&10,063&30\\
+50&11,287&9,561&1,263,330&19,522&59\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The first two rows use only singles for the proof construction. At $j=50$ the certificate covers 55,576 phases including both endings at every center. We measured all 27 preregistered lengths, including neighbors of powers and irregular inputs. Coupled beats Packet 15 times and loses 12 times. Fibonacci loses to the better of the two on every row. It buys an asymptotic guarantee with a large constant. For the tested regime we select the cheaper binary method.
+
+\head{Independent challenges}
+One verifier replays ordered panels including both infinite ends from the actual world turns. A separate test generates full material templates and checks every gain and error of 49,806 translated copies over 22 lengths, including three consecutive inputs at five thresholds. Removing one of the two endings breaks the stated density radius in four templates. Deliberate sign errors, changed gaps, absent phases and duplicate translations are rejected by the compressed checker.
+
+\head{Try the one-site change}
+Open \texttt{Golden.html}. At $i=12,m=18$, mark 131,176 is a requested mountain. A final gap of three puts every one of 114 valleys inside the protected band along with all 233 preparation sites. Change the gap to four. All 114 valleys move outside, despite avoiding contact. The viewer illustrates one phase under an assumed suffix. The executable algorithm establishes the suffix from the base case. \texttt{Backwards.html} compares real touched sets of two earlier solvers.
+
+\input{formal}
+
+\page{Scope and prior work}{scope}
+\tagline{A strict model and a program that can be checked from world hinges}
+
+\head{What the result adds to this project}
+Study 014 supplied a complete-reset quadratic logarithmic program whose dense sweeps can touch old tips. Study 015 gave a contact-free recursion costing $O(a^2(1+\log^* a))$, where $\log^*$ counts iterated logarithms to reach at most one. Study 016 proved a classification by parity and identified a remaining gap when neither parity varies. Here a strict construction attains the quadratic order without recursive grid refinement. The leading constant for the optimum and the exact finite optimum remain unknown.
+
+The supplement includes a finite obstruction to nearly perfect consecutive phases. It raises the lower bound at $n\ge 2^k-1$ to $k(k+1)/2+k-258$, with the earlier lower bounds still better for smaller $k$. The main theorem needs only the elementary bound on page 2. The supplement also examines repeated differences, signed cubes in the history of writes and coupling two center parities in a practical solver. These are separate hand arguments.
+
+\head{Sources and distinctions}
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf}{Cardinal et al., \emph{Algorithmic Folding Complexity}, pp.~3--6} already state an $O(\log^2 n)$ upper bound for uniforms and pleats. The \href{https://erikdemaine.org/papers/PleatFolding_ISAAC2009/paper.pdf}{earlier conference version} and journal version use different language about unfolding. Our \href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/claude/models.md}{project review} and Study 014 record difficulties reproducing particular steps under complete resets on an infinite strip. This paper stands independently of that interpretation. Our explicit ban on every old tip meeting an axis is an additional constraint. For layer geometry see \href{https://erikdemaine.org/papers/MapFolding/paper.pdf}{Arkin et al., \emph{When Can You Fold a Map?}, section 2}.
+
+The rotation coordinate is related to the acceptance windows of aperiodic order. See \href{https://arxiv.org/pdf/1205.3633\#page=9}{Baake and Grimm, \emph{Mathematical diffraction of aperiodic structures}, sections 4.2--4.3} for the irrational modulation and Fibonacci examples. The physical moves and signed-window estimates here have to be proved separately.
+
+\head{How far the review extends}
+Separate project agents challenged the proof and the two implementations. This is internal review. No external peer review, priority claim, or conclusion about arbitrary layer selection, material thickness or real machines is implied.
+\label{lastpage}\end{document}

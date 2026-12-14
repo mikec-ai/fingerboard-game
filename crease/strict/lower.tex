@@ -1,0 +1,49 @@
+\page{Many differences around one axis}{lowerlocal}
+\tagline{A necessary alignment among old marks, even when old tips can be carried}
+
+For a correct all-M program, work backwards. Fix a phase of $k$ turns preceding a suffix touching $X$. Write $R_X(t)$ for the number of ordered pairs in $X^2$ of difference $t$. With first material bend $h$, set $b=2h$. Every later bend right of $h$ at $y$ has its mirror $b-y$ on the same turn. Exactly one receives V. Call that member $p(y)\in X$. The map $p$ is injective and the new site, if any, is $b-p(y)$.
+
+\claim{Local test} Fix positive integers $r,L$. Except for at most
+\[
+                         r\sum_{j=1}^L {k\choose j}
+\]
+right-hand bends $y$, the point $p=p(y)$ takes part in at least $L$ relations
+\[
+                2u+c-d=b,\quad u,c,d\in X,\quad
+                p\in\{c,d\},\quad R_X(c-d)\ge r.
+\]
+The three entries of each relation are distinct. The $u$'s are distinct. In at least $\lceil L/4\rceil$ of the relations, distances from $p$ to $u$ or to $b-u$ (the same choice throughout) decrease by factors of at least two.
+
+\head{Why one relation occurs many times}
+Split the closed material interval $[h,n+1]$ recursively at its earliest interior bend $x$. This point is unique since the interior was straight. The shorter child, breaking ties consistently, is called light. If it contains $q_x$ interior bends then each $y$ among these meets $z=2x-y$ in the other child with opposite signs. Both neighborhoods have stayed identified since the turn at $x$.
+
+Take $u=p(x)$. Among $y,z$ let $v$ receive V and $w$ receive M. If $x$ receives V use $(c,d)=(b-w,v)$. If $x$ receives M use $(c,d)=(v,b-w)$. Either way $c-d=b-2u$. The $q_x$ resulting pairs are disjoint, giving $R_X(b-2u)\ge q_x$.
+
+\head{How many directions can be absent?}
+A vertex with fewer than $L$ light edges above it is specified by a binary path of length below $k$ with fewer than $L$ such choices. Summing over lengths bounds their count by the stated binomial sum. For a path with fewer than $L$ light edges at parents with $q_x\ge r$, charge its endpoint to itself if all light edges qualify. Otherwise charge it to the parent of the first failing light edge. That parent can receive itself and fewer than $r$ descendants. This proves the exception count.
+
+Among the qualifying ancestors of $y$, keep one side of $y$ and one choice of whether $x$ and $y$ receive the same sign. This retains at least a quarter. For successive retained ancestors $x,x'$, the light child at $x'$ containing $y$ has length at most $|x-x'|$. Thus $|x'-y|\le |x-y|/2$. These distances equal $|p-u|$ for equal signs and $|p-(b-u)|$ otherwise.
+
+\page{What a quadratic plan must preserve}{lowerglobal}
+\tagline{A positive fraction of the old sites must participate at linearly many scales}
+
+Let $m=\lceil\log_2 n\rceil$. Fix $C>0$, $0<\epsilon<1$ and $0<\eta<1$. Consider all dyadic $U$ between $2^{m/3}$ and $2^{2m/3}$. Suppose a program costs at most $Cm^2$. Then for sufficiently large $m$, for at least a $1-\epsilon$ fraction of these $U$, there is a suffix with $U\le |X|<4U$ and a \emph{single} phase prepended to it with the following properties.
+\begin{itemize}
+\item For $\Omega(U)$ different $p\in X$, the phase gains a previously untouched $b-p$.
+\item Each of those $p$ satisfies the local test at $r=\lceil |X|^\eta\rceil$ with $\Omega(m)$ separated distances. The same even $b$ works for every $p$.
+\end{itemize}
+Constants may depend on $C,\epsilon,\eta$. In particular the difference multiplicities in this statement can be arbitrarily close to linear in exponent. The origins $u$ themselves must also lie in $X$.
+
+\head{Finding the phase}
+Take the backwards interval from the first suffix touching at least $U$ sites to the first touching at least $4U$. The initial size is below $2U$ since a phase at most doubles coverage plus one. These intervals overlap at most twice, by taking even and odd exponents separately. Since there are at least $m/4$ ranges for large $m$, the interval costs at most $Am$ for all but an $\epsilon$ fraction, where $A=\max(1,8C/\epsilon)$.
+
+Within this interval phases shorter than $m/8$ turns touch at most $Am2^{m/8}=o(U)$ sites in total by doubling. There are at most $8A$ longer phases, so one gains at least $U/(8A)$ new sites. Apart from $h$, every such gain has an old partner $p$ as above.
+
+\head{Choosing the threshold}
+Take $L=\lfloor\lambda m\rfloor$ with $\lambda>0$ small enough that
+\[
+                     \lambda\log_2(e A/\lambda)<(1-\eta)/4 .
+\]
+Use the elementary binomial bound $\sum_{j=0}^L\binom{\lfloor Am\rfloor}j\le(eAm/L)^L$ for $L\le Am$, obtained by evaluating the binomial expansion at $L/(Am)$. The local test loses at most $O(U^\eta 2^{m(1-\eta)/4})=o(U)$ sites. This proves the claim.
+
+This is a necessary condition on some suffix during growth through each of the indicated ranges. It does not concern only the subset deliberately retained by a planner. The argument imposes no restriction on the number or strides of progressions used to represent $X$. It does not preclude structured dispersed sets.
