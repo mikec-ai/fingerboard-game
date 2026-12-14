@@ -3,4 +3,5 @@
 
 # Research Note
 
+* [Crease · A discrepancy condition for nonperiodic midpoint overlap](nonperiodic-overlap.md) - One-sided Fourier control, explicit Rudin–Shapiro example, and a nonperiodic obstruction.
 * [Crease · Mixed midpoint compatibility for periodic masks](periodic-compatibility.md) - A modular obstruction, exact periodic feasibility test, and mixed-energy target.

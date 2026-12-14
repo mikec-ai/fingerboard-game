@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T17:52:13.784Z'
+  at: '2026-12-14T19:59:21.212Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -224,3 +224,11 @@ The new results partially supersede the first note's approach. A group must have
 Two clean Lean 4.19 builds agreed. Replaying all safe declarations in a fresh standard-library environment reproduced every theorem. The 327 runtime rows matched two Python implementations. 203 produced a nonempty group, 17 winning timelines were unsorted, and 92 winners overshot by one. Reversing width ties changed 37 chronological answers. None met the asymptotic scale and probability gates. Of the 435 reported centers, 269 would lose necessary marks by deduplication outside the proof conditions. Arithmetic is tested there, and distinctness comes from the separate formal spacing proof. All 21 lab tests and the frozen census passed.
 
 Witness.html passed controls at widths 320, 390 and 1,250. Seven real turns cover eighteen valley labels in the reused example. Moving the last hinge down six units causes twelve tip contacts. The kernel proves that one specific tip already rules the move out.
+
+## 020 · Shannon entropy rate for carried folds · 14 December 2026
+
+[Study and release](study-020.md) · [Statement review](020/review.md) · [Reproduction](https://github.com/mikec-ai/fingerboard-game/blob/fefddb29c589450620eca4fc7aa881c3d3e6a7da/crease/entropy/README.md)
+
+The 95-module standard library build and the 108-module release agreed on every common source digest and on the finite replay totals. The full run replayed 3,286 distinct safe declarations and 2,512 distinct theorems. The theorem on each prefix uses the minimum number of turns from blank with no exterior marks. The independent formulation expands the primitive signed motion and the probability sum. Every audited theorem depends only on standard axioms. A changed equation proof and a missing replayed theorem each produced a rejection in separate scratch experiments.
+
+The independent Python controls passed 19,200 prices, 2,040 carried phases and guard tests, 12,264 periodic code checks, 67,452 subadditivity tests, 639 dictionary mass tests and 1,704 expected charges. Invalid shortcuts include deleting the spare pricing bit, reducing the protected margin by one column and treating a single alignment as a stationary average. The alternating source gives zero cost on the normalized scale even though each single site is a fair bit. These controls address specific finite implications. The convergence result rests on the proof.
