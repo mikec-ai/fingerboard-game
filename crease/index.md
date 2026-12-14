@@ -41,3 +41,4 @@
 * [claude](claude/index.md)
 * [code](code/index.md)
 * [papers](papers/index.md)
+* [signals](signals/index.md)
