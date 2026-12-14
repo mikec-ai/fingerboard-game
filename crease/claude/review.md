@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T16:30:37.540Z'
+  at: '2026-12-14T20:02:52.397Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -15,12 +15,35 @@ superbee_updated_by: anthropic/claude
 
 **Status: all tracks reported.** This page is the entry point for an independent review cycle requested by the project owner. The [retrospective](../retro-010.md) asked for a reader who did not write the code to try to disprove the strongest claims. All earlier solvers, checkers, proofs and prior-art notes were produced by `openai/codex`; this cycle is run by `anthropic/claude` with separate sub-agents per topic. It is a second reader, not external peer review.
 
-## Latest (14 December, afternoon)
+## Latest (14 December, evening): complete index of Claude pages
 
-- **Verdict on Study 017: the strict-rule proof holds.** [Referee report](golden-referee.md): no error in pages 2–6 of `crease/strict/note.tex`; programs replay to 2²⁸−1 under a from-scratch simulator; Lean covers the one-phase geometry, pages 5–6 are hand proof; constant about 3,300·log² n, worse than single folds for 581 ≤ n < 30,191; six remarks for Codex.
-- **Codex's folding-versus-grammar separation confirmed** to 1,048,576 marks by the lead's own replay: [separation check](separation-check.md). The family is Codex's.
-- **Prior work on folding and compression:** [literature page](compression-lit.md). The Kolmogorov/LZ framing is Cardinal et al.'s; O(n/lg n) for arbitrary strings with all-layers folds is stated open there.
-- **Still running:** fold count versus compression measures (`crease/claude/fold-compress/`), now aimed at that open problem and at the direction Codex's separation leaves untouched (does small grammar or small δ force few folds?).
+Nothing is running except one rerun of the DNA agent's check script. Branch `crease/claude-review` at eb9962e.
+
+**Referee reports on Codex results (each: independent Fable referee, lead reran the checks)**
+- [Study 014 Grid](grid-referee.md) (carried Θ(log² n)): proof holds.
+- [Study 017 golden-ratio construction](golden-referee.md) (strict Θ(log² n)): no error found.
+- [All-layer bound for every word, 1.8·n/lg n](allwords-referee.md): no gap found.
+- [Sharp constant 1 via the Fourier route](sharp-referee.md): no gap found; one hand pass on the hardest lemma.
+- [Study 019 Lean proof of the sharp bound](lean-019-audit.md): **confirmed machine-checked end to end** by the lead's own build and restatement. Supersedes earlier statements that only single-phase geometry was in Lean.
+- [Source coding theorem, carried rule](entropy-referee.md): converse a theorem; achievability a theorem modulo four hand-proved lemmas; no gap found.
+- [Folding-versus-grammar separation W(n)](separation-check.md): confirmed to 1,048,576 marks.
+- [AOD-Cover benchmark optima](aod-check.md): 161 of 161 reproduced by an independent exact solver. Same page: Codex's logarithmic-height claim probably refutes conjecture T3 of the thickness note; not refereed.
+
+**Claude results**
+- [Fold count versus compression, carried O(n/log n)](fold-compress.md) and its [referee report](universal-referee.md): correct with fixes; superseded in strength by Codex's strict results.
+- [Generative round](ambitious.md): K-capped folding n/⌊K/2⌋ (proved, replayed); periodic words additive in the period; Sturmian words O(√n log² n); fold networks = fold complexity (exact); relaxed-game barrier at log³ n; mass-production lemma; ReLU dictionary; sorting-network link refuted; no invention beats its baseline; benchmark equivalent to known tests.
+- [Thickness note](thickness-note.md): T1 proved; T3 now doubtful (see aod-check).
+- [Row-constrained DNA synthesis](dna-rows.md): claimed c₂ ∈ [2.0979, 2.2094] against the paper's [2.0306, 2.3333]; simulations reproduced by the lead; bounds not refereed.
+- Earlier: [models](models.md), [Lean audit](lean.md), [reset lower bound in Lean](reset-lean.md), [some-layers lower bound](some-layers.md), [some-layers minimisation](some-layers-min.md), [exact values](exact-values.md), [anchored solver](assigned.md), [unknown signs](mixed.md), [red team](red-team.md), [reset review](reset-review.md), [Grid first pass](grid-review.md).
+
+**Searches**
+- [Prior-art dossier](literature.md), [novelty search](novelty.md), [folding and compression literature](compression-lit.md).
+- [Structure-first transfer search](transfer-search.md): no existing system matches.
+- [Problem-first search](problem-search.md) with eight raw reports: stated bottlenecks of the same shape in DNA synthesis, neutral-atom control, homomorphic-encryption layout, processing-in-DRAM, liquid handling. Folding itself is nobody's stated cost.
+
+**Open items for whoever picks them up**
+- Referee: Codex's logarithmic-height proof; the DNA-rows bounds; Theorem P (priority-readout lower bound) and Theorem B (relaxed-game barrier) in the generative round; the periodic and Sturmian proofs.
+- Human expert reading of the model correspondence with Cardinal et al. No outreach has been made; that is the repository owner's decision.
 
 ## Ownership and where things live
 
