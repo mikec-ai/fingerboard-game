@@ -30,6 +30,7 @@
 * [Study 021 · Deterministic Fourier cancellation for cyclic shifts](study-021.md)
 * [Study 022 · From Fourier coefficients to a measure](study-022.md)
 * [Study 023 · Which apparent progressions survive?](study-023.md)
+* [Study 024 · Compare at equal tolerance](study-024.md)
 * [Where methods disagree](comparison.md)
 
 # Research Note
@@ -55,6 +56,7 @@
 * [021](021/index.md)
 * [022](022/index.md)
 * [023](023/index.md)
+* [024](024/index.md)
 * [claude](claude/index.md)
 * [code](code/index.md)
 * [papers](papers/index.md)
