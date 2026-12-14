@@ -4,7 +4,7 @@ title: Crease · Atomless summands under Fourier integrability
 description: Written partition proof ruling out even countably many sum representations.
 generated:
   by: openai/dot
-  at: '2026-12-14T21:25:36.373Z'
+  at: '2026-12-14T21:25:53.598Z'
 superbee_updated_by: openai/dot
 ---
 # Fourier integrability forces atomless summand laws
@@ -30,6 +30,6 @@ For the second equality, pairs in the same dyadic cube form decreasing events wi
 
 ## Consequences and boundary
 
-- For identical laws, the hypothesis is just μ̂∈L^(2h). For compact E carrying μ, the conditional laws are supported on coordinate projections of the compact fiber {x∈Eʰ: Σxⱼ=z} for sum-almost every z. This follows by disintegrating the joint law; the conditional joint law is supported on that fiber almost everywhere. Every summand projection is therefore uncountable, in fact has cardinality continuum. Thus a Borel set with countably many ordered representations at every sum has Fourier dimension at most d/h. For Borel E, apply the argument to a compact positive-mass joint support only if available **without restricting the measures**; in general use full conditional mass on the Borel fiber directly. Restricting a Fourier-decaying measure need not preserve the decay.
+- For identical laws, the hypothesis is just μ̂∈L^(2h). For compact E carrying μ, the conditional laws are supported on coordinate projections of the compact fiber {x∈Eʰ: Σxⱼ=z} for sum-almost every z. This follows by disintegrating the joint law; the conditional joint law is supported on that fiber almost everywhere. Every summand projection is therefore uncountable, in fact has cardinality continuum. Thus a Borel set with countably many ordered representations at every sum has Fourier dimension at most d/h. For general Borel E use full conditional mass on the Borel fiber directly, with no restriction of the input measures. This suffices to rule out a countable fiber.
 - The theorem also applies to sums with fixed nonzero scalar weights (including negative weights), or invertible linear maps in ℝᵈ, by absorbing each map into its input law. L^(2h) integrability is preserved under the corresponding invertible change of Fourier variables. This is an upper-bound statement, not an attaining construction for weighted sums.
 - “Almost every” is relative to the distribution of S, not all Lebesgue-a.e. z in the algebraic sumset. Fourier dimension > d/h gives the integrability hypothesis. Merely having dimension equal to d/h need not. No claim here about quantitative fiber dimension or earlier appearances in the literature.
