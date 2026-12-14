@@ -1,0 +1,4 @@
+n=63 budget=21 infeasible nodes=17 phases=6377 table=17 time=0.37s
+n=63 budget=22 infeasible nodes=5566 phases=958051 table=5533 time=0.11s
+n=63 budget=23 infeasible nodes=246630 phases=16062152 table=235516 time=0.73s
+n=63 budget=24 infeasible nodes=23610615 phases=1310528326 table=23123573 time=59.57s

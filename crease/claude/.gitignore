@@ -3,3 +3,14 @@ literature/txt/
 */build/
 */.lake/
 proof/upstream/
+exact-constant/bounds.py
+exact-constant/comb_gain.py
+exact-constant/convert.py
+exact-constant/gen.py
+exact-constant/gen2.py
+exact-constant/ida2
+exact-constant/ida2_run
+exact-constant/nochain.py
+exact-constant/replay.py
+exact-constant/round_probe.py
+exact-constant/run.sh

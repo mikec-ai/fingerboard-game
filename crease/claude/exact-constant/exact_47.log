@@ -1,0 +1,4 @@
+n=47 budget=20 infeasible nodes=1969 phases=58203 table=1969 time=0.39s
+n=47 budget=21 infeasible nodes=108636 phases=4096507 table=104699 time=0.29s
+n=47 budget=22 infeasible nodes=4701834 phases=205096935 table=4486764 time=6.63s
+n=47 budget=23 SOLVED nodes=210918451 phases=8154768587 table=201866213 time=279.35s
