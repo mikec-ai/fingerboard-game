@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Five folds or nine? · Crease</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ed;color:#142c32;font:16px/1.48 system-ui}main{max-width:800px;margin:auto;padding:28px 24px 64px}
+header,.line,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header{font:700 12px monospace;letter-spacing:.09em;border-bottom:1px solid #bbc7bf;padding-bottom:14px}
+h1{font:clamp(39px,7vw,66px)/1.03 Georgia,serif;letter-spacing:-.04em;margin:25px 0 10px}
+h2{font:27px/1.1 Georgia,serif;margin:24px 0 8px}p{max-width:67ch;margin:8px 0 18px}
+article{padding:15px 20px;background:white;border-radius:10px;margin:12px 0;box-shadow:0 2px 3px #132c3110}
+button,select{background:transparent;font:inherit;padding:5px 11px;border:1px solid #a8b9b5;border-radius:6px;color:inherit;cursor:pointer}
+button:hover,select:hover{background:#e0eae0}button:disabled{opacity:.45;cursor:default}
+strong{font-size:19px}small,footer{font-size:14px;color:#42575a}
+.strip{display:grid;grid-template-columns:repeat(15,1fr);gap:3px;margin:7px 0}
+.strip span{display:grid;place-items:center;height:31px;background:#f0f0ea;border-radius:4px;color:#868880;font:600 16px ui-monospace,monospace;position:relative}
+.strip .M{color:#145647;background:#d9eee4}.strip .V{color:#754529;background:#f9dfbf}
+.strip .active{outline:2px solid #142c32;outline-offset:-2px}
+.strip .wrong{border-bottom:4px solid #bb3154}.label,.note{font-size:13px;color:#475f61}
+.note{margin-top:8px}.controls{padding:5px 0;justify-content:start}
+input{accent-color:#146b5c;flex:1;min-width:100px}
+#next{background:#145647;color:white;border-color:#145647}#counts{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 18px}
+#counts span{background:#e1e8e2;padding:6px 10px;border-radius:6px;font:15px monospace}
+#step{min-width:72px}footer{border-top:1px solid #bbc7bf;padding-top:14px}
+@media(max-width:520px){main{padding:18px 12px}article{padding:12px 10px}.strip{gap:2px}.strip span{font-size:13px;height:26px}strong{font-size:16px}.controls{gap:6px}button{padding:5px 9px}#step{min-width:auto}.note{min-height:37px}select{font-size:14px}}
+</style>
+<main>
+<header>CREASE / SIGNALS <span>15 MARKS &nbsp;·&nbsp; EXACT MINIMA</span></header>
+<h1>Five folds or nine?</h1>
+<p>Both patterns contain the same number of every single sign, pair and triple. Advance to turn four. How much does each pattern still need?</p>
+<div class="controls"><button id="back">Back</button><button id="next">Next turn</button><input aria-label="Paid turn" type="range" min="0" max="9" value="0" id="slider"><b id="step"></b></div>
+<div id="panels"></div>
+<small>M is mountain and V is valley. The outline marks this turn’s writes. A red underline marks a sign that needs correction. Each phase starts flat with earlier signs retained.</small>
+<div class="line"><h2>Overlapping groups</h2><select id="width" aria-label="Window length"><option value="1">Singles</option><option value="2">Pairs</option><option value="3" selected>Triples</option><option value="4">Groups of four</option></select></div>
+<div id="comparison"></div><div id="counts"></div>
+<footer>All eight patterns share the first two and last two signs. Choose a different index in either panel. Each minimum comes from an exhaustive search on the infinite strip. Every turn folds all layers on the right to the left. A complete reset is free. Touching an earlier tip or creasing outside the target is forbidden.</footer>
+</main>
+<script>
+const data=/*TRACE*/null
+const get=id=>document.getElementById(id)
+for(const [j,initial] of [1,4].entries()){
+ const card=document.createElement('article')
+ card.innerHTML='<div class="line"><label>Pattern <select id="p'+j+'"></select></label><strong></strong></div><div class="label">Target</div><div class="strip"></div><div class="label">After this turn</div><div class="strip"></div><div class="note"></div>'
+ get('panels').append(card)
+ data.forEach((d,i)=>get('p'+j).add(new Option(i,i,false,i===initial)))
+ get('p'+j).onchange=draw
+}
+const strip=(w,sites=[],target=w)=>[...w].map((x,i)=>'<span class="'+x+(sites.includes(i+1)?' active':'')+(x!=='?'&&target[i]!==x?' wrong':'')+'">'+(x==='?'?'·':x)+'</span>').join('')
+function draw(){
+ const patterns=[0,1].map(j=>data[get('p'+j).value])
+ const slider=get('slider')
+ slider.max=Math.max(...patterns.map(p=>p.steps.length))
+ const t=Number(slider.value)
+ get('back').disabled=t===0
+ get('next').disabled=t===Number(slider.max)
+ get('step').textContent=t+' / '+slider.max
+ patterns.forEach(({w,steps},j)=>{
+  const a=get('panels').children[j], [x,y]=a.querySelectorAll('.strip')
+  const frame=steps[Math.min(t,steps.length)-1]
+  a.querySelector('strong').textContent=steps.length+' turns minimum'
+  x.innerHTML=strip(w)
+  y.innerHTML=strip(frame?.word??'?'.repeat(15),t<=steps.length?frame?.sites:[],w)
+  const remain=[...w].filter((c,i)=>frame?.word[i]!==c).length
+  a.querySelector('.note').textContent=t===0?'Start flat with 15 blank sites.':t>steps.length?'Finished at turn '+steps.length+'.':'Phase '+frame.phase+' · hinge '+frame.h+' · sense '+frame.sense+' · '+frame.sites.length+' written · '+remain+' remaining'
+ })
+ const width=Number(get('width').value), counts={}
+ patterns.forEach(({w},j)=>{for(let i=0;i<=w.length-width;i++){const key=w.slice(i,i+width);(counts[key]??=[0,0])[j]++}})
+ const match=Object.values(counts).every(([u,v])=>u===v)
+ get('comparison').textContent=match?'All counts match. Each count applies to both patterns.':'Counts differ. Top and bottom counts appear in order.'
+ get('counts').innerHTML=Object.keys(counts).sort().map(k=>'<span>'+k+' × '+(match?counts[k][0]:counts[k].join(' / '))+'</span>').join('')
+}
+get('next').onclick=()=>{get('slider').stepUp();draw()}
+get('back').onclick=()=>{get('slider').stepDown();draw()}
+get('width').onchange=get('slider').oninput=draw
+draw()
+</script>
+</html>

@@ -2,7 +2,11 @@
 
 Independent Crease experiments in signal design and nonperiodic targets. Start with [the offline nine-mark puzzle](Crease-Signals.html), [the shared notebook](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals.md) or [the signed Thue–Morse construction](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals/challenger.md). Based on the Study 016 sources at 2776b5b.
 
-## Every prefix in O(log³(n+1)) turns
+## Can short patterns reveal hard folds?
+
+[Proof, open problem and reproduction](HARD.md). Two 15-letter words agree on all triples but need five and nine turns. Generate the exact replay with `sh crease/signals/check-hard.sh Five-or-Nine.html`. At larger lengths a polylogarithmic program can have the same local counts as a family in which almost all words need Ω(n/log n) turns.
+
+## Every Thue–Morse prefix in O(log³(n+1)) turns
 
 [Proof, counts and scope](CUBIC.md). Regrouping and a seven-turn stage reduce 65,534 marks from 1,456 turns to 638. Run `sh crease/signals/check-cubic.sh` and generate the offline comparison with `node crease/signals/cubic-wide.mjs Thue-Morse-Cubic.html`.
 
