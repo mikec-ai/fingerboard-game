@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.10
+title: Crease · Research recipe v0.11
 generated:
   by: openai/codex
-  at: '2026-12-14T03:54:49.744Z'
+  at: '2026-12-14T04:20:38.549Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.10
+# Crease · Research recipe v0.11
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -105,3 +105,10 @@ For 012 use `node crease/slack/check.mjs`. The release builds six papers and six
 ### Choosing the next problem
 
 Before optimizing a solver again, look for a named gap with a precise shared set of operations. Record both the published upper and lower bound, their distinct model assumptions and a minimal example that changes when one assumption is removed. For a candidate proof, have an independent critic reconstruct the legal moves from the source. Reserve one search that never uses the proposed bound for pruning. Distinguish the geometry, the arithmetic implication and the empirical tests in the handoff. [First example](012/reset.md) · [Scope check](012/frontier.md).
+
+## v0.11 · Check what a model omits
+
+[Study 013](study-013.md) added two tests for research claims.
+
+1. For a lower bound proved in a relaxed model, explicitly map each allowed operation into the relaxation. Name the rule that preserves old information, the choices that are simultaneous, and the restrictions dropped. A success in the relaxation needs its own physical replay. Identify a minimal move that would invalidate the inclusion. Record which steps are machine-checked and which interpret a paper.
+2. For historical sources, identify the copy, scan, page or canvas, and exactly what is visible. Distinguish the date of that copy from a proposed origin. Label a reconstruction and any new optimization separately. If a second sheet is used, account for the preparation, reuse, transfer cost and the workpiece independently. See [the historical source trail](013/history.md).

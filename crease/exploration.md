@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T03:54:51.895Z'
+  at: '2026-12-14T04:20:40.858Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -69,3 +69,11 @@ The weakest point going forward is extrapolation from a model. Compare actual le
 [Testing kneading theory](012/kneading.md) found a precise intersection. Under a fixed coding of space as time, only one infinite perfect word survives. At four turns, 100111011000110 is a valid perfect word that fails shift dominance. Using admissibility for pruning would lose valid optima. Reproduce the finite checks and the separate numerical slope illustration in the note.
 
 [Pairing after a reset](012/frontier.md) uses a different symmetry. Every transverse crossing after the first in a phase has an opposite twin. Across phases the quantity to charge is the weighted number of blank or wrong marks. Try to break this argument with [two exact controls](012/reset.md) before pursuing broader problems. Selective layer folds, partial rewinds and finite ends each require their own accounting.
+
+## 013 · What can we borrow from a historical practice?
+
+[Historical search](013/history.md) · [Japan](013/japan.md) · [Row and earlier teaching](013/geometry-history.md) · [Interactive ruler](013/guide.md) · [Coding and projected error counts](013/exploration.md)
+
+One diagram may specify a final appearance, a cutting layout, an intermediate state, or the motion itself. Preserve this distinction when creating a test. The guide experiment already yielded a different optimization problem. Three folds prepare an eight-interval grid and the worst vertical clearance occurs for fifths. A useful next question concerns error amplification when a human misaligns an endpoint.
+
+Counting all the marks of one parity with a common target preserves the reflection argument. A sparse stencil can fail even for one congruence class modulo four. The same number of mountains and valleys can occur in a perfect halving pattern, an expensive pleat and a generic hard word. The estimates involving the published upper constant are illustrative and conditional on that construction.

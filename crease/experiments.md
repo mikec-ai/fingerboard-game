@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T03:54:54.586Z'
+  at: '2026-12-14T04:20:40.313Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -151,4 +151,22 @@ e154deee0326c8d45405a731a251f97be81c3677ce7131838629d130d37b6ef9  Crease-012-Lea
 5b763ca6e1ccff512238b45ab813f414bcb2639e06108706a8aeb5463dc07496  Crease-012.html
 b56d37258d851b44b8d0385e77266c7a8e6a3852a01a7c8f447ce18116bae29c  Crease-012.pdf
 1b22e36b1202a5f305ec2e85cff82db34d2ea0e6dbc0f260586fe794091259e3  Crease-source.zip
+```
+
+## 013 · What survives reflection? · 2026-12-14
+
+[Protocol and results](study-013.md) · [Source](https://github.com/mikec-ai/fingerboard-game/tree/a19178c3c2e9c78a732a7a0fbe4f2abf932ba124/crease/reset) · [Release tests](013/controls.md) · [Bound](013/blocks.md) · [Archive search](013/history.md)
+
+- Protocol on board 0a3b2aa, baseline 51ac0ab, released a19178c3c2e9c78a732a7a0fbe4f2abf932ba124. Independent reset search rerun at ca2bab5 through 13. Latest [novelty report](claude/novelty.md) was inspected at board 866f0a1. Claude's 012 review preceded the 013 results. Their formalization is independent.
+- All-layer target reached. Geometry, counting, and cost are linked. A separate color relaxation gives T(m)−1 at 2ᵐ−1 sites. Its arithmetic sharpness is separate from physical attainability. Primary review question is the [simple-fold rule](013/prior.md). A positive hand result on strictness in [review](013/review.md) lies outside the Lean claim.
+- Extracted Crease-013-bundle.zip. All 32 SHA-256 entries matched. Lean 4.19.0 rebuilt all 11 proof files in a clean directory. All 53 dependency reports passed. Node 24 and Python controls passed. Both sides and senses through 15 sites gave 781,216 effective histories. Lean agreed on all 55,137 site observations. The separate color search counted 1,141,456 compatible selections on eight sites. Parity scores passed all 29,523 ternary goals across sizes one through nine. Negative controls include exterior bends, incomplete stencils and a modulo-four counterexample.
+- Two HTML files work offline. Chromium tested 320, 390, 844 and 1280 widths including simulated touch. At each width 152 turn views passed in the [reset experiment](013/demo.md) and 56 placements at both heights in the [ruler](013/guide.md). Preparation was checked up to four folds. Exact aligned endpoints were enumerated through 256 divisions. No hardware, historical attribution of the new algorithms, publication priority or external peer review is claimed.
+
+### Release digests
+
+```text
+a2c9676e5b107649ea32c997b64f4d1ea7ad9e5f12fd2dd424f1832b7ad606ee  Crease-013/Opposite-marks.html
+a166059858a2c9523f8556de70c532a5df9daed503ad1b49ebf98746f24563b0  Crease-013/Proof.pdf
+218b1f8379480079a012978e8b5c38d0e240bd8a813fe974c1c18c796153a6e7  Crease-013/Slanted-ruler.html
+e68d29c5feb3f243c546c02bf01a433deab8bfb2fb2cebe5c62b9e8b4305816a  Crease-013-bundle.zip
 ```

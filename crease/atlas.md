@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T03:54:50.816Z'
+  at: '2026-12-14T04:20:39.632Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -118,6 +118,18 @@ At the tight deadline the number of normalized successful shapes on free unit st
 3. **Attack large D.** Find a compact certificate or stronger negative bound for the first deadline above a power-of-two panel count. The current count can be very large even before adding one turn. Compare against direct endpoint, power-of-two and parity probes. A combination of budget and pin count is a separate parameter.
 4. **Prior art and comparison.** Keep the [hairpin lower-bound analysis](012/hairpin.md) separate from a real reduction. Reconcile the ongoing [Claude review](claude/review.md) against its exact baseline before adopting further claims. The 2015 chapter and portions of the 2026 source remain unchecked.
 
-### First priority after Study 012
+### First priority at the close of Study 012
 
 Can we close the gap for all-layer precreasing with free complete resets? [Read the new bound and exact controls](012/reset.md) and [compare the precise published questions](012/frontier.md). The first hinge forces every subsequent write in its phase to have an opposite twin. A weighted count of unfinished sites then costs Ω(log² n) for uniform signs or pleats. Lean checks the arithmetic conditionally. Before another round of speed tuning, try to violate pairing, find a mismatch in the material or unfolding assumptions, or recover an earlier proof in the literature. A finite-end counterexample already exists. Treat the [kneading connection](012/kneading.md) as a separate symbolic result. Any map extension first needs a proof that the section choices and objective decompose.
+
+## Study 013 · Full resets and historical programs
+
+[Results](study-013.md) · [Two-color argument](013/prior.md) · [Sharp arithmetic](013/blocks.md) · [History](013/history.md) · [Independent review of 012](claude/reset-review.md)
+
+Lean proves the end-free all-layer lower bound from actual integer motion, and a bound one smaller for a relaxation with a rigid moving color, fresh bends and complete resets. The asymptotic gap appears in both the 2012 MIT notes and 2020 JAIST slides. The [literature search](claude/novelty.md) has explicit gaps. Priority and outside review are pending.
+
+### Current decision
+
+1. First scrutinize the mapping from Arkin's simple folds into the two-color rules. Compare the independent review tracks against the exact endpoints. In particular, a theorem that starts with alternating writes has a different scope from deriving them from material colors. Challenge the separate all-layer strictness argument. Do not generalize to partial rewinds.
+2. Use the [archive track](013/history.md) to define a reconstruction task with hidden intermediate states. Benchmark a solver on held-out drawings only after defining what discrepancies a human can actually score. The [reusable ruler](013/guide.md) already suggests separating preparation from application cost.
+3. For no-unfolding programs, include Claude's [anchored recurrence](claude/assigned.md) and [mixed bounds](claude/mixed.md) before timing additional solvers. Keep the fixed unit-width and unknown-sign questions separate. Their running-time and optimality claims are distinct.

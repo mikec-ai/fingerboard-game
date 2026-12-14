@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T03:54:51.449Z'
+  at: '2026-12-14T04:20:41.279Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -61,3 +61,11 @@ Tested against source based on `b0244b6` with `npm run test:crease`. Type checki
 - `slack/register.mjs` precomputes allowed shifts on safe interiors for the minimum deadline. Keep this summary independent of the logged projection code. The mark-level replay and literal omission test detect signed orientation errors. The sparse parser takes a panel count and pinned indices, retaining the common move and decision interface. No dense array belongs in that path. The Gray-code formulation is another cross-check for small D.
 - The portable viewer and tests use the same partition table for display. An independent recurrence and literal leaves check the count. Release planning selects six papers, six viewers and an additional Lean check from the committed revision. Replaying the two timing archives verifies all five reported comparison rows. The normal release depends only on its own branch.
 - The [optional bridge](012/compose.md) joins the executable budget recurrence and an independent layered model without changing the import graph of either checkout. It has its own reproducible archive. The next missing connection is from the proof of existence to an actual certified list of turns.
+
+## 013 · Two ways to describe a turn
+
+[Study](study-013.md) · [Controls](013/controls.md) · [Historical reference tools](013/history.md)
+
+Keep the two executors separate. Geometry uses the projected neighbor positions at every material site and a common side choice. Colors uses changes of panel motion and a freshness predicate. Both write a phase-local memory. Only after a reset is that memory superimposed on the previous one. They share doubling of coordinate multiplicity, parity targets, scoring, and the arithmetic consequences. The formal files separate these layers, and verify.sh rebuilds from copied source. No new dependencies for a game, the no-reset solver or the earlier study release.
+
+Independent controls use panel centers and faces, an original-vertex model, color propagation and a Lean adapter. Avoid converting them into a shared fold routine. The reference guide uses unsigned marks on a finite second sheet and charges preparation only. Its optimizer is isolated from both signed reset problems.
