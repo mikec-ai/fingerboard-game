@@ -14,6 +14,10 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 020 · Entropy and the price of a fold
+
+[Proof guide and verification](entropy/README.md). A carried-tip program can write a sequence at a cost bounded by the sliding sum of block code lengths. Lean checks this deterministic bound using the Study 019 selector. The strict no-contact rule differs at the block ending.
+
 ## Study 019 · The sharp price of folding
 
 [Lean theorem and verification](credits/README.md) · [Interactive seven-turn example](credits/Witness.html). For strict all-layer folds with complete resets, the worst-case leading coefficient of n/log₂ n is one. Lean checks both bounds, including the repeated construction, and a quantitative lower bound for almost every word. Run `python3 -B crease/credits/verify.py` with Lean 4.19.0. The physical interpretation of the integer model still requires a separate argument.
