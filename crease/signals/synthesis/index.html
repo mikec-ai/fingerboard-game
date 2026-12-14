@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crease / Where can the errors go?</title>
+<style>
+:root{--ink:#102f30;--teal:#007466;--gold:#ffd36b;--line:#ccd5ca;--paper:#f5f5ed;--red:#a43319}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);font:17px/1.52 system-ui,sans-serif;margin:0}main,header,footer{max-width:1020px;margin:auto;padding:0 4%}header,footer,.row,.stats,nav{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+header{padding-top:25px}header b,.eyebrow,.tag,small{font:600 12px/1.48 ui-monospace,monospace;letter-spacing:.05em;text-transform:uppercase}nav a,a{color:var(--teal);text-underline-offset:4px;font-weight:600}nav{font-size:14px}
+h1,h2,.big{font:normal clamp(42px,6vw,78px)/1.06 Georgia,serif;letter-spacing:-.042em;margin:20px 0}h2{font-size:clamp(34px,4vw,50px);max-width:780px}p{max-width:730px}section{padding:44px 0;border-top:1px solid var(--line)}section:first-child{padding-top:32px;border:0}h1{max-width:790px}strong{font-weight:650}.intro{font-size:clamp(18px,2.1vw,22px);max-width:770px}
+.play{background:#fffef9;border:1px solid var(--line);padding:clamp(15px,3vw,32px);border-radius:12px;margin-top:24px}.eyebrow,.tag{color:var(--teal)}button,input{cursor:pointer;font:inherit;accent-color:var(--teal);touch-action:manipulation}button{font-size:14px;padding:9px 14px;color:var(--ink);background:#fffef9;border:1px solid #93ada3;border-radius:100px}button[aria-pressed=true]{background:var(--ink);color:#fff}button:hover{box-shadow:inset 0 0 0 2px var(--teal)}button:focus-visible,input:focus-visible{outline:3px solid #a2451b;outline-offset:3px}
+.controls{display:flex;gap:7px;flex-wrap:wrap}.stats{align-items:flex-end;margin:6px 0 20px}.big{font-size:clamp(42px,6vw,65px);margin:5px 0;color:var(--teal);font-variant-numeric:tabular-nums}.fine{font-size:14px;color:#40595a;margin:10px 0 0}.sites{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));position:relative;margin:28px 0 10px;gap:0}.site{text-align:center;font-size:12px;position:relative;isolation:isolate}.dot{display:flex;align-items:center;justify-content:center;width:clamp(18px,4.4vw,44px);aspect-ratio:1;border:2px solid var(--teal);border-radius:50%;margin:auto;background:#dcece4;font-weight:700}.held .dot{background:var(--gold);border-color:#785d12}.site:not(:last-child):after{position:absolute;top:calc(clamp(18px,4.4vw,44px)/2);left:50%;width:100%;border-top:2px solid #53716e;content:"";z-index:-1}.site.cut:after{border-top:2px dashed var(--red)}.site span{display:block;margin-top:5px}
+.range{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;margin:10px 0}input[type=range]{width:100%;min-height:28px;margin:0}output{font:bold 19px ui-monospace,monospace}.bar{height:18px;background:#e3e8e2;border-radius:4px;overflow:hidden;margin:6px 0 18px}.bar div{background:var(--teal);height:100%}.bar .alt{background:#c48612}.band{font-size:15px}details{margin-top:20px;border-top:1px solid var(--line);padding-top:12px;font-size:15px}summary{cursor:pointer;font-weight:650}.data{display:grid;grid-template-columns:repeat(16,1fr);gap:4px;margin:12px 0}.data button,.result{display:flex;align-items:center;justify-content:center;padding:0;border-radius:4px;min-width:0;height:31px;font:600 15px ui-monospace,monospace}.data .result{background:#e3efe5}.result.bad{background:#ffdfd5;color:var(--red);border:1px solid var(--red)}.call{background:var(--ink);color:var(--paper);padding:18px 20px;border-radius:8px;margin:15px 0;font-size:16px}.call b{color:var(--gold)}footer{padding-top:22px;padding-bottom:38px;border-top:1px solid var(--line);font-size:14px}
+@media(max-width:580px){.data{grid-template-columns:repeat(8,1fr)}.play{padding:13px}.stats{gap:8px}.stats small{font-size:10px}.big{font-size:39px}section{padding:32px 0}.row{gap:4px}.site{font-size:10px}button{padding:8px 11px}nav{gap:16px}.band{font-size:13px}.stats div{max-width:47%}}
+</style>
+<header><b>CREASE &nbsp; / &nbsp; SIGNALS &nbsp; + &nbsp; SYNTHESIS</b><nav><a href="#pairs">Neighbors</a><a href="#price">Cost</a><a href="#pivots">Precision</a></nav></header>
+<main>
+<section id="pairs">
+<h1>Where can the errors go?</h1>
+<p class="intro">You need at least one correct answer in every neighboring pair. How much freedom do you lose when two teams choose their mistakes independently?</p>
+<div class="play">
+<div class="row"><span class="eyebrow">01 &nbsp; / &nbsp; 12 answers</span><span class="tag">Exact enumeration</span></div>
+<p>Give each site to team A or B. Try alternating the teams, then put them in two groups of six.</p>
+<div class="controls" id="presets"></div>
+<div class="sites" id="sites"></div>
+<p class="fine">A dashed link crosses teams. Gold sites must stay correct in the guard placement shown. Other sites may be wrong if their neighbors stay correct.</p>
+<div class="stats" aria-live="polite"><div><div class="big" id="volume"></div><small>safe error patterns</small></div><div><div class="big" id="edges"></div><small>links across teams</small></div><div><div class="big" id="guards"></div><small>guards shown</small></div></div>
+<label for="mask">Inspect a permitted pattern</label><div class="range"><input type="range" id="mask" min="1" value="1"><output id="which" for="mask"></output></div>
+<div id="sample" aria-live="polite" style="display:grid;grid-template-columns:repeat(12,1fr);text-align:center;font-weight:bold"></div>
+<p class="fine">✓ correct &nbsp; × wrong. The slider visits each allowed pattern for this placement once.</p>
+<details><summary>How the count works</summary><p>Each cross-team link needs one endpoint that is always correct. Otherwise independent choices could put two mistakes next to each other. This page tries every placement of guards, excludes adjacent mistakes and keeps a placement with the most patterns. There can be several equally good placements.</p><p>On any graph, remove a set of guards touching every cross-group edge. Count independent sets on the remaining graph. The largest such count is exactly the maximum number of freely recombinable error patterns.</p></details>
+</div>
+<p>On a long line, grouping the first half and second half separately has vanishing overhead. Alternation raises the storage coefficient from <strong>30.58% to 50%</strong>. The calculation uses the exponential growth of the number of safe patterns. The 12-site example shows the mechanism.</p>
+<details><summary>How much coordination restores the loss?</summary><p>For alternating teams, each shared choice names a set of possible mistakes. The teams can independently choose any subset. Supporting every legal pattern requires about 0.406 bits of shared choice per site. Keeping just the best asymptotic storage rate takes fewer. A 24-site graph entropy calculation puts the second threshold at roughly 0.276 to 0.306 bits per site. These are coordination bits, a separate resource from the stored answer.</p></details>
+</section>
+<section id="price">
+<span class="eyebrow">02 &nbsp; / &nbsp; Lean proof &nbsp; · &nbsp; Hamming errors</span>
+<h2>What if only the total matters?</h2>
+<p>Drop the neighbor rule. Allow any positions to be wrong, up to a fraction of all sites. Compare the cost of storing indices for a fixed decoder with the best direct construction verified here.</p>
+<div class="play">
+<label for="d">Allowed errors</label><div class="range"><input id="d" type="range" min="0" max="50" value="10"><output for="d" id="showD"></output></div>
+<div class="row band"><strong>Exact benchmark</strong><b>100%</b></div><div class="bar"><div></div></div>
+<div class="row band"><strong>Direct writing · upper bound</strong><b id="direct"></b></div><div class="bar"><div class="alt" id="dirbar"></div></div>
+<div class="row band"><strong>Fixed decoder · sharp limit</strong><b id="decoded"></b></div><div class="bar"><div id="decbar"></div></div>
+<p class="fine">Leading cost in units of N / log₂ N. These are limits for large N. A decoder table and its execution are free in the last row. The direct optimum lies between the last two rows.</p>
+<details><summary>What did Lean check?</summary><p>For rational error D, the formal statements bound the achievable cost above and below the binary rate 1 − H₂(D) using integer powers. At D = 10%, the limiting decoded rate lies between 0.531 and 0.532. A separate program writes the whole strip directly at cost at most 1 − 2D in the limit. It fills the background with the majority sign of the suffix, then writes a prefix exactly.</p></details>
+</div>
+</section>
+<section id="pivots">
+<span class="eyebrow">03 &nbsp; / &nbsp; Hand proof &nbsp; · &nbsp; Executable construction</span>
+<h2>What can one scalar remember?</h2>
+<p>Change any of the 32 labels. A chain of 17 reflections stores them in its pivot positions and votes. Now round the pivots and watch the answers. This classifier is a mathematical model with fractional pivots.</p>
+<div class="play">
+<div class="row"><strong>Requested labels</strong><button id="reset">Reset example</button></div>
+<div id="bits" class="data"></div>
+<label for="q">Fractional bits kept per pivot</label><div class="range"><input type="range" min="0" max="9" value="9" id="q"><output id="showQ" for="q"></output></div>
+<strong>Answers after rounding</strong><div id="read" class="data" aria-live="polite"></div>
+<div class="call" id="accuracy"></div>
+<div class="controls"><button id="round">Round to integers</button><button id="restore">Restore precision</button></div>
+<details><summary>Inspect the compiled chain</summary><p>At each half-integer sample u, add the weight if u exceeds the pivot b, then pass b + |u − b| to the next node. A positive difference between the scores at the right and left samples gives 1. Ties give 0. The evaluator sees only the chain.</p><pre id="chain" style="font-size:12px;overflow:auto"></pre></details>
+</div>
+<p>The same construction handles any 100,000 labels in <strong>895 units at 229 fractional bits</strong>. Counting rules out universal coverage at that size through 83 fractional bits, even with branching and arbitrary output weights. The gap is open. The data takes space in the pivot digits.</p>
+</section>
+<section><span class="eyebrow">04 &nbsp; / &nbsp; Open problem</span><h2>What still resists folding?</h2><p>We can specify a word by modular arithmetic and prove a polynomial lower bound when every site is written at most twice. Allow unlimited overwrites and the argument loses its force. The next test is whether a fast program can concentrate the extra writes on a small set of sites.</p></section>
+</main>
+<footer><b>14 DEC 2026 &nbsp; / &nbsp; INTERNAL RESEARCH</b><a href="https://github.com/mikec-ai/fingerboard-game/tree/crease/signals/crease/signals/synthesis">Proofs, source and checks ↗</a></footer>
+<script>
+const el=id=>document.getElementById(id), ones=x=>x.toString(2).split('1').length-1
+const presets=[['One team','AAAAAAAAAAAA'],['Two halves','AAAAAABBBBBB'],['Pairs','AABBAABBAABB'],['Alternating','ABABABABABAB']]
+let patterns=[]
+function sample(){
+  const i=+el('mask').value,x=patterns[i-1];el('which').textContent=i+' / '+patterns.length
+  el('sample').innerHTML=Array.from({length:12},(_,j)=>x>>j&1?'<span style="color:var(--red)" aria-label="wrong">×</span>':'<span aria-label="correct">✓</span>').join('')
+}
+function layout(i){
+  const p=presets[i][1],cuts=[]
+  for(let j=0;j<11;j++)if(p[j]!=p[j+1])cuts.push(j)
+  const masks=Array.from({length:4096},(_,i)=>i).filter(x=>!(x&(x>>1)))
+  let held=0;patterns=[]
+  for(let g=0;g<4096;g++){
+    if(cuts.some(j=>!(g&(3<<j))))continue
+    const a=masks.filter(x=>!(x&g))
+    if(a.length>patterns.length){patterns=a;held=g}
+  }
+  el('sites').innerHTML=[...p].map((s,j)=>'<div class="site '+(held>>j&1?'held ':'')+(cuts.includes(j)?'cut':'')+'"><div class="dot">'+s+'</div><span>'+(j+1)+'</span></div>').join('')
+  el('volume').textContent=patterns.length;el('edges').textContent=cuts.length;el('guards').textContent=ones(held)
+  ;[...el('presets').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+  el('mask').max=patterns.length;el('mask').value=Math.ceil(patterns.length*.62);sample()
+}
+presets.forEach(([s],i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>layout(i);el('presets').append(b)})
+el('mask').oninput=sample;layout(1)
+function rates(){
+  const d=+el('d').value/100, a=1-2*d, b=d?1+d*Math.log2(d)+(1-d)*Math.log2(1-d):1
+  const pct=x=>(x*100).toFixed(2)+'%'
+  el('showD').textContent=Math.round(100*d)+'%';el('direct').textContent=pct(a);el('decoded').textContent=pct(b);el('dirbar').style.width=pct(a);el('decbar').style.width=pct(b)
+}
+el('d').oninput=rates;rates()
+const init='01100101101001111000101101000011',bits=[...init].map(Number)
+function compile(bits){
+  const m=4,B=9,S=512,c=32,y=[1,...bits.map(x=>2*x-1),1,1,1], out=[],alpha=[]
+  function sign(r,i){return (r-1-i)%2?-1:1}
+  function pile(a,w,e,weight){for(let i=1;i<e.length;i++)out.push([a+i*w+sign(e.length,i)*(e[i-1]-e[i])/2,weight(i)])}
+  for(let g=0;g<B;g++){
+    let bit=1,v=c/2
+    for(let j=1;j<m;j++){const s=sign(B,g);bit^=+(s*y[g*m+(s==1?j:m-j)]<0);v+=bit*(c>>(j+1))}
+    alpha.push(v)
+  }
+  pile(0,m*S,alpha.map(a=>a-alpha[B-1]),i=>7*y[i*m])
+  const delta=[0,16,24,28],shift=28+alpha[B-1]
+  pile((B-1)*m*S,S,delta.map((a,j)=>sign(m,j)*(a+alpha[B-1])-shift),()=>0)
+  const p=B*m*S-S/2-shift;out.push([p,0]);let u=p-1
+  for(let h=1;h<=m+1;h++){u+=2*c>>h;out.push([u,-Math.max(0,h-2)])}
+  return out
+}
+function run(chain){
+  const scores=Array.from({length:33},(_,i)=>{let u=256+512*i,a=0;for(const [h,w] of chain){if(u>h)a+=w;u=h+Math.abs(u-h)}return a})
+  return scores.slice(1).map((s,i)=>+(s>scores[i]))
+}
+function replay(){
+  const q=+el('q').value,r=2**(9-q),chain=compile(bits).map(([h,w])=>[r*Math.round(h/r),w]),a=run(chain)
+  let ok=0;el('showQ').textContent=q+' / 9'
+  el('read').innerHTML=a.map((x,i)=>{ok+=+(x===bits[i]);return '<div class="result '+(x!==bits[i]?'bad':'')+'">'+x+'</div>'}).join('')
+  el('accuracy').innerHTML='<b>'+ok+' of 32 correct</b> &nbsp;·&nbsp; '+(32-ok)+' errors with this rounding'
+  el('chain').textContent='Node    Pivot          Weight\n'+chain.map(([h,w],i)=>String(i+1).padStart(3)+'     '+String(h/512).padEnd(15)+w).join('\n')
+  ;[...el('bits').children].forEach((b,i)=>{b.textContent=bits[i];b.setAttribute('aria-pressed',!!bits[i]);b.setAttribute('aria-label','Label '+(i+1))})
+}
+bits.forEach((_,i)=>{const b=document.createElement('button');b.onclick=()=>{bits[i]^=1;replay()};el('bits').append(b)})
+el('reset').onclick=()=>{bits.splice(0,bits.length,...[...init].map(Number));el('q').value=9;replay()}
+el('round').onclick=()=>{el('q').value=0;replay()};el('restore').onclick=()=>{el('q').value=9;replay()};el('q').oninput=replay;replay()
+</script>
+</html>
