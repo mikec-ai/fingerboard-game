@@ -3,14 +3,18 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T15:39:00.786Z'
+  at: '2026-12-14T16:03:10.899Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
 
-## Latest result · cubic upper bound
+## Latest result · hard patterns and compression
+
+The [hard-pattern study](signals/hard.md) supplies a polylogarithmic fold program with asymptotically maximal straight-line grammar size. Even prescribing the counts of all short substrings leaves a large family with high typical folding cost. See [proof and code](https://github.com/mikec-ai/fingerboard-game/blob/3ccd7d9344c860edbf5ee74879f5bb44217b7e92/crease/signals/HARD.md), [exact examples](signals/hard/audit.md), [construction](signals/hard/review.md) and [restricted lower bound](signals/hard/exploration.md). A guaranteed Ω(n/log n) family generated in deterministic polynomial time with arbitrary complete resets remains open. This complements the [parallel literature review](claude/compression-lit.md).
+
+## Previous result · cubic upper bound
 
 The [cubic challenge](signals/cubic.md) is complete at [90071d1](https://github.com/mikec-ai/fingerboard-game/blob/90071d15340ae89b87ae66b6a819a283f7bb47c1/crease/signals/CUBIC.md). Every Thue–Morse prefix takes at most O(log³(n+1)) strict paid turns by a written argument. A [seven-turn stage](signals/cubic/exploration.md) and regrouping after each doubling reduce 65,534 marks from 1,456 to 638 turns. The [audit](signals/cubic/audit.md) found 19 wins, 79 ties and zero losses on the frozen lengths. The [restricted lower bound](signals/cubic/review.md) points to sharing writes across cells or scales as the next question. The unrestricted minimum remains open.
 
