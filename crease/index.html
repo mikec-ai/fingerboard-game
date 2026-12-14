@@ -14,7 +14,7 @@ h1{font:normal clamp(38px,5vw,66px)/1 Georgia;letter-spacing:-.05em;margin:28px 
 p{line-height:1.5;margin:8px 0 18px;max-width:76ch}
 button,select{background:transparent;border:1px solid #babcb4;border-radius:24px;padding:10px 15px;font:inherit;color:inherit;cursor:pointer;min-height:44px}
 button:hover,select:hover{border-color:#202722}button:disabled{opacity:.4}
-.keys{gap:4px;max-width:100%;overflow:auto;flex-wrap:nowrap;padding:4px 0}
+details{max-width:100%;min-width:0}.keys{gap:4px;max-width:100%;overflow:auto;flex-wrap:nowrap;padding:4px 0}
 .keys button{border-radius:5px;min-width:32px;padding:0;font:bold 16px monospace;background:#212b28;color:white;border:none}
 .keys .valley{background:#fff;border:1px solid #989c95;color:#26302e}
 nav>div{max-width:100%}nav{margin:20px 0 14px}
@@ -30,18 +30,34 @@ input{min-width:80px;flex:1;accent-color:#202722}
 output{font:14px monospace}
 footer{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding-top:20px;font-size:15px}
 @media(max-width:650px){main{padding:12px 0}header small{font-size:9px}h1{margin-top:19px}nav{gap:6px;margin:12px 0}.row{display:block;padding:10px 0 0}aside{display:flex;gap:10px;align-items:center}b{font-size:20px;margin:0}svg{width:100%}.transport{gap:5px}button{padding:8px 12px}#play{min-width:72px}footer{grid-template-columns:1fr;gap:0}p{font-size:15px}output{font-size:12px}}
+h1{margin:20px 0 4px}nav{margin:12px 0}.row{padding:3px 14px}.row svg{max-height:176px}
+.header-right{display:flex;align-items:center;gap:20px}#hinges{display:flex;gap:5px;overflow:auto;max-width:100%}
+#hinges button{padding:0;min-width:44px;font:600 16px monospace;background:#fffaf0}
+#hinges [aria-pressed=true]{background:#cb4719;color:white;border-color:#cb4719}
+.pick{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:10px}
+#result{font-size:15px;margin:4px 0 14px}#save{font-size:14px}
+h1 em{color:#2457ad}select{max-width:100%;background:#f6f3ea}
+summary{cursor:pointer;padding:12px 0;min-height:44px}details .keys{max-width:100%}
+#hint{margin-bottom:12px}header strong span{display:inline-block;width:32px;height:23px;background:linear-gradient(135deg,#285dbd 49%,#f6f3ea 50%,#d95721 51%);transform:skewX(-18deg);margin-right:12px}
+@media(max-width:650px){.row{padding:10px 0 0}header{gap:4px}header strong{font-size:26px}.header-right{gap:0}.header-right small{display:none}
+header select{font-size:14px;padding:6px}h1{font-size:clamp(31px,8.5vw,39px)}.pick{gap:6px}
+#mode{font-size:14px;padding:6px}#result{font-size:14px}nav{margin:8px 0}.row svg{max-height:132px}footer{padding-top:10px}}
 </style></head>
 <body><main>
-<header><strong>Crease</strong><small>Folding laboratory &nbsp; / &nbsp; Study 01</small></header>
-<h1 id="title">The smallest shortcut</h1>
-<p id="intro"></p>
-<nav><div><label>Tap to flip a bend · M mountain / V valley</label><div class="keys" id="keys"></div></div>
-<select id="preset" aria-label="Choose a strip"><option value="MMMMVVM">01 · First shortcut</option><option value="MMVMMVV">02 · Perfect halves</option><option value="MMMMMMM">03 · All mountains</option><option value="MVMVMMVVMMMMVMMMMVVVMVMV">04 · Long strip</option><option value="" disabled>Custom strip</option></select></nav>
+<header><strong><span></span>Crease</strong><div class="header-right"><small>Folding laboratory / 02</small>
+<select id="preset" aria-label="Choose a strip"><option value="MMMMVVM">01 · Small shortcut</option><option value="MMVVMVMM">02 · Tied hinges</option><option value="MMMMVVMMV">03 · Second chances</option><option value="MMVVVMMVVVMMMVV">04 · Fibonacci strip</option><option value="MMVMMVV">05 · Perfect halves</option><option value="MMMMMMM">06 · All mountains</option><option value="MVMVMMVVMMMMVMMMMVVVMVMV">07 · Long strip</option><option value="" disabled>Custom strip</option></select></div></header>
+<h1>Can you save <em>a fold?</em></h1>
+<p id="hint"></p>
+<nav><div class="pick"><small>Start at hinge</small><div id="hinges"></div></div>
+<select id="mode" aria-label="Orange strategy"><option value="ties">Largest · best ties</option><option value="left">Largest · left first</option><option value="forced" disabled>Your move · best finish</option></select></nav>
+<p id="result" aria-live="polite"></p>
 <figure>
-<div class="row"><aside><span class="tag" style="color:#ad461b">Biggest fold</span><b id="cost0"></b><small id="made0"></small></aside><svg viewBox="0 0 800 208" id="view0" aria-label="Greedy fold replay"></svg></div>
-<div class="row"><aside><span class="tag" style="color:#2457ad">Look ahead</span><b id="cost1"></b><small id="made1"></small></aside><svg viewBox="0 0 800 208" id="view1" aria-label="Shortest fold replay"></svg></div>
+<div class="row"><aside><span id="label" class="tag" style="color:#ad461b"></span><b id="cost0"></b><small id="made0"></small></aside><svg viewBox="0 0 800 195" id="view0" aria-label="Trial fold replay"></svg></div>
+<div class="row"><aside><span class="tag" style="color:#2457ad">Shortest path</span><b id="cost1"></b><small id="made1"></small></aside><svg viewBox="0 0 800 195" id="view1" aria-label="Shortest fold replay"></svg></div>
 </figure>
 <div class="transport"><button id="play">Play</button><button id="prev" aria-label="Previous fold">←</button><button id="next" aria-label="Next fold">→</button><input id="time" aria-label="Fold position" type="range" min="0" step=".001"><output id="count"></output></div>
-<footer><div><small>01 / What to watch</small><p id="note"></p></div>
-<div><small>02 / The evidence</small><p>Lookahead saved one move on 1,104 of 8,190 strips with 1–12 bends. A separate breadth-first search agreed on every minimum. Each fold turns all layers together. No unfolding or paper thickness.</p></div></footer>
-</main><script type="module" src="./studio.mjs"></script></body></html>
+
+<nav><details open><summary><small>Flip bends · M mountain / V valley</small></summary><div class="keys" id="keys"></div></details><div class="transport" style="padding:0;border:0"><button id="flip">Flip odd bends</button><button id="save">Save orange moves ↓</button></div></nav>
+<footer><div><small>Reading the strip</small><p>Each move turns every layer at the dashed hinge. The number below it is the hinge position from the original left edge. Only starts that can finish are offered. × counts stacked panels. No unfolding or paper thickness.</p></div>
+<div><small>The experiment</small><p>Out of 8,190 strips with 1–12 bends, taking the largest fold lost on 1,104 with leftmost ties and 956 with the best ties. Blue compares the strongest move from each end. It matched an independent search on every strip.</p></div></footer>
+</main><script type="module" src="./studio/main.ts"></script></body></html>

@@ -1,21 +1,41 @@
-# Crease · Study 01
+# Crease
 
-From the repository root, run `npm run dev` and visit `/crease/`. This is a local research entry point separate from the games and the Pages build. For a standalone file and automated checks with Node 24 and the repo's Playwright dependency, run
+A research lab for shortest folding programs. Run from the repository root with Node 24 and the existing npm dependencies.
 
-```sh
-node crease/export.mjs /tmp/Crease.html
-node crease/check.mjs /tmp/Crease.html
-node crease/census.mjs
+| Task | Command |
+| --- | --- |
+| Explore | `npm run dev`, then visit `/crease/` |
+| Build a portable page | `node crease/export.mjs /tmp/Crease-Lab.html` |
+| Typecheck, test, verify frozen census | `npm run test:crease` |
+| Test the portable page in Chromium | `npm run test:crease:ui` (override `CHROMIUM` if needed) |
+| Prove the spacing and signature results | `npm run test:crease:lean` with Lean 4.19.0 via elan or `LEAN=/path/to/lean` |
+| Regenerate the method comparison | `node crease/research/compare.mjs` or add `--json` |
+| Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
+
+The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
+
+## The boundary between search and evidence
+
+A1 has n assigned M/V bends on n+1 equal panels. Each step turns all crossing layers through 180° at an integer hinge. Finish all bends in one stack, minimizing turns. No unfolding, layer limit, paper thickness or continuous collision model. The interactive input limit is 64 bends.
+
+```ts
+import { search } from './strip/search.ts'
+import { largest } from './strip/policies.ts'
+import { verify } from './strip/verify.ts'
+
+const word = 'MMMMVVM'
+const candidate = search(word, largest).program()
+const trace = verify(word, JSON.parse(JSON.stringify(candidate)))
+const alternative = verify(word, search(word).program(1))
 ```
 
-Set CHROMIUM to override /usr/bin/chromium. The check loads the exported markup in a browser and tests touch controls at phone and desktop widths. The diagram projects hinges in motion and merges coincident panels. It does not simulate thickness, forces, layer order or continuous collisions.
+- [Program](strip/program.ts) is the interchange format. A model tag, target string and ordered world-space moves suffice. Replay signs describe a face-up layer. A saved program contains no trusted scores, coordinates or assertions of optimality.
+- [Verifier](strip/verify.ts) parses a candidate against a caller-supplied target and follows every original vertex. Coincident neighbors identify already bent joints, which cannot separate. It checks orientation, new bends and the final goal before returning frames. A run with k moves yields k+1 frames. [Studio](studio/diagram.ts) samples poses from those frames. Stack counts do not specify layer order.
+- [Interval search](strip/search.ts) tries every viable hinge, with a memoized best continuation per interval. Its loops scan O(n³) possible hinges altogether. The cache holds O(n²) costs and linked choices. A [policy](strip/policies.ts) retains a nonempty subset at each state. A forced first move instead leaves the rest unrestricted when using the default policy.
+- [Two ends](strip/two-ends.ts) adapts [earlier work](research/related-work.md) to a quadratic sweep. The two planners share [mirror radii and coordinates](strip/interval.ts). They are not independent oracles.
+- [Batch search](strip/shared.ts) caches one unsigned problem up to independent parity flips and reversal, then reconstructs side and sign for the requested input. The cache belongs to the caller. String normalization takes linear time per visited state. This is an experiment in sharing across a corpus. The visualizer uses the quadratic sweep for one strip.
+- [Oracle](oracle.mjs) traverses vertex chains without the sign-mirror shortcut. It admits dead ends and tests actual continuations. It caches one geometry graph per current length and rejects words longer than 16. [Census](census.mjs) checks every word through 12 bends. The hash in [studies.json](studies.json) covers each pattern, greedy, best-ties, optimum and two-end costs, then each forced total in hinge order, including Infinity for dead ends. Generate a fresh report with `node crease/census.mjs --print` and investigate any differences before updating evidence.
 
-## Model A1
+## Extending the lab
 
-Input is 1–64 assigned M/V creases on a zero-thickness strip of unit panels. One move folds all layers through one interior integer point by 180 degrees. No unfolding. Minimize moves to make every assigned bend and reduce to one panel. Either end can always peel one panel so feasibility alone is trivial. The code limits input size for interactive use.
-
-A state [l,r] keeps the longer stationary portion, breaking ties to the right. Turning the opposite portion instead gives a congruent stack with future bend directions inverted. A hinge h can lead to completion exactly when every pair of interior marks at equal distance across h has opposite signs. Necessity follows because the layers stick together and a turned layer flips its sign. Sufficiency follows because, after reflection, every surviving mark agrees with its stationary representative and end folds always remain possible. Thus no earlier stack history affects future costs. The candidate cost is one plus the optimum for the longer interval. Minimize over legal hinges, with cost zero at width one. Induction on width gives optimality. The lower bound ceil(log2(width)) holds since the remaining width is at least half the previous width. Direct implementation takes O(n^4) time at worst including mirror scans and path copies, O(n^3) space including stored paths.
-
-The baseline takes maximum overlap, leftmost hinge on ties. Replay tracks original vertex positions without the interval test. The breadth-first oracle enumerates reachable vertex chains, merging translations and choosing a canonical moving side. It checks assignments only when a bend is made. Permanently bent vertices remain bent because their two neighbors coincide. Thus depth of the first unit-width chain gives the minimum independently of the interval recurrence. The methods share the idealized model.
-
-The initial census covers all 8,190 strings of lengths 1–12. Both policies replay successfully. The oracle matches the DP for all strings. Greedy loses one fold on 1,104 and ties elsewhere. This is exploratory data. See the Superbee board under crease/ for research context and future experiments.
+A new planner implements `(pattern: string) => Program`. Check a saved witness with the verifier, and compare optima to an independent oracle. A rule that changes valid histories needs its own model and checker. [The capacity experiment](probes/capacity.mjs) shows why a different policy cannot add a tool limit to A1. [Spacing](probes/spacing.mjs) and [sharing](probes/shared.test.mjs) have separate tests. [Lean](proof/Strip.lean) proves spacing, Fibonacci growth, executable predicate equivalence, parity and window transfer. It does not prove the full optimizer, the TypeScript implementation, the physical model or originality.
