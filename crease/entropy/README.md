@@ -4,7 +4,7 @@ A fold turns an entire side of an infinite paper strip over an integer axis. Eve
 
 ## A finite theorem for individual inputs
 
-Let T be the minimum number of paid turns that write all n signs of a given sequence, starting from blank. Choose any positive k and assign nonnegative integer lengths ℓ(w) to the k-bit words such that the sum of 2⁻ˡ over these words is at most one. Lean proves [sliding](Upper20.lean). For any integer e ≥ 2 and all sufficiently large n, **simultaneously for every sequence** x,
+Let T be the minimum number of paid turns that write all n signs of a given sequence, starting from blank. Choose any positive k and assign nonnegative integer lengths ℓ(w) to the k-bit words such that the sum of 2^(−ℓ(w)) over these words is at most one. Lean proves [sliding](Upper20.lean). For any integer e ≥ 2 and all sufficiently large n, **simultaneously for every sequence** x,
 
     e floor(log₂ n) k T ≤ (e + 5) (Σᵢ ℓ(xᵢ … xᵢ₊ₖ₋₁) + 4n).
 
@@ -25,7 +25,9 @@ For an alternating source starting in a uniformly random phase, every second pos
 | How is every single remaining sign accounted for? | [Sweep20](Sweep20.lean), [Cover20](Cover20.lean), [PriceSum20](PriceSum20.lean) |
 | Are valid parameters guaranteed to exist? | [Scale20](Scale20.lean), [Upper20](Upper20.lean) |
 
-The per-class estimate spends at most m(ℓ+1) + N/2ˡ units of its main budget for m selected blocks among N rows. The second term sums by the code-length inequality. Splitting each class into two halves ensures enough unused rows for the selector. Setup, margins and literal cleanup are charged separately. The selector and its density and separation proofs come from [Study 019](../credits/README.md).
+The per-class estimate spends at most m(ℓ+1) + N/2^ℓ units of its main budget for m selected blocks among N rows. The second term sums by the code-length inequality. Splitting each class into two halves ensures enough unused rows for the selector. Setup, margins and literal cleanup are charged separately. The selector and its density and separation proofs come from [Study 019](../credits/README.md).
+
+[Primitive20](Primitive20.lean) restates the whole result in terms of the crossings at individual hinges, the written sequence and the sum of phase lengths. Its all-zero example instantiates the finite code at every positive block width. [Productive20](Productive20.lean) proves that allowing idle turns gives exactly the same minimum. Simply deleting an idle turn can change the answer. The proof transports any reflected coordinate system and changes later hinge positions and senses accordingly.
 
 The rule about old tips matters. [Roll](Roll.lean) includes a five-site example, and [Offset20](Offset20.lean) checks that reducing the protected margin by a single column would invalidate the separation argument.
 
