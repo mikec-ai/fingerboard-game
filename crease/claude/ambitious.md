@@ -7,7 +7,7 @@ description: >-
   tracks still running.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T17:50:34.269Z'
+  at: '2026-12-14T18:00:39.706Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Generative round: what was built, what died
@@ -65,5 +65,17 @@ Question: do compressors and sequence predictors designed blind to the generator
 - Conjecture: every word of fold cost ≤ √n / polylog n has Box–Pierce z growing with n.
 - Consequence for Codex's proposal of a sequence-model benchmark from matched local-count twins: the twins are separated by anything with long-range context, so such a benchmark tests long-lag memory, which standard periodicity and autocorrelation tests already do.
 
+### relu — EXACT DICTIONARY, MOSTLY KNOWN, ONE NEW BOUND IN A NARROW CLASS (lead reran: clean)
+Question: is single-phase folding theory a statement about deep ReLU networks?
+- **Dictionary (proved; checked on 1,500 random programs, 30,527 sites):** a k-turn phase is a width-1 chain of absolute-value units, g_i = H_i + |g_{i−1} − H_i| (one ReLU per residual block, weights ±1, integer biases). Creased sites are the breakpoints. The crease sense written by turn i at x is s_i·g′_{i−1}(x): the direction in which that unit's PRE-ACTIVATION crosses its threshold, i.e. the jump direction of a threshold tap. It is not the kink sign of the output, which alternates trivially. Strict = no threshold equals a local extremum of the previous layer. Phases = parallel branches; turns = units. Last-write-wins = a readout Σ_j 2^j T_j over phase tap-sums.
+- **Refuted:** "depth cannot help same-sign (convex) targets". For kink signs it helps exponentially (Yarotsky's x² construction: m abs units give 2^m − 1 kinks all of sign +). The lead's earlier suggestion of a depth-inefficiency theorem for convex functions is wrong.
+- **Networks are strictly stronger than folding.** With a priority per unit instead of per phase, M¹⁰ costs 8 units against 9 turns and M¹² costs 9 against 10 (exhaustive; witnesses checked on a separate simulator). Arbitrary real readout weights gave no further gain for M^n, n ≤ 13, or any word, n ≤ 11.
+- **New (hand proof, one pass, NOT refereed) — Theorem P:** for a fold forest with threshold taps and a priority readout using U units, if the output jumps up at n points and down nowhere then n ≤ U·2^(L−2)·(2L)^(U/L) for every integer L ≥ 2, hence U ≥ (1 − o(1))·log₂²n / (4 log₂ log₂ n). Trivial below n ≈ 2²⁰. For arbitrary real weights it is a conjecture; for unrestricted networks the monotone staircase costs O(log n).
+- **Origami by-product of Theorem P, needs a referee:** tries with time-order priority are all-layers folding with reverse-unfold on the infinite line, so P would give Ω(lg²n / lg lg n) for the uniform word there, where the complete-reset proof in Reset.lean does not apply. (Compare `Reverse.lower_rev` in finite-ends, which already gives m(m+1)/2 with rewinding in model A; reconcile before citing.)
+- The pleat is NOT hard for networks: a square wave with n = 2^k jumps costs k + 1 units (Telgarsky's alternating-point problem), because networks may fold between sites without writing.
+- **Already in the literature:** capacity 2^k and sawtooth separation (Telgarsky 2015/2016; Montúfar et al. 2014 "space folding"; Arora et al. 2018); breakpoints of deep narrow abs networks as iterated reflections (Zeger et al. 2024, "A Library of Mirrors"); the first fold symmetrises everything, so 1-Lipschitz abs networks cannot represent slopes +1, −1, +1 (Prach & Lampert 2023) — the same fact that drives the pairing lemma; n/log n counting is the bounded-precision VC bound (Vardi–Yehudai–Shamir 2021), not bit-extraction memorisation.
+- **Not found in the literature:** the orientation-sensitive jump pattern as an object, or any log²-type bound.
+- **Practical bearing: none.** The only architecture whose layers are literally unit-slope folds is 1-Lipschitz / gradient-norm-preserving networks, where the relevant defect is already known.
+
 ## Still running
-- **relu** — whether single-phase folding theory is a statement about deep narrow ReLU networks.
+- **entropy-referee** — independent referee of Codex's source-rate (entropy) argument.
