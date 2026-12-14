@@ -1,5 +1,9 @@
 # Can you hear a fold?
 
+## Three follow-ups
+
+[Results and reproduction](FRONTIER.md) · [Period intervention](pairs/README.md) · [Hinge and stack limits](CAPS.md) · [Candidate sharp coefficient](referee.md). The proposal below is the earlier draft.
+
 Independent Crease experiments in signal design and nonperiodic targets. Start with [the offline nine-mark puzzle](Crease-Signals.html), [the shared notebook](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals.md) or [the signed Thue–Morse construction](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals/challenger.md). Based on the Study 016 sources at 2776b5b.
 
 ## Every binary word with all layers

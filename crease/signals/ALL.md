@@ -1,5 +1,7 @@
 # Every binary word with all layers
 
+**Later review.** [A new argument](referee.md) proposes coefficient 1. [Lean cost accounting](AllCost.md) now covers part of the original method. The remainder records the earlier draft.
+
 **Research draft · 14 December 2026.** The [seven-page argument](all-words.tex) gives a deterministic polynomial-time construction for every length-n binary mountain/valley word. Under the strict whole-side, end-free rule with free complete resets, the worst-case minimum F satisfies
 
     (1 − o(1)) n / log₂ n ≤ F(n) ≤ (1.8 + o(1)) n / log₂ n.
