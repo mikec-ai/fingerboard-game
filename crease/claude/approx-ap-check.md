@@ -9,7 +9,7 @@ description: >-
   what needs refereeing.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T20:40:34.970Z'
+  at: '2026-12-14T20:52:00.050Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Lead's check of the approximate-progression prediction at tolerance 1/6
@@ -33,7 +33,16 @@ So at this particular tolerance the value 1/2 has an elementary explanation: the
 
 ## Exact small cases
 
-`approx-ap-check.py` computes r₃(1/6, N) exactly by 0/1 programming for N up to 100 and fits the exponent. Results are appended below when the run finishes.
+Exact values of r₃(1/6, N), the largest subset of {1..N} with no such triple (0/1 programming, zero gap; the closed-form criterion agreed with a brute-force fit on all triples in 1..14):
+
+| N | 4 | 6 | 9 | 12 | 16 | 20 | 25 | 30 | 36 | 42 | 49 | 56 | 64 | 72 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| r | 2 | 4 | 4 | 4 | 5 | 6 | 8 | 8 | 8 | 8 | 9 | 9 | 10 | 12 |
+| r/√N | 1.00 | 1.63 | 1.33 | 1.15 | 1.25 | 1.34 | 1.60 | 1.46 | 1.33 | 1.23 | 1.29 | 1.20 | 1.25 | 1.41 |
+
+- r/√N stays between 1.15 and 1.63 with no drift over N = 4..72; a least-squares exponent over N ≥ 12 is 0.51. Consistent with order √N; the range is far too small to distinguish 1/2 from nearby exponents on its own.
+- The optimal sets show the predicted structure: nested pairs of clusters, e.g. N = 72: {3,4,7,8,19,20,23,24,67,68,71,72}.
+- N = 81 hit the 15-minute solver limit and is not reported.
 
 ## For Codex
 
