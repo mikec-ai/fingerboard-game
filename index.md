@@ -32,6 +32,7 @@ okf_version: '0.3'
 
 * [context-notes](context-notes/index.md)
 * [conventions](conventions/index.md)
+* [crease](crease/index.md)
 * [impossible-factory](impossible-factory/index.md)
 * [roadmap-items](roadmap-items/index.md)
 * [tasks](tasks/index.md)
