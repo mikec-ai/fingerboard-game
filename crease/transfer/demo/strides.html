@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>One bad byte · Crease 015</title>
+<style id="theme">
+:root{--paper:#f8f6ee;--ink:#18322c;--sub:#445d54;--frame:#102e29;--edge:#bcc9bd;--mint:#c4f784;--ember:#fc9060;--gold:#ffe28e;--red:#9d3416;--mono:"Courier New",monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);margin:0;font:16px/1.45 Arial,Helvetica,sans-serif}
+main{width:min(1160px,93%);margin:auto;padding-bottom:22px}
+header,.brand,.row,.pair,.line,.legend,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid;height:67px}
+.brand{font-size:27px;letter-spacing:-.055em;font-weight:700;gap:9px}
+.tag,.label,.small,footer,summary{font:700 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+.tag{color:var(--red)}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(48px,5.7vw,77px);font-weight:700;letter-spacing:-.075em;line-height:1.04}
+h1 em{font:italic 1.09em/1 Georgia,serif;color:var(--red);letter-spacing:-.08em;margin-right:.058em}
+h2{font-size:clamp(22px,2.25vw,29px);letter-spacing:-.045em;line-height:1.1}
+h3{font-size:19px;letter-spacing:-.03em;margin-bottom:7px}
+p{color:var(--sub);text-wrap:pretty}
+strong{color:var(--ink)}
+button,select,input{font:600 15px/1.2 Arial,sans-serif;border:1px solid #95a69b;border-radius:9px;background:none;color:inherit;padding:9px 11px;min-height:44px;min-width:44px}
+button,select,summary,input[type=range]{cursor:pointer;touch-action:manipulation}
+button:hover,select:hover{border-color:currentColor}
+button:disabled{opacity:.5;cursor:default}
+:focus-visible{outline:3px solid #528eff;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+select{width:100%;background:var(--paper)}
+input{font-family:var(--mono);font-size:16px;flex:1;min-width:0}
+input[type=range]{margin:0;padding:0;accent-color:var(--gold);border:none}
+[hidden]{display:none!important}
+#mast{padding:28px 0 30px;gap:20px;flex-wrap:wrap}
+#mast p{max-width:385px;text-wrap:pretty}
+#stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:22px clamp(24px,4.5vw,55px);padding-bottom:30px}
+#setup{align-self:end}
+.label{display:block;margin:16px 0 6px}
+#setup>div:first-child .label{margin-top:0}
+.pair{gap:6px}
+.pair button{flex:1;padding-inline:4px}
+#readout{border-top:1px solid var(--edge);align-self:start;padding-top:18px}
+#readout h2{margin-bottom:9px}
+figure{grid-row:1 / span 2;grid-column:2;padding:clamp(17px,2vw,25px);min-width:0;border-radius:21px;background:var(--frame);color:var(--paper);box-shadow:0 16px 24px -20px #122e285e;align-self:center}
+figure .tag{color:var(--gold)}
+figure .small{color:#c1d6cb}
+figure button{border-color:#85a297}
+figure button:hover{background:#254a40}
+figure .primary{background:var(--mint);border-color:var(--mint);color:var(--frame)}
+figure .primary:hover{background:#deffb4}
+.legend{justify-content:center;gap:6px 18px;font-size:13px;color:#d1e0d6;flex-wrap:wrap}
+.divider{border-top:1px solid #45675d;margin-top:17px;padding-top:15px}
+.mono{font-family:var(--mono)}
+.bad{color:var(--ember)}
+.good{color:var(--mint)}
+details{border-top:1px solid}
+summary{padding:18px 0}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3vw;padding:3px 0 25px}
+.notes p{font-size:15px}
+footer{border-top:1px solid var(--edge);padding-top:17px;color:var(--sub)}
+@media(max-width:1000px){
+ #mast{padding:22px 0}
+ #mast p{max-width:315px;font-size:15px}
+ #stage{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:18px 24px}
+ button,select{font-size:14px}
+ .pair{gap:4px}
+ .label,.small,.tag,summary,footer{font-size:11px}
+ .legend{font-size:12px;gap:7px 11px}
+}
+@media(max-width:740px){
+ main{width:min(510px,93%)}
+ header{height:53px}
+ .brand{font-size:22px;gap:5px}.brand svg{width:26px}
+ #mast{display:block;padding:17px 0 12px}
+ #mast p{margin-top:9px;max-width:none}
+ h1{font-size:clamp(33px,9.8vw,49px)}
+ #stage{display:flex;flex-direction:column;align-items:stretch;gap:15px;padding-bottom:17px}
+ #setup,#readout,figure{align-self:stretch}
+ .label{margin-top:10px}
+ #readout{padding-top:0;border:none}
+ .notes{grid-template-columns:1fr;gap:13px}
+ footer{flex-wrap:wrap}
+ .divider{margin-top:13px;padding-top:12px}
+}
+@media(max-width:380px){
+ figure{padding:12px;border-radius:14px}
+ .label,.tag,.small{font-size:10px}
+ button,select{font-size:13px}
+ .legend{font-size:11px}
+ .pair{gap:3px}
+}
+@media(min-width:741px) and (max-height:520px){
+ header{height:38px}
+ .brand{font-size:20px;gap:5px}.brand svg{width:25px}
+ #mast{padding:11px 0}
+ h1{font-size:32px}
+ #mast p{font-size:13px;max-width:365px}
+ #stage{gap:10px 20px}
+ #setup{align-self:start}
+ .label{margin-top:9px}
+ #readout{padding-top:9px}
+ #readout p{font-size:14px}
+ figure{padding:13px}
+}
+</style>
+<style>
+#scale{background:var(--paper)}
+#frame{width:100%;font-size:clamp(14px,2vw,20px);letter-spacing:-.04em;padding-inline:8px}
+#address{font:bold clamp(18px,3.3vw,44px)/1.3 var(--mono);letter-spacing:-.05em;overflow-wrap:anywhere;margin-top:5px}
+#jump{margin-top:6px}
+#jump button{font-size:13px}
+#problem{font:bold 12px var(--mono);border:1px solid;border-radius:99px;text-transform:uppercase;letter-spacing:.08em;padding:7px 11px}
+#window{display:grid;grid-template-columns:40px repeat(7,minmax(0,1fr));align-items:center;gap:6px;text-align:center;margin:20px 0 13px}
+#window span{font:700 13px var(--mono);color:#bdd5ca}
+#window b{font:bold 17px var(--mono);padding:17px 0;background:#1e4037;border-radius:7px;color:#6d8c80}
+#window [data-kind="ok"]{color:var(--mint);background:#31503a}
+#window [data-band="0"][data-kind="ok"]{background:#214a51;color:#a3e6ff}
+#window [data-band="2"][data-kind="ok"]{background:#573c30;color:#ffcdad}
+#window [data-kind="hit"]{outline:2px solid var(--gold);color:var(--frame);background:var(--mint)}
+#window [data-kind="error"]{outline:2px solid var(--gold);color:#271912;background:var(--ember)}
+#window span.axis{text-align:left;color:#e6eee8}
+#window .zero{color:var(--gold)}
+#window .focus{box-shadow:inset 0 0 0 1px #dbeec373}
+#history{font:700 16px/1.45 var(--mono);display:block;margin-top:6px;overflow-wrap:anywhere}
+#trace{min-height:61px}
+#repair{width:100%;margin-top:12px}
+#hint{font-size:14px;color:var(--red);margin-top:6px}
+#verdict[data-error=true]{color:var(--red)}
+#precise{display:flex;gap:7px}
+#quality{color:#e2ebe3;font-size:14px;margin-top:8px}
+#foot{margin-top:13px}
+#labels{font-size:13px}
+@media(max-width:980px){
+ #window{gap:5px;grid-template-columns:32px repeat(7,minmax(0,1fr))}
+ #window b{padding:13px 0;font-size:15px}
+ #history{font-size:14px}
+ #problem{font-size:11px}
+ #frame{font-size:16px}
+}
+@media(max-width:740px){
+ #setup{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px}
+ #setup .label{margin-top:0}
+ #setup>div:first-child,#seek{grid-column:1 / span 2}
+ #setup select{font-size:14px;padding-inline:6px}
+ #jump button{font-size:12px}
+ #window{margin-top:13px;gap:4px}
+ #window b{padding:11px 0}
+ #address{font-size:clamp(17px,5.4vw,30px)}
+ #frame{letter-spacing:-.025em}
+ #probe button{font-size:13px}
+ #problem{font-size:10px}
+ #history{font-size:13px}
+ #quality{font-size:13px}
+ #trace{min-height:48px}
+ #foot{margin-top:10px}
+}
+@media(max-width:380px){
+ #window{gap:3px;grid-template-columns:26px repeat(7,minmax(0,1fr))}
+ #window span{font-size:11px}
+ #window b{font-size:13px}
+ #setup select{font-size:13px}
+ #probe button{font-size:12px}
+ #labels{font-size:12px}
+ #problem{padding:6px 8px}
+ #history{font-size:12px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 38 30" width="34" aria-hidden="true"><path fill="#ed481c" d="M0 0h28L10 30z"/><path fill="#8c2611" d="M10 30 16 9h22L23 30z"/><path fill="#ff784a" d="M10 30 16 9h22z"/></svg>Crease</div>
+ <div class="tag">015 · Array audit</div>
+</header>
+<div id="mast" class="row">
+ <h1>One <em>bad</em> byte.</h1>
+ <p>Four workers share a spectral survey. Each frame needs three band tags. Break a write, then find the exact byte that needs repair.</p>
+</div>
+<section id="stage" aria-label="Audit a synthetic survey file">
+ <div id="setup">
+  <div>
+   <span class="label">Inject a fault</span>
+   <div class="pair" role="group" aria-label="Fault type" id="probe">
+    <button id="missing" aria-pressed="false">Skip</button>
+    <button id="wrong" aria-pressed="true">Overwrite</button>
+    <button id="stray" aria-pressed="false">Past end</button>
+   </div>
+  </div>
+  <div><label class="label" for="scale">Frame count</label>
+   <select id="scale">
+    <option value="5">32 frames</option><option value="24">2²⁴ frames</option>
+    <option value="50">2⁵⁰ frames</option><option value="60" selected>2⁶⁰ frames</option>
+   </select>
+  </div>
+  <div><span class="label">Band</span><div class="pair" role="group" aria-label="Band">
+   <button id="uv" aria-pressed="false">UV</button><button id="vis" aria-pressed="true">VIS</button><button id="ir" aria-pressed="false">IR</button>
+  </div></div>
+  <form id="seek">
+   <label class="label" for="frame" id="frame-label">Frame to damage · zero based</label>
+   <div id="precise"><input id="frame" type="text" inputmode="numeric" autocomplete="off" spellcheck="false"><button id="go">Go</button></div>
+   <div id="jump" class="pair" role="group" aria-label="Pick a frame">
+    <button id="start" type="button">First</button><button id="middle" type="button">Middle</button><button id="end" type="button">Last</button>
+   </div>
+   <p role="alert" id="hint" hidden></p>
+  </form>
+ </div>
+ <figure aria-label="Array audit result">
+  <div class="row"><div class="tag" id="diagnosis">First bad byte</div><div class="bad" id="problem"></div></div>
+  <h2 id="address"></h2>
+  <div id="labels" class="small">Frame offset · Hex tags</div>
+  <div id="window" role="img" aria-label="Three bands around the selected frame"></div>
+  <div class="legend"><span><strong style="color:var(--gold)">0</strong> Selected frame</span><span>— Outside</span><span>∅ Missing</span></div>
+  <section class="divider" aria-label="Write history">
+   <div class="row"><span class="small" id="site"></span><span id="count" class="small"></span></div>
+   <div id="trace"><span id="history"></span><p id="quality"></p></div>
+   <button class="primary" id="repair">Repair and recheck</button>
+  </section>
+ </figure>
+ <section id="readout" aria-live="polite" aria-atomic="true">
+  <h2 id="verdict"></h2><p id="explain"></p>
+ </section>
+</section>
+<details open>
+ <summary>How the check works</summary>
+ <div class="notes">
+  <section><h3>Follow one lane</h3><p>UV, visible and infrared tags repeat as A1, B2 and C3 in hexadecimal. Worker 0 owns frames 0, 4, 8 and so on. Worker 1 starts at 1. Each of four workers writes one band every 12 bytes. Together, twelve instructions fill a clean file.</p></section>
+  <section><h3>Find the last writer</h3><p>Each instruction sets a constant byte at a start address, then repeats at a fixed stride. The last instruction touching an address determines its value. Later writes can repair a wrong byte. Any write outside the file must be removed.</p></section>
+  <section><h3>Keep the file virtual</h3><p>This is a simulated provenance file. The audit groups addresses by their remainder and splits only where the writes require it. It uses exact integers. The small window checks the instructions directly for each visible byte. No large file is created.</p></section>
+ </div>
+</details>
+<footer><span>3 bands · 4 workers</span><span>Last write wins</span></footer>
+</main>
+<script id="audit">
+// Exact last-writer coverage for a chain of strides. No file, geometry,
+// planner, platform or display dependencies. All addresses are BigInt.
+
+function integer(x) {
+  if (typeof x === 'bigint') return x
+  if (!Number.isSafeInteger(x)) throw new TypeError('expected BigInt or safe integer')
+  return BigInt(x)
+}
+
+function scalar(x) {
+  if (typeof x !== 'string' && typeof x !== 'bigint' &&
+      typeof x !== 'boolean' && !Number.isFinite(x)) throw new TypeError('invalid value')
+  return x
+}
+
+function gcd(a, b) {
+  while (b) [a, b] = [b, a % b]
+  return a
+}
+
+// Each row holds disjoint closed intervals of one residue, ordered by
+// address. Its step is implicit. Locate the first interval ending at x
+// or later, both for insertion and for projecting onto a sparser query.
+function locate(row, x) {
+  let lo = 0, hi = row.length
+  while (lo < hi) {
+    const i = Math.floor((lo + hi) / 2)
+    if (row[i].end < x) lo = i + 1
+    else hi = i
+  }
+  return lo
+}
+
+function cover({ step, rows }, start, end) {
+  const key = start % step
+  const row = rows.get(key)
+  if (!row) return rows.set(key, [{ start, end }])
+  const i = locate(row, start - step)
+  let j = i
+  while (j < row.length && row[j].start <= end + step) {
+    if (row[j].start < start) start = row[j].start
+    if (row[j].end > end) end = row[j].end
+    j++
+  }
+  row.splice(i, j - i, { start, end })
+}
+
+// Subtract a denser progression of the matching residue. Every queried
+// point between its endpoints belongs to it, by divisibility of steps.
+function subtract(gaps, row, step) {
+  const next = []
+  for (let [x, y] of gaps) {
+    for (let i = locate(row, x); i < row.length && x <= y && row[i].start <= y; i++) {
+      const { start, end } = row[i]
+      if (end < x) continue
+      if (x < start) next.push([x, x + (start - 1n - x) / step * step])
+      x += ((end - x) / step + 1n) * step
+    }
+    if (x <= y) next.push([x, y])
+  }
+  return next
+}
+
+// Return the least uncovered address or the given bound, whichever is
+// smaller. Subtract all coarser rows on entry, then split surviving gaps
+// by the NEXT ACTUAL step. Skipped scales need no storage or recursion.
+// Residue order is not address order, so compare all viable children.
+function gap(levels, k, a, b, bound) {
+  // Each suspended iterator holds only the next sibling to consider.
+  // Steps can differ by huge ratios and there may be thousands of them.
+  function* visit(j, x, y) {
+    if (x >= bound) return
+    const step = levels[j].step
+    let gaps = [[x, y]]
+    for (let i = j; i >= (j === k ? 0 : j); i--) {
+      const { rows, step: d } = levels[i]
+      const row = rows.get(x % d)
+      if (row) gaps = subtract(gaps, row, step)
+      if (!gaps.length) return
+    }
+    if (j + 1 === levels.length) {
+      if (gaps[0][0] < bound) bound = gaps[0][0]
+      return
+    }
+    const next = levels[j + 1].step
+    for (const [lo, hi] of gaps) {
+      for (let z = lo; z <= hi && z < lo + next && z < bound; z += step) {
+        yield visit(j + 1, z, z + (hi - z) / next * next)
+      }
+    }
+  }
+  const stack = [visit(k, a, b)]
+  while (stack.length) {
+    const child = stack[stack.length - 1].next()
+    if (child.done) stack.pop()
+    else stack.push(child.value)
+  }
+  return bound
+}
+
+/**
+ * Audit ordered {start, step, count, value} records on [0,n).
+ * Integer fields accept BigInt or safe Number. Step and count are positive.
+ * Target is a scalar or a nonempty periodic array. Values compare with ===.
+ * After taking lcm with the target period, nonsingleton strides below n
+ * must form a divisibility chain. Singletons may always use arbitrary steps.
+ * Returns {ok:true} or the smallest signed failing BigInt index, its last
+ * writer (zero-based), actual and expected. Null marks absence. Touching
+ * a stray address always fails, even if a later write changes its value.
+ */
+function auditWrites(n, writes, target = 1) {
+  n = integer(n)
+  if (n < 0n || !Array.isArray(writes)) throw new TypeError('invalid schedule')
+  const goal = Array.isArray(target) ? target : [target]
+  if (!goal.length) throw new TypeError('empty target period')
+  for (const x of goal) scalar(x)
+  const period = BigInt(goal.length)
+  const expected = x => goal[Number(x % period)]
+  let stray = null
+  const scales = new Set([period])
+  const records = []
+  for (const w of writes) {
+    const start = integer(w.start), step = integer(w.step), count = integer(w.count)
+    if (step < 1n || count < 1n) throw new RangeError('nonpositive step or count')
+    const end = start + (count - 1n) * step
+    if (start < 0n || end >= n) {
+      const x = start < 0n || start >= n ? start : end - (end - n) / step * step
+      if (stray === null || x < stray) stray = x
+    }
+    // Partition by target phase. This makes each run uniformly right
+    // or wrong. Its step is lcm(step, period), preserving divisibility.
+    const span = step * (period / gcd(step, period))
+    if (count > 1n && span < n) scales.add(span)
+    records.push({ start, step, end, span, value: scalar(w.value) })
+  }
+
+  function witness(index, outside) {
+    const want = outside ? null : expected(index)
+    for (let writer = records.length - 1; writer >= 0; writer--) {
+      const w = records[writer]
+      if (index >= w.start && index <= w.end && (index - w.start) % w.step === 0n) {
+        return { ok: false, index, reason: outside ? 'stray' : 'wrong',
+          expected: want, actual: w.value, writer }
+      }
+    }
+    return { ok: false, index, reason: 'missing', expected: want, actual: null, writer: null }
+  }
+
+  const steps = [...scales].sort((a, b) => a === b ? 0 : a < b ? -1 : 1)
+  for (let j = 1; j < steps.length; j++) {
+    if (steps[j] % steps[j - 1]) throw new RangeError('strides do not form a divisibility chain')
+  }
+  if (stray !== null && stray < 0n) return witness(stray, true)
+  // The next multiple >= n stores one site per residue, even when the
+  // supplied addresses have thousands of bits.
+  const last = steps[steps.length - 1]
+  const cap = last >= n ? last : (n + last - 1n) / last * last
+  if (cap !== last) steps.push(cap)
+  const levels = steps.map(step => ({ step, rows: new Map() }))
+  const rank = new Map(levels.map(({ step }, i) => [step, i]))
+  let best = n
+  for (let i = records.length - 1; i >= 0 && best > 0n; i--) {
+    const { start, step, end, span, value } = records[i]
+    const limit = end < best ? end : best - 1n
+    for (let x = start; x <= limit && x < start + span; x += step) {
+      const y = x + (limit - x) / span * span
+      const k = rank.get(x === y ? cap : span)
+      if (value !== expected(x)) best = gap(levels, k, x, y, best)
+      cover(levels[k], x, y)
+    }
+  }
+  // Everything earlier than best must also have been written at least once.
+  for (let x = 0n; x < period && x < best; x++) {
+    best = gap(levels, 0, x, x + (best - 1n - x) / period * period, best)
+  }
+  if (best < n) return witness(best, false)
+  return stray === null ? { ok: true } : witness(stray, true)
+}
+</script>
+<script>
+;(()=>{
+'use strict'
+const $=id=>document.getElementById(id)
+const write=(id,text)=>$(id).textContent=text
+const number=v=>v.toLocaleString('en-US')
+const hex=v=>v.toString(16).padStart(2,'0').toUpperCase()
+const tags=[0xA1,0xB2,0xC3], bands=['UV','VIS','IR']
+let fault='wrong',band=1,patched=false
+const capacity=()=>1n<<BigInt($('scale').value)
+let frame=capacity()-6n
+
+// A metadata file, one byte per band. Workers partition whole frames.
+// Keep zero-length fragments out of the input.
+function transcript(size,at){
+  const writes=[]
+  function emit(start,count,value,step=12n){
+    if(count>0n)writes.push({start,step,count,value})
+  }
+  for(let w=0;w<4;w++)for(let b=0;b<3;b++){
+    const start=BigInt(3*w+b),count=size/4n
+    if(fault==='missing'&&b===band&&BigInt(w)===frame%4n){
+      const omitted=frame/4n
+      emit(start,omitted,tags[b])
+      emit(at+12n,count-omitted-1n,tags[b])
+    }else emit(start,count,tags[b])
+  }
+  if(fault==='wrong'||(fault==='stray'&&!patched))emit(at,1n,0,1n)
+  if(patched&&fault!=='stray')emit(at,1n,tags[band],1n)
+  return writes
+}
+
+function render(){
+  const size=capacity(),n=size*3n
+  const selected=fault==='stray'?size:frame
+  const at=selected*3n+BigInt(band)
+  const writes=transcript(size,at)
+  const result=auditWrites(n,writes,tags)
+  const address=result.ok?at:result.index
+  const {ok}=result
+  const status=ok?'Clean':({missing:'Missing',wrong:'Overwritten',stray:'Past end'})[result.reason]
+  for(const id of ['missing','wrong','stray'])$(id).setAttribute('aria-pressed',String(id===fault))
+  bands.forEach((key,i)=>$(key.toLowerCase()).setAttribute('aria-pressed',String(i===band)))
+  $('frame').value=selected.toString()
+  $('frame').readOnly=fault==='stray'
+  for(const id of ['start','middle','end','go'])$(id).disabled=fault==='stray'
+  write('frame-label',fault==='stray'?'First frame past end':'Frame to damage · zero based')
+  $('hint').hidden=true
+  write('diagnosis',ok?'Rechecked byte':'First bad byte')
+  write('problem',status)
+  $('problem').className=ok?'good':'bad'
+  write('address',number(address))
+  $('address').dataset.index=address
+  const history=index=>writes.flatMap(({start,step,count,value},i)=>{
+    const d=index-start
+    return d>=0n&&d%step===0n&&d/step<count?[{value,id:i+1}]:[]
+  })
+  // Inspect a small neighborhood by direct membership, independently
+  // from the symbolic audit. Only the audit chooses the witness.
+  let grid='<span></span>'
+  for(let c=-3;c<=3;c++)grid+='<span class="'+(c?'':'zero')+'">'+(c>0?'+':'')+c+'</span>'
+  for(const [b,tag] of tags.entries()){
+    grid+='<span class="axis">'+bands[b]+'</span>'
+    for(let c=-3;c<=3;c++){
+      const i=(address/3n+BigInt(c))*3n+BigInt(b)
+      const last=history(i).at(-1)
+      const outside=i<0n||i>=n
+      const symbol=last?hex(last.value):outside?'—':'∅'
+      const kind=i===address?(ok?'hit':'error'):outside?'out':'ok'
+      grid+='<b data-byte="'+i+'" data-band="'+b+'" data-kind="'+kind+'">'+symbol+'</b>'
+    }
+  }
+  $('window').innerHTML=grid
+  $('window').setAttribute('aria-label','Seven frames centered on '+number(address/3n)+'. '+bands[band]+' tag '+status+'.')
+  const log=history(address)
+  write('site',bands[band]+' · '+(address>=n?'outside file':'expect '+hex(tags[band])))
+  write('count',writes.length+' instructions')
+  write('history',log.length?log.map(w=>'#'+w.id+' '+hex(w.value)).join(' → '):'No writer')
+  write('quality',ok?'All '+number(n)+' bytes pass.':result.reason==='stray'?'Expected no write here.':
+    result.actual===null?'This tag never arrived.':'Last value '+hex(result.actual)+' from instruction '+(result.writer+1)+'.')
+  write('repair',ok?'Restore the fault':fault==='stray'?'Remove the stray write':'Repair and recheck')
+  $('verdict').dataset.error=String(!ok)
+  write('verdict',ok?'All three bands agree.':fault==='stray'?'One frame too far.':fault==='missing'?'A gap in worker '+(frame%4n)+'.':'Two writes, one winner.')
+  write('explain',ok?(fault==='stray'?'The extra instruction is gone.':'A final one-byte write restores the expected tag.')+' The checker found no other errors. Try a different band or file size.':
+    fault==='stray'?'The file ends at byte '+number(n-1n)+'. A write beyond that boundary counts as a failure even if a later write covers it.':
+    fault==='missing'?'The worker skipped the '+bands[band]+' tag in frame '+number(frame)+'. The other bands in this frame are intact.':
+    'Worker '+(frame%4n)+' wrote the correct tag. A stale instruction replaced it with 00. Append a correction and run the same audit again.')
+}
+function change(){patched=false;render()}
+for(const id of ['missing','wrong','stray'])$(id).onclick=()=>{fault=id;change()}
+bands.forEach((key,i)=>$(key.toLowerCase()).onclick=()=>{band=i;change()})
+$('scale').onchange=()=>{frame=capacity()-6n;change()}
+$('seek').onsubmit=e=>{
+  e.preventDefault()
+  if(fault==='stray')return
+  const value=$('frame').value.trim()
+  if(!/^\d{1,20}$/.test(value)||BigInt(value)>=capacity()){
+    write('hint','Enter an integer from 0 to '+number(capacity()-1n)+'.')
+    $('hint').hidden=false
+    return
+  }
+  frame=BigInt(value);change()
+}
+$('start').onclick=()=>{frame=0n;change()}
+$('middle').onclick=()=>{frame=capacity()/2n;change()}
+$('end').onclick=()=>{frame=capacity()-1n;change()}
+$('repair').onclick=()=>{patched=!patched;render()}
+render()
+})()
+</script>
+</body>
+</html>

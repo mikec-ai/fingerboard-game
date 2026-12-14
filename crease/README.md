@@ -14,6 +14,10 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 015 · One sign changes the price
+
+[See the bounds, applications and reproduction guide](transfer/README.md), [find one bad byte](transfer/demo/strides.html), or [run heat in reverse](transfer/demo/adjoint.html). The new study classifies fixed repeating words under the whole-side reset rule and investigates the stricter ban on old tip contact. Run `sh crease/transfer/verify.sh` for the combined audit.
+
 ## Study 014 · The cost of starting flat
 
 [Read the construction and reproduction guide](construction/README.md), [try the missing sixteenth crease](construction/demo/index.html), or [select two of four layers](construction/demo/crimp.html). Grid gives matching quadratic logarithmic bounds for uniform and alternating marks under the specified whole-side rule. The isolated check is `sh crease/construction/verify.sh`. Its proof dependencies come from Study 013.

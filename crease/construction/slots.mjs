@@ -2,20 +2,21 @@
 // The caller initially has just slot 1, representing 1. At every callback
 // the occupied slots form a stack with strictly increasing exponents.
 
-function radix(m) {
+function radix(m,depth) {
+  if(!Number.isInteger(depth) || depth<1 || depth>64)throw new RangeError("invalid depth")
   if (!Number.isSafeInteger(m) || m<2) throw new RangeError('expected at least two levels')
-  // Use integer products at perfect fifth powers.
+  // Round upward at integral powers.
   let b=1
-  while (b*b*b*b*b<m-1) b++
+  while (b**depth<m-1) b++
   return b
 }
 
-export function slotCount(m) {
-  return 1+5*(radix(m)-1)
+export function slotCount(m,depth=5) {
+  return 1+depth*(radix(m,depth)-1)
 }
 
-export function slots(m, {create, halve, drop}) {
-  const b=radix(m)
+export function slots(m, {create, halve, drop},depth=5) {
+  const b=radix(m,depth)
 
   // Entry: top is the exponent lo. Exit: that slot and every new
   // one has been popped. Lower slots are never moved or overwritten.

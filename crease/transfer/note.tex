@@ -1,0 +1,309 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.91in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={One sign changes the price},pdfauthor={Crease research project}]{hyperref}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\definecolor{ink}{HTML}{122E27}
+\definecolor{accent}{HTML}{B5411B}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 015 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Draft for independent review \quad / \quad Repeating patterns}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{23}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\begin{document}\color{ink}\raggedbottom
+\titleline{One sign changes the price}
+\tagline{Fixed repeating words, contact at old folds and two experiments outside origami}
+
+What is the cost of changing the third mountain in \textsf{MMMV} into a valley? Repeat each word to fill the same strip. Both look almost trivial. One of them can be made asymptotically cheaper than the other, even with a severe restriction on how the paper can move.
+
+\begin{center}
+\begin{tikzpicture}[x=.43cm,y=.49cm]
+\foreach \y/\s in {0/{M,M,V,V,M,M,V,V,M,M,V,V},-3/{M,M,M,V,M,M,M,V,M,M,M,V}}{
+\foreach \a [count=\i] in \s {
+\pgfmathtruncatemacro{\j}{mod(\i,2)}
+\ifnum\j=1\def\col{accent}\else\def\col{sea}\fi
+\node[font=\sffamily\bfseries,text=\col] at (\i,\y+\j){\a};}}
+\node[right,text=ink] at (13,.5){Both rows change};
+\node[right,text=ink] at (13,-2.5){One row stays constant};
+\end{tikzpicture}
+\end{center}
+\claim{Proposed classification} Start with a fixed, nonempty motif. Examine the odd and even positions separately, repeating an odd-length motif twice. A parity is mixed when it requests both signs. Take $a=\max(2,\lceil\log_2 n\rceil)$ and $D=a^2/\log_2 a$. Constants may depend on the motif. With complete resets on the infinite strip and whole-side turns as defined on page 2, our written bounds are
+\begin{center}\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Mixed parities & Example & Carry old tips & Forbid contact\\
+\midrule
+Two & MMVV & $\Theta(D)$ & $\Theta(D)$\\
+One & MMMV & $\Theta(a^2)$ & $\Theta(a^2)$\\
+Zero & M or MV & $\Theta(a^2)$ & $\Omega(a^2)$ to $O(a^2(1+\log^* a))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The last case remains open. Here $\log^*$ counts iterations of the base-two logarithm needed to reach at most one. It grows without bound. The old-tip ban is an additional test of robustness. We leave the interpretation of physical simple folds to separate review.
+
+\head{How to challenge these results}
+Pages 2--5 classify periodic targets using a tree of mirrored writes and a way to insert useful extra folds. Pages 6--9 revisit the constants and the old-tip objection to Study 014, then replace its dense sweep by a recursive construction. Pages 10--13 give practical counts, a file-layout verifier, reverse differentiation and the precise formal scope. These are research drafts. There is no claim of priority, experimental proof of asymptotics or validation on real paper.
+
+\page{What counts as a move?}{rules}
+\tagline{One-dimensional material, zero thickness, complete resets}
+
+The paper is the whole line. Sites $1,\ldots,n$ need signs. At a paid turn choose an integer world hinge $h$, a moving half and a sense. Reflect all points on that side by $z\mapsto 2h-z$. A material site at the axis with neighbors at $h-1,h+1$ in that order gets the chosen sign. Reversing the neighbors reverses the sign. If the neighbors coincide the site is a tip, which receives no new sign. Under the stricter rule, even its presence on this axis is illegal. No site outside the target interval may ever bend. A phase starts straight. Between phases unfold completely for free, keeping the last sign at each site. A partial rewind is unavailable.
+
+\head{The preparation used throughout}
+For $q=2^j$ consecutive centers spaced $2P$ apart, first turn at their midpoint. Move the left half throughout. Advance the world hinge by $(q/2)P,(q/4)P,\ldots,P$, omitting the list for $q=1$. Repeated absolute differences give distance to the nearest center, measured from the final hinge $B$, the rightmost center. Indeed the first reflection identifies the two equal half-lists, after which the same construction applies to the right list. The only old tips are now at $B$ or $B+P$. Preparation uses $j+1$ turns, all on the centers' common residue modulo $P$.
+
+Next use hinges $B+d_i$ with $0<d_1<\cdots<d_s<P$. Write $d_0=0$. For nondecreasing gaps each turn hits exactly the two fresh arms at distances $\pm d_i$ from each center with opposite signs, rising on the right. After each turn the processed part stays within the last gap above that hinge. Strict increase keeps it below the next axis. Equality touches its far tip. This is the source of the two contact conventions.
+
+\head{Covering a class without bending either guard}
+For $0\le c<P$, take centers $c+kP$ with $1\le k\le H=\lfloor(n+1-P-c)/P\rfloor$. Split by parity of $k$. Cover each nonempty list from both ends by blocks of the largest power of two that fits. An overlap repeats the same requested signs. The only missing in-range right arms have indices $-1,0,H+1$, since $0<d_i<P$. Reserve individual repairs at the very end, even when the list is empty. The cost is at most
+\[
+                         4(a+1)+7s
+\]
+including four preparations, four sweeps and up to three singles per radius. Every preparation and every intermediate arm is inside the allowed interval.
+
+\head{A slower baseline for any motif}
+For an even motif length $2b$, split the strip into $b$ progressions of stride $b$. On each, the target is uniform or alternating. Solve locally before mapping hinges $h$ to $i+b(h-1)$, where $i$ is the first site. Points off this grid remain off it, since reflection only negates their offset. On the grid local orientations are preserved. This construction is useful for checking new periodic plans against a different algorithm.
+
+\page{A limit on correct windows}{windows}
+\tagline{The lower bound for every fixed motif}
+
+Let $p$ be an even period, $r=p/2$. A site bends at most once in a phase because after bending its neighbors coincide forever in that phase. In a $k$-turn phase call a write good or bad according to its sign. In a closed material interval with integer endpoints and no interior bad writes, at most
+\[
+                             F(k,r)=\sum_{i=1}^r {k\choose i}
+\]
+interior sites receive fresh writes. Previous ink plays no role.
+
+\claim{Proof} Split at the first interior write $x$. Until then the interval is straight, so this first site is unique. Recurse in each closed subinterval. The resulting tree has at most $k$ nodes on any descending path. Call the shorter child light, breaking ties consistently. For every later write $y$ inside that child, $z=2x-y$ lies strictly inside the other child. The split superimposed these sites and reversed their neighborhoods. All later whole-side maps preserve those identities, so they are written together with opposite signs. Consequently $y$ cannot equal $x$ modulo $r$, since then $y-z$ is a multiple of $p$.
+
+Each light edge on a path excludes its parent's class at every descendant. There are at most $r-1$ such edges, leaving a class for the final node. A word of light and heavy choices identifies at most one node. Summing $\sum_{i<r}{d\choose i}$ over depths $0\le d<k$ gives $F(k,r)$.
+
+\claim{From windows to cost} Cut at all $B$ bad writes and the two guards. If $L,M$ count blanks and errors before and after, $B\le M$ and $L-M$ is at most the number of good writes. Thus
+\[
+ L+1\le(M+1)(1+F(k,r))\le(M+1)(k+1)^r,\qquad L-M\le 2^k-1.
+\]
+For the first estimate, encode a subset of at most $r$ indices as a sorted list padded with zeros. For the second, every turn at most doubles the number of straight pieces. Put $t=\log_2(L+1)$. For $M<L$ and $t\le2k$, the drop in $t^2$ is at most $4kr\log_2(k+1)$. For $t>2k$, use $u=(L-M)/(L+1)\le 2^{k-t}<1/2$ and $-\log_2(1-u)\le 2u$. The drop is at most $4t2^{k-t}\le8k2^{-k}\le4k$.
+
+Summing over phases of total cost $C$ gives $\log_2^2(n+1)\le4r C\log_2(C+1)$. Either $C$ already exceeds the squared logarithm or this implies $C=\Omega(D)$.
+
+\page{When both parities change}{mixed}
+\tagline{One phase can handle many copies of a class}
+
+Maintain possible errors inside a set of at most $p$ classes modulo $P$ plus saved single sites. Initially $P=p$ and all classes are active. Suppose $x$ is active. Choose an opposite request $y$ of the same parity, then $0<d<p/2$ with $x-2d\equiv y\pmod p$. For an integer $Q\ge2$ set $W=QP$ and $c=(x-d)\bmod W$. Apply page 2 with period $W$ and mandatory distances
+\[
+                       d,\ d+P,\ \ldots,\ d+(Q-1)P.
+\]
+The right arms cover $x\bmod P$ up to the saved edges. With right sign $T(x)$, where $T$ is the periodic target, both arms are correct at every distance equal to $d$ modulo $p$. The only new possible errors are preparation bends at $c\bmod W$. Put this class on the next list. Doing this for every active class and taking the union of the new lists is safe even if later preparations spoil earlier work.
+
+\head{Making the distances strictly convex}
+For $Q=2$ the two gaps $d,P$ already work. Otherwise take $U=P/p\ge 2Q^3$. Start at $d$. For $k=Q,Q-1,\ldots,2$ advance a total of $P$ in $k$ jumps. The jumps divided by $p$, indexed by $0\le i<k$, are
+\[
+       \lfloor U/k\rfloor-k+1+2i+\mathbf 1\{i\ge k-(U\bmod k)\}.
+\]
+They sum to $U$ and increase strictly. With $v=\lfloor U/k\rfloor\ge2k^2$, $(v+2k)(k-1)\le vk\le U$, so the next section's first jump exceeds the preceding last one. The first jump also beats $d$ after scaling. The sweep has $Q(Q+1)/2$ stops, all with the required residue and no tip contact.
+
+\head{Counting the rounds}
+Choose $Q_*$ as the largest power of two at most $\sqrt a$, with minimum two. Double the period until $P/p\ge 2Q_*^3$, then use $Q=Q_*$. Stop before $2QP>n$. There are $O(\log a)$ warmup rounds, then $O(a/\log a)$ rounds. Each costs $O(p(a+Q_*^2))$, including saved edges. At exit each active class contains $O(Q_*)$ sites, repaired singly. Thus the cost is $O(D)$ for fixed $p$. The matching lower bound on page 3 even allows carried tips. This also handles every nonconstant odd-length motif after doubling.
+
+\page{When one parity stays constant}{seed}
+\tagline{An offset where mistakes can wait until the end}
+
+If either parity is constant, count only that parity. Each later hit after the first hinge of a phase has a reflected twin of the same parity and opposite sign. Therefore on the counted parity good writes exceed bad ones by at most one. With the doubling capacity of page 3 this is the Study 013 triangular bound for those sites. Formally take the target on one parity and leave the other unspecified in \texttt{Crease.Reset.finished}. The initial error count is at least $\lfloor n/2\rfloor$, giving $\Omega(a^2)$.
+
+\claim{One mixed parity} Find consecutive opposite requests along the mixed parity. Their midpoint $r$ lies on the constant parity and $T(r-1)\ne T(r+1)$. Reserve $r\bmod p$ for the end. Run page 4, skipping reserved classes. For other classes of the constant parity choose $y=r$, deliberately writing a wrong left arm only on reserved sites. All extra arms on that side are reserved too. The invariant now includes the reserved class throughout.
+
+\head{Writing the reserved sites without tip contact}
+Use Study 014 Grid on their local indices $h$, lifted to $r+p(h-1)$. Reflections in this sublattice preserve it and cannot bring a point outside it onto it. Use seven subdivision depths in place of five in the schedule on page 6. This gives $K=O(a^{1/7})$, $J=O(a^{3/7})$. Dyadic preparations and strictly increasing sweeps lift directly.
+
+For a tied sweep with $t$ mandatory stops and unscaled nondecreasing gaps $G_i$, replace gap $pG_i$ by the section formula on page 4 with $U=G_i$, $k=2t-i+1$ for $1\le i\le t$. Add one to the first scaled jump and subtract one from the last. Each interior stop is now $1\bmod p$ from the center. Choosing $T(r+1)$ on the right makes both auxiliary arms correct. All mandatory arms keep their original senses. The section inequalities hold for $G_1\ge 2(2t)^3$ by the same estimate, since $G_i$ never decreases and $p\ge4$. All added writes stay inside the original extremes.
+
+If strictness fails, repeat the preparation for each mandatory stop separately. Preparations touch only the center class modulo the lifted period. All terminal arms in that block are distinct from this class and each other. At scale $S$ the first gap is at least $S/8$ by page 6. Thus only $O(\log a)$ small levels can require splitting. There are $O(1)$ multi-stop sweeps per level, each with $t=O(J+K)$. The total extra cost is $O(aJ^2+aJ\log a)=O(a^2)$, as required.
+
+\page{An explicit price for Grid}{grid}
+\tagline{The carried-tip construction of Study 014, pages 8--10}
+
+Build a uniform M program backwards. Call a site known if the suffix writes it and ends correct. Require this of every site the suffix touches. A batch on page 2 with known axis class $c$ and known sources $x_i=c-d_i\bmod P$ gains $2c-x_i\bmod P$. Only the sources and preparation class can get wrong signs. Singleton repairs are part of the suffix. Reversing every sense or flipping those at even hinges gives the other three targets, since reflections preserve parity.
+
+Grid visits powers $2^{a-2},\ldots,1$ by reverse traversal. Subdivide $a-1$ consecutive indices into at most $b=\lceil(a-1)^{1/5}\rceil$ nearly equal consecutive children, push child starts by successive doublings, then visit last to first, recursively. At most five depths suffice. Use
+\[
+ K=5b-4,\quad J=(2K+1)(2(8K+4)^2+1),\quad P=JS,\quad S=2^l
+\]
+for $l=a,\ldots,2$. At most $K$ records are live, each with both signs. The first sweep at $c=P/4$ has $J$ stops at $c\bmod S$. The second copies retained records to the missing half-period, with at most $2K$ requests and $2J$ fillers. Its mandatory distances are $c$ modulo $S$ perturbed by at most $S/8$. Fillers start no earlier than $S/4$. The spacing proof for these records is in the companion Study 014 source. In particular $J$ is odd, so $c\bmod S$ is $S/4$ or $3S/4$. Preparations are dyadic. Equally spaced stops in the first sweep can touch old tips even when the center preparation is clear.
+
+\head{Counting every arm and clipped cell}
+There are at most three initial repairs, at most $5a$ doublings, $a$ pairs, $2a$ pivot gains and $J$ final gains. Page 2 gives the guaranteed-width ceiling
+\begin{align*}
+ W &=3+(8a+J)(4a+11)+(a-1)[8(a+1)+7(3J+2K)]\\
+   &=40a^2+88a-5+(25a-10)J+14(a-1)K.
+\end{align*}
+The default can split the second sweep into four paths. Each request is used once and only the final interpolation can add fillers. Failed trials issue no physical turns. Including fallback gives $A=W+12(a^2-1)$. Since $J=O(a^{3/5})$, the leading terms are $40a^2$ and $52a^2$. These are ceilings for every positive $n$ with an unusually large lower-order term. A successful smaller width is evidence only for the program checked.
+
+\page{What the counts cannot establish}{tips}
+\tagline{The theorem rests on the schedule, independent of a plateau}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Exponent $a$ & $W/a^2$ & $A/a^2$ & Best ceiling$/a^2$ & Default cost$/a^2$\\
+\midrule
+20 & 86,186.703 & 86,198.673 & 41.183 & 13.89\\
+50 & 193,170.809 & 193,182.804 & 50.990 & 26.35\\
+$10^6$ & 2,905.266 & 2,917.266 & 163.612 & ---\\
+$10^{11}$ & 71.735 & 83.735 & 83.735 & ---\\
+$10^{18}$ & 40.051 & 52.051 & 52.051 & ---\\
+\bottomrule
+\end{tabular}
+\end{center}
+Ceilings rounded up to three decimals. The last column uses $n=2^a-1$. Forcing the width at $a=20,21,22$ costs 1,394,005, 2,244,030 and 3,081,736 turns respectively. It first beats singletons on the last of these three inputs.
+
+\head{A uniform bound by choosing between two schedules}
+Let $L=a-1$, $h=\lceil\log_2 L\rceil$. In the binary Pebble tree every internal node charges twice its left length to doubling and twice its right length to carrying. Its external depth sum is $L(h+1)-2^h$ since leaves have depths $h-1,h$. The upper bound is therefore $3+(4a+10)[L+2(L(h+1)-2^h)]$ including one gain per leaf and two clipped arms per gain. The best column takes the smaller of this and $A$.
+
+In particular $269a^2$ suffices. For $a\le1024$, Pebble's ratio is at most $3/4+9\cdot21$. From there through $2^{33}$ it is at most $3/1024^2+4.01\cdot67$. Beyond that $K\le6a^{1/5}$ and $J\le70317a^{3/5}$ give $A/a^2<240$.
+
+\head{Does a tip obstruct the stack?}
+Read the incident panel lists $L,R$ downwards. Local noninterleaving means that matching material ends do not alternate around $L,\mathrm{rev}(R)$. Reversing the moving half and placing it above or below the other half gives this cyclic order up to rotation and reversal. Elsewhere the two old cyclic walks concatenate, one per block, with disjoint matchings. Hence order is preserved. This argument allows nested tips.
+
+At $n=116$, phase 27, turn 4, hinge 74, the first such contact is exposed only opposite the swing. At $2^{20}$, 8,025,664 contacts in 959 turns remain nested. Requiring exposure on the swing face rejects this transcript. No claim about thickness follows.
+
+\page{Avoiding old tips altogether}{chunks}
+\tagline{A fixed grid during a group of halvings}
+
+The equal gaps in Grid are illegal under the contact ban. Replacing each step by a separate preparation would be costly. Instead hold the grid still while the period halves many times, then refine the grid on the same paper by solving a smaller instance.
+
+\claim{Local contract} With positive integer unit $v$ and local size $d\ge2$, assume the suffix knows $2^d v\mathbb Z$ and $\pm v$ modulo $2^{d+1}v$. Gain every multiple of $v$. All class statements concern actual sites in $[1,n]$. At the root take $v=1,d=a$. The initial grid and the two signed classes cost at most three singleton repairs. The implementation can seed just the narrower classes actually used below.
+
+Set $b=\max(2,\lfloor(\log_2 d)/12\rfloor)$, $C=\lceil d/b\rceil$, $M=bC$. Use the page 6 traversal for $C$ consecutive indices with twelve subdivision depths. Then $K=1+12(\lceil C^{1/12}\rceil-1)$ slots suffice. Choose $L,R$ the least powers of three at least $2K+1$ and $2^{26}K^5 2^b$ respectively. Put $J=4LR$. Initially $S=2^M v$, $P=J2^b S$ and the first slot holds exponent zero. Keep the $S$-grid and both residues of each live record
+\[
+           \pm X_i(e)=\pm(T_i+2^e v)\pmod P,\qquad T_i=i R2^{M+1}v.
+\]
+The contract supplies the initial records. To create a child start, double the perturbation repeatedly. To go from $x=X_i(e)$ to $y=X_j(e+1)$ reflect the grid source $2x-y$ in $x$. Obtain the final negative by reflection in zero.
+
+\head{At successive indices $j=C-1,\ldots,0$}
+Here $S=2^{(j+1)b}v$. The top slot has exponent $jb$ and perturbation $u=S/2^b$. Every lower perturbation is smaller. Halve $P$ exactly $b$ times. At each halving the axis $c=P/4$ lies on the grid. For every signed record $x$ require the stop $(c-x)\bmod P$. The new class $P/2-x$ is the other lift of $-x$ modulo $P/2$. Both signs now survive at the halved period. Grid stops have known sources. Page 9 connects all requests in one strict batch. If $P>n$ we can instead save each desired target individually.
+
+Now $P=JS$. Reflect $-T_i-u$ of the top slot in $-T_i/2$, a grid axis, to obtain $u$, then gain $-u$ from zero. Keep the lower records at this period throughout the next operation.
+
+\page{Refine on the same paper}{refine}
+\tagline{Why an iterated logarithm appears}
+
+Start a temporary period $Q=P=4LR S$. While $Q>4S$, both $\pm Q/3$ belong to the old grid. Reflect $\pm u$ in both axes. Since $2Q/3\equiv-Q/3$, the results supply both missing translates for each sign. Divide $Q$ by three. At $Q=4S$ reflect both signs in $S$ to get the missing lifts modulo $2S$.
+
+The local contract on page 8 now holds for $(u,b)$, even when the smaller call rounds its width up. Its required grid is contained in the old one, and its two initial records have the right residues modulo $2S$. For $b=2$, the old grid gives $0,4u$ modulo $8u$. Reflect zero in $\pm u$ for $\pm 2u$, then $\pm u$ in $2u$ for $3u,5u$. Otherwise recurse. The resulting $u$-grid and retained records satisfy the next invariant since $P=J2^b u$. Pop the top slot. After the last index $u=v$.
+
+\head{Strict interpolation at the guaranteed width}
+Use units of $S$ and set $B=J2^b$, $G=\lceil\sqrt B\rceil$. Ignoring the perturbations, the signed tags divided by $SR$ are distinct and nonzero modulo $L$, since powers of two are invertible there. The axis and period divided by $S$ vanish modulo $LR$. Perturbations are at most $1/4$. Thus the first and subsequent separations are at least $R-1\ge1000K^2G$, using $L\le9K$ and $G\le7\sqrt{KR2^b}$.
+
+Suppose the incoming gap is $g\le10KG$, initially zero. Go to the first integer at distance $h>g$. Put $s=\lfloor h\rfloor+1$ and $D$ the integer part of the remaining distance to the request. Then $900K^2G\le D\le B$. Take maximal $q$ with $qs+q(q-1)/2\le D$, so $8K\le q\le2G$ by substitution. Split the excess evenly across the increasing gaps $s,\ldots,s+q-1$, rounding the last ones up. Put the fractional remainder on the last. The excess is below $s+q$, so the last gap is below $s+q+2+s/q\le g+5G$. This sustains the induction through $2K$ requests.
+
+\head{Cost}
+$B=O(K^6 2^{2b})=O(d^{2/3})$. Each sweep costs $O(a)$ including clipping. Outside recursion we use $O(d)$ sweeps counting doublings, halvings and $O(\log d)=O(b)$ carries per group. Thus $F(d)/d\le O(1)+(1+b/d)F(b)/b$ for sweep count $F$. Along recursion $b\le\sqrt d$ and at least a halving holds, so the sum of $b/d$ is bounded by a geometric sum read backwards. The product of rounding factors is bounded. This gives $O(a^2(1+\log^* a))$ turns.
+
+\head{Where the factor is spent}
+The stated recursive family itself pays this extra factor. Take $n=2^a$ and follow descendants of the lower half of root groups. Their total child dimension is at least $a/2-b$ and cannot decrease since $Cb\ge d$. Their starting physical scales $2^d v$ are at most $2^{a/2+O(\log a)}$, even after padding, because the extra exponents per descent form a geometric sum. Hence all local periods are at most $2^{3a/4}$ for large $a$. Each call makes at least $d$ nonempty halving batches with $\Omega(a)$ preparation turns each. Depth is $\Omega(\log^* a)$ since $b(d)\ge\log_2\log_2 d$ for sufficiently large $d$. This is a limitation of this schedule alone.
+
+\page{The program to use today}{packet}
+\tagline{Paid turns on the seven preregistered development lengths}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$j$ & Best 014 clear & Packet & Ratio & Chunks & MMV & MMMV\\
+\midrule
+5 & 31 & 19 & 1.63 & 39 & 38 & 45\\
+8 & 255 & 87 & 2.93 & 256 & 293 & 210\\
+10 & 541 & 231 & 2.34 & 595 & 579 & 592\\
+14 & 1,367 & 656 & 2.08 & 1,935 & 1,338 & 3,256\\
+20 & 3,401 & 1,478 & 2.30 & 7,751 & 2,884 & 12,939\\
+30 & 9,254 & 3,659 & 2.53 & 27,734 & 6,118 & 57,143\\
+50 & 31,338 & 11,287 & 2.78 & 108,232 & 14,988 & 203,103\\
+\bottomrule
+\end{tabular}
+\end{center}
+At $n=2^j-1$, compare uniform M under the contact ban. Take the cheapest applicable among singletons, Pebble and contact-free outputs of Grid, Rays and Sweep. Crimp selects layers. The median paired ratio to Packet is $2.342$. We tuned on these sizes. The last two columns change the motif and use pages 4 and 5 directly. The binary-only version of MMV costs 19,661 in the last row. The cost of handling the constant parity dominates MMMV here. Neither new asymptotic method promises small counts.
+
+\head{Why Packet is effective}
+Instead of carrying both signs of each power across a binary split, retain positive powers. At the leaf $c=P/4$ regenerate negatives of isolated powers $x$ (those missing $x/2$) and of $c$ at the zero axis. After 1 the next distance is at least 4 and each subsequent one at least doubles. For $c=2$ defer 1 to avoid equal gaps. Gain $P/2$ from zero via $c$. When two opposite axes are known, a single list of centers spaced $P$ can use radius $P/2$.
+
+In increasing order reflect $-x$ in $c$ for isolated powers. Otherwise reflect $P/2$ in the already transferred $P/2+x/2$. Both give $P/2+x$, permitting the next halving. The tree uses a two-fifths split and clips to the actual farthest arm.
+
+For short words Packet can instead fold a perfect block of $2^k-1$ sites by bisection with M on rising crossings. The wrong sites have indices $2^j(1+4i)$ for $0\le j<k-1$. Repair each progression of size $2^r$ by recursion on its first $2^r-1$ sites and one single. This costs $T(k)=k+\sum_{r=0}^{k-2}(1+T(r))=F_{k+3}-2$ with $F_0=0,F_1=1$. It wins the first three rows. The binary method ensures $O(a^2\log a)$ overall.
+
+\page{One bad byte}{bytes}
+\tagline{A folding verifier that also checks an audio buffer}
+
+A trillion-element array need never exist to have a well-defined last write. The common operation is a list of records $(x,s,k,v)$, writing $v$ to $x+is$ for $0\le i<k$, in order. Given length $n$ and a repeating target of period $p$, find the least invalid address. A stray write is always invalid. An in-range site is invalid if missing or if its last writer has the wrong value. Checking only bytes at the end misses an unwritten zero in a zero-filled file.
+
+\head{Why the checker works}
+Split each write by target residue. Each resulting run is uniformly right or wrong, of stride $\mathrm{lcm}(p,s)$. Require the relevant nonsingleton strides to form a divisibility chain. Keep disjoint covered intervals in each residue row of each stride. Visit records backwards. For wrong runs, query the least uncovered point before inserting them. Every uncovered point then has this record as its final writer. After all insertions query every target row for missing points. Check exterior hits independently, returning the smallest failure and the last writer there if present.
+
+To query a run, subtract the covered intervals at dividing strides. Each projected interval removes a contiguous subrun. Split what survives into residue classes of the next stride and continue. This partitions the search exactly. Keep the smallest address over all branches. Large stride ratios are traversed lazily and skipped scales are absent. Fragmentation, many residues or a huge target period can still be expensive.
+
+\head{Folds and audio use the same implementation}
+A dyadic preparation splits centers. A sweep adds two arithmetic progressions per stop. The fold adapter infers this decomposition from the actual hinges. For the final Chunks row we partitioned the strip into 27 residues to limit memory. The audit checked 199,844 progressions with 4,833,718,548,589,236 fresh writes, including all final signs and the contact ban.
+
+A second adapter preclears a stereo buffer, then three workers write ordered sample packets. A 1,003-frame, 8 kHz, 16-bit WAVE was decoded independently using Python. A fault appeared at scalar sample 997 as predicted. A separate virtual run used 13 records for $2^{100}+1$ frames. Truncating the last worker exposed the preclear at sample $2^{101}+1$. One extra write repaired it. Only the small file was materialized.
+
+Open \textit{One bad byte} to change a write in a small synthetic layout. This is a special case of ordered array dataflow, with no concurrency or general affine solver implied.
+
+\page{Heat in reverse}{heat}
+\tagline{A transfer that succeeds on memory and loses on work}
+
+Take 24 interior cells with fixed zero endpoints. From $x=0$, repeat the nonlinear update
+\[
+ x'_i=x_i+0.16(x_{i-1}-2x_i+x_{i+1})-0.008x_i^3+0.01h_i.
+\]
+The objective is half the mean squared error against two temperature peaks. To differentiate with respect to every heater $h_i$, march backwards applying the transpose Jacobian with diagonal $0.68-0.024x_i^2$ and neighbors $0.16$. Add $0.01$ times each outgoing adjoint to the heater derivative. This needs the input states of the steps. The same callback traversal that builds powers for Grid can regenerate those states.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+1,024 steps & Saved inputs & Payload in bytes & Forward calls\\
+\midrule
+Full tape & 1,023 & 196,416 & 1,024\\
+Restart & 1 & 192 & 523,777\\
+Five-level Grid traversal & 15 & 2,880 & 3,841\\
+Binomial split & 15 & 2,880 & 3,128\\
+\bottomrule
+\end{tabular}
+\end{center}
+The maximum absolute gradient error against independent complex perturbations was $1.18\cdot10^{-16}$. Saved payload excludes the working primal, adjoint, plan and runtime overhead. Each method performs the same 1,024 pullbacks.
+
+\head{An exact comparator for this schedule family}
+Write $F(t,B)$ for forward distance to visit $t$ inputs in reverse with $B$ saves, excluding one terminal call. For splits that retain the left start while visiting the upper block,
+\[
+ F(t,B)=\min_{0<k<t}[k+F(t-k,B-1)+F(k,B)]
+       =\max_{r\ge1}\left[rt-{B+r\choose r-1}\right]
+\]
+for $t>1,B\ge1$, with $F(1,B)=0$, $F(t,0)=\infty$ for $t>1$. Take the first $r$ with $\binom{B+r}B\ge t$. Pascal's identity gives the lower bound from lines $r,r-1$ in the upper and lower children. Both attain it for $k=\max\{\binom{B+r-2}B,t-\binom{B+r-1}{B-1}\}$ when $r,B\ge2$. For $B=1$ take $k=t-1$, for $r=1$ take $k=1$.
+
+Grid uses at most $5t$ distance and $B=O(t^{1/5})$ saves, so the $r=5$ line bounds its excess by $O(t^{4/5})$. Swapping in the better controller at $2^{50}-1$ marks raises Grid from 65,866 to 107,570 folds. A retained power has a geometric transfer cost.
+
+\page{Evidence and open work}{scope}
+\tagline{Which parts have been checked and what might still fail}
+
+\head{Machine-checked statements}
+The package builds 53 prior dependency reports on resets, 50 on finite geometry and 35 new ones in Lean 4.19.0. For the Study 014 center routine with positive pitch followed by a convex sweep inside one cell, \texttt{template\_iff} proves absence of contact exactly for a power-of-two center count and strictly increasing gaps. Nonconvex paths lie outside this result. \texttt{lift\_play} and \texttt{assemble} transfer signs, legality and cost to progressions. \texttt{periodic\_correct} gives conditional assembly from uniform plans. \texttt{mixed\_block} verifies a complete signed dyadic block including fillers, the possible error class and the local cost.
+
+The outer residual induction, the window bound, the one-parity construction, Grid and Chunks scheduling, clipping across a full plan, cost estimates and the link to source code rely on written arguments and tests. The cyclic order proof addresses an ideal ordered stack. It does not settle a published physical definition.
+
+\head{Independent challenges}
+The window tests cover 2,055,312 phase and motif combinations. The inverse stack checker tested all 254 motifs of lengths one through seven at twelve sizes. The recursive schedule would take its base case throughout the JavaScript range. Forced widths $8,4,2$ exercise nested calls at 262,143 marks and replay 1,211,312 crossings. A separate test runs 34,090 strictly increasing distances at guaranteed spacing. The WAVE and heat tests use independently computed reference values.
+
+\head{Scope in the literature}
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf}{Cardinal et al., pp.~3--6} distinguish all-unfold from partial rewinds, state an $O(\log^2 n)$ construction for uniforms and pleats, and discuss general strings. Study 014 examines two particular steps of that construction. The \href{https://courses.csail.mit.edu/6.849/fall12/lectures/C09.pdf}{MIT notes, p.~4} record the historical gap. The \href{https://erikdemaine.org/papers/MapFolding/paper.pdf}{layer model of Arkin et al.} motivates checking visibility separately. These sources do not establish priority for the periodic classification or settle every convention at a tip.
+
+Array dataflow has general machinery such as \href{https://libisl.sourceforge.io/user.html}{isl}. For checkpointing compare \href{https://arxiv.org/pdf/1606.03401}{Gruslys et al., section 3.1} and \href{https://arxiv.org/pdf/2106.13879}{Zhang and Constantinescu, section 2.2}. Leaf costs and saved stages change the count. We make no speed claim against those packages.
+
+\head{Next tests}
+Can a gain simultaneously carry outer records and refine an inner grid? Can the mixed block proof be composed in Lean all the way to the last repaired edge? Both would strengthen the evidence more than another large default run.
+\label{lastpage}\end{document}

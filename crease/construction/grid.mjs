@@ -37,7 +37,7 @@ export function interpolate(stops,w) {
   return path
 }
 
-function compile(n,m,K,R,trial=false) {
+function compile(n,m,K,R,trial,visit) {
   const L=BigInt(2*K+1), M=L*R, N=BigInt(n)
   const backward=[], saved=new Set(), active=[null,0]
   let S=pow(m), P=M*S, valid=true
@@ -84,7 +84,7 @@ function compile(n,m,K,R,trial=false) {
   save(S)
   const initial=alias(1,0)
   save(initial);save(P-initial)
-  slots(m,{
+  visit(m,{
     create(from,to,lo,hi) {
       if(!valid)return
       let x=alias(from,lo)
@@ -144,19 +144,24 @@ function compile(n,m,K,R,trial=false) {
   return phases
 }
 
-export function grid(n,{wide=false,...goal}={}) {
+export function grid(n,goal={}) {
+  return scheduleGrid(n,{slotCount,slots},goal)
+}
+
+// The caller supplies a traversal respecting slots.mjs and its live bound.
+export function scheduleGrid(n,traversal,{wide=false,...goal}={}) {
   if(!Number.isSafeInteger(n)||n<0||n>2**50)throw new RangeError('invalid mark count')
   let m=2
   while(2**m<n)m++
-  const K=slotCount(m)
+  const K=traversal.slotCount(m)
   const limit=2n*(8n*BigInt(K)+4n)**2n+1n
   // Smaller spacings often admit the same paths. Only the final
   // successful plan is charged. wide=true forces the proof parameters.
   if(!wide) for(let r=1n;r<limit;r=2n*r+1n){
-    const p=compile(n,m,K,r,true)
+    const p=compile(n,m,K,r,true,traversal.slots)
     if(p)return retarget(p,goal)
   }
-  const p=compile(n,m,K,limit)
+  const p=compile(n,m,K,limit,false,traversal.slots)
   if(!p)throw new Error('guaranteed spacing failed')
   return retarget(p,goal)
 }

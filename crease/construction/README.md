@@ -8,13 +8,15 @@ Try [the sixteenth crease](demo/index.html) and [two out of four](demo/crimp.htm
 
 Every turn rotates a rigid portion about an integer hinge. A complete reset is free. The last sign at each material site wins. No exterior site can ever bend. Consider n consecutive marks with either a uniform or alternating target. Write m = floor(log₂(n+1)) and T = m(m+1)/2.
 
-| Motion | Necessary turns | Sufficient turns |
-| --- | --- | --- |
-| Entire world side, infinite ends, straight crossings bend, old tips carried | T | O(m²) via Grid |
-| Same, cut at 0 and n+1 | T−1 | O(m²) via Grid |
-| Exposed successive layers, alternating signs | T−1 | O(m²) via Crimp |
-| Exposed successive layers, uniform signs, genuine flat folding on infinite material | T | O(m²) via Grid with the contact convention below |
-| Entire world side with every earlier tip forbidden at a new hinge | T on infinite material | O(m² log(m+1)) via Pebble |
+| Motion | Necessary turns | Sufficient turns | Evidence connecting the bounds |
+| --- | --- | --- | --- |
+| Entire world side, infinite ends, old tips carried | T | O(m²) via Grid | Shared discrete model. Formal lower bound and geometric primitives, written scheduling proof |
+| Same, cut at 0 and n+1 | T−1 | O(m²) via Grid | Finite lower bound and restriction of an end-free transcript |
+| Exposed successive layers, alternating signs | T−1 | O(m²) via Crimp | Lower bound transferred via the ordered-color model. Upper bound permits stationary tips and independent choice of viewing face |
+| Exposed successive layers, uniform signs, genuine flat folding on infinite material | T | O(m²) via Grid | Transferred lower bound on actual flat folds. Uses whole-side motion including carried tips with independent viewing face for the upper bound |
+| Entire world side, no tip contact, infinite ends | T | O(m² log(m+1)) via Pebble | Lower bound inherited by restriction. See the stronger bound in Study 015 |
+
+[Study 015](../transfer/README.md) gives explicit ceilings for every n, an ordered-layer check through 2²⁰, and a new construction without tip contacts. The guaranteed Grid width gives a ceiling with leading term 40a², for a=max(2,⌈log₂ n⌉), and an additional term of order a^(8/5) with a large constant. The adaptive planner has a 52a² leading ceiling including fallback. Individual runs at smaller spacings certify only those particular programs. Requiring exposure on the swing face rules out the default Grid transcript at n=116.
 
 A previously bent tip can touch a later hinge in Grid. It rides with the moving packet. Only straight crossings get fresh signs. Page 10 explains the ordering and viewing-face assumption. The selective pleat proof allows stationary tips behind an exposed packet. The separate conservative verifier rejects any old tip at a whole-side hinge. This distinction matters when comparing an implementation to a physical definition.
 
