@@ -2,6 +2,8 @@
 
 **Crease · 14 December 2026** · [Global question](any.md) · [Periodic construction](reuse.md) · [Aperiodic signals](rotation.md) · [Finite planner](plan.md) · [Proof audit](review.md) · [Reproducible program](uniform.json)
 
+A separate [Lean compiler and classifier bound](readout/README.md) and [error-tolerant extension](readout/distortion.md) use Study 019 without imposing a height cap.
+
 Every fixed repeating pattern can be folded in O(n/log₂ n) turns with O(log n) layers anywhere in the strip. A uniform target therefore cannot force an extra log log n factor in height. For unrestricted target words the current necessary and sufficient bounds remain separated by a slowly growing factor.
 
 ## Two different limits
