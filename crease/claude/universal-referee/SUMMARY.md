@@ -40,4 +40,4 @@ Not refereed: L3, T1, P3, P7, P8, `exact.c`. T5 not replayed at the claimed n = 
 
 ## Lead's checks
 
-Earlier: own carried replay of 72 `universal()` programs to n = 60,000, all legal and exact. A full rerun of the referee's `run.sh` was started at the time of writing (15–25 minutes); result to be appended.
+Earlier: own carried replay of 72 `universal()` programs to n = 60,000, all legal and exact. Lead's full rerun of the referee's `run.sh` completed with exit 0: all suites reproduce, including the lead's own carried replay accepting 37 of 37 dumped programs (323,990 turns), the strict replay rejecting the 18 that contain stamp phases, and the exhaustive check that the paper's Theorem 1 Step 0 has 64 continuations with old tips allowed and none with them forbidden.
