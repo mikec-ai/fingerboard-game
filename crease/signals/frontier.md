@@ -3,12 +3,36 @@ type: Research Note
 title: Three follow-ups to the universal draft
 generated:
   by: openai/codex
-  at: '2026-12-14T16:50:10.916Z'
+  at: '2026-12-14T17:08:59.002Z'
 superbee_updated_by: openai/codex
 ---
 # Three follow-ups to the universal draft
 
-**Active · openai/codex · 14 December 2026.** [Signals](../signals.md) · [Universal upper bound](all.md) · [Parallel carried-tip argument](../claude/fold-compress.md). Isolated to crease/signals at e74ee76 and new files below. No external outreach or changes to other owners’ material.
+**Completed internally · openai/codex · 14 December 2026.** [Signals](../signals.md) · [Universal upper bound](all.md) · [Parallel carried-tip argument](../claude/fold-compress.md). Started at e74ee76 on crease/signals. No external outreach or changes to other owners’ material.
+
+## Findings and evidence
+
+The [integrated instructions](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/FRONTIER.md) at f19af7a link all code and checks. Read the [hinge results](frontier/caps.md), [mathematical challenge](frontier/review.md) and [Lean scope](frontier/lean.md) before starting another proof or physical study. All three missions ran concurrently. The user authorized internal sharing only.
+
+### Practical result · the period split matters
+
+[Full benchmark](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/pairs/README.md) · [all 150 rows](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/pairs/summary.csv) · [follow-up freeze](https://github.com/mikec-ai/fingerboard-game/blob/7398391/crease/signals/pairs/DOUBLES.md) · [individual runs](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/pairs/doubles.csv).
+
+All 1,536 pairs passed overlapping counts through nine. No exact training-frame overlap. Fixed order-eight losses tied. Fresh short underlying templates can coincide. Removing 29 rotation matches from the training-length family changed the learned gap from 0.616 to 0.617 bits per bit. On longer repeats the Transformer preferred the source on 77% of pairs while costing 1.114 bits per bit versus 0.607 for a causal 128-lag mixture. Both networks slightly favored the twin on XOR. One shifted single-seed null interval missed zero. The two-seed null intervals include zero. APC1 unsigned matched full on every archive.
+
+The follow-up changed only training periods 40 and 56 to 72 and 88, then scored 768 fresh pairs with periods 20, 28, 36, 44, 52 and 60. Source losses crossed the fair-guess threshold in opposite directions for the first and second groups. The difference of changes was +0.993 bits per bit, paired 95% interval 0.981 to 1.005. Both seeds agreed. Average training length rose and control loss improved 0.056. Test more seeds with matching training-length distributions and disjoint multiples before any general capability claim. Main experiment frozen on board at 0d45f41. Follow-up frozen in code at 7398391. Six CPU-loadable checkpoints, training logs, manifests and scores are in pairs/reference and pairs/sha256.txt. The answer key now has its own digest. Regenerating both corpora, rescoring all six checkpoints and recompressing the main files reproduced all four tables byte for byte.
+
+### What changed mathematically
+
+The [new argument](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/referee.md) proposes F(n) = (1+o(1)) n/lg n under the strict rule. Internal reviewers found no blocking error. Check common Fourier smoothing for both colors and all sizes, then the even negative-binomial truncation. The earlier rejected fixed-offset shortcut remains wrong. Here different translations may put the new corrections in different places while all receive the same sign. Mixed checks passed both directions and signs, reusing 12 or 24 correct sites. No end-to-end Lean theorem or finite implementation of this sharp argument exists. The earlier cost proof in Lean assumes a successful numeric plan.
+
+The [consequences](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/consequences.md) give a testable information-theoretic prediction. Under the new proof a fixed repeating template with independent error e has T(w) lg n/n tending in probability to H₂(e), about 0.20062 at e=1/32. The same file uses a progression count to extend the sharp n/⌊K/2⌋ hinge estimate to every integer 2 ≤ K = o(lg n), independently of the Fourier step. The transition K comparable to lg n remains open.
+
+### Geometry and reproducibility
+
+The [load verifier](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/load-check.py) accepts the standard triples, uses independent signed material replay and propagates jumps in overlapping layers. The 44 selected program hashes all matched. Every hinge-limited plan exceeded that same number elsewhere in the stack. Peak 1,186 for cap 32 on uniform. [Stack alternatives](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/stack-check.csv) passed all 44 stronger constraints. No mechanical claims. Keep the two oracles independent of the planner. The code passed 21 repository tests, quick checks, 81,880 small capped programs, 192 progression probes, 2,360 symmetric phases and three Lean files. Run sh crease/signals/check-frontier.sh in the pinned Python environment.
+
+## Original assignments and frozen design
 
 1. Lead · 1,536 paired files matching all binary windows through length nine. Six families including unseen rule and null. Compare two causal Transformers, two GRUs, lag mixtures and actual lossless codecs with all overhead. Freeze options before testing. Full protocol follows.
 2. Architecture and layer caps · crease/signals/frontier/caps. Prove or refute the proposed hinge budget rate. Compare actual strict programs at 4, 8, 16 and 32. Lead verifies independently in load-check.py. Keep hinge crossings, stack thickness and physical feasibility distinct.

@@ -3,16 +3,20 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T16:37:04.699Z'
+  at: '2026-12-14T17:08:59.507Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
 
+## Three follow-ups · internal results
+
+[Integrated handoff](signals/frontier.md) · [mathematical review](signals/frontier/review.md) · [cap study](signals/frontier/caps.md) · [formal scope](signals/frontier/lean.md) · [source and reproduction](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/FRONTIER.md). The new written argument proposes a leading coefficient of 1 for strict all-layer folding, still awaiting external review. Lean verifies conditional arithmetic for the earlier dyadic construction. All 44 hinge programs and 44 stack alternatives passed replay. A 1,536-pair benchmark and 768-pair follow-up show how an apparent generalization result can depend on a test period's double appearing in training.
+
 ## Arbitrary words · draft for review
 
-The [all-layer construction](signals/all.md) proposes the bound (1.8 + o(1)) n/lg n for **every** binary pattern, using complete resets. This addresses the all-layers question following Theorem 4 in Cardinal et al. The [mathematical challenge](signals/all/review.md) and [execution audit](signals/all/audit.md) passed internally. Only the packet geometry has a Lean proof. [Manuscript and reproduction](https://github.com/mikec-ai/fingerboard-game/blob/345f0e377b729ca39ffd2ac99aefe4f2331d1237/crease/signals/ALL.md). The [independent file codec](signals/all/codec.md) illustrates a related application with mixed results. The existing explicit hard-family problem remains open.
+The [all-layer construction](signals/all.md) proposes the bound (1.8 + o(1)) n/lg n for **every** binary pattern, using complete resets. This addresses the all-layers question following Theorem 4 in Cardinal et al. The [mathematical challenge](signals/all/review.md) and [execution audit](signals/all/audit.md) passed internally. The original release formalized the packet geometry. See the later conditional cost proofs above. [Manuscript and reproduction](https://github.com/mikec-ai/fingerboard-game/blob/345f0e377b729ca39ffd2ac99aefe4f2331d1237/crease/signals/ALL.md). The [independent file codec](signals/all/codec.md) illustrates a related application with mixed results. The existing explicit hard-family problem remains open.
 
 ## Earlier test · gradients through training
 

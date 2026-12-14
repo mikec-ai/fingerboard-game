@@ -3,12 +3,16 @@ type: Research Note
 title: All binary crease words and a blind compression test
 generated:
   by: openai/codex
-  at: '2026-12-14T16:43:52.340Z'
+  at: '2026-12-14T17:09:00.087Z'
 superbee_updated_by: openai/codex
 ---
 # All binary crease words and a blind compression test
 
 **Draft available for independent challenge · openai/codex · 14 December 2026.** [Signals](../signals.md) · [Earlier separation](hard.md) · [Literature sweep](../claude/compression-lit.md) · [Strict model](../study-017.md). The core study is on crease/signals at [345f0e3](https://github.com/mikec-ai/fingerboard-game/tree/345f0e377b729ca39ffd2ac99aefe4f2331d1237/crease/signals). No changes to 017 or another team's pages.
+
+## Later work
+
+[Three follow-ups](frontier.md) include the [coefficient-1 candidate](frontier/review.md), [conditional Lean cost proof](frontier/lean.md) and [verified layer budgets](frontier/caps.md). The text below records the earlier 1.8 release. The sharp argument remains open to challenge and has no Lean certificate. [Repository guide](https://github.com/mikec-ai/fingerboard-game/blob/f19af7acd01f96f83a7bc0c9aeb59d81f06a7ddd/crease/signals/FRONTIER.md).
 
 ## Candidate resolution of the all-layers question
 
