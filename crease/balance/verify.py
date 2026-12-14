@@ -1,4 +1,4 @@
-"""Rebuild Studies 021 and 022 with Lean and Mathlib v4.19.0 and replay local proofs.
+"""Rebuild the Crease Fourier proofs with Lean and Mathlib v4.19.0 and replay local proofs.
 
 Run python3 -B verify.py --mathlib /path/to/mathlib4 --require Namespace.theorem
 Repeat --require for additional checkpoints. The pinned external build is trusted.

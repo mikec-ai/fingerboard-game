@@ -38,6 +38,8 @@ This is an existence proof using classical choice. It gives no assertion at t = 
 
 ## Reproduction
 
+The cumulative verifier now includes [Study 023](../survival/README.md). In the Mathlib checkout also run `lake build Mathlib.Combinatorics.Additive.AP.Three.Behrend` if that module is missing.
+
 Use Lean 4.19.0 and a clean Mathlib v4.19.0 checkout at c44e0c8ee63ca166450922a373c7409c5d26b00b. Use a built checkout with its dependencies. If the new dimension module is missing, run `lake build Mathlib.Topology.MetricSpace.HausdorffDimension` in that checkout. From the project root run
 
 ```sh

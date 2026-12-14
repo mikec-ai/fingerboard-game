@@ -163,91 +163,109 @@ theorem four_avoids (a : ℕ → Level) (start : a 0 = root)
     (eq : x + z = 2*y) : x = y ∧ y = z :=
   delayed_avoids (masks := fun _ => fourMask) (fun _ => four_safe) a start step hx hy hz eq
 
-/-- Refine once more to restrict the points in a given parent to
-a closed subinterval three quarters of its length. -/
-private theorem finer {a : Level} (f : Fin a.N → Fin fourMask.M)
-    {x : ℝ} (hx : x ∈ ⋃ i, piece (refineLevel a fourMask f) i) :
-    ∃ p, x ∈ piece a p ∧
-    ((((f p).val % 2 + 4*(a.labels p).val : ℕ):ℝ) ≤ x * a.P * 4 ∧
-      x * a.P * 4 ≤ (((f p).val % 2 + 4*(a.labels p).val : ℕ):ℝ) + 3) := by
+/-- A point in a child of p, with coordinates scaled by the child grid. -/
+private def below (a : Level) (m : Mask) (f : Fin a.N → Fin m.M)
+    (p : Fin a.N) (x : ℝ) : Prop :=
+  ∃ u : Fin m.K,
+    let j := ((m.digit u).val + (f p).val) % m.M + m.M * (a.labels p).val
+    (j:ℝ) ≤ x * (refineLevel a m f).P ∧ x * (refineLevel a m f).P ≤ (j:ℝ) + 1
+
+private theorem finer {a : Level} {m : Mask} (f : Fin a.N → Fin m.M)
+    {x : ℝ} (hx : x ∈ ⋃ i, piece (refineLevel a m f) i) :
+    ∃ p, x ∈ piece a p ∧ below a m f p x := by
   obtain ⟨i,hi⟩ := mem_iUnion.mp hx
-  obtain ⟨p,u,hp⟩ := child_label a fourMask f i
+  obtain ⟨p,u,hp⟩ := child_label a m f i
   have h := scaled hi
   rw [hp] at h
-  change (((u.val * 2 + (f p).val) % 4 + 4*(a.labels p).val : ℕ):ℝ) ≤
-    x * (((a.P*4):ℕ):ℝ) ∧ x * (((a.P*4):ℕ):ℝ) ≤
-      (((u.val * 2 + (f p).val) % 4 + 4*(a.labels p).val : ℕ):ℝ) + 1 at h
-  rw [Nat.cast_mul a.P, Nat.cast_ofNat, ← mul_assoc] at h
-  have lo : ((f p).val % 2 : ℕ) ≤ (u.val * 2 + (f p).val) % 4 := by omega
-  have high : (u.val * 2 + (f p).val) % 4 ≤ (f p).val % 2 + 2 := by omega
-  have extra : (f p).val % 2 ≤ 1 := by omega
+  refine ⟨p, ?_, u, h⟩
+  let r := ((m.digit u).val + (f p).val) % m.M
+  have hM : 0 < m.M := by have := m.base; omega
+  have hm : 0 < (m.M:ℝ) := by positivity
+  have hr : r < m.M := Nat.mod_lt _ hM
+  have hr' : (r:ℝ) + 1 ≤ m.M := by exact_mod_cast hr
   have hP : 0 < (a.P:ℝ) := Nat.cast_pos.mpr a.positive
-  have aux := Nat.cast_nonneg (α:=ℝ) ((f p).val % 2)
-  have l := Nat.cast_le (α:=ℝ) |>.mpr lo
-  have r := Nat.cast_le (α:=ℝ) |>.mpr high
-  have e := Nat.cast_le (α:=ℝ) |>.mpr extra
-  refine ⟨p, ?_, ?_⟩
-  · rw [piece, mem_Icc, ← add_div, div_le_iff₀ hP, le_div_iff₀ hP]
-    push_cast at h l r e
-    constructor <;> linarith
-  · push_cast at h l r e ⊢
-    constructor <;> linarith
+  change (((r + m.M * (a.labels p).val : ℕ):ℝ) ≤ x * ((a.P*m.M:ℕ):ℝ) ∧
+      x * ((a.P*m.M:ℕ):ℝ) ≤ ((r + m.M * (a.labels p).val : ℕ):ℝ) + 1) at h
+  rw [piece, mem_Icc, ← add_div, div_le_iff₀ hP, le_div_iff₀ hP]
+  push_cast at h
+  constructor <;> apply le_of_mul_le_mul_right _ hm <;> linarith [Nat.cast_nonneg (α:=ℝ) r]
 
-/-- Stable exclusion. If the residual is smaller than the cell length,
-one neighbor must share the middle cell. Its two surviving children
-span only three quarters of the cell. -/
-theorem four_margin (a : ℕ → Level) (start : a 0 = root)
-    (step : ∀ n, ∃ f, a (n+1) = refineLevel (a n) fourMask f) {x y z : ℝ}
+/-- A common shift cannot retain both extreme child labels. -/
+private theorem narrow {a : Level} {m : Mask} (hs : delayedSafe m)
+    {f : Fin a.N → Fin m.M} {p : Fin a.N} {u v : ℝ}
+    (hu : below a m f p u) (hv : below a m f p v) :
+    |u-v| ≤ ((m.M:ℝ)-1) / ((refineLevel a m f).P:ℝ) := by
+  obtain ⟨i,hi⟩ := hu
+  obtain ⟨j,hj⟩ := hv
+  have hp : 0 < ((refineLevel a m f).P:ℝ) := Nat.cast_pos.mpr (refineLevel a m f).positive
+  rw [le_div_iff₀ hp, ← abs_of_pos hp, ← abs_mul, abs_le]
+  have l := Nat.cast_le (α:=ℝ) |>.mpr ((hs (f p)).1 i j)
+  have r := Nat.cast_le (α:=ℝ) |>.mpr ((hs (f p)).1 j i)
+  dsimp only at hi hj
+  push_cast at hi hj l r
+  constructor <;> linarith
+
+/-- A fixed base M gives a uniform separation margin, independently of
+the number of children, the locations of the digits and all shifts. -/
+theorem fixed_margin (m : Mask) (hs : delayedSafe m)
+    (a : ℕ → Level) (start : a 0 = root)
+    (step : ∀ n, ∃ f, a (n+1) = refineLevel (a n) m f) {x y z : ℝ}
     (hx : x ∈ limitSet a) (hy : y ∈ limitSet a) (hz : z ∈ limitSet a) :
-    |x-z| ≤ 7 * |x+z-2*y| := by
+    |x-z| ≤ (2 * (m.M:ℝ) - 1) * |x+z-2*y| := by
   by_contra! bad
-  have sep := all_protected (masks := fun _ => fourMask) (fun _ => four_safe) a start step
-  have b (n : ℕ) : |x-z| ≤ (3/2) / ((a n).P:ℝ) + |x+z-2*y| := by
+  have sep := all_protected (masks := fun _ => m) (fun _ => hs) a start step
+  have hm : (2:ℝ) ≤ m.M := by exact_mod_cast m.base
+  have b (n : ℕ) : |x-z| ≤ (2 * (m.M:ℝ) - 2) / ((a (n+1)).P:ℝ) + |x+z-2*y| := by
     induction n with
     | zero =>
       have h := unit_limitSet a start hx
       have h' := unit_limitSet a start hz
       rw [mem_Icc] at h h'
-      rw [start]
-      change |x-z| ≤ (3/2) / ((1:ℕ):ℝ) + _
-      norm_num
+      obtain ⟨f,hf⟩ := step 0
+      rw [hf]
+      have len : (refineLevel (a 0) m f).P = m.M := by
+        change (a 0).P * m.M = _
+        rw [start]
+        exact one_mul _
+      rw [len]
+      have e : 1 ≤ (2 * (m.M:ℝ) - 2) / (m.M:ℝ) :=
+        (le_div_iff₀ (by linarith)).mpr (by linarith)
       exact abs_le.mpr ⟨by linarith [abs_nonneg (x+z-2*y)], by linarith [abs_nonneg (x+z-2*y)]⟩
     | succ n ih =>
-      have grid : (3/2) / ((a n).P:ℝ) = 6 * (1 / ((a (n+1)).P:ℝ)) := by
-        obtain ⟨f,hf⟩ := step n
-        rw [hf]
-        change _ = 6 * (1 / (((a n).P * 4 : ℕ):ℝ))
-        rw [Nat.cast_mul, Nat.cast_ofNat]
-        ring
-      have small : |x+z-2*y| < 1 / ((a (n+1)).P:ℝ) := by linarith
+      have small : |x+z-2*y| < 1 / ((a (n+1)).P:ℝ) := by
+        apply lt_of_mul_lt_mul_left _ (by linarith : 0 ≤ 2 * (m.M:ℝ) - 2)
+        rw [← mul_div_assoc, mul_one]
+        linarith
       obtain ⟨f,hf⟩ := step (n+1)
-      have fine {u : ℝ} (hu : u ∈ limitSet a) := mem_iInter.mp hu (n+1+1)
-      have fine' {u : ℝ} (hu : u ∈ limitSet a) : u ∈ ⋃ i, piece (refineLevel (a (n+1)) fourMask f) i :=
-        by rw [← hf]; exact fine hu
-      obtain ⟨i,hi,si⟩ := finer f (fine' hx)
-      obtain ⟨j,hj,sj⟩ := finer f (fine' hy)
-      obtain ⟨k,hk,sk⟩ := finer f (fine' hz)
+      have fine {u : ℝ} (hu : u ∈ limitSet a) : u ∈ ⋃ i, piece (refineLevel (a (n+1)) m f) i :=
+        by rw [← hf]; exact mem_iInter.mp hu (n+1+1)
+      obtain ⟨i,hi,si⟩ := finer f (fine hx)
+      obtain ⟨j,hj,sj⟩ := finer f (fine hy)
+      obtain ⟨k,hk,sk⟩ := finer f (fine hz)
       have h := le_abs_self (x+z-2*y)
       have h' := neg_le_abs (x+z-2*y)
-      have hp : 0 < ((a (n+1)).P:ℝ) := Nat.cast_pos.mpr (a (n+1)).positive
+      rw [hf,show 2 * (m.M:ℝ) - 2 = 2 * ((m.M:ℝ) - 1) by ring,mul_div_assoc]
       rcases repeated_cell (sep (n+1)) hi hj hk small with rfl|rfl
-      · have q : |x-y| ≤ (3/4) / ((a (n+1)).P:ℝ) := by
-          rw [le_div_iff₀ hp, ← abs_of_pos hp, ← abs_mul, abs_le]
-          constructor <;> linarith
-        rw [abs_le] at q
-        rw [show (3/2)/((a (n+1)).P:ℝ) = 2*((3/4)/((a (n+1)).P:ℝ)) by ring]
+      · have q := abs_le.mp (narrow hs si sj)
         exact abs_le.mpr ⟨by linarith, by linarith⟩
-      · have q : |y-z| ≤ (3/4) / ((a (n+1)).P:ℝ) := by
-          rw [le_div_iff₀ hp, ← abs_of_pos hp, ← abs_mul, abs_le]
-          constructor <;> linarith
-        rw [abs_le] at q
-        rw [show (3/2)/((a (n+1)).P:ℝ) = 2*((3/4)/((a (n+1)).P:ℝ)) by ring]
+      · have q := abs_le.mp (narrow hs sj sk)
         exact abs_le.mpr ⟨by linarith, by linarith⟩
-  have lim : Tendsto (fun n => (3/2) / ((a n).P:ℝ)) atTop (𝓝 0) :=
-    (tendsto_natCast_atTop_atTop.comp (grid_tendsto (masks := fun _ => fourMask) step)).const_div_atTop (3/2)
+  have grid := grid_tendsto (masks := fun _ => m) step
+  have lim : Tendsto (fun n => (2 * (m.M:ℝ) - 2) / ((a (n+1)).P:ℝ)) atTop (𝓝 0) :=
+    (tendsto_natCast_atTop_atTop.comp ((tendsto_add_atTop_iff_nat 1).mpr grid)).const_div_atTop _
   have h := ge_of_tendsto (lim.add_const |x+z-2*y|) (Eventually.of_forall b)
-  linarith [abs_nonneg (x+z-2*y)]
+  rw [zero_add] at h
+  exact not_le_of_gt bad (h.trans (le_mul_of_one_le_left (abs_nonneg _) (by linarith)))
 
+theorem four_margin (a : ℕ → Level) (start : a 0 = root)
+    (step : ∀ n, ∃ f, a (n+1) = refineLevel (a n) fourMask f) {x y z : ℝ}
+    (hx : x ∈ limitSet a) (hy : y ∈ limitSet a) (hz : z ∈ limitSet a) :
+    |x-z| ≤ 7 * |x+z-2*y| := by
+  have h := fixed_margin fourMask four_safe a start step hx hy hz
+  norm_num [fourMask] at h
+  exact h
+
+#print axioms fixed_margin
 #print axioms four_margin
 #print axioms delayed_avoids
 #print axioms six_avoids

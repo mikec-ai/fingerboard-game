@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A second look · Crease 023</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#142925;--sea:#176e59;--rust:#b9431d;--rule:#b5bfb4;--pale:#d8e4da}
+body{margin:0;background:#f6f3e9;font:16px/1.45 system-ui,sans-serif;color:var(--ink)}
+main{max-width:940px;margin:auto;padding:30px clamp(16px,5vw,58px) 50px}
+header,.line,.key,.stats,nav{display:flex;align-items:center;gap:10px;justify-content:space-between;flex-wrap:wrap}
+header,.label{font:600 12px/1.4 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}
+header{border-bottom:2px solid var(--ink);padding-bottom:14px}
+h1{font:normal clamp(43px,7vw,75px)/1 Georgia,serif;margin:28px 0 14px;letter-spacing:-.045em}
+p{max-width:70ch;margin:0 0 18px}
+section{padding:clamp(12px,3vw,23px);border:1px solid var(--rule);background:#fffef9;border-radius:8px}
+.key{font-size:14px;justify-content:start;gap:15px}
+.key span::before{content:'';margin-right:6px;display:inline-block;width:11px;height:11px;border-radius:2px;background:var(--sea)}
+.key span+span::before{background:var(--rust)}
+#bars{display:flex;gap:2px;height:166px;align-items:stretch;position:relative;margin:13px 0 0;background:repeating-linear-gradient(to top,#e0e4de 0 1px,transparent 1px 12.5%)}
+#bars button{border:0;background:transparent;padding:0;flex:1;min-width:0;border-radius:0;display:flex;flex-direction:column-reverse;align-items:stretch;position:relative}
+#bars button:before{content:'';background:var(--sea);height:var(--low);opacity:.7}
+#bars button:after{content:'';background:var(--rust);height:var(--extra)}
+#bars button[aria-pressed=true],#bars button:hover{outline:2px solid var(--ink);outline-offset:1px}
+#bars button[aria-pressed=true]:before{opacity:1}
+#axis{display:flex;justify-content:space-between;font:12px ui-monospace,monospace;margin:10px 0}
+nav{justify-content:flex-start;gap:6px}
+button{background:transparent;cursor:pointer;touch-action:manipulation;font:inherit;font-weight:600;color:inherit;min-height:42px;border:1px solid var(--rule);border-radius:4px;padding:4px 12px}
+button[aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,input:focus-visible{outline:3px solid #d08020}
+#seek{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;border-top:1px solid var(--rule);padding-top:14px;margin:15px 0 8px}
+#base{flex:1;min-width:40px;accent-color:var(--sea)}
+#seek output{font:normal 26px Georgia,serif;min-width:90px}
+.stats{margin:20px 0;align-items:start;display:grid;grid-template-columns:repeat(3,1fr)}
+strong{display:block;font:normal clamp(28px,5vw,45px)/1.15 Georgia,serif;color:var(--sea);margin-top:4px;font-variant-numeric:tabular-nums}
+.strip{height:24px;display:flex;gap:1px;margin:12px 0 9px}
+.strip i{flex:1;min-width:0;background:#e1e5de}
+.strip i.on{background:var(--sea)}
+#digits{font:15px/1.4 ui-monospace,monospace}
+#explain{margin:14px 0 0}
+footer{padding:20px 0;font-size:14px}
+a{color:var(--sea)}
+@media(max-width:570px){header,.label{font-size:10px}#bars{height:115px;gap:1px}button{font-size:14px;padding:4px 9px}.key{font-size:12px}.stats{gap:6px}.stats .label{display:block;min-height:28px}#seek output{min-width:80px;font-size:22px}h1{font-size:44px}main{padding-top:18px}}
+</style></head>
+<body><main>
+<header><span>Crease &nbsp; / &nbsp; 023</span><span>Proof explorer &nbsp; 02</span></header>
+<h1>A second look</h1>
+<p>Divide each interval into equal cells. Keep the same pattern at every depth, rotating it independently in each parent. How many cells can survive while every possible rotation history avoids three equally spaced points?</p>
+<section>
+<div class="line"><span class="label">Maximum kept</span><div class="key"><span>One cut</span><span>Extra with two cuts</span></div></div>
+<div id="bars" role="group" aria-label="Maximum surviving digits by base"></div>
+<div id="axis"><span>2</span><span>Number of cells per split</span><span>64</span></div>
+<div id="seek"><output for="base" id="value">Base 57</output><button id="prev" aria-label="Smaller base">−</button><input aria-label="Base" type="range" min="2" max="64" id="base" value="57"><button id="next" aria-label="Larger base">+</button></div>
+<nav><button id="one">One cut</button><button id="two">Two cuts</button><button id="reset">Base 57</button></nav>
+<div aria-live="polite">
+<div class="stats"><div><span class="label">Kept cells</span><strong id="count"></strong></div><div><span class="label">Hausdorff dimension</span><strong id="dim"></strong></div><div><span class="label">Guaranteed miss</span><strong id="margin"></strong></div></div>
+<div id="strip" class="strip" aria-hidden="true"></div>
+<div id="digits"></div><p id="explain"></p>
+</div></section>
+<footer><p><b>Why a second cut helps.</b> Three targets can touch a first row only at endpoints that cannot all survive together. The second cut checks whether a shared parent can retain the endpoints it needs. This raises the maximum in 19 of the 63 bases above.</p>
+<p>The miss is a fraction of the target spacing. The displayed bound is sharp over all histories for a pattern that needs two cuts. Other patterns can have a stronger bound. The bars show an exhaustive search within the fixed cyclic model. Lean proves the general decision rule, the base-57 witness and the spacing guarantee.</p>
+<a href="https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/survival/README.md">Read the study</a>
+</footer></main>
+<script>
+const masks=/*MASKS*/
+const el=id=>document.getElementById(id)
+let m=57,mode=1
+masks.forEach(([left,right],i)=>{
+ const b=document.createElement('button')
+ b.title='Base '+(i+2)+' · '+left.length+' to '+right.length
+ b.setAttribute('aria-label',b.title)
+ b.style.setProperty('--low',left.length/8*100+'%')
+ b.style.setProperty('--extra',(right.length-left.length)/8*100+'%')
+ b.onclick=()=>render(i+2)
+ el('bars').append(b)
+})
+function render(value){
+ m=Math.min(64,Math.max(2,value))
+ const row=masks[m-2], ds=row[mode],k=ds.length,bonus=row[1].length-row[0].length
+ el('value').value='Base '+m
+ el('base').value=m
+ el('one').setAttribute('aria-pressed',mode===0)
+ el('two').setAttribute('aria-pressed',mode===1)
+ el('prev').disabled=m===2
+ el('next').disabled=m===64
+ Array.from(el('bars').children).forEach((b,i)=>{b.setAttribute('aria-pressed',i+2===m);b.tabIndex=i+2===m?0:-1})
+ el('count').textContent=k
+ el('dim').textContent=(Math.log(k)/Math.log(m)).toFixed(4)
+ el('margin').textContent=k===1?'1':'1/'+(4*m-2)
+ el('digits').textContent='Digits  { '+ds.join(', ')+' }'
+ el('strip').innerHTML=Array.from({length:m},(_,i)=>'<i class="'+(ds.includes(i)?'on':'')+'"></i>').join('')
+ const orbit=row[2]===1?'Only one optimal pattern survives up to rotation.':row[2]+' optimal patterns survive up to rotation.'
+ el('explain').textContent= mode===1 ? (bonus?'The second cut recovers '+bonus+' cell'+(bonus===1?'':'s')+'. ':'Both tests allow the same maximum. ')+orbit :
+ (bonus?'A one-cut check discards every pattern with more than '+k+' cells here. Try the second cut.':'Checking again gives no additional cells at this base.')
+}
+el('base').oninput=e=>render(+e.target.value)
+el('prev').onclick=()=>render(m-1)
+el('next').onclick=()=>render(m+1)
+el('one').onclick=()=>{mode=0;render(m)}
+el('two').onclick=()=>{mode=1;render(m)}
+el('reset').onclick=()=>{mode=1;render(57)}
+render(m)
+</script></body></html>

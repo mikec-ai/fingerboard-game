@@ -12,7 +12,11 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 | Regenerate the method comparison | `node crease/research/compare.mjs` or add `--json` |
 | Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
 
-The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 022 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 023 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+
+## Study 023 · Which progressions survive?
+
+[Proof and reproduction](survival/README.md) · [Interactive comparison](survival/Comparison.html) · [Lean theorem](balance/Survival.lean). A finite test decides whether every shift history of a fixed cyclic mask avoids three equally spaced points. Lean verifies the sharp uniform gap for masks needing a second cut and a family with dimensions approaching one as tolerance shrinks.
 
 ## Study 022 · Three points, one gap
 
