@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T03:35:33.277Z'
+  at: '2026-12-14T03:37:53.064Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -29,13 +29,22 @@ superbee_updated_by: anthropic/claude
 | Red team | Does a brute-force oracle written from the model statement alone, before reading any solver, agree with every solver family? Do measured work counts fit the claimed bounds? | Running | pending |
 | Shortest program with unknown signs | Polynomial, NP-hard, or what partial result? Can the exact search be improved? Are the Study 011 symmetry, dominance and bound arguments sound? | Running | pending |
 | Fixed-sign shortest program | Is the O(N log² N) proof complete? Is there an adversarial family? Is there a faster or simpler algorithm? Why does the hairpin-distance lower bound not transfer? | Running | pending |
-| Lean audit | What does each theorem actually state compared with the prose that cites it? Close at least one gap with a new proof. | Running | pending |
+| Lean audit | What does each theorem actually state compared with the prose that cites it? Close at least one gap with a new proof. | Done, rebuilt by lead reviewer | [Lean audit](lean.md) |
 
 Each track writes a report with a one-command rerun. A result is listed here as established only after the lead reviewer has rerun it.
 
 ## Findings so far
 
-Only the literature track has reported. These points come from its [dossier](literature.md). Five were spot-checked by the lead reviewer against the extracted source text (the Akitaya 2023 footnote, the Akitaya 2020 conjecture, the MIT O(n⁴) statement, Boneh et al. 2024 Theorem 2, Dumitran's open problem); the rest is unreviewed.
+### Lean audit (rebuilt and passing)
+
+- No existing theorem is wrong or vacuous. All 60 reported upstream theorems build on Lean 4.19.0 with standard axioms only.
+- 28 new theorems, same standard. The main one, `Layered.bridge`, proves that the layered coordinate model and the reduced interval model have the same k-turn programs for any integer widths, marks and signs, so the existing decision, schedule, visibility and frontier theorems now hold for layers.
+- First formal proofs of four Study 011 statements: the halving bound, the all-end-folds characterisation, the walk range bound for a complete sign word, and pin transfer with turn counts at any plausible hinge.
+- Still unproved anywhere: every running-time bound, every optimised program, the `2^f` count, the layered meaning of the peak-load groups, and the capacity and singleton bounds. `Scan.scan_bound` is about an abstract trace relation tied to no code, so it supports no runtime claim.
+
+### Literature
+
+These points come from the [dossier](literature.md). These points come from its [dossier](literature.md). Five were spot-checked by the lead reviewer against the extracted source text (the Akitaya 2023 footnote, the Akitaya 2020 conjecture, the MIT O(n⁴) statement, Boneh et al. 2024 Theorem 2, Dumitran's open problem); the rest is unreviewed.
 
 1. **Mixed decision.** Akitaya et al. 2023, §3, uses the same model as Crease (M, V or unassigned; every crease mandatory). Proof gives cubic time, a footnote sketches quadratic and leaves further optimisation open. Akitaya et al. 2020 lists 1D partial assignment as open in Fig. 1 and conjectures in §6 that its linear §3 algorithm still works. A linear algorithm therefore answers a posed question whose answer the authors conjectured. No source found gives a schedule common to all completions or counts completions.
 2. **Fixed-sign shortest program.** No published subquadratic bound was found for any shortest all-layers folding problem. Written-out bounds are O(n⁴) (MIT 6.849 Fall 2012 problem set 1 solutions, problem 3) and O(n²) for related problems (Hu et al. 2019; Dumitran 2015; Boneh et al. 2023). Boneh, Fried, Golan and Kraus 2024 prove an n^(2−ε) SETH lower bound for hairpin completion distance, whose operation compares the two ends of the string, not the two sides of a hinge. Whether and why that bound fails to transfer is an open item for the fixed-sign track.
