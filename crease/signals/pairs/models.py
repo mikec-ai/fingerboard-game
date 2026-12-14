@@ -37,18 +37,20 @@ def training_frames(seed):
 
 
 class Block(nn.Module):
-    """Pre-norm rotary attention. Hidden dimensions grouped as four 16-wide heads."""
+    """Pre-norm rotary attention. Hidden dimensions grouped as 16-wide heads."""
 
-    def __init__(self):
+    def __init__(self, width=WIDTH):
         super().__init__()
-        self.inorm = nn.LayerNorm(WIDTH)
-        self.qkv = nn.Linear(WIDTH, 3 * WIDTH, bias=False)
-        self.out = nn.Linear(WIDTH, WIDTH, bias=False)
+        if width % 16:
+            raise ValueError("Each head needs 16 features")
+        self.inorm = nn.LayerNorm(width)
+        self.qkv = nn.Linear(width, 3 * width, bias=False)
+        self.out = nn.Linear(width, width, bias=False)
         self.ff = nn.Sequential(
-            nn.LayerNorm(WIDTH),
-            nn.Linear(WIDTH, 2 * WIDTH),
+            nn.LayerNorm(width),
+            nn.Linear(width, 2 * width),
             nn.GELU(),
-            nn.Linear(2 * WIDTH, WIDTH),
+            nn.Linear(2 * width, width),
         )
         angles = torch.arange(LENGTH)[:, None] * 10000 ** (-torch.arange(8).float() / 8)
         self.register_buffer("cos", angles.cos(), persistent=False)
@@ -60,29 +62,29 @@ class Block(nn.Module):
         return torch.cat((a * c - b * s, a * s + b * c), dim=-1)
 
     def forward(self, x):
-        n, t, _ = x.shape
+        n, t, width = x.shape
         q, k, v = (
             self.qkv(self.inorm(x))
-            .reshape(n, t, 3, 4, 16)
+            .reshape(n, t, 3, width // 16, 16)
             .permute(2, 0, 3, 1, 4)
             .unbind(0)
         )
         h = F.scaled_dot_product_attention(self.rot(q), self.rot(k), v, is_causal=True)
-        x = x + self.out(h.transpose(1, 2).reshape(n, t, WIDTH))
+        x = x + self.out(h.transpose(1, 2).reshape(n, t, width))
         return x + self.ff(x)
 
 
 class Predictor(nn.Module):
-    def __init__(self, arch):
+    def __init__(self, arch, width=WIDTH, layers=2):
         super().__init__()
-        self.emb = nn.Embedding(3, WIDTH)
+        self.emb = nn.Embedding(3, width)
         self.arch = arch
         self.core = (
-            nn.Sequential(Block(), Block())
+            nn.Sequential(*(Block(width) for _ in range(layers)))
             if arch == "rotary"
-            else nn.GRU(WIDTH, WIDTH, num_layers=2, batch_first=True)
+            else nn.GRU(width, width, num_layers=layers, batch_first=True)
         )
-        self.head = nn.Sequential(nn.LayerNorm(WIDTH), nn.Linear(WIDTH, 1))
+        self.head = nn.Sequential(nn.LayerNorm(width), nn.Linear(width, 1))
 
     def forward(self, y):
         # The input at time t is the previous bit, or BOS=2 at the beginning.
