@@ -2,7 +2,11 @@
 
 Independent Crease experiments in signal design and nonperiodic targets. Start with [the offline nine-mark puzzle](Crease-Signals.html), [the shared notebook](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals.md) or [the signed Thue–Morse construction](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals/challenger.md). Based on the Study 016 sources at 2776b5b.
 
-## New result · Signed batches
+## Every prefix in O(log³(n+1)) turns
+
+[Proof, counts and scope](CUBIC.md). Regrouping and a seven-turn stage reduce 65,534 marks from 1,456 turns to 638. Run `sh crease/signals/check-cubic.sh` and generate the offline comparison with `node crease/signals/cubic-wide.mjs Thue-Morse-Cubic.html`.
+
+## Previous result · Signed batches
 
 [All-prefix proof, example and audit guide](BATCHES.md). The new planner uses 363 turns at 65,536 marks. Run `sh crease/signals/check-batches.sh` separately to check it. The earlier construction below remains the frozen control.
 

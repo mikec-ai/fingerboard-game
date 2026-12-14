@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where the turns go · Crease</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f5ee;color:#172937;font:16px/1.5 system-ui;font-variant-numeric:tabular-nums}
+main{max-width:890px;padding:38px 24px;margin:auto}header,section,.pair,.controls{display:flex;align-items:center;gap:14px;justify-content:space-between;flex-wrap:wrap}
+header{font:bold 12px monospace;letter-spacing:.11em;padding-bottom:15px;border-bottom:1px solid #bcc3bc}header span{color:#10695d}
+h1{font:clamp(38px,6vw,68px)/1.08 Georgia,serif;letter-spacing:-.045em;margin:28px 0 10px}
+p{margin:8px 0 20px;max-width:68ch}.controls{justify-content:start;margin:24px 0}
+select,button{font:inherit;padding:8px 12px;border-radius:6px;border:1px solid #a2b1ad;color:inherit;background:transparent;cursor:pointer}button:hover{background:#dfebe4}
+label{display:flex;align-items:center;gap:10px}section{background:#16323b;color:#fff;border-radius:12px;padding:21px 25px;gap:12px}
+section div{font-size:14px}strong{display:block;font-size:clamp(20px,3.6vw,32px);letter-spacing:-.025em}#saved{color:#a4ecce}
+article{margin:21px 0 26px} .pair{gap:6px;padding:7px 0;font-weight:500}.pair b{font-family:monospace;font-size:16px}
+.track{background:#e5e6de;border-radius:3px;overflow:hidden}.fill{height:14px;background:#8c999d}
+.row:nth-child(2) .fill,.row:nth-child(3) .fill{background:#c78242}.row:last-child .fill{background:#0b7766}
+footer{border-top:1px solid #bcc3bc;padding-top:15px;color:#445963;font-size:14px}
+@media(max-width:550px){main{padding:22px 16px}section{padding:16px}section div:first-child{width:100%}.controls{gap:8px}label{font-size:15px}}
+</style>
+<main>
+<header>CREASE &nbsp; / &nbsp; SIGNALS <span>THUE–MORSE</span></header>
+<h1>Where the turns go</h1>
+<p>What happens if you add just one mark? Start two marks below a power of four. Compare the cost of reading the same pattern at different lengths.</p>
+<div class="controls">
+<label>Exponent m <select id="power"></select></label>
+<label>Length <select id="offset">
+<option value="-3">4ᵐ − 3</option><option value="-2" selected>4ᵐ − 2</option><option value="-1">4ᵐ − 1</option><option value="0">4ᵐ</option><option value="1">4ᵐ + 1</option><option value="2">4ᵐ + 2</option><option value="third">(4ᵐ − 1) / 3</option>
+</select></label>
+<button id="next">Add one mark</button>
+</div>
+<section aria-live="polite">
+<div>Marks<strong id="marks"></strong></div>
+<div>Paid turns<strong id="turns"></strong></div>
+<div>Turns saved<strong id="saved"></strong></div>
+</section>
+<article id="plot"></article>
+<p id="explain"></p>
+<footer><b>How to read this</b> &nbsp; Each bar counts whole-side turns from a generated program. Complete resets are free. The shorter sequence writes odd sites in seven turns per factor of four at large widths. Regrouping starts a new partition after each doubling of the spacing between marks. Both changes together give the last bar. All displayed programs passed structural checks. The counts are upper bounds, and each chart scales to its own baseline.</footer>
+</main>
+<script>
+const rows=/*DATA*/null
+const get=id=>document.getElementById(id)
+const fmt=n=>n.toLocaleString('en-US')
+const power=get('power'),offset=get('offset'),next=get('next')
+for(let i=2;i<=25;i++)power.add(new Option(i,i,false,i===8))
+function draw(){
+  const w=4**Number(power.value)
+  for(const opt of offset.options)opt.disabled=w===2**50&&Number(opt.value)>0
+  if(offset.selectedOptions[0].disabled)offset.value='0'
+  const third=offset.value==='third'
+  const n=third?(w-1)/3:w+Number(offset.value)
+  const a=rows[n]
+  next.disabled=third||offset.value==='2'||n===2**50
+  next.style.visibility=next.disabled?'hidden':'visible'
+  get('marks').textContent=fmt(n)
+  get('turns').textContent=fmt(a[3])
+  get('saved').textContent=fmt(a[0]-a[3])+' ('+((1-a[3]/a[0])*100).toFixed(1)+'%)'
+  get('plot').innerHTML=['Earlier program','Shorter sequence only','Regrouping only','Both changes'].map((label,i)=>
+    '<div class="row"><div class="pair">'+label+'<b>'+fmt(a[i])+'</b></div><div class="track"><div class="fill" style="width:'+100*a[i]/a[0]+'%"></div></div></div>').join('')
+  get('explain').textContent='The combined program uses '+fmt(a[4])+' phases. '+(third?
+    'This length has a 1 in every other binary position. Many separate intervals remain at many scales. This family still costs cubic order in the number of bits.':
+    n===w-2?'Only the first pass still needs a fragmented partition. After doubling the spacing, all later passes fit a power of two. Add one mark to clear that first bottleneck.':
+    n===w-3?'Two early passes can still split into smaller intervals. Add one mark to see which cost disappears first.':
+    'At this length the main block already fits each pass. Any savings here come from the shorter sequence at large widths.')
+}
+next.onclick=()=>{offset.selectedIndex++;draw()}
+power.onchange=offset.onchange=draw
+draw()
+</script>
+</html>

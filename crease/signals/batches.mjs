@@ -2,13 +2,17 @@
 // Each array starts flat. Last writes survive complete resets.
 import {oddPath} from './cross-batch.mjs'
 
-function sense(h) {
+export function sense(h) {
   let parity = 0
   for (let z=h-1; z; z=Math.floor(z/2)) parity ^= z%2
   return parity ? 'V' : 'M'
 }
 
 export function batches(n) {
+  return compileBlocks(n, oddPath)
+}
+
+export function compileBlocks(n, pathFor) {
   if (!Number.isSafeInteger(n) || n < 0 || n > 2**50) throw new RangeError('invalid mark count')
   const phases = []
   const write = h => ({h,left:false,sense:sense(h)})
@@ -26,7 +30,7 @@ export function batches(n) {
       // An odd exponent splits the odd writes into two square powers.
       // Continue with a single doubled lattice on the whole block.
       const m=Math.floor(k/2)
-      const path=oddPath(m)
+      const path=pathFor(m)
       for (let j=0; j<1+k%2; j++) {
         const offset=b+j*d*4**m
         phases.push(path.map(h=>write(offset+d*h)))

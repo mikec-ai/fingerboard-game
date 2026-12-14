@@ -19,7 +19,7 @@ function prefix(C,q) {
 }
 const wanted = h => (h-1).toString(2).replaceAll('0','').length%2?'V':'M'
 
-function local(phase,base,d,width) {
+export function certifyOdd(phase,base,d,width) {
   // Check a sufficient local invariant for every position in a scaled
   // interval. Non-lattice sites never cross a hinge. Previous tips are
   // transported exactly, including tips that merge away from the hinge.
@@ -61,7 +61,7 @@ export function certify(n,phases) {
       const w=4**Math.floor(Math.log2(cells)/2)
       for (let x=b;x<b+size;x+=d*w) {
         assert.equal(x%(d*w),0)
-        local(phases[index++],x,d,w)
+        certifyOdd(phases[index++],x,d,w)
       }
     }
     if (size>=2) single(b+size/2)
