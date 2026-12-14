@@ -1,0 +1,436 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}\newcommand{\T}{\mathbb T}
+\newcommand{\PP}{\mathcal P}\newcommand{\eps}{\varepsilon}
+\newcommand{\FF}{\dim_{\mathrm F}}\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\Fs}{\mathsf F}\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\st}[1]{\textsc{[#1]}}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\noindent{\Large\bfseries Does the Fourier dimension of pattern-avoiding sets equal the integer exponent?}\par
+\smallskip\noindent Working note, 14 December 2026. AI-written, not externally reviewed, no claim of novelty.
+Every statement carries a status: \st{proved} (complete proof here), \st{proved modulo X},
+\st{sketch}, \st{refuted}, \st{open}. Computations are in \texttt{tests/}, output in \texttt{results.txt}.
+``The unified note'' is \texttt{transfer-unify/unified.tex}.
+
+\section{Outcome}
+Notation: $\Fs(\PP)$ is the supremum of Fourier dimensions of Borel sets $E\subset\R$ containing no tuple of $\PP$;
+$\delta(\PP)=\limsup\log r_\PP(N)/\log N$ with $r_\PP(N)$ the largest subset of $\{1,\dots,N\}$ containing no tuple of $\PP$.
+$\FF E$ is the supremum of $s\le1$ with $\abs{\widehat\mu(\xi)}\lesssim\abs\xi^{-s/2}$ for some probability $\mu$ on $E$.
+\begin{itemize}
+\item \textbf{H1, H2, H3 are false as stated} (classes invariant under translation and positive dilation).
+ H2 ($\Fs\le\delta$) fails for the countable family of rational convex equations: $\delta=0$, $\Fs\ge1/v$
+ (Proposition~\ref{family}). H3 ($\Fs\ge\delta$) fails for one linear equation with an irrational coefficient,
+ $x-y=\alpha(z-w)$: $\delta=1$, $\Fs\le1/2$ (Proposition~\ref{irr}); and it fails for an integer equation if
+ ``no tuple'' means ``no solution in pairwise distinct points'': $\delta\ge0.349$, $\Fs\le1/3$
+ (Proposition~\ref{distinct}).
+\item \textbf{What survives.} For a finite system of translation-invariant equations with \emph{integer}
+ coefficients and Ruzsa's notion of nontrivial solution, I found no counterexample to $\Fs=\delta$.
+ Known: $\Fs\ge\delta$ for every single equation of genus one (unified note, Prop.~13 and Thm.~U).
+ New here: $\Fs\le1/g$ for the equations $\sum_{j\le g}a_j(x_j-y_j)=0$ (Theorem~\ref{L2g}), which is
+ $\Fs\le\delta$ for the $B_g$ equation $x_1+\dots+x_g=y_1+\dots+y_g$.
+\item \textbf{Sidon sets.} $1/3\le\Fs(\text{Sidon})\le1/2$ unconditionally (lower bound: K\H orner's Theorem 2.4
+ transferred to the line, Proposition~\ref{korner}). \emph{Assuming the Riemann hypothesis}, the logarithms of primes give a compact
+ Sidon set, and for every $g$ a compact $B_g$ set, which is a Salem set of dimension exactly $1/g$
+ (Theorem~\ref{primes}). So under RH $\Fs=\delta=1/g$ for $B_g$, and the answer to Cruz's Question~1 is $1/2$.
+ The unconditional lower bound $1/2$ claimed in Cruz's Theorem~2 is not proved by his argument in the
+ genus-two case: his Lemma~7 is false there (Proposition~\ref{cruz}).
+\item \textbf{The obstacle} for an unconditional proof is located precisely (Section~\ref{barrier}): cells with a margin
+ cost Fourier decay at the frequency of the margin, cells without margin leave ``near-solutions'' that a random
+ model cannot kill above dimension $1/3$; an algebraic structure is needed at every scale simultaneously, and
+ the one I found (unique factorisation) has its Fourier transform governed by zeros of $\zeta$.
+\end{itemize}
+
+\section{Definitions: which integer notion matches which real notion}\label{defs}
+Let $c\in(\R\setminus\{0\})^k$, $\sum c_i=0$, $k\ge3$. A solution $x$ of $c\cdot x=0$ is
+\emph{constant} if all $x_i$ agree; \emph{Ruzsa-trivial} if $\sum_{i:\,x_i=u}c_i=0$ for every value $u$;
+\emph{distinct} if the $x_i$ are pairwise distinct. The \emph{genus} is the largest $g$ such that the index set splits into
+$g$ nonempty classes with zero coefficient sums. Three pattern classes, all invariant under translation and dilation:
+\[\PP^{\rm nc}_c=\{\text{nonconstant solutions}\}\supseteq\PP^{\rm Rz}_c=\{\text{not Ruzsa-trivial}\}\supseteq\PP^{\ne}_c=\{\text{distinct solutions}\}.\]
+The corresponding integer functions are $r^{\rm nc}\le r^{\rm Rz}\le r^{\ne}$; Ruzsa's $r(N)$ is $r^{\rm Rz}$ and his
+$R(N)$ is $r^{\ne}$. Liang--Pramanik's ``nontrivial zero'' means distinct entries (their Definition 1.1); Cruz's
+Definition~3 is Ruzsa's notion for four variables; the unified note's $\PP_\square$ is $\PP^{\rm Rz}$ for $x_1+x_4=x_2+x_3$.
+\begin{itemize}
+\item Genus one: Ruzsa-trivial $=$ constant, so $\PP^{\rm nc}=\PP^{\rm Rz}$.
+\item Genus $\ge2$: any two-point set contains a nonconstant solution, so $\Fs(\PP^{\rm nc})=\delta(\PP^{\rm nc})=0$ and
+ H1 is true and empty for $\PP^{\rm nc}$ \st{proved}. The meaningful class is $\PP^{\rm Rz}$, with $r(N)\ll N^{1/g}$ (Ruzsa; quoted from memory).
+\item $\PP^{\ne}$: the integer problem admits digit constructions in which every solution has a forced
+ coincidence; these do not survive Fourier decay (Proposition~\ref{distinct}). H3 is false for $\PP^{\ne}$.
+\end{itemize}
+Computation T1 ($N=14$, exact): (const, Ruzsa, distinct) $=(8,8,8)$ for $x+y=2z$; $(1,5,6)$ for Sidon; $(1,4,6)$ for
+$x+2y=u+2v$; $(4,4,7)$ for $x+3y=2z+2w$.
+
+\noindent\textbf{The version with a chance:} integer coefficients, finite system, $\PP^{\rm Rz}$ (Section~\ref{corrected}).
+
+\section{Refutations}
+\begin{proposition}[H2 fails for an infinite family]\label{family}\st{proved modulo K\H orner 2009, Thm 2.4}
+Fix $v\ge2$ and let $\PP_v$ be the class of $(v+1)$-tuples with distinct entries satisfying
+$m_0x_0=\sum_{i\le v}m_ix_i$ for some positive integers with $m_0=\sum m_i$ (Liang--Pramanik's $\mathcal F_v(\N)$).
+Then $r_{\PP_v}(N)\le v$, so $\delta(\PP_v)=0$, while $1/v\le\Fs(\PP_v)\le 2/(v+1)$. For every finite subfamily $\delta=\Fs=1$.
+\end{proposition}
+\begin{proof}
+Let $S$ be a set of $v+1$ distinct integers and $x_0\in S$ neither its minimum nor its maximum. The rational
+affine space $\{t\in\R^v:\sum t_i=1,\ \sum t_ix_i=x_0\}$ meets the open simplex (it contains a point with small equal
+weights on the $v-2$ middle points and two positive weights on the extremes), so it contains a rational point
+with positive coordinates; clear denominators. Hence no $(v+1)$-set of integers avoids $\PP_v$. T2 verifies all
+$957$ subsets of $\{1,\dots,11\}$ for $v=2,3,4$ in exact arithmetic (controls: $x_0=\min$ never works; the triple
+$(0,1,\sqrt2)$ has no zero with weights $<60$).
+
+$\Fs\le2/(v+1)$ is Liang--Pramanik's Theorem 1.2. $\Fs\ge1/v$: K\H orner's Theorem 2.4 with $q=v$ gives a
+probability $\mu$ on $\T$ with $\abs{\widehat\mu(r)}\le\abs r^{-1/(2v)}\log^{1/2}(1+\abs r)\psi(\abs r)$ and no nonzero
+integer relation among $v+1$ distinct points of its support; transfer to $\R$ as in Proposition~\ref{korner}.
+Finite subfamilies: unified note, Theorem D and Prop.~13(a).
+\end{proof}
+\noindent So neither reading of $\delta$ for the union ($\delta$ of the union $=0$, or the limit of the finite
+values $=1$) equals $\Fs\in[1/v,2/(v+1)]$. The same happens for the class of triples with rational ratio
+$(x_3-x_1)/(x_2-x_1)$. The complementary class, triples with \emph{irrational} ratio, has $\delta=1$ (it contains no
+integer triple) and $\Fs=0$ (an avoiding set lies in some $a+b\,\mathbb Q$): H3 fails \st{proved}. Both classes are
+dense and not closed; the next example is one closed hyperplane.
+
+\begin{proposition}[H3 fails for one equation with an irrational coefficient]\label{irr}\st{proved}
+Let $\alpha\in\R\setminus\mathbb Q$ and $\PP=\{(x,y,z,w):x-y=\alpha(z-w)\ne0\}$, the solutions that are not Ruzsa-trivial.
+Then $r_\PP(N)=N$, $\delta=1$, and $\Fs(\PP)\le1/2$.
+\end{proposition}
+\begin{proof}
+Integers $x\ne y$, $z\ne w$ cannot satisfy $x-y=\alpha(z-w)$. The bound is Theorem~\ref{L2g} with $g=2$,
+$a=(1,-\alpha)$ (variables $(x_1,y_1,x_2,y_2)=(x,y,z,w)$): a closed set of Fourier dimension $>1/2$ contains a
+solution with $x\ne y$. T3a: $0$ solutions for $\sqrt2$ in $[-40,40]^2$, $40$ for the control $\alpha=2$.
+\end{proof}
+\begin{remark}[the corrected exponent for irrational coefficients]\st{open}
+The integers are the wrong discrete model: the equation lives on the rank-two lattice $\Z+\alpha\Z$. For $\alpha=\sqrt2$
+and the box $\{a+b\sqrt2:0\le a,b<n\}$ of $n^2$ points, the integers give an avoiding set of size $n=(n^2)^{1/2}$, in line with
+$\Fs\le1/2$; exact extremal sizes are $2,4,6$ for $n=2,3,4$ (T3b). I did not determine the exponent. In general
+$\delta$ should be computed in generalised progressions whose rank is that of the $\Z$-module spanned by the coefficients.
+\end{remark}
+
+\begin{proposition}[H3 fails for distinct solutions of an integer equation]\label{distinct}\st{proved}
+For integers $d\ge2$, $k\ge3$ let $\PP^{\ne}$ be the class of solutions in $2k$ pairwise distinct points of
+\[x_1+d(x_2+\dots+x_k)=y_1+d(y_2+\dots+y_k).\]
+Then $\delta(\PP^{\ne})\ge\log d/\log(d^2k)$ (Ruzsa) and $\Fs(\PP^{\ne})\le1/(k-1)$. For $k=4$, $d=5$: $\delta\ge0.3495>1/3\ge\Fs$.
+\end{proposition}
+\begin{proof}
+Ruzsa's set: integers whose base-$d^2k$ digits lie in $\{0,\dots,d-1\}$. Both sides of the equation have digits
+$\le(d-1)(1+d(k-1))<d^2k$, so there are no carries and the equation holds digit by digit; modulo $d$ each digit
+of $x_1$ equals that of $y_1$, so $x_1=y_1$. (T9: exhaustive for $(d,k)=(2,3),(3,3)$; one more digit value gives
+$256{,}416$ and $10{,}912$ distinct solutions.) The upper bound is Theorem~\ref{L2g}(b).
+\end{proof}
+
+\begin{proposition}[Cruz, arXiv:2411.06302, Lemma 7 and Theorem 2 in genus two]\label{cruz}\st{refuted: the lemma; the theorem's proof}
+Cruz's Lemma~7 asserts, for $U=(S+1)V\subset[N]$ with $V$ solution-free and every shift $l$, that any solution of
+$ax+by=cu+dv$ with all four points in $\mathbb I(U+l)=\bigcup_{j\in U+l}[j/N,(j+1)/N]$ lies in a single interval.
+For $a=c$, $b=d$ (genus two, e.g.\ the Sidon equation) this is false whenever $\abs U\ge2$.
+\end{proposition}
+\begin{proof}
+Take $j_1\ne j_2$ in $U+l$ and $x=\frac{j_1}N+\frac1{2N}$, $u=\frac{j_1}N+\frac1{4N}$, $v=\frac{j_2}N+\frac1{2N}$,
+$y=\frac{j_2}N+\frac1{4N}$ (for $a=b$; in general take $x-u=\tau$, $v-y=a\tau/b$ with $\tau$ small). Then $ax+by=au+bv$, $x\ne u$, so the solution is
+nontrivial in the sense of his Definition~3, and it meets two intervals. The error in the proof: for genus two the
+set $V$ supplied by Ruzsa has only \emph{trivial} solutions $j_x=j_u$, $j_y=j_v$, not only constant ones, so
+``$j_x=j_y=j_u=j_v$'' does not follow. T8 exhibits the solution for all $400$ shifts with $N=400$, and counts
+$0$, $216$, $5000$ nontrivial non-separated quadruples of cells at levels $1,2,3$ of the random-shift construction.
+\end{proof}
+\noindent Consequently his Theorem~2 is unproved for genus two (for genus one the argument is the cell method, and
+gives what Prop.~13 of the unified note gives). Whether its \emph{statement} holds for the Sidon equation is
+exactly the open question; Theorem~\ref{primes} says yes under RH. His Question~1 asks whether a Sidon set can have
+Fourier dimension $>1/2$: no, by Prop.~15 of the unified note or Theorem~\ref{L2g}.
+
+\section{Fourier decay forces solutions: $\Fs\le1/g$}
+\begin{theorem}\label{L2g}\st{proved}
+Let $g\ge2$, $a_1,\dots,a_g\in\R\setminus\{0\}$ and $L(x,y)=\sum_{j=1}^ga_j(x_j-y_j)$. Let $E\subset\R$ be closed.
+\begin{itemize}
+\item[(a)] If $\FF E>1/g$, then $E^{2g}$ contains a zero of $L$ in which any two variables with opposite
+ coefficients take different values; in particular $x_j\ne y_j$ for all $j$. For $g=2$, and for $a_1=\dots=a_g$
+ (the $B_g$ equation), such a zero is not Ruzsa-trivial. Hence $\Fs(\PP^{\rm Rz})\le1/g$ in these cases.
+\item[(b)] If $g\ge3$ and $\FF E>1/(g-1)$, then $E^{2g}$ contains a zero of $L$ with $2g$ pairwise distinct coordinates.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+Let $\mu$ be a probability on $E$ with $\abs{\widehat\mu(\xi)}\le C(1+\abs\xi)^{-\beta}$, $\frac1{2g}<\beta<\frac12$ (in (b):
+$\frac1{2g-2}<\beta$). Multiplying by a smooth bump keeps the decay, so $E$ is compact. $\mu$ has no atoms. Write
+$v=(x,y)\in\R^{2g}$, $c=(a,-a)$, $e(u)=e^{2\pi iu}$, $\phi(u)=(\sin\pi u/\pi u)^2$, so $\phi\ge0$, $\int\phi=1$,
+$\widehat\phi(\xi)=(1-\abs\xi)_+$, and $\phi_\eps=\eps^{-1}\phi(\cdot/\eps)$. For bounded Borel $w\ge0$ put
+\[\Lambda_\eps(w)=\int w(v)\,\phi_\eps(L(v))\,d\mu^{2g}(v).\]
+\emph{Step 1 (mass).} $\Lambda_\eps(1)=\int\widehat\phi(\eps\xi)\prod_j\abs{\widehat\mu(a_j\xi)}^2d\xi\uparrow
+\Lambda_0:=\int\prod_j\abs{\widehat\mu(a_j\xi)}^2d\xi$, finite because $2g\beta>1$ and positive because the integrand is
+continuous and equals $1$ at $0$.
+
+\emph{Step 2 (a pair with opposite coefficients carries no mass).} Let $i,i'$ be two variables with $c_{i'}=-c_i$
+and $w_\eta=1[\abs{v_i-v_{i'}}<\eta]$. Let $\nu$ be the law of $v_i-v_{i'}$ under $\mu\times\mu$, so $\widehat\nu=\abs{\widehat\mu}^2$,
+and $\sigma_\eta=1_{(-\eta,\eta)}\nu$. Then
+\[\Lambda_\eps(w_\eta)=\int\widehat\phi(\eps\xi)\,\widehat{\sigma_\eta}(-c_i\xi)\prod_{l\ne i,i'}\widehat\mu(-c_l\xi)\,d\xi,\qquad
+\Big|\prod_{l\ne i,i'}\widehat\mu(-c_l\xi)\Big|\le C'(1+\abs\xi)^{-(2g-2)\beta}.\]
+(i) $\|\widehat{\sigma_\eta}\|_\infty\le m_\eta:=\mu\times\mu\{\abs{v_i-v_{i'}}<\eta\}\to0$ as $\eta\to0$, since the diagonal is null.
+(ii) For $1<q<\infty$ with $2\beta q>1$: $\|\widehat{\sigma_\eta}\|_{L^q}\le A_q\|\widehat\nu\|_{L^q}<\infty$ uniformly in $\eta$.
+Indeed multiplication by $1_{(-\eta,\eta)}$ is, on the Fourier side, the operator $\frac i2(M_\eta HM_{-\eta}-M_{-\eta}HM_\eta)$
+with $H$ the Hilbert transform and $M_\eta$ a modulation, bounded on $L^q$ by M.~Riesz. To apply it to the measure
+$\nu$, mollify: $\nu_k=\nu*\psi_{1/k}$ has $\widehat{\nu_k}\in L^2\cap L^q$, $\widehat{\nu_k}\to\widehat\nu$ in $L^q$, and
+$1_{(-\eta,\eta)}\nu_k\to\sigma_\eta$ weakly because $\nu$ has no atoms; so $\widehat{1_{(-\eta,\eta)}\nu_k}\to\widehat{\sigma_\eta}$
+pointwise and Fatou gives the bound. (iii) Choose $p>q>1$ with $1-(2g-2)\beta<\frac1p<\frac1q<2\beta$; this is possible
+because $2g\beta>1$. By H\"older with $p'$ and $\|f\|_p\le\|f\|_q^{q/p}\|f\|_\infty^{1-q/p}$,
+\[\sup_{\eps}\Lambda_\eps(w_\eta)\le C''\,m_\eta^{\,1-q/p}\longrightarrow0\qquad(\eta\to0).\]
+\emph{Step 2$'$ (any pair, under the hypothesis of (b)).} Now $(2g-2)\beta>1$, so the law of $\sum_{l\ne i,i'}c_lv_l$ has
+a bounded continuous density $h$, and for any two variables
+$\Lambda_\eps(w_\eta)=\int_{\abs{v_i-v_{i'}}<\eta}(h*\phi_\eps)(-c_iv_i-c_{i'}v_{i'})\,d\mu\,d\mu\le\|h\|_\infty m_\eta\to0$.
+
+\emph{Step 3.} Let $\Pi$ be the set of pairs treated in Step 2 (resp.\ all pairs) and suppose $E^{2g}$ contains no zero of $L$
+with $v_i\ne v_{i'}$ for all $\{i,i'\}\in\Pi$. For $\eta>0$ the set $K_\eta=\{v\in E^{2g}:\abs{v_i-v_{i'}}\ge\eta\ \forall\{i,i'\}\in\Pi\}$ is
+compact and $L$ does not vanish on it, so $\abs L\ge\kappa_\eta>0$ there and
+$\Lambda_\eps(1_{K_\eta})\le\sup_{\abs u\ge\kappa_\eta}\phi_\eps(u)\le\eps/(\pi\kappa_\eta)^2\to0$. Therefore
+$\Lambda_0=\lim_\eps\Lambda_\eps(1)\le\sum_{\Pi}\sup_\eps\Lambda_\eps(w^{(i,i')}_\eta)$ for every $\eta$, and the right side
+tends to $0$. Contradiction with Step 1.
+
+\emph{Nontriviality.} A Ruzsa-trivial zero has every level set of zero coefficient sum. For $a_1=\dots=a_g$ a level set
+contains as many $x$'s as $y$'s, hence a pair with opposite coefficients. For $g=2$ a zero-sum subset of
+$\{a_1,a_2,-a_1,-a_2\}$ always contains two opposite numbers.
+\end{proof}
+\begin{remark}
+(a) For $g=2$, $a_1=a_2$ this is Prop.~15 of the unified note; the proof above replaces its injectivity argument by
+Step 2 and does not need the equation to be the Sidon equation. (b) With the bilinear Hilbert transform
+(Lacey--Thiele) in place of M.~Riesz, Step 2 should extend to every pair of variables at the threshold $2g\beta>1$,
+giving pairwise distinct solutions for $\FF E>1/g$ and all nonzero real $a_j$ \st{sketch; not written out}.
+(c) The threshold is the one of Liang--Pramanik's Theorem 1.2 ($2/(v+1)$ with $v+1=2g$ variables) and of
+Cruz's Theorem~1, but for a \emph{fixed} equation; positivity of $\prod_j\abs{\widehat\mu(a_j\xi)}^2$ is what makes this
+possible, and it is absent for equations such as $x+y=2z$ or $x+3y=2z+2w$, where Shmerkin's theorem and Prop.~13 of
+the unified note show that no such statement holds. (d) T7 checks the finite identity
+$\#\{L=0\}=m^{-1}\sum_k\prod_j\abs{\widehat{1_A}(a_jk)}^2$ in $\Z_m$ against brute force in four cases.
+\end{remark}
+
+\section{Lower bounds for Sidon and $B_g$ sets}
+\begin{proposition}\label{korner}\st{proved modulo K\H orner 2009, Thm 2.4}
+For $g\ge2$ there is a compact $E\subset\R$ with $\FF E\ge1/(2g-1)$ and no Ruzsa-nontrivial solution of
+$x_1+\dots+x_g=y_1+\dots+y_g$. In particular $\Fs(\text{Sidon})\ge1/3$.
+\end{proposition}
+\begin{proof}
+K\H orner's theorem with $q=2g-1$ gives a probability $\mu$ on $\T$ with $\abs{\widehat\mu(r)}\lesssim\abs r^{-1/(2q)+\eps}$
+and no nonzero integer relation $\sum_{j\le q+1}m_jx_j=0$ among $q+1=2g$ distinct points of the support. Choose an arc
+$I$ of length $<1/2$ with $\mu(I)>0$ and $\chi\in C^\infty(\T)$, $\chi\ge0$, $\chi=1$ on $I$, supported in an arc $J$ of
+length $<1$. The coefficients of $\chi\mu$ are $\widehat\chi*\widehat\mu(r)=O(\abs r^{-1/(2q)+\eps})$. Identify $J$ with an interval
+of $\R$ and let $\lambda$ be the image of $\chi\mu$; with $\theta\in C_c^\infty(\R)$ equal to $1$ on $J$ and supported
+in an interval of length $<1$, $\widehat\lambda(\xi)=\sum_r\widehat\theta(\xi-r)\widehat{\chi\mu}(r)$, which has the same decay.
+A nontrivial real solution in $\operatorname{supp}\lambda$, after cancelling equal points on the two sides, is a nonzero
+integer relation among at most $2g$ distinct points; pad with further points of the (infinite) support and zero
+coefficients.
+\end{proof}
+
+\begin{theorem}[logarithms of primes]\label{primes}\st{proved modulo RH and Lemma~\ref{explicit}}
+Assume the Riemann hypothesis. For every $g\ge2$ there is a compact set $E_g\subset[0,1]$ such that
+\begin{itemize}
+\item[(i)] $x_1+\dots+x_g=y_1+\dots+y_g$ with all points in $E_g$ implies that $(y_j)$ is a permutation of $(x_j)$
+ (for $g=2$: $E_2$ is a Sidon set; it contains no three-term progression and no parallelogram);
+\item[(ii)] $E_g$ carries a probability $\mu$ with $\abs{\widehat\mu(\xi)}\lesssim_\eps\abs\xi^{-1/(2g)+\eps}$ for every $\eps>0$, and
+ $\HH E_g\le1/g$.
+\end{itemize}
+So $E_g$ is a Salem set of dimension $1/g$, and with Theorem~\ref{L2g}: $\Fs=\delta=1/g$ for the $B_g$ equation under RH.
+\end{theorem}
+\begin{lemma}\label{explicit}\st{standard under RH; not checked against a reference line by line}
+Assume RH. There is an absolute $C_0$ such that for $2\le A<B\le4A$ and $t\in\R$
+\[\Big|\sum_{A<p\le B}p^{-it}-\int_A^B\frac{u^{-it}}{\log u}\,du\Big|\le C_0\,A^{1/2}\log^2\!\big(A(2+\abs t)\big).\]
+\end{lemma}
+\noindent\emph{Derivation.} Apply the truncated Perron formula to $-\frac{\zeta'}{\zeta}(s+it)$ and move the contour as in
+the proof of the explicit formula: $\sum_{n\le x}\Lambda(n)n^{-it}=\frac{x^{1-it}}{1-it}-\sum_{\abs{\gamma-t}\le T}\frac{x^{\rho-it}}{\rho-it}
++O\big(\frac xT\log^2(xT(2+\abs t))+\log x\big)$. Under RH $\abs{x^{\rho-it}}=x^{1/2}$, and
+$\sum_{\abs{\gamma-t}\le T}\abs{\rho-it}^{-1}\ll\log^2(T+\abs t+2)$ since there are $O(\log(\abs u+2))$ zeros with
+$\gamma\in[u,u+1]$. Take $T=x$, remove prime powers ($O(x^{1/2})$) and sum by parts against $1/\log u$.
+
+\begin{proof}[Proof of Theorem~\ref{primes}]
+\emph{Construction.} Let $c_g=2^{-g-2}/g$, $\eta_n=c_gN_n^{-g}$, with integers $N_1$ large and $N_{n+1}\ge\exp(N_n)$.
+For a prime $p\in(N_n,2N_n]$ put $x_p=\log(p/N_n)\in(0,\log2]$ and $J_n(p)=[x_p,x_p+\eta_n]$. Distinct primes
+give disjoint intervals ($\log(p'/p)\ge1/(4N_n)>\eta_n$). Let $X_1$ be all primes in $(N_1,2N_1]$ and
+\[X_{n+1}=\{p'\in(N_{n+1},2N_{n+1}]\text{ prime}:\ J_{n+1}(p')\subset J_n(p)\text{ for some }p\in X_n\},\qquad
+E=\bigcap_n\bigcup_{p\in X_n}J_n(p).\]
+The children of $p$ are the primes in $[A_p,B_p]$, $A_p=N_{n+1}e^{x_p}$, $B_p=A_pe^{\eta_n-\eta_{n+1}}$; write $c(p)$ for their
+number. Masses: $w(p)=1/\abs{X_1}$ on $X_1$, $w(p')=w(p)/c(p)$; $\mu$ is the probability with $\mu(J_n(p))=w(p)$, and
+$\nu_n=\sum_{p\in X_n}w(p)\delta_{x_p}$.
+
+\emph{(i).} If $p_1,\dots,p_g,q_1,\dots,q_g\in(N,2N]$ are primes with $\prod p_j\ne\prod q_j$ then
+$\abs{\sum\log p_j-\sum\log q_j}\ge\log(1+(2N)^{-g})>2^{-g-1}N^{-g}=2g\,c_gN^{-g}$ (T6a: the minimum over all pairs of
+products is $0.66N^{-2}$ for $g=2$, $N=400$, and $11.3N^{-3}$ for $g=3$, $N=40$). Let $x_j,y_j\in E$ with $\sum x_j=\sum y_j$
+and let $p^{(n)}_j,q^{(n)}_j\in X_n$ be the primes whose intervals contain them. Then
+$\abs{\sum\log p^{(n)}_j-\sum\log q^{(n)}_j}\le g\eta_n<2gc_gN_n^{-g}$, so $\prod p^{(n)}_j=\prod q^{(n)}_j$ and by unique
+factorisation $q^{(n)}_j=p^{(n)}_{\pi_n(j)}$ for a permutation $\pi_n$. Some $\pi$ occurs for infinitely many $n$, and
+then $\abs{y_j-x_{\pi(j)}}\le\eta_n\to0$.
+
+\emph{Counting children.} By Lemma~\ref{explicit}, $\sum_{A_p<p'\le B_p}p'^{-it}=M_p(t)+R_p(t)$ with
+$M_p(t)=\int_{A_p}^{B_p}u^{-it}du/\log u$ and $\abs{R_p(t)}\le C_0(2N_{n+1})^{1/2}\log^2(2N_{n+1}(2+\abs t))$. Here
+$M_p(0)\ge N_{n+1}\eta_n/(2\log4N_{n+1})$, so
+\[\frac{\abs{R_p(t)}}{M_p(0)}\le\rho_n(t):=\frac{C_1\log^3\!\big(N_{n+1}(2+\abs t)\big)}{\eta_n\,N_{n+1}^{1/2}}
+\le C_2\,N_{n+1}^{-1/2}\log^{g+3}\!\big(N_{n+1}(2+\abs t)\big),\]
+using $N_n\le\log N_{n+1}$. For $N_1$ large $\rho_n(0)\le1/2$, so $c(p)\ge\frac12M_p(0)\ge1$ and $E\ne\emptyset$.
+
+\emph{Two bounds for $\widehat{\nu_{n+1}}$.} Let $t=2\pi\xi$. Since $c(p)=M_p(0)+R_p(0)$,
+\[\widehat{\nu_{n+1}}(\xi)=N_{n+1}^{it}\sum_{p\in X_n}w(p)\frac{M_p(t)+R_p(t)}{M_p(0)+R_p(0)}
+=N_{n+1}^{it}\sum_{p\in X_n}w(p)\frac{M_p(t)}{M_p(0)}+O\big(2\rho_n(t)+2\rho_n(0)\big).\]
+(A) Integrating by parts, $\abs{M_p(t)}\le6N_{n+1}/(\abs t\log N_{n+1})$, hence
+$\abs{M_p(t)}/M_p(0)\le\min(1,C_3/(\abs t\eta_n))$ and
+\begin{equation}\label{simple}\abs{\widehat{\nu_{n+1}}(\xi)}\le\min\big(1,C_3/(\abs t\eta_n)\big)+4\rho_n(t).\end{equation}
+(B) Substituting $u=A_ps$ and using $1/\log(A_ps)=(1+O(\eta_n))/\log A_p$ for $1\le s\le e^{\eta_n}$,
+$M_p(t)/M_p(0)=A_p^{-it}(G_n(t)+O(\eta_n))$ with $G_n(t)=(e^{\eta'}-1)^{-1}\int_1^{e^{\eta'}}s^{-it}ds$,
+$\eta'=\eta_n-\eta_{n+1}$, $\abs{G_n(t)}\le\min(1,6/(\abs t\eta_n))$. As $A_p^{-it}=N_{n+1}^{-it}e^{-itx_p}$,
+\begin{equation}\label{tele}\widehat{\nu_{n+1}}(\xi)=G_n(t)\,\widehat{\nu_n}(\xi)+O\big(\eta_n+\rho_n(t)+\rho_n(0)\big).\end{equation}
+Finally $\abs{\widehat\mu(\xi)-\widehat{\nu_m}(\xi)}\le2\pi\abs\xi\eta_m$ for every $m$.
+
+\emph{Decay.} Let $N_n^g\le\abs\xi<N_{n+1}^g$, $n\ge2$. First, $\abs{\widehat\mu(\xi)}\le\abs{\widehat{\nu_{n+1}}(\xi)}+O(N_{n+1}^{-1/2}\log^{g+3}N_{n+1})$:
+for $\abs\xi\le N_{n+1}^{g-1/2}$ use $m=n+1$; otherwise use $m=n+2$ and \eqref{tele} at level $n+1$ with $\abs{G_{n+1}}\le1$.
+This error is $\lesssim\abs\xi^{-1/(2g)}\log^{g+3}\abs\xi$ (if $\abs\xi\le N_{n+1}^{g/2}$ it is below $N_{n+1}^{-1/4}\le\abs\xi^{-1/(2g)}$;
+otherwise $\log N_{n+1}\le\frac2g\log\abs\xi$). The same remark bounds $\rho_n(t)$.
+
+Case $\abs\xi\ge N_n^{2g^2}$: by \eqref{simple}, $\abs{\widehat{\nu_{n+1}}(\xi)}\lesssim N_n^g/\abs\xi+\rho_n(t)\lesssim\abs\xi^{-1+1/(2g)}+\rho_n(t)$.
+
+Case $\abs\xi=N_n^{g+b}$, $0\le b\le2g^2-g$: by \eqref{simple} at level $n$,
+$\abs{\widehat{\nu_n}(\xi)}\lesssim N_{n-1}^g/N_n^g+\rho_{n-1}(t)\lesssim N_n^{-1/2}\log^{g+3}N_n$, and by \eqref{tele}
+\[\abs{\widehat{\nu_{n+1}}(\xi)}\lesssim N_n^{-1/2-b}\log^{g+3}N_n+\eta_n+\rho_n(t),\]
+while $\abs\xi^{-1/(2g)}=N_n^{-1/2-b/(2g)}$ and $\eta_n=c_gN_n^{-g}\le\abs\xi^{-1/(2g)}$ in this range. Altogether
+$\abs{\widehat\mu(\xi)}\lesssim\abs\xi^{-1/(2g)}\log^{g+3}\abs\xi$.
+
+\emph{Hausdorff dimension.} $E$ is covered by at most $N_n$ intervals of length $c_gN_n^{-g}$.
+\end{proof}
+\begin{remark}\label{rhremarks}
+(a) Unconditionally the same proof gives $\FF E_g\ge2(1-\Theta)/g$ with $\Theta=\sup\operatorname{Re}\rho$, which is empty
+without a zero-free strip \st{sketch}. A zero $\beta_0+i\gamma_0$ with $\beta_0>1/2$ produces a coefficient of size
+$N^{\beta_0-1}$ at $\xi=\gamma_0/2\pi$ in every stage.
+(b) For a general integer equation $c\cdot x=0$ the logarithms of primes in $(N,2N]$ have exactly the Ruzsa-trivial
+solutions (the exponent of each prime in $\prod p_i^{c_i}$ is the coefficient sum of a level set) and separation
+$N^{-\|c\|_1/2}$, giving $\Fs(\PP^{\rm Rz}_c)\ge2/\|c\|_1$ under RH. This equals $1/g$ only for the $B_g$ equations.
+(c) T6b: for $N=10^4,10^5,10^6$ and $2000$ random frequencies in $[N^{3/4},N^2]$,
+$\max\abs{\sum_{N<p\le2N}p^{-2\pi i\xi}}/\sqrt{\pi(2N)-\pi(N)}=3.01,\ 2.94,\ 2.64$, the same as for random sets of integers of
+equal size ($2.79,2.72,2.82$); a planted bias (primes with $\cos(\gamma\log p)>0$) gives $14,41,119$. T6c: a two-stage
+instance ($N_1=10$, $N_2=10^7$, $1125$ points) has $\sup\abs{\widehat{\nu_2}}=3.5/\sqrt{1125}$ over $\xi\ge30/\eta_1$;
+equally spaced children give a coefficient $0.25$ (one of four parents fully aligned).
+(d) I did not find this construction in the literature I could reach; Ruzsa's use of $\log p$ for infinite Sidon
+sequences is the obvious ancestor. No novelty is claimed.
+\end{remark}
+
+\section{Why $1/3$, and what an unconditional proof needs}\label{barrier}
+Consider nested constructions: level-$n$ cells $[a/P_n,(a+1)/P_n]$, $a\in A_n\subset\Z$, with
+$A_{n+1}=\bigcup_{a\in A_n}(M_{n+1}a+D_a)$, $D_a\subset[0,M_{n+1})$. Call a quadruple of cells \emph{near} if it contains
+real points with $x_1+x_4=x_2+x_3$ ($\abs{a_1+a_4-a_2-a_3}\le1$ suffices) and \emph{trivially paired} if
+$(a_1,a_4)=(a_2,a_3)$ or $(a_1,a_4)=(a_3,a_2)$. A nontrivial solution in the limit set lies, at every deep level, in a near
+quadruple that is not trivially paired; so the limit set is Sidon if no infinite nested chain of such quadruples exists.
+
+\begin{proposition}[one-step certification forces lacunarity]\label{onestep}\st{proved}
+Suppose every near quadruple of level-$(n+1)$ cells whose members have a common parent or two parents is trivially
+paired, and every $D_a$ has at least $L$ elements. Then $\abs{A_n}\,L(L-1)\le M_{n+1}$.
+\end{proposition}
+\begin{proof}
+For $a\in A_n$ and $d>d'$ in $D_a$ consider $d-d'\in[1,M_{n+1})$. If two different triples $(a,d,d')$, $(b,e,e')$ had
+$\abs{(d-d')-(e-e')}\le1$, the difference sets of the two pairs of cells, intervals of length $2$ centred at
+$d-d'$ and $e-e'$, would meet, giving $x_1-x_2=x_3-x_4$ with $x_1,x_2$ in the cells $d,d'$ of $a$ and $x_3,x_4$ in the
+cells $e,e'$ of $b$: a near quadruple that is not trivially paired. So the $\abs{A_n}L(L-1)/2$ differences are
+$2$-separated in $[1,M_{n+1})$.
+\end{proof}
+\noindent With $\abs{A_n}\approx P_n^\sigma$, $L\approx M_{n+1}^\sigma$ this gives $M_{n+1}\ge P_n^{\sigma/(1-2\sigma)}$: the scales must grow
+like $P_{n+1}\ge P_n^{(1-\sigma)/(1-2\sigma)}$, the exponent is $2$ at $\sigma=1/3$ and tends to $\infty$ at $\sigma=1/2$.
+This is the quantitative form of $d_{\rm cell}=0$. The transfer theorem of the unified note needs
+$\log M_{n+1}=o(\log P_n)$ because its increments are bounded by $\abs{A_n}^{-1/2}$ uniformly up to frequency
+$P_{n+1}$; with independent randomisation per cell and $M_{n+1}=P_n^\gamma$ one gets at best Fourier dimension
+$\gamma/((1+\gamma)(1+2\gamma))\le3-2\sqrt2\approx0.17$ \st{heuristic}.
+
+\smallskip\noindent\textbf{Why $1/3$.} A model in which the positions at each scale are random has, in dimension $\sigma$,
+a set of solutions of dimension $4\sigma-1$ in $E^4$. It can be removed by deleting a subset of $E$ of
+dimension $4\sigma-1$, which is smaller than $E$ exactly when $\sigma<1/3$. This is the deletion method;
+K\H orner's exponent $1/(2q)$ for $q+1$ points is the same count ($\,(q+1)\sigma-1<\sigma$). In single-scale form:
+a random set of density $m^{-2/3-\eps}$ in $[0,m)$ has $\approx m^{1/3-4\eps}$ near quadruples, fewer than its
+$m^{1/3-\eps}$ points. Above $1/3$ every random-like model has more near quadruples than points
+($\abs A^4/m>\abs A$), and they proliferate from scale to scale; they must be excluded by structure.
+
+\smallskip\noindent\textbf{Structure without margin: flat, not separated.} A Singer set $S\subset\Z_m$, $m=q^2+q+1$, is
+Sidon with $\abs{\widehat{1_S}(k)}^2=q$ for all $k\ne0$ (T5: verified for $q=5,7,11,13$ to $10^{-14}$). But every nonzero
+residue is a difference, so there are $\approx m$ quadruples with $s_1+s_4-s_2-s_3=\pm1$ (T5: $36,64,164,216$ for
+$m=31,57,133,183$): nothing is certified at the scale $1/m$.
+
+\smallskip\noindent\textbf{Structure with margin: separated, not flat.} The dilate $3S\subset\Z_{3m}$ has no near quadruple and
+$\abs{\widehat{1_{3S}}(m)}=\abs S$ (T5). The same happens for digit constructions with ``no carries'':
+\begin{proposition}[an exact Sidon set from $\mathbb F_p{[[t]]}$]\label{fpt}\st{proved}
+Let $p$ be an odd prime, $K=2p$. For $x=\sum_{j\ge0}x_jt^j\in\mathbb F_p[[t]]$ let $y=x^2=\sum y_jt^j$ and, with digits read in
+$\{0,\dots,p-1\}$, $\Phi(x)=\sum_{j\ge0}\big(x_jK^{-(2j+1)}+y_jK^{-(2j+2)}\big)$. Then $E_p=\Phi(\mathbb F_p[[t]])$ is a compact
+Sidon set of Hausdorff and box dimension $\log p/(2\log2p)\to\frac12$, and $\FF E_p=0$: every probability $\lambda$ on $E_p$ has
+$\abs{\widehat\lambda(K^{2n+1})}\ge\sin(\pi/4p)$ for all $n$.
+\end{proposition}
+\begin{proof}
+Sums of two points have base-$K$ digits $\le2p-2=K-2$, and expansions with digits $\le K-2$ are unique. So
+$\Phi(x)+\Phi(x')=\Phi(z)+\Phi(z')$ implies $x+x'=z+z'$ and $x^2+x'^2=z^2+z'^2$ in $\mathbb F_p[[t]]$, hence $xx'=zz'$ and
+$(X-x)(X-x')=(X-z)(X-z')$ over an integral domain: $\{x,x'\}=\{z,z'\}$. Since $y_j$ depends on $x_0,\dots,x_j$ only,
+$\Phi$ is continuous and the level-$n$ pieces are $p^n$ sets of diameter $<K^{-2n}$ with gaps $\ge K^{-2n-1}/2$, which gives the
+dimension. For $\xi=K^{2n+1}$ all digits before $y_n$ contribute integers to $\xi\Phi(x)$, the digit $y_n$ contributes
+$y_n/K\in[0,\frac{p-1}{2p}]$ and the tail less than $\frac1{4p}$; so $e(-\xi u)$, $u\in E_p$, lies in an arc of angle
+$\pi-\frac\pi{2p}$, whose convex hull stays at distance $\sin(\pi/4p)$ from $0$.
+\end{proof}
+\noindent T4: exact points for $(p,n)=(3,4),(5,3),(7,3)$ have $0$ coincident pair sums; the controls $y=2x$ and
+$y_j=x_j^2$ (a product set) have thousands; the level-$n$ labels alone have $436$, $1127$, $9614$ (the truncated ring
+$\mathbb F_p[t]/(t^n)$ has zero divisors, so this exact Sidon set is not certified at any finite level either);
+$\abs{\widehat\mu(K^3)}=0.67,0.61$ for $p=3,5$. A product of Sidon digit sets is never Sidon: it contains the rectangles
+$(a,a'),(b,b'),(a,b'),(b,a')$.
+
+\smallskip\noindent\textbf{What is needed.} Arbitrarily large $m$ and $A\subset[0,m)\cap\Z$ with
+(i) $\abs{a_1+a_4-a_2-a_3}\ge2$ for nontrivial quadruples and (ii) $\big|\sum_{a\in A}e(a\theta)\big|\le\abs A\,m^{-\sigma/2+\eps}$ away
+from $\theta\in\Z$, with the cells $[a,a+1]$ \emph{full}. Given such sets for all scales one runs the nested scheme of
+Theorem~\ref{primes} with super-exponential scale ratios (then (ii) at the new level beats everything coarser and
+no independence is used), and obtains $\Fs(\text{Sidon})\ge\sigma$ \st{sketch: the proof of Theorem~\ref{primes} is the
+instance $A=\{\lfloor\log(p/N)/\eta\rfloor\}$}. There is no $L^4$ obstruction to (i)+(ii) at $\sigma=1/2$: (i) only asks
+that $\int\abs{\widehat{1_A}}^4\cos2\pi\theta\,d\theta=0$. Deletion gives $\sigma=1/3$; logarithms of primes give
+$\sigma=1/2$ under RH; I found no unconditional example with $\sigma>1/3$. Things tried that fail: dilates and cut-and-project
+images of lattice Sidon sets (Bohr-set peak at frequency $\approx1/\text{separation}$); $\{Ks+(cs\bmod K)\}$ (a Bohr set in
+disguise); $\{p\,b(p)\}$ with random cofactors (the mean still carries $\sum p^{-it}$); $C_4$-free products of two prime
+sets (size $N^{3/4}$ at resolution $N^{-2}$ but expander bound only $N^{-1/8}$); $\log(\theta+a)$ and $a+\theta a^2$
+(separation $N^{-3}$, i.e.\ $1/3$ again).
+
+\section{The corrected conjecture and the table}\label{corrected}
+\noindent\textbf{Conjecture C} \st{conjectured with evidence}. For a finite system of translation-invariant linear
+equations with integer coefficients, $\Fs(\PP^{\rm Rz})=\delta(\PP^{\rm Rz})$.
+
+\smallskip\noindent The restrictions are all necessary for the statement in this form: integer coefficients
+(Prop.~\ref{irr}), finitely many equations (Prop.~\ref{family}), Ruzsa's notion (Prop.~\ref{distinct}).
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+pattern & $\delta$ & $\Fs$ known & status of $\Fs=\delta$\\
+\midrule
+one positive coefficient ($x+y=2z$, $k$-APs) & $1$ & $1$ (Shmerkin; unified Thm D) & true\\
+genus 1, two-sided, e.g.\ $3x+y=2z+2w$ & $[0.5608,1]$ (H--S; Ruzsa) & $[\delta,1]$ (unified Prop.~13, Thm U) & $\ge$ true, $\le$ open\\
+Sidon $x+y=u+v$ & $1/2$ & $[1/3,1/2]$; $=1/2$ under RH & $\le$ true, $\ge$ open\\
+$B_g$ & $1/g$ & $[\frac1{2g-1},\frac1g]$; $=\frac1g$ under RH & $\le$ true, $\ge$ open\\
+$a(x-y)=b(z-w)$, $a\ne b$ integers & $\le1/2$; $=1/2$ from memory & $[1/3,1/2]$ & $\Fs\le1/2$ proved\\
+$x-y=\alpha(z-w)$, $\alpha\notin\mathbb Q$ & $1$ & $\le1/2$ & false\\
+rational convex family, $v$ terms & $0$ & $[1/v,2/(v+1)]$ & false\\
+Ruzsa's equation, distinct solutions & $\ge\frac{\log d}{\log d^2k}$ & $\le\frac1{k-1}$ & false ($k=4,d=5$)\\
+\bottomrule
+\end{tabular}\end{center}
+For $3x+y=2z+2w$ the consequence $\Fs\ge0.5608687$ uses only the abstract of Hametner--Solymosi (arXiv:2609.13972)
+and the transfer of the unified note \st{proved modulo both}; it shows that the value $1/2$ in Cruz's Theorem~2 is not
+the truth for genus one.
+
+\smallskip\noindent\textbf{Smallest open cases.} (1) $\Fs(\text{Sidon})\ge1/2$ without RH; even $\Fs(\text{Sidon})>1/3$.
+(2) $\Fs\le\delta$ for one genus-one two-sided equation, e.g.\ $3x+y=2z+2w$: is there a Salem set of dimension $1$
+without solutions? If $r(N)=N^{1-o(1)}$ there (unknown), yes. (3) Higher order: for the system
+$x_1-x_2=x_3-x_4=x_5-x_6$ (no difference represented three times) $\delta=1/2$, while the Fourier method
+gives at best a bound of the type $2/3$ ($\widehat\nu\in L^{3/2}$); I did not prove an upper bound and do not know whether
+$\Fs>1/2$ is possible \st{open}. $k$-term progressions are not a test: $\delta=\Fs=1$.
+
+\section{Prior art}
+Read in this session: Cruz arXiv:2411.06302 (all 23 pages); Liang--Pramanik arXiv:2006.10941 (pp.~1--6: Definition 1.1,
+Theorem 1.2, remarks on K\H orner); K\H orner, Ann.\ Inst.\ Fourier 59 (2009) 1291--1319 (pp.~1--6: Lemma 2.1, Lemma 2.3,
+Theorems 2.4, 2.6); Bukh arXiv:math/0703767 (pp.~1--2: Ruzsa's $R(N)=O(N^{1/2})$ and his digit example);
+Hametner--Solymosi arXiv:2609.13972 (abstract). From search summaries only: Potgieter arXiv:1005.1210 (a
+\L aba--Pramanik type theorem for ``Salem-type'' subsets of $\Z$) and arXiv:1602.01634 (a map from sparse subsets of
+$\Z$ to compact sets preserving dimension properties and progressions; keywords include Fourier dimension and
+parallelograms) --- these relate integer density-with-Fourier-decay to continuum statements but, as far as the
+summaries show, do not state $\Fs=\delta$; Bailleul--Riblet arXiv:2503.22630 (Sidon sets of Hausdorff dimension $1$).
+From memory: Ruzsa's papers themselves, Keleti, Shmerkin, Lacey--Thiele, M.~Riesz, the explicit formula.
+I found no statement of ``Fourier dimension of avoiding sets equals the integer exponent'' as a conjecture; Cruz's
+sentence that ``the Fourier dimension is directly tied to known cardinality bounds'' for his method is the nearest.
+
+\section{Not done}
+A written proof of Remark after Theorem~\ref{L2g}(b) (bilinear Hilbert transform); a reference check of
+Lemma~\ref{explicit}; any unconditional improvement of $1/3$; the exponent in the remark after Prop.~\ref{irr}; upper
+bounds for systems; the proofs of K\H orner's Theorem 2.4, Liang--Pramanik's Theorem 1.2 and Hametner--Solymosi's bound
+(quoted, not verified); Potgieter's papers in full; Ruzsa's lower bound $r(N)\gg N^{1/2}$ for genus-two equations with
+$a\ne b$ (quoted via Bukh's introduction, which states it for the Sidon case only --- the entry in the table for
+$a\ne b$ is from memory); Lean.
+\end{document}
