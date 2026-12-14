@@ -16,3 +16,6 @@
 * [Crease · Unbounded multiplicity after reweighting](square-obstruction.md)
 * [Crease · What can a linear observation identify?](linear.md)
 * [Prescribed infinite families of weights](extension.md)
+* [Symmetric square · Formal series, rotations and state memory](spectral-explore.md)
+* [Symmetric square · Independent review and local density obstruction](spectral-review.md)
+* [Symmetric square · The cost of finite precision](spectral-barrier.md)

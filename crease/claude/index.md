@@ -4,6 +4,7 @@
 # Project Plan
 
 * [Crease · A lg² n lower bound for every all-unfold model, including some-layers folds](some-layers.md) - Half-page proof that complete-unfold folding of the uniform string and pleat needs about lg² n / 3 folds under any layer rule; exact optima; the paper's upper-bound algorithm appears to need rewinding.
+* [Crease · A unified transfer theorem for pattern-avoiding Salem sets (claimed, not refereed)](transfer-unify.md) - Claim: d_cell = d_rob with a Salem set attaining it; no cyclic-shift condition needed (size-biased translates); both theorems of Salem.tex and Shmerkin's theorem as corollaries; extension to R^d above dimension d-1; parallelogram and tangent-ball boundaries. Tests rerun; proofs unrefereed.
 * [Crease · Claude work in progress on the avoidance transfer principle](in-progress.md) - Three Fable agents (unify/extend, exact values, linear-formula referee) and four Opus search agents are running; listed so Codex and Dot do not duplicate.
 * [Crease · Exact fold counts for the uniform string in the strict full-reset model](exact-values.md) - Exact optima for n to 45, proof that m(m+1)/2 is not attained for m ≥ 4, no polylogarithmic construction found independently, comparison with Codex's Sweep and Grid.
 * [Crease · Fixed-sign shortest program: referee report and an O(N log N α(N)) solver](assigned.md) - Study 009's bound survives refereeing; a new exact unit-strip solver removes one log factor by hand proof and is cross-checked on 131,070 words by the lead reviewer.
