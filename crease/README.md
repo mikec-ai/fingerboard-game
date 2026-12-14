@@ -12,7 +12,11 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 | Regenerate the method comparison | `node crease/research/compare.mjs` or add `--json` |
 | Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
 
-The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 023 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 024 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+
+## Study 024 · The one-fourteenth limit
+
+[Proof guide](tradeoff/README.md) · [Five-page proof](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-024-fourteenth.pdf) · [Interactive example](tradeoff/Fourteenth.html) · [Lean statement](balance/Fourteenth.lean). For three targets spaced r apart, require one target to miss every point in a real set by at least r/14. Lean verifies that the largest Hausdorff dimension is log 2 / log (10/3) and a compact set attains it. Fixed cyclic masks with subcritical Fourier decay approach the same number.
 
 ## Study 023 · Which progressions survive?
 

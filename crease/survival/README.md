@@ -58,7 +58,9 @@ The standard comparison of Fourier and Hausdorff dimension used to call E a Sale
 
 ## Extra estimate for masks that pass in one cut
 
-[decide.py](decide.py) reports `lean_lower_bound` and, for K ≥ 2, a rational `witness_ratio` giving an upper bound on ε. For one-cut masks, equality with the optimal ε rests on this **hand argument**.
+**Follow-up.** [Study 024](../tradeoff/README.md) now proves the full pair and triple criterion in [Lean](../balance/Threshold.lean). The cumulative build also imports Mathlib.Analysis.MeanInequalities.
+
+[decide.py](decide.py) reports `lean_lower_bound` and, for K ≥ 2, a rational `witness_ratio` giving an upper bound on ε. For one-cut masks, the original **hand argument** for equality with the optimal ε follows.
 
 Maximize R = |z−x| / |x+z−2y| over nonconstant triples. If y is outside the interval with endpoints x,z the ratio is at most one. Otherwise take x ≤ y ≤ z and work in units of the first split. Write g for the minimum cyclic gap and h = (M−g+1)/M.
 

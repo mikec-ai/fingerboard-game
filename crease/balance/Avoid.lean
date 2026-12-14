@@ -43,7 +43,7 @@ private def protectedLevel (a : Level) : Prop :=
   ∀ i j k : Fin a.N, labelNear (a.labels i).val (a.labels j).val (a.labels k).val →
     endpointPattern (a.labels i).val (a.labels j).val (a.labels k).val
 
-private theorem child_label (a : Level) (d : Mask) (f : Fin a.N → Fin d.M)
+theorem child_label (a : Level) (d : Mask) (f : Fin a.N → Fin d.M)
     (i : Fin (refineLevel a d f).N) :
     ∃ p : Fin a.N, ∃ u : Fin d.K, ((refineLevel a d f).labels i).val =
       ((d.digit u).val + (f p).val) % d.M + d.M * (a.labels p).val := by
@@ -80,7 +80,7 @@ theorem four_safe : delayedSafe fourMask := by
   unfold delayedSafe labelNear endpointPattern
   decide
 
-private theorem scaled {a : Level} {i : Fin a.N} {x : ℝ} (hx : x ∈ piece a i) :
+theorem scaled {a : Level} {i : Fin a.N} {x : ℝ} (hx : x ∈ piece a i) :
     ((a.labels i).val:ℝ) ≤ x * a.P ∧ x * a.P ≤ (a.labels i).val + 1 := by
   have hp : 0 < (a.P:ℝ) := Nat.cast_pos.mpr a.positive
   obtain ⟨hl,hr⟩ := hx
@@ -164,13 +164,13 @@ theorem four_avoids (a : ℕ → Level) (start : a 0 = root)
   delayed_avoids (masks := fun _ => fourMask) (fun _ => four_safe) a start step hx hy hz eq
 
 /-- A point in a child of p, with coordinates scaled by the child grid. -/
-private def below (a : Level) (m : Mask) (f : Fin a.N → Fin m.M)
+def below (a : Level) (m : Mask) (f : Fin a.N → Fin m.M)
     (p : Fin a.N) (x : ℝ) : Prop :=
   ∃ u : Fin m.K,
     let j := ((m.digit u).val + (f p).val) % m.M + m.M * (a.labels p).val
     (j:ℝ) ≤ x * (refineLevel a m f).P ∧ x * (refineLevel a m f).P ≤ (j:ℝ) + 1
 
-private theorem finer {a : Level} {m : Mask} (f : Fin a.N → Fin m.M)
+theorem finer {a : Level} {m : Mask} (f : Fin a.N → Fin m.M)
     {x : ℝ} (hx : x ∈ ⋃ i, piece (refineLevel a m f) i) :
     ∃ p, x ∈ piece a p ∧ below a m f p x := by
   obtain ⟨i,hi⟩ := mem_iUnion.mp hx

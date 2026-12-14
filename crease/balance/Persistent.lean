@@ -99,19 +99,29 @@ def universalAvoidance (d : Mask) : Prop :=
     (∀ n, ∃ f, a (n+1) = refineLevel (a n) d f) →
     ∀ x ∈ limitSet a, ∀ y ∈ limitSet a, ∀ z ∈ limitSet a, x + z = 2*y → x = z
 
-theorem realizes_obstruction (h : obstructed m) : ¬ universalAvoidance m := by
-  obtain ⟨s,g,i,j,k,b,c,d,hb,hc,hd,eq,ne⟩ := h
+/-- One prefix subdivision. All endpoints allowed by the same local
+choice survive together in one history, even in a shared root cell. -/
+theorem keep_one (s : Fin m.M) (g : Fin m.K → Fin m.M) :
+    ∃ a : ℕ → Level, a 0 = root ∧
+      (∀ n, ∃ f, a (n+1) = refineLevel (a n) m f) ∧
+      ∀ (i : Fin m.K) (b : ℕ), allows m (g i) b →
+        (((residue m s i + b:ℕ) : ℝ) / m.M) ∈ limitSet a := by
   let t := initial s g
   have steps : ∀ n, ∃ f, history t (n+1) = refineLevel (history t n) m f := by
     rintro (_|n)
     · exact ⟨fun _ => s,rfl⟩
     · simp only [history, Function.iterate_succ_apply']
       exact ⟨_, rfl⟩
+  exact ⟨history t, rfl, steps, fun i b hb => in_limit (initial_keeps s g i b hb)⟩
+
+theorem realizes_obstruction (h : obstructed m) : ¬ universalAvoidance m := by
+  obtain ⟨s,g,i,j,k,b,c,d,hb,hc,hd,eq,ne⟩ := h
+  obtain ⟨a,start,steps,keep⟩ := keep_one s g
   have hm : 0 < (m.M:ℝ) := Nat.cast_pos.mpr (lt_of_lt_of_le (by decide) m.base)
   intro safe
-  have same := safe (history t) rfl steps
-    _ (in_limit (initial_keeps s g i b hb)) _ (in_limit (initial_keeps s g j c hc))
-    _ (in_limit (initial_keeps s g k d hd)) (by
+  have same := safe a start steps
+    _ (keep i b hb) _ (keep j c hc)
+    _ (keep k d hd) (by
       rw [← add_div, ← mul_div_assoc]
       exact congrArg (fun z : ℝ => z / m.M) (by exact_mod_cast eq))
   apply ne

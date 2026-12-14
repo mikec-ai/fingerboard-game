@@ -72,7 +72,8 @@ def expected(m):
     return sorted(accepted)
 
 
-def evaluate(work, mathlib):
+def evaluate(work, mathlib, *, harness=HARNESS):
+    """Compile local imports from the harness or use an existing Lean build."""
     env = os.environ.copy()
     lean = 'lean'
     if mathlib is not None:
@@ -107,9 +108,9 @@ def evaluate(work, mathlib):
             (work / src.name).write_text(text)
             run('-o', output.name, src.name)
 
-        build('Decision')
-        build('Gain')
-    return json.loads(run('--stdin', source=HARNESS))
+        for name in re.findall(r'(?m)^import (\w+)$', harness):
+            build(name)
+    return json.loads(run('--stdin', source=harness))
 
 
 def main():

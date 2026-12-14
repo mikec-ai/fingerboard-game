@@ -1,7 +1,7 @@
 import Gaps
 
-/-! Place the distance-two pair at 0 and 2 on the first grid. The
-left parent then retains 1 and M−1 while the other retains 0. -/
+/-! Place the pair at 0 and d on the first grid. The
+left parent then retains d−1 and M−1 while the other retains 0. -/
 namespace Crease.Balance
 
 private theorem retained (a : Level) (m : Mask) (f : Fin a.N → Fin m.M)
@@ -15,12 +15,12 @@ private theorem retained (a : Level) (m : Mask) (f : Fin a.N → Fin m.M)
   rw [show j.divNat = p from congrArg Prod.fst h,
       show j.modNat = i from congrArg Prod.snd h]
 
-theorem sharp_cells (m : Mask)
-    (pair : ∃ i j : Fin m.K, gap m i j = 2) :
+theorem pair_cells (m : Mask) (d : ℕ) (hd : 2 ≤ d)
+    (pair : ∃ i j : Fin m.K, gap m i j = d) :
     ∃ s : Fin m.M, ∃ g : Fin (refineLevel root m (fun _ => s)).N → Fin m.M,
       let a := refineLevel (refineLevel root m (fun _ => s)) m g
-      (∃ i, (a.labels i).val = 1) ∧ (∃ i, (a.labels i).val = m.M-1) ∧
-      (∃ i, (a.labels i).val = 2*m.M) := by
+      (∃ i, (a.labels i).val = d-1) ∧ (∃ i, (a.labels i).val = m.M-1) ∧
+      (∃ i, (a.labels i).val = d*m.M) := by
   obtain ⟨i,j,h⟩ := pair
   have hm := m.base
   letI : NeZero m.M := ⟨by omega⟩
@@ -29,7 +29,7 @@ theorem sharp_cells (m : Mask)
   let t := s - e
   have hi : residue m s i = 0 := by
     rw [residue_eq, show m.digit i + s = 0 from add_neg_cancel _, Fin.val_zero]
-  have hj : residue m s j = 2 := by
+  have hj : residue m s j = d := by
     rw [residue_eq, ← sub_eq_add_neg, Fin.coe_sub]
     exact h
   have ti : residue m t i = m.M - 1 := by
@@ -37,11 +37,10 @@ theorem sharp_cells (m : Mask)
       unfold t s
       rw [← add_sub_assoc, add_neg_cancel, zero_sub], Fin.coe_neg]
     exact Nat.mod_eq_of_lt (by change m.M - 1 < m.M; omega)
-  have tj : residue m t j = 1 := by
-    have h₂ : (m.digit j + s).val = 2 := hj
+  have tj : residue m t j = d - 1 := by
+    have h₂ : (m.digit j + s).val = d := hj
     unfold t
     rw [residue_eq, ← add_sub_assoc, Fin.sub_val_of_le, h₂]
-    · rfl
     · change 1 ≤ (m.digit j + s).val
       omega
   let level := refineLevel root m (fun _ => s)
@@ -62,5 +61,14 @@ theorem sharp_cells (m : Mask)
   rw [gq,hi,hq,zero_add,mul_comm] at hw
   exact ⟨s,g,⟨u,hu⟩,⟨v,hv⟩,⟨w,hw⟩⟩
 
+theorem sharp_cells (m : Mask)
+    (pair : ∃ i j : Fin m.K, gap m i j = 2) :
+    ∃ s : Fin m.M, ∃ g : Fin (refineLevel root m (fun _ => s)).N → Fin m.M,
+      let a := refineLevel (refineLevel root m (fun _ => s)) m g
+      (∃ i, (a.labels i).val = 1) ∧ (∃ i, (a.labels i).val = m.M-1) ∧
+      (∃ i, (a.labels i).val = 2*m.M) := by
+  exact pair_cells m 2 (by decide) pair
+
+#print axioms pair_cells
 #print axioms sharp_cells
 end Crease.Balance

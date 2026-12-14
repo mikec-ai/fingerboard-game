@@ -1,0 +1,326 @@
+\documentclass[12pt,letterpaper]{article}
+\usepackage[margin=1.04in,headheight=25pt,headsep=17pt,footskip=30pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.92]{helvet}
+\renewcommand{\ttdefault}{lmtt}
+\usepackage{amsmath,amssymb,mathpazo,microtype,tikz,fancyhdr}
+\definecolor{ink}{HTML}{173047}
+\definecolor{teal}{HTML}{086F71}
+\definecolor{rust}{HTML}{A33C1E}
+\definecolor{mist}{HTML}{EAF4F3}
+\definecolor{line}{HTML}{B6C8CE}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Avoiding three-term progressions at tolerance 1/14}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} APPROXIMATE PROGRESSIONS}
+\fancyhead[R]{\small\sffamily\color{ink} Tolerance \(1/14\)}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} RESEARCH NOTE}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage\enspace/\enspace 5}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .45pt\hfill}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\FF}{\dim_{\mathrm F}}
+
+\newcommand{\hd}[2]{\par{\large\sffamily\bfseries\color{teal}#1}\enspace
+  {\LARGE\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\lead}[1]{\par\textbf{\color{teal}#1}\enspace}
+\newcommand{\rulebox}[1]{\par\smallskip\noindent\begingroup
+  \setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\segment}[3]{\draw[teal,line width=5pt] (#1,#3)--(#2,#3);}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\begin{document}
+{\huge\bfseries\color{ink} Avoiding three-term progressions\\[2pt] at tolerance \(1/14\)\par}
+\medskip
+How large can a set of real numbers be if every equally spaced triple misses it
+by a prescribed margin? At tolerance \(1/14\) the largest possible Hausdorff
+dimension comes from keeping three tenths of each interval at each end. The proof of the upper bound uses a second kind of split.
+
+\lead{Convention.}Call \(E\subset\R\) an \emph{avoiding set} if for every \(b\in\R\)
+and \(r>0\) there is an \(i\in\{0,1,2\}\) such that
+\[
+  |u-(b+ir)|\ \ge\ r/14 \qquad\text{for every }u\in E .
+\]
+Only simultaneous hits in all three \emph{open} windows violate the condition.
+A point at distance exactly \(r/14\) counts as a miss. This is the convention
+of \cite[(1.1)]{FSY}.
+
+\rulebox{\textbf{Theorem.} Over all avoiding sets \(E\subset\R\),
+\[
+   \max_E \HH E=\frac{\log 2}{\log(10/3)}=:s
+       \simeq 0.57571664 .
+\]
+A compact subset of \([0,1]\) attains the maximum. Over Borel avoiding
+sets the supremum of \(\FF E\) is also \(s\).}
+
+\lead{The gap test.}For \(x<y<z\) put \(g=y-x\), \(h=z-y\),
+\(L=z-x\) and \(\Delta=x+z-2y=h-g\). Avoidance is equivalent to requiring
+for every such triple in \(E\) that
+\begin{equation}
+ L\le 7|\Delta|
+ \quad\Longleftrightarrow\quad
+ 4g\le 3h\quad\text{or}\quad 4h\le 3g .
+ \label{gap}
+\end{equation}
+Indeed, if \(L>7|\Delta|\), choose \(r=L/2\) and \(b=x-\Delta/4\).
+The three signed errors are \(\Delta/4,-\Delta/4,\Delta/4\), all strictly
+smaller than \(r/14\) in absolute value.
+
+Conversely, simultaneous hits give ordered points \(x<y<z\) because the
+windows are disjoint. Write their signed errors as \(A,B,C\) and choose
+\(\sigma\in\{-1,1\}\) with \(\sigma\Delta=|\Delta|\). Then
+\[
+ 7|\Delta|-L=(7\sigma+1)A-14\sigma B+(7\sigma-1)C-2r<0 ,
+\]
+since the absolute coefficients sum to \(28\). This proves the test. The
+gap inequalities also hold automatically when either gap is zero.
+
+\rulebox{\textbf{Geometric reading.} If \(x,z\in E\), the open middle seventh
+of \([x,z]\) is empty of points of \(E\). The same exclusion applies to
+\emph{every} smaller interval whose endpoints belong to \(E\).}
+
+\newpage
+\hd{01}{A cover by two or four intervals}
+Let \(K\) be a compact avoiding set with positive diameter. By translation
+and scaling take \(\min K=0\) and \(\max K=1\). Applying \eqref{gap} with
+endpoints \(0,1\) gives
+\[
+ K\subset [0,3/7]\cup[4/7,1].
+\]
+Let \(p\) be the largest point on the left and \(1-t\) the smallest on
+the right. Write \(q=1-p-t\). Thus \(0\le p,t\le 3/7\) and \(q>0\).
+
+\begin{center}
+\begin{tikzpicture}[x=.89\linewidth,y=1cm,font=\small]
+\foreach \y in {0,1.02} {\draw[line,line width=1pt] (0,\y)--(1,\y);}
+\segment{0}{.3}{1.02}\segment{.7}{1}{1.02}
+\foreach \x/\lab in {0/0,.3/p,.7/{1-t},1/1}
+  \node[above=2pt] at (\x,1.02){\(\lab\)};
+\node[rust,above=2pt] at (.5,1.02){\(q\)};
+\draw[rust!45,line width=5pt] (0,0)--(.4,0) (.6,0)--(1,0);
+\segment{0}{.066667}{0}\segment{.342857}{.4}{0}
+\segment{.6}{.657143}{0}\segment{.933333}{1}{0}
+\foreach \x/\lab in {0/0,.4/{2/5},.6/{3/5},1/1}
+  \node[below=2pt] at (\x,0){\(\lab\)};
+\end{tikzpicture}\par
+\small\color{ink}Top, \(p=t=3/10\). Below, \(p=t=2/5\) and the four intervals retained in teal.
+\end{center}
+
+\lead{Two intervals.}If \(p+t\le 3/5\), keep \([0,p]\) and \([1-t,1]\).
+This includes the case of a singleton side. The four points
+\(0,2/5,3/5,1\) satisfy \eqref{gap} but their two side lengths sum to \(4/5\).
+We refine the two sides in this case.
+
+\lead{Four intervals.}Suppose \(p+t>3/5\). Compare \(p,q\) and \(q,t\)
+by \eqref{gap}. If \(p,t\le 3q/4\), then \(p+t\le3/5\), a contradiction.
+By reflection assume \(p\ge 4q/3\). If \(t\le 3q/4\), we would have
+\[
+ 1=p+q+t\le (1+3/4+9/16)p\le 111/112 .
+\]
+Thus \(p,t\ge 4q/3\), so \(p+t\ge8/11\).
+
+For \(x\in K\cap[0,p]\), apply \eqref{gap} twice to obtain
+\[
+\begin{array}{rclcl}
+ (x,1-t,1) &\Longrightarrow& x\le 1-7t/3 &\text{or}& x\ge 1-7t/4,\\
+ (0,x,1-t) &\Longrightarrow& x\le 3(1-t)/7 &\text{or}& x\ge 4(1-t)/7 .
+\end{array}
+\]
+Since \(t\le3/7<16/37\), we have \(1-7t/4>3(1-t)/7\).
+Consequently the left side is covered by
+\[
+ [0,1-7t/3]\quad\text{and}\quad [4(1-t)/7,p].
+\]
+Reflect and exchange \(p,t\) for the other side. All widths are nonnegative
+because \(t\le3/7\) and \(3p\ge4q\), and symmetrically.
+At \(t=3/7\) the first interval is \(\{0\}\). At \(3p=4q\) the second
+is \(\{p\}\). Both endpoints remain in the cover.
+The total width of the four intervals is
+\[
+ \frac67-\frac{16}{21}(p+t)\le\frac{10}{33}<\frac{9}{25}.
+\]
+
+\newpage
+\hd{02}{The sharp dimension}
+\lead{One budget for both splits.}Put \(c=3/10\), so \(2c^s=1\).
+For the widths \(\ell_i\) of the normalized cover, concavity gives
+\[
+ \sum_{i=1}^k\ell_i^s\le k\left(\frac{\sum_i\ell_i}{k}\right)^s
+ \le \begin{cases}
+ 2c^s=1 & (k=2),\\
+ 4(c^2)^s=1 & (k=4).
+ \end{cases}
+\]
+Here \(3/5=2c\) and \(9/25=4c^2\). The key is that the four-interval
+case pays for two generations of binary splitting at once.
+
+Return to a compact piece of diameter \(D>0\). Rescale the intervals,
+intersect with the piece and discard empty intersections. Each child has
+diameter at most \(3D/7\), by the side bounds in the first case and the
+total width in the second. The sum of the \(s\)-powers of child diameters
+is at most \(D^s\). Carry singletons unchanged at zero cost.
+
+After \(n\) rounds the mesh is at most \((3/7)^nD\) and the cost is at
+most \(D^s\). Thus the \(s\)-dimensional Hausdorff measure is finite.
+For arbitrary \(E\), its closure still avoids by the open-window definition.
+The compact pieces \(\overline E\cap[-n,n]\) cover \(E\), so countable
+stability yields \(\HH E\le s\). The empty set requires no cover.
+
+\lead{A compact maximizer.}Starting from \([0,1]\), keep an interval of
+relative length \(c\) at each end of every surviving interval. Let \(C\)
+be the intersection of the resulting nested compact sets.
+\begin{center}
+\begin{tikzpicture}[x=.9\linewidth,y=.38cm]
+\segment{0}{1}{3}
+\foreach \i in {0,.7} {
+ \segment{\i}{\i+.3}{2}
+ \foreach \j in {0,.21} {
+  \segment{\i+\j}{\i+\j+.09}{1}
+  \foreach \k in {0,.063} {\segment{\i+\j+\k}{\i+\j+\k+.027}{0}}
+ }}
+\end{tikzpicture}
+\end{center}
+At the first split separating a triple of points of \(C\), two points lie together and one
+lies across the gap. In units of the parent length the smaller spacing
+is at most \(c\), the larger at least \(1-2c=4c/3\). Equality is allowed
+and occurs for \(0,3/10,7/10\).
+
+Give each child half its parent's mass. An interval of length
+\(c^{n+1}\le r<c^n\) meets at most two level-\(n\) intervals, so its mass
+is at most \(2\cdot2^{-n}=2c^{ns}\le4r^s\). Singletons have zero mass.
+Replacing each covering set by its interval hull and summing gives
+\(s\)-cost at least \(1/4\) for every sufficiently fine cover. Hence
+\(\HH C=s\).
+
+\lead{A different route in Lean.}The theorem \texttt{sharp\_fourteenth}
+in \texttt{Fourteenth.lean} constructs a maximizer from compact avoiding
+sets \(E_j\subset[0,1]\) with dimensions tending to \(s\), supplied
+by the next construction. Place scaled copies in
+\(4^{-j}[4/5,1]\) and add \(0\). This union is compact. In units of the
+largest occupied scale, a mixed triple has points in both \([0,1/4]\)
+and \([4/5,1]\). The gap across is at least \(11/20\) and the gap
+within a side is at most \(1/4\), so \eqref{gap} holds. The union contains
+a copy of every \(E_j\), giving dimension \(s\).
+
+\newpage
+\hd{03}{Keeping the freedom to shift}
+To approach the same dimension with Fourier decay, we need many choices at
+each scale. A finite digit set will let us rotate the retained cells
+independently in every parent, as in \cite{FSY,Sh}. Avoidance must survive
+every one of these choices.
+
+\lead{Double the digits.}Start with \(D_0=\{0\}\). For \(d_n=\max D_n\) set
+\[
+ B(d)=\left\lceil\frac{4d+7}{3}\right\rceil,\qquad
+ M_n=d_n+B(d_n),\qquad D_{n+1}=D_n\cup(M_n+D_n).
+\]
+The copies are disjoint and \(|D_n|=2^n\). The first two nontrivial
+examples are \(\{0,3\}\) in base \(10\) and \(\{0,3,10,13\}\) in base \(33\).
+Since \(d_{n+1}=2d_n+B(d_n)=(10/3)d_n+O(1)\) with a positive bounded
+additive term, iterating gives \(M_n\asymp (10/3)^n\). Consequently
+\[
+ \alpha_n=\frac{\log |D_n|}{\log M_n}\ \longrightarrow\ s .
+\]
+
+\lead{Why rotations work.}Fix \(n\ge1\) and write \(M=M_n\), \(K=|D_n|\).
+Any two digits are separated by at least \(3\). Any three increasing
+digits with successive gaps \(u,v\) satisfy
+\begin{equation}
+ 4u+7\le 3v\qquad\text{or}\qquad 4v+7\le 3u .
+ \label{robust}
+\end{equation}
+Indeed, at the doubling step that first places them in distinct copies,
+one gap is at most the previous span \(d\) and the other at least \(B(d)\).
+These bounds persist after adding a common integer modulo \(M\) and sorting.
+If a cut separates the digits, one gap crosses the original end of the
+digit list and is at least \(M-d_n=B(d_n)\). The other is at most \(d_n\).
+The same wraparound bound applies to a separated pair.
+
+Divide each parent into \(M\) equal closed cells indexed from \(0\), retaining
+the \(K\) indices of any rotated copy. Iterate from \([0,1]\). At the first
+split of three points in the limit set, measure lengths in child units.
+If two points share a cell their spacing is at most \(1\), while the other
+spacing is at least \(2\). For three different cells with index gaps \(u,v\),
+the point gaps belong to \([u-1,u+1]\) and \([v-1,v+1]\).
+For instance, \(4u+7\le 3v\) gives \(4(u+1)\le3(v-1)\). This proves
+\eqref{gap} for every sequence of rotations.
+
+Each limit set has Hausdorff dimension \(\alpha_n\). The level-\(j\) cover
+has \(K^j\) cells of length \(M^{-j}\). Equal branching gives each mass
+\(K^{-j}\), so an interval of length \(M^{-j-1}\le r<M^{-j}\) has mass at
+most \(2K r^{\alpha_n}\), just as for \(C\). This probability has full
+support since every point lies in arbitrarily small cells of positive mass.
+
+\rulebox{\textbf{Cyclic supremum.} Among all bases \(M\ge 2\) and fixed
+digit sets of size \(K\ge2\) for which every choice of rotations preserves
+avoidance, the supremum of \(\log K/\log M\) equals \(s\). Indeed,
+the same grid and mass argument works for any such digit set, allowing
+cells to touch at their endpoints, which have zero mass. The universal
+upper bound applies, and the examples above approach it.}
+
+\newpage
+\hd{04}{Choosing shifts for Fourier decay}
+For a Borel set \(E\), take \(\FF E\) to be the supremum of \(a\in[0,1]\)
+for which a probability \(\mu\) with \(\mu(E)=1\) satisfies
+\(\lvert\widehat\mu(\xi)\rvert\lesssim(1+|\xi|)^{-a/2}\).
+Use the phase \(e^{-2\pi i\xi x}\). The standard bound
+\(\FF E\le\HH E\) follows from the Fourier formula for energies
+\cite[\S12]{Mat}.
+
+\lead{Finite choices at one scale.}Fix \(M,K\) as above. Let \(\mu_j\)
+spread mass uniformly over the \(N=K^j\) surviving intervals. Put
+\(Q=M^{j+1}\). Choose each parent's rotation uniformly and independently.
+Every subcell has selection probability \(K/M\). Factoring out the transform
+\(F_Q\) of uniform probability on \([0,1/Q]\) gives
+\[
+ \widehat\mu_{j+1}(\xi)-\widehat\mu_j(\xi)=F_Q(\xi)P(\xi),
+ \qquad |F_Q(\xi)|\le \min(1,Q/|\xi|)\quad(\xi\ne0).
+\]
+Here \(P\) averages \(N\) independent centered variables, one per parent.
+Each is the average phase at the selected left endpoints minus the average
+over all \(M\) endpoints. Hence each has modulus at most \(2\).
+These left endpoints lie in \(Q^{-1}\mathbb Z\cap[0,1]\), so \(P\) has period
+\(Q\) and Lipschitz constant at most \(4\pi\).
+
+Hoeffding's inequality on each component gives
+\(\Pr(|P(\xi)|>u)\le4\exp(-Nu^2/16)\).
+Use \(u=16\sqrt{\log Q/N}\) and a grid of \(Q^2\) points spaced \(1/Q\)
+in one period. The union bound gives a failure probability of at most \(4Q^{-14}<1\). Some choice therefore
+gives \(\|P\|_\infty\le u+4\pi/Q\lesssim\sqrt{\log Q/N}\), since \(N\le Q\).
+
+\lead{One measure for all powers.}Make such a choice at each step.
+The \(\mu_j\) converge weakly to the equal-branching law \(\mu\), since
+they agree with it on the cell masses and the mesh tends to zero.
+For \(0\le 2t<\alpha_n\) we have \(|F_Q(\xi)|\le Q^t/\max(1,|\xi|)^t\).
+The weighted increments are summable because
+\[
+ \sum_{j\ge0} M^{(j+1)t}\sqrt{(j+1)\log M/K^j}<\infty .
+\]
+Telescoping from uniform probability on \([0,1]\) yields
+\(|\widehat\mu(\xi)|\lesssim_t(1+|\xi|)^{-t}\) for the same \(\mu\) at
+every such \(t\). Thus these compact sets have Fourier dimension
+\(\alpha_n\to s\). This establishes the supremum without claiming a single Fourier maximizer.
+
+\begingroup\small
+\lead{Formal scope.}In \texttt{crease/balance}, \texttt{Capacity.lean}
+proves \texttt{cyclic\_sup} and \texttt{decay\_sup} for the mask exponents
+and the full-support measure statement. The energy comparison is an external input.
+This gives the equality asked in \cite[Question 4.2]{FSY} at \(k=3\), \(\varepsilon=1/14\).
+
+\setlength{\parskip}{2pt}
+\footnotesize
+\renewcommand{\section}[2]{\noindent\textbf{#2}\par}
+\begin{thebibliography}{3}
+\setlength{\itemsep}{0pt}
+\setlength{\parsep}{0pt}
+\bibitem{FSY}J.~M. Fraser, P. Shmerkin and A. Yavicoli,
+\emph{Improved bounds on the dimensions of sets that avoid approximate
+arithmetic progressions}, \href{https://arxiv.org/abs/1910.10074}{arXiv:1910.10074}.
+\bibitem{Sh}P. Shmerkin, \emph{Salem sets with no arithmetic progressions},
+IMRN 2017, 1929--1941.
+\bibitem{Mat}P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces},
+Cambridge, 1995.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -19,13 +19,13 @@ private theorem gap_shift (m : Mask) (s : Fin m.M) (i j : Fin m.K) :
   rw [add_sub_add_right_eq_sub, Fin.coe_sub]
   rfl
 
-private theorem gap_forward (m : Mask) (s : Fin m.M) (i j : Fin m.K)
+theorem gap_forward (m : Mask) (s : Fin m.M) (i j : Fin m.K)
     (h : residue m s i ≤ residue m s j) :
     gap m i j = residue m s j - residue m s i := by
   rw [gap_shift m s]
   exact Fin.sub_val_of_le h
 
-private theorem gap_unit_excluded {m : Mask} (h : gapSafe m) (i j : Fin m.K) :
+theorem gap_unit_excluded {m : Mask} (h : gapSafe m) (i j : Fin m.K) :
     gap m i j ≠ 1 := by
   have zero : gap m i i = 0 := by
     rw [gap_forward m (m.digit i) i i le_rfl, Nat.sub_self]
