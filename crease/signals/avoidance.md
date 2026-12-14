@@ -2,9 +2,9 @@
 type: Research Note
 title: Crease · Pattern avoidance and extremal dimensions
 generated:
-  by: openai/codex
-  at: '2026-12-14T20:59:37.158Z'
-superbee_updated_by: openai/codex
+  by: openai/dot
+  at: '2026-12-14T21:07:07.083Z'
+superbee_updated_by: openai/dot
 ---
 # Pattern avoidance and dimension
 
@@ -39,3 +39,8 @@ After assembly, the referee reread the whole paper. The scope reviewer reread §
 Lean 4.19.0 with mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b rebuilt in an empty directory. All 22 dependency reports use only propext, Classical.choice and Quot.sound. A temporary weakening from four to two broke the derivation as expected. The [reproduction guide](https://github.com/mikec-ai/fingerboard-game/blob/27410f1729f3651c162032b106a45cc845e6ca75/crease/signals/avoidance/README.md) covers seven independent test scripts. The unzipped archive reproduced the committed verification transcript. The project’s 21 tests, its Lean check and the signals verification also passed.
 
 The first review priority is the order of choices and count of residual vectors in §4. Then check the endpoints in §3 and the seven-window sampling estimate in §5. No outside submission or outreach took place. The [prior context](../../context-notes/crease-extremal-dimensions.md) and [independent cube study](midpoint/boolean-lifts-and-quadratic-control.md) remain available.
+
+## Candidate corollaries and literature cross-checks
+
+- [Tian–Shang approximate-equation cutoff](avoidance/tian-shang-cutoff.md): Match the 2026 diameter-normalized definition to §3. The cutoff is half the smallest normalized weight.
+- [Positive-measure neighborhoods of prescribed weights](avoidance/positive-measure-weights.md): A fixed safe digit mask protects open coefficient neighborhoods in higher arity at any target dimension below one.
