@@ -1,0 +1,613 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1.05in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage{tikz,fancyhdr}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{slate}{HTML}{344963}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Salem sets from finite pattern avoidance}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\FF}{\dim_{\mathrm F}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\F}{\mathcal F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\D}{\mathcal D}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\note}[1]{\smallskip\noindent\textcolor{sea}{\textbf{#1}}\enspace}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{Salem sets from finite pattern avoidance}}
+\fancyhead[R]{\small\textcolor{sea}{\textsc{Research draft}}}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\textcolor{slate}{Crease \quad / \quad December 2026}}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent\textcolor{sea}{\small\bfseries CREASE \quad / \quad RESEARCH DRAFT \hfill 14 DECEMBER 2026}
+\par\medskip\noindent{\LARGE\bfseries Salem sets from finite pattern avoidance\par}
+\medskip
+\noindent We give two ways to choose digits for a random Cantor construction.
+The first converts a large finite set avoiding approximate patterns into
+digits that still work after rounding, cyclic translation and arbitrary
+choices within closed child intervals. The second uses one projection to keep every nonzero vector error
+for a finite list of real convex equations away from zero. Both
+constructions allow independent random translations in each parent.
+We also exhibit a family of seven-window patterns for which the optimal
+Hausdorff and Fourier dimensions differ.
+
+\section{Three questions}
+For a Borel set $E\subset\R$, write $\FF E$ for the supremum of
+$s\in[0,1]$ for which some probability measure giving $E$ full mass satisfies
+\[
+ |\widehat\mu(\xi)|\lesssim (1+|\xi|)^{-s/2},\qquad
+ \widehat\mu(\xi)=\int e^{-2\pi i x\xi}\,d\mu(x),\qquad \xi\in\R.
+\]
+Fourier energy gives $\FF E\le\HH E$ \cite[Ch.~12]{Mattila}.
+A Salem set has equality. Full dimension here means dimension one,
+with no assertion of decay at exponent $1/2$.
+
+\note{Approximate progressions.}
+For $k\ge3$ and $0<\eps<1$, let $d(k,\eps)$ be the supremum of Hausdorff
+dimensions of sets $E\subset\R$ satisfying
+\begin{equation}\label{ap}
+ \max_{0\le i<k}\dist(a+i\lambda,E)\ \ge\ \eps\lambda
+ \qquad(a\in\R,\ \lambda>0).
+\end{equation}
+The same point can serve more than once in a violation.
+Taking closures preserves \eqref{ap}. Bounded pieces suffice by countable
+stability of Hausdorff dimension.
+\begin{theorem}\label{main}
+A compact Salem set in $[0,1]$ attains $d(k,\eps)$ and satisfies
+\eqref{ap} with strict inequality for every $a,\lambda$. For $0<\eps<1/2$,
+the maximum size of a subset of $\{1,\dots,N\}$ avoiding approximations
+with each error at most $\eps\lambda$ is
+$\asymp_{k,\eps} N^{d(k,\eps)}$. The same order holds with strict error bounds.
+\end{theorem}
+This gives an affirmative answer to Fraser--Shmerkin--Yavicoli
+\cite[Question 4.2]{FSY} and a variational growth law for the discrete
+question of Fraser--Saito--Yu \cite[\S6]{FSY0}. The constants may depend
+on the tolerance. The formula does not evaluate every exponent.
+
+\note{Prescribed coefficients.}
+Consider a finite list $\F$ of equations of possibly different arities,
+\begin{equation}\label{eq}
+ f_t(x)=x_0-\sum_{i=1}^v t_i x_i=0,\qquad
+ v\ge2,\quad t_i>0,\quad \sum_i t_i=1 .
+\end{equation}
+\begin{theorem}\label{convex}
+There is a compact Salem set of dimension one in $[0,1]$ on which every
+solution of every equation in $\F$ is constant.
+\end{theorem}
+This addresses Liang--Pramanik \cite[question after Theorem 1.10]{LP},
+including any prescribed irrational $t\in(0,1)$ in $tx+(1-t)y=z$. The result
+excludes repeated entries unless all agree. Arbitrary countable lists are impossible
+\cite[Theorem 1.2]{LP}.
+
+\section{One transfer principle}\label{transfer}
+We work with forbidden finite tuples on the line whose defining
+conditions are invariant under common translation and positive scaling.
+All forbidden tuples are assumed nonconstant. For $M\ge2$, call digits
+$D\subset\{0,\dots,M-1\}$ \emph{safe} if the following holds for every
+integer $j$. Choose labels $b_i$ from $D+j\bmod M$ and points
+$y_i\in[b_i,b_i+1]$. If two labels differ then $(y_i)$ is never a
+forbidden tuple. Subsets of safe digits are safe.
+
+\begin{proposition}\label{random}
+Suppose there are safe digit sets with
+$\log |D|/\log M\to d>0$. There is a compact Salem set of dimension
+$d$ containing no forbidden tuple. For any $0<s<d$ one fixed choice
+of digits suffices for an $s$-Ahlfors regular Salem example.
+\end{proposition}
+\begin{proof}
+Use a sequence of bases $M_i$ and safe sets of sizes $L_i$.
+In each parent retain a uniformly random cyclic translate of the indicated
+digits, independently between parents and levels. Children are closed
+intervals of relative length $1/M_i$. At the first level where the
+addresses of any proposed tuple differ, rescale the common parent to
+$[0,M_i]$. Safety gives a contradiction. Every limit point admits an
+address by finite branching. Any choices of addresses work, since
+common prefixes forever would give a constant tuple.
+
+Write $P_n=\prod_{i\le n}M_i$ and $N_n=\prod_{i\le n}L_i$, starting at one
+for $n=0$. The measure $\mu_n$ assigns mass $1/N_n$ uniformly in each
+level-$n$ cell. These measures converge weakly to the law $\mu$ of a uniform
+path, since every descendant stays within $1/P_n$ of its level-$n$
+ancestor's left endpoint. We give the real-frequency estimate explicitly,
+following the method of Shmerkin \cite[Theorem 2.1]{Sh}.
+
+Set $Q=P_{n+1}$. Subtract the law of all next left endpoints under
+uniform splitting from that of the retained endpoints, with each parent
+weighted by $1/N_n$. Its Fourier transform $A_n$ has period $Q$,
+Lipschitz constant at most $4\pi$, and at each frequency is a sum of
+$N_n$ conditionally independent centered terms bounded by $2/N_n$.
+Centering follows from uniform inclusion of each digit. Each real or
+imaginary component $Y$ of a term satisfies
+$\mathbb E e^{tY}\le\cosh(2t/N_n)\le e^{2t^2/N_n^2}$ conditionally on
+the parents. Exponential Markov bounds on the two components yield
+\[
+ \Pr\{|A_n(\xi)|>u\}\le4\exp(-N_nu^2/16).
+\]
+Use the $Q^2$ mesh points $j/Q$ in one period and take
+$u=8\sqrt{\log Q/N_n}$. The failure probabilities are at most $4Q^{-2}$ per level and sum, and
+$4\pi/Q=O(u)$ since $N_n\le Q$. Almost surely, after enlarging a
+random constant for finitely many levels, convolution with the uniform
+law on $[0,1/Q]$ gives simultaneously for all $\xi\ne0$
+\begin{equation}\label{increment}
+ |(\mu_{n+1}-\mu_n)^{\wedge}(\xi)|
+ \lesssim \sqrt{\log Q/N_n}\min(1,Q/|\xi|).
+\end{equation}
+
+Choose successive digit sets with ratios tending to $d$. Repeat the
+$j$th at least once and until $\log P_n\ge j\log M_{\rm next}$, where
+$M_{\rm next}$ is the next distinct stage's base. Weighted averaging gives
+$\log N_n/\log P_n\to d$ and $\log P_{n+1}/\log P_n\to1$.
+For every $0<t<d$ the square root in \eqref{increment} is
+$O_t(Q^{-t/2})$. Sum separately over $Q\le|\xi|$ and $Q>|\xi|$.
+Both geometric sums are $O_t(|\xi|^{-t/2})$ for $|\xi|\ge1$ since
+successive $Q$ at least double. The initial interval contributes
+$O(|\xi|^{-1})$. This proves the Fourier lower bound. The level covers
+give the matching Hausdorff upper bound.
+
+For regularity take a fixed pair $(M,L)$ with $\log L>s\log M$.
+Use all $L$ digits at levels where $h_n=\lfloor ns\log M/\log L\rfloor$
+increases, and a single independently translated digit otherwise.
+Then $N_n\asymp M^{ns}$. If $M^{-n}\le r<M^{1-n}$, a closed ball centered
+on the limit set contains an entire level-$n$ cell and meets at most
+$2M+2$ such cells. Points have mass at most $2/N_n$ for every $n$, so endpoints are null. Thus $\mu(B(x,r))\asymp r^s$ and the same proof
+gives Fourier dimension $s$.
+\end{proof}
+\note{Two useful distinctions.}
+For an equality of suprema the fixed-base version of the argument suffices.
+If instead $h_n$ includes $\log(1+n/c)$ added to its numerator, with
+$c$ large enough to keep the increments at most one, then
+$N_n\asymp(n+1)M^{ns}$. Now \eqref{increment} sums to
+$O(|\xi|^{-s/2})$ and ball masses are comparable to
+$r^s/\log(2/r)$. Compare Chen \cite{Chen}. Neither variant gives
+regularity at the limiting exponent $d$ in general.
+Independence is significant. Sharing a shift across each level for
+$\{0,2\}$ in base four merely translates the original law, whose
+Fourier modulus at $2\cdot4^k$ is
+$\prod_{j\ge1}|\cos(4\pi/4^j)|>0$ for every $k\ge0$.
+
+\section{Families of windows}\label{windows}
+A template $T$ is a nonempty finite list of open windows $(l_i,r_i)$
+normalized by $\min l_i=0$, $\max r_i=1$. A hit consists of points
+$x_i\in a+\lambda(l_i,r_i)$ for common $a\in\R$, $\lambda>0$.
+Points may repeat. Assume no template has common interior, so
+$u=\min_i r_i\le v=\max_i l_i$. For a nonempty family $\W$ put
+\[
+ \beta=\inf_{T,i}(r_i-l_i),\qquad
+ \gamma_T=\max_j\big(\min(l_j-u,v-r_j)\big)_+,\qquad
+ \gamma=\inf_{T\in\W}\gamma_T .
+\]
+A positive $\gamma_T$ is precisely the largest simultaneous lower bound
+on the two gaps between three ordered windows. Indeed choose the
+outer windows attaining $u,v$. Other windows need not be disjoint.
+A set \emph{avoids} $\W$ if it contains no hit. Write $d$ for the
+supremum of its possible Hausdorff dimensions. We can take compact
+avoiders in $[0,1]$, since a hit in the closure uses only open windows.
+
+\begin{theorem}\label{general}
+Assume $\beta>0$. If $\gamma=0$, every avoider is countable.
+If $\gamma>0$, then $0<d<1$ and a compact Salem set of dimension $d$
+avoids even the closed windows. The largest sizes of avoiding subsets
+of $\{1,\dots,N\}$ are $\asymp_{\W}N^d$ for both open and closed windows.
+\end{theorem}
+
+\begin{proof}[Proof of the zero case]
+If $v-u\le\beta/2$ for any template, $u-\beta/8$ and $v+\beta/8$
+together hit every window of that template. Indeed missing both would force a
+window of length at most $3\beta/4$, since each right end is at least
+$u$ and each left end at most $v$. Any two distinct points then suffice
+by an affine map.
+
+Otherwise, suppose an avoider contains two bilateral accumulation points
+$x<y$ belonging to it. Choose witnesses in the set on each side of each
+point at positive distance less than $\beta(y-x)/4$. Let $\rho>0$ be the
+smallest of the four distances. Pick a template with
+$2(y-x)\gamma_T/\beta<\rho$. Send $u,v$ to $x,y$, respectively. The
+dilation is between $y-x$ and $2(y-x)/\beta$. Each closed window comes
+within $\gamma_T$ of $u$ or $v$ before this map, by the formula above.
+Afterwards each open window intersects the interval strictly between
+one pair of witnesses and is longer than their separation. It contains
+at least one of that pair. This is a hit. Finally, points isolated on
+one side are countable, by assigning rationals in disjoint one-sided
+gaps separately for each direction. Hence the avoider is countable.
+\end{proof}
+
+Assume $\gamma>0$ from now on. Retain the two end intervals of relative
+length $b>0$ in every parent, with $b<\gamma(1-2b)$. At a first split a
+hit would have span at least $1-2b$ in parent units and three points
+separated by at least $\gamma(1-2b)$. This is impossible in the two
+children. The resulting set has dimension $\log2/\log(1/b)>0$ by level
+covers and the equal-split mass bound. Conversely, choose one template
+and subdivide every interval into $J$ equal parts for $J>2/\beta$.
+Each window of the template scaled to the parent contains an entire
+closed child. At least one child must be empty, so $d\le\log(J-1)/\log J<1$.
+
+\subsection{Finite selection with two witnesses}
+Fix integers $K>3+2/\beta$ and $A>4+16/\gamma$, enlarged if necessary
+to meet the bounds in the formalization below.
+\begin{lemma}\label{selection}
+Let $\delta>0$ and let $E\subset[0,1]$ be a nonempty finite $\delta$-separated avoider.
+Let $B\ge1$ be an integer. Suppose every $B\delta$-separated subset
+has at most $|E|/4$ points. For any integer $R$ with $R\delta\ge4$,
+there are safe digits in base $M=AR$ for all closed hits of $\W$,
+of cardinality at least $|E|/(2KB)$.
+\end{lemma}
+\begin{proof}
+Remove the points with no left neighbor in $E$ at distance at most
+$B\delta$, and likewise those with no right neighbor. Each removal
+set is $B\delta$-separated, so at least half survive. Keep a largest
+residue class of $\lfloor z/\delta\rfloor$ modulo $KB$ among survivors.
+Call it $S$. Distinct points have distinct cell indices, hence members
+of $S$ are separated by at least $(KB-1)\delta$. Each $z\in S$ has
+witnesses $z^-<z<z^+$ in the original $E$ at distances in
+$[\delta,B\delta]$. Use $D=\{\lfloor Rz\rfloor:z\in S\}$. No two
+labels coincide.
+
+Translate by $0\le j<M$ modulo $M$. Suppose there is a closed hit
+with at least two labels. If both wrapped and unwrapped labels occur,
+the points fall into two clusters of diameter at most $R+1$, with
+span at least $M-R-1\ge M-2R$. The dilation is at least this span.
+Three points must then have pairwise distances at least
+$\gamma(M-2R)>2R$, impossible.
+
+If all labels have the same wrap status, undo the common translation
+and divide by $R$. Each hit $y$ now satisfies $|y-z|\le1/R$ for its
+corresponding $z$, so $z^-<y<z^+$. The new dilation is at least
+$(KB-1)\delta-2/R>2B\delta/\beta$. Every closed window containing
+$y$ is therefore longer than $z^+-z^-$, and its interior contains
+at least one witness. This gives an open hit in $E$, a contradiction.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=.96cm,y=.66cm,>=stealth,font=\small]
+\draw[slate!60] (0,0)--(6,0);
+\draw[sea,very thick] (1.8,.44)--(5.9,.44);
+\draw[sea] (1.8,.3)--(1.8,.58) (5.9,.3)--(5.9,.58);
+\foreach \x/\lab in {.7/{z^-},2.5/z,4.25/{z^+}}{
+ \fill[slate] (\x,0) circle(2pt) node[below=2pt] {$\lab$};}
+\draw[sea,thick] (2.8,-.12)--(2.8,.56) node[above] {$y$};
+\draw[slate!60] (7,0)--(13,0);
+\draw[slate,line width=3pt] (7,0)--(8,0) (12,0)--(13,0);
+\foreach \x in {7.15,7.85,12.35} {\fill[sea] (\x,0) circle(2.4pt);}
+\draw[<->,sea] (7.15,.5)--node[above]{span $\ge M-2R$}(12.35,.5);
+\node[below=5pt,slate] at (10,0) {two short clusters};
+\end{tikzpicture}
+
+\parbox{.96\linewidth}{\small\textcolor{slate}{\textbf{The two cases.}
+Left, a long closed window through a rounded hit must include an
+original witness in its interior. Right, wrapping forces a large dilation,
+so three separated hits cannot fit.}}
+\end{center}
+
+\subsection{From packing counts to all scales}
+For integer $B$ with $B^d>4$, let $Q_n$ be the largest size of a
+$B^{-n}$-separated avoider in $[0,1]$. Every avoider meets at most
+$2Q_n$ of the $B^n$ equal cells, by taking a point in each occupied cell
+of a single parity. Iterating inside each occupied cell bounds
+$d\le\log(2Q_n)/(n\log B)$ for $n\ge1$. Thus $Q_n\ge B^{nd}/2$.
+Infinitely many $n\ge1$ have $Q_n\ge4Q_{n-1}$, since otherwise
+$Q_n=O(4^n)$.
+
+At such levels take an extremal $E$ and $R=4B^n$ in
+Lemma~\ref{selection}. The digit count $L$ satisfies
+\[
+ Q_n/(2KB)\le L\le (4AB^n)^d .
+\]
+The upper bound follows by using the same safe digits forever in
+Proposition~\ref{random} if $L>1$ and is immediate otherwise.
+Consequently the digit ratios converge to $d$ along these levels.
+Proposition~\ref{random} gives attainment with closed avoidance. For
+equality of suprema alone, one sufficiently large such level for each
+subcritical exponent suffices.
+
+Also $Q_n\le C B^{nd}$ at every level, for
+$C=\max(2,2KB(4A)^d)$, by induction using $4<B^d$ at the remaining
+levels. Choose $h$ with $B^{hd}\ge8C$. Now $Q_n\ge4Q_{n-h}$ for
+every $n\ge h$. Apply the lemma with grouping parameter $B^h$ in
+place of $B$. Take the largest $n$ with $4AB^n\le N$. For large $N$
+the digits translated by one give $\gtrsim_{\W}N^d$ integers avoiding
+even closed hits, since a hit requires at least three distinct points.
+Conversely scale an integer avoider by $1/N$ and use $Q_n$ at the
+smallest $n$ with $B^n\ge N$. This proves Theorem~\ref{general}.
+
+\begin{proof}[Deduction of Theorem~\ref{main}]
+Take the windows $(i-\eps,i+\eps)$ for $0\le i<k$ and normalize their
+span to one. This leaves the hit relation unchanged. At zero margin
+a singleton strictly avoids since $2\eps<k-1$. For $\eps<1/2$ the
+windows are pairwise separated, so even closed hits use distinct
+points. Distances to compact sets are attained, so exclusion of closed hits gives strict inequality. Theorem~\ref{general} gives both claims.
+\end{proof}
+
+\section{Prescribed real coefficients}\label{weights}
+For exact equations there is no tolerance for which the two-witness
+argument applies. Instead we count the distinct errors an equation can
+produce. A projection separating these errors suffices even when many
+tuples give the same error.
+
+\begin{proof}[Proof of Theorem~\ref{convex}]
+For an empty list use $[0,1]$. Otherwise assume the list is nonempty and fix $0<s<1$. We construct safe digits
+for all nonconstant solutions with $\log |D|/\log M>s$.
+
+\note{A finite alphabet.}
+Let $V_k$ be the rational span of the real numbers obtained by evaluating
+all monomials of total degree at most $k$ in the listed weights, including
+$1$. Its dimension $r_k$ grows at most polynomially. Thus some $k$
+satisfies $r_k/r_{k+1}>s$, since the opposite would force exponential
+growth. In a basis of $V_k$ take the alphabet $\A$ of linear combinations
+with coefficients in $\{0,\ldots,m-1\}$. It has size $m^{r_k}$. Form
+\[
+ \D=(\A-\A)\ \cup\
+ \bigcup_{t\in\F}\{f_t(a):a\in\A^{v(t)+1}\},
+ \qquad b=|\D|.
+\]
+Each basis element and its products by the weights have fixed rational
+coordinates in a basis of $V_{k+1}$. Clearing their finitely many
+denominators shows that each coordinate of $\D$ lies in a fixed grid and
+has magnitude $O_{k,\F}(m)$. Thus $b\le C_{k,\F}m^{r_{k+1}}$. Choose and
+freeze $m\ge2$ so that $\log|\A|>s\log b$. Put
+$\delta=\min\{|u|:u\in\D\setminus\{0\}\}>0$. We will let word length
+grow with this particular $\delta$ fixed.
+
+\note{Words on a sphere.}
+Among $\A^n$ retain a largest class $W$ of words with identical symbol
+counts. Then $|W|\ge|\A|^n/(n+1)^{|\A|}$ and all words have the same
+Euclidean norm. If $w_0=\sum t_i w_i$ with $w_i\in W$, then
+\[
+ \sum_i t_i\|w_i-w_0\|^2=\sum_i t_i\|w_i\|^2-\|w_0\|^2=0.
+\]
+Strict positivity forces every word to coincide. All other tuples give
+nonzero vector errors in $\D^n$. Differences of distinct words also
+belong to $\D^n\setminus\{0\}$.
+
+\note{One projection.}
+Choose $P$ a linear functional on $\R^n$ with independent uniform
+coefficients in $[0,1]$. For fixed nonzero $u\in\D^n$, condition on all
+coefficients except one paired with $|u_j|\ge\delta$. The conditional
+probability of $|P(u)|\le\delta/(4b^n)$ is at most $1/(2b^n)$. Fewer
+than $b^n$ tests leave a choice of $P$ passing all of them. Put
+\[
+ T=32b^n/\delta,\qquad
+ D=\{\lfloor T(P(w)-\min_{z\in W}P(z))\rfloor:w\in W\}.
+\]
+Before flooring, distinct projections in this scale differ by more
+than eight, and nonconstant tuples have absolute error greater than
+eight. Replacing a scaled projection by any point in its closed digit
+interval changes it by at most one. This changes the error by at most
+two since the absolute coefficients sum to two. Thus $|D|=|W|$ and
+a tuple using different labels still has nonzero error.
+
+\note{Allowing all cyclic shifts.}
+Let $\alpha$ be the least weight and take $H=\max D+1$,
+$M=\lceil2H/\alpha\rceil+2$. A shifted point can be written
+$y_i+j-Me_i$, where $0\le j<M$, $y_i$ belongs to its original
+closed digit interval and $e_i\in\{0,1\}$. Equal wrap indicators cancel.
+Otherwise $|f_t(e)|\ge\alpha$, since at least one input is opposite
+$e_0$. As $|f_t(y)|\le H$, the shifted error has magnitude at least
+$M\alpha-H>0$. This proves safety.
+
+Finally $H\le 1+T n\diam\A$, so $M=O_{\A,\F}(nb^n)$.
+Consequently $\liminf_{n\to\infty}\log|D|/\log M\ge
+\log|\A|/\log b>s$. Apply Proposition~\ref{random} with choices
+approaching one.
+\end{proof}
+
+\begin{corollary}
+For fixed arity, any prescribed nonempty finite list of weight vectors
+is contained in a compact perfect set of weights for which one compact
+Salem set of dimension one excludes all nonconstant solutions.
+\end{corollary}
+\begin{proof}
+Take the prescribed vectors as centers and construct a safe digit set
+for them with ratio above $1/2$. It stays safe on sufficiently small
+pairwise disjoint closed balls of positive radius in the relative interior of the weight
+simplex. Indeed there are finitely many shifts and nonconstant label
+tuples and each corresponding product of closed intervals is compact.
+In the interior of each ball choose two distinct centers, retaining the old
+one. Repeat for all new centers together, choosing ratios tending to
+one and disjoint closed balls inside the parents of diameters tending
+to zero. The intersection of the nested unions is perfect, contains
+every prescribed center and is protected by every digit set. Apply
+Proposition~\ref{random}.
+\end{proof}
+
+The extra coefficients are chosen during the construction. An arbitrary
+countable list cannot be included by this reasoning. Also, every finite
+configuration of at least three distinct real points contains a point
+strictly between two others. Using its weight in \eqref{eq} therefore
+excludes all affine copies of the configuration with nonzero scale.
+
+\section{Why widths matter}\label{counter}
+Write $h(x,y,z)=\min(y-x,z-y)/(z-x)$ for $x<y<z$ and
+$d_q=\log2/\log q$. Let $C_q$ retain the two end intervals of ratio
+$1/q$ at each step. For real $q\ge4$, all its triples have
+$h\le1/(q-1)$. At the first split in a unit parent one gap is at
+most $1/q$ and the other at least $(q-2)/q$. Conversely any set with this
+triple bound has Hausdorff dimension at most $d_q$.
+By closure and bounded restriction consider a compact set with hull
+$[0,1]$. Its endpoints confine it to two end intervals of length
+$1/(q-1)$. Let the actual pieces have lengths $x,z$ and gap $G=1-x-z$.
+Since $G\ge\max(x,z)$, the triples of adjacent extremes give
+$(q-2)\max(x,z)\le G$, including zero lengths. Thus $x+z\le2/q$ and
+$x^{d_q}+z^{d_q}\le2((x+z)/2)^{d_q}\le1$. Repeating gives covers of
+vanishing mesh and bounded $d_q$-cost. The set $C_q$ attains the bound
+by the equal-split mass estimate.
+
+\begin{corollary}\label{example}
+For $1/6\le\eps<1/2$, put $q=1+1/(1/2-\eps)$. Then
+$d(3,\eps)=d_q$. In particular, at $\eps=1/6$ both optimal dimensions
+are $1/2$ and the largest avoiding integer sets have order $\sqrt N$.
+\end{corollary}
+\begin{proof}
+A triple hits open progression windows exactly when $h>1/2-\eps$.
+Indeed its two gaps must lie strictly between
+$(1-2\eps)\lambda$ and $(1+2\eps)\lambda$, which implies the bound.
+Conversely, normalize to $0,y,1$. Then $|y-1/2|<\eps$ and the
+progression with start $(y-1/2)/2$ and gap $1/2$ works. Apply the
+preceding triple estimate and Theorem~\ref{main}.
+\end{proof}
+
+\begin{theorem}\label{seven}
+There exists a countable family of rational templates of exactly seven
+disjoint windows each, with $\gamma\ge1/32$ and $\beta=0$, whose avoiding
+sets have Hausdorff supremum $1/5$ and Fourier supremum $\log2/\log33$.
+Both values are attained.
+\end{theorem}
+\begin{proof}
+\note{The family.}
+Put $C=C_{32}$. Take all normalized ordered lists of seven disjoint
+open windows of equal positive width with rational endpoints, margin
+at least $1/32$ and no hit in $C$. This includes, for each rational
+$0<w<1/64$, the windows of width $w$ starting at $j(1-w)/6$ for
+$j=0,\ldots,6$. Indeed the middle window supplies the required gaps.
+Hits would span more than $1-2w$ in template units, with consecutive
+gaps at most $(1-w)/6+w$. Every finite subset of $C$ with positive span
+has a consecutive gap at least $30/32$ of its span by the first split.
+
+\note{An embedding forced by avoidance.}
+Take any seven distinct points of an avoider, normalized to a list $X$
+with endpoints $0,1$ and one point in $(1/32,31/32)$. Then
+$a+bX\subset C$ for some $b\ge30/32$. To see this, take rational
+$w\downarrow0$, outer windows $(0,w),(1-w,1)$, and rational windows
+of width $w$ containing the interior entries of $w/2+(1-w)X$.
+For small $w$ these are disjoint and have the required margin.
+The avoider hits a copy, so $C$ must hit one too. Rescale the smallest
+common construction interval of the latter hits to $[0,1]$, preserving
+membership in $C$. Write these hits as $a_w+b_w t_i$ with the $t_i$
+in their windows. Both children occur, so $30/32\le b_w\le1/(1-2w)$
+and $a_w$ is bounded. A subsequential limit gives the claimed embedding.
+
+The set $C$ supplies the Hausdorff lower bound. In any avoider remove
+all points having a neighborhood with countable intersection with it.
+The removed set is countable by the rational interval basis.
+If a remaining triple has $h>1/31$, insert four more distinct points
+near the middle from the avoider. The embedding contradicts the triple
+bound in $C$. This proves the Hausdorff upper bound.
+
+\note{Fourier lower bound.}
+Every forbidden hit contains a triple with $h>1/32$ by the strict
+window inequalities. Use the $2^n$ integers having $n$ base-33 digits
+from $\{0,32\}$, allowing leading zeros, with modulus $33^{n+1}$.
+These digits are safe for triples with $h>1/32$. If two wrap classes
+occur, each cluster has diameter at most $33^n$ and the whole span is
+at least $32\cdot33^n$. Otherwise the first differing digit in the block
+places all three points in the two end children of ratio $1/33$,
+including their endpoints. Either way $h\le1/32$ for a split triple.
+The ratios $n\log2/((n+1)\log33)$ tend to $d_{33}$. Proposition~\ref{random} gives a Salem example of that dimension.
+
+\note{Fourier upper bound.}
+Suppose a probability giving an avoider full mass has Fourier decay
+with exponent $s/2$ for some $s>d_{33}$. Localize to a compact support
+by multiplying by a nonnegative smooth compactly supported function of
+positive integral against the measure, then normalizing. This preserves
+the decay by convolution with a rapidly decreasing transform, and
+the support still avoids by closure. Its dimension exceeds $d_{33}$,
+so it contains a triple with $h>1/32$. Normalize the endpoints to
+$0,1$ and localize again in $(1/32,31/32)$ near the middle point.
+The resulting probability $\nu$ has the same decay and is nonatomic
+by finite positive energy. Five independent samples from $\nu$, together
+with $0,1$, therefore embed almost surely in $C$ as above.
+
+Set $Q=32^2$, $p=18/32$, $F(t)=(18+15\cos(2\pi t))/32$.
+Then $F\ge0$ everywhere and $F\ge1$ on $C$ since $\cos(\pi/16)>14/15$.
+Uniformly for $a\in\R$ and $b\ge1/2$,
+\begin{equation}\label{riesz}
+ \int\prod_{j=0}^{n-1} F(Q^j(a+bx))\,d\nu(x)\lesssim p^n .
+\end{equation}
+Indeed the zero selection contributes $p^n$. Group terms by the highest
+nonzero digit $j$ in the expansion with digits $0,\pm1$. Their frequency
+magnitudes are at least $b(1-1/(Q-1))Q^j$. The sum of their absolute
+coefficients is at most $p^{n-1-j}(33/32)^{j+1}$. After division by
+$p^n$ the decay gives a geometric sum with ratio
+$(11/6)32^{-s}<1$, since $d_{33}>3/16$ and $(11/6)^{16}<32^3$.
+
+Approximate the embedding endpoints $a,a+b\in C$ within
+$\eta Q^{-n}$ by left endpoints at depth $2n+k$, where $32^{-k}\le\eta$
+for fixed small $\eta>0$. There are $O_\eta(16^n)$ pairs. Retain those
+with slope at least $1/2$. Interpolating the endpoints moves every image
+by at most $\eta Q^{-n}$. Multiplication by $Q$ preserves $C$ modulo one.
+Thus each product in \eqref{riesz} at the approximating parameters is
+at least $1/2$ on the corresponding sample, since the deficits from
+one are bounded above by $\operatorname{Lip}(F)\eta Q^{j-n}$ with sum
+below $1/2$. For a fixed approximate pair, Markov's inequality gives
+probability $O(p^n)$ for one sample. Independence and the union bound
+give $O_\eta((16p^5)^n)$ for all five with any pair. This tends to zero
+because $16p^5=59049/65536<1$, contradicting almost sure embeddability.
+Only finite nets were used, so no measurable choice of embeddings is
+required.
+\end{proof}
+
+\section{Provenance and verification}
+The random construction follows Shmerkin \cite{Sh}.
+Fraser--Shmerkin--Yavicoli \cite[Proposition 3.2]{FSY} already obtained
+Salem examples for approximate progressions at a particular lower
+exponent. The role of Lemma~\ref{selection} is to work from near-optimal
+packings at the specified tolerance. Liang--Pramanik
+\cite[Theorems 1.5 and 1.10]{LP} treat rational data and construct a
+particular uncountable coefficient set. Our prescribed-coefficient
+argument uses the sphere method as in \cite[\S4]{LP} and monomial
+boxes related to Konyagin--\L aba's construction described in
+\cite[p.~2]{CL}. The count of distinct errors before projection is
+what allows arbitrary dependencies among finitely many real weights.
+
+The accompanying Lean 4 files prove the deterministic selection and
+geometric transfer, including existence of paths. In
+\texttt{Avoidance.finite\_transfer} take $e=\beta/2$, $g=\gamma/2$,
+$Q$ an upper bound on the coarser packing size, $4Q\le|E|$,
+$1+2e+g\le e(K-2)$ and $4(1+2e+g)\le g(A-2)$. The digit construction
+is uniform over windows meeting these hypotheses. For each qualifying
+missed template the conclusion includes cardinality, nonemptiness of
+the full tree and avoidance by all subtrees. The formal argument
+recenters each closed hit inside a subwindow of width $2e$ before
+applying the equal-width result. Section~\ref{windows} gives the direct
+two-witness version. The Fourier estimates, dimension arguments,
+projection and counterexample are written proofs. This AI-assisted
+draft has received internal checks only. Priority remains unconfirmed.
+
+\begin{thebibliography}{9}\small
+\bibitem{Chen}
+X. Chen, \href{https://arxiv.org/pdf/1305.5584\#page=2}{Sets of Salem type and
+sharpness of the $L^2$-Fourier restriction theorem}, arXiv:1305.5584.
+\bibitem{CL}
+D. Conlon and J. Lim,
+\href{https://arxiv.org/pdf/2212.10128\#page=2}{Sums of transcendental dilates},
+arXiv:2212.10128.
+\bibitem{FSY0}
+J.~M. Fraser, K. Saito and H. Yu,
+\href{https://arxiv.org/pdf/1705.03335\#page=8}{Dimensions of sets which
+uniformly avoid arithmetic progressions},
+\emph{Int. Math. Res. Not.} \textbf{2019} (2019), 4419--4430.
+\bibitem{FSY}
+J.~M. Fraser, P. Shmerkin and A. Yavicoli,
+\href{https://arxiv.org/pdf/1910.10074\#page=12}{Improved bounds on the
+dimensions of sets that avoid approximate arithmetic progressions},
+\emph{J. Fourier Anal. Appl.} \textbf{27} (2021), Paper No.~4.
+\bibitem{LP}
+Y. Liang and M. Pramanik,
+\href{https://doi.org/10.1016/j.aim.2022.108252}{Fourier dimension and
+avoidance of linear patterns}, \emph{Adv. Math.} \textbf{399} (2022),
+108252. Numbering follows the
+\href{https://arxiv.org/pdf/2006.10941\#page=9}{author preprint}.
+\bibitem{Mattila}
+P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces},
+Cambridge University Press, 1995.
+\bibitem{Sh}
+P. Shmerkin,
+\href{https://arxiv.org/pdf/1510.07596\#page=5}{Salem sets with no arithmetic
+progressions}, \emph{Int. Math. Res. Not.} \textbf{2017} (2017),
+1929--1941.
+\end{thebibliography}
+\end{document}
