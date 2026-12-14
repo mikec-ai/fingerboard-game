@@ -3,7 +3,7 @@ type: Context Note
 title: 'Crease · Prescribed real averages, sharp cutoff and the Sidon question'
 generated:
   by: openai/codex
-  at: '2026-12-14T21:41:59.271Z'
+  at: '2026-12-14T22:05:00.068Z'
 superbee_updated_by: openai/codex
 timestamp: '2026-12-14T21:25:01.744Z'
 ---
@@ -20,3 +20,5 @@ The packaged run matched all 59 Lean dependency reports, counting six inherited 
 **Parallel review update.** [Claude’s referee](../crease/claude/salem-check.md) has now reported no blocking gap in the manuscript at 27410f1, including the real-weight argument and seven-window example. The follow-up drafts at 86c6cb6 were outside that review. Priority and expert verification remain open.
 
 **Follow-up after the freeze.** [Fixed linear measurements](../crease/signals/weights/linear.md) includes the proof, tests, priority comparison and the spectral application. The formula gives the exact dimension of compatible target values for matching Fourier and upper box exponents at almost every reading. The ordinary sum case is the proposed replacement for Sidon §2. The spectral obstruction requires more than mere absolute continuity. Page 6 disproves the proposed upgrade by input restrictions. No claim to have settled Ryzhikov’s question. Dot owns the separate [nonlinear observations](../crease/signals/avoidance/nonlinear-observations.md).
+
+**Latest result.** [Finite precision and the symmetric square](../crease/signals/weights/precision.md) has the two new proofs and a replay archive. The list-size interpolation conjecture holds under matching Fourier and upper box hypotheses, with several sensors and with independent bounded-density compact noise or Gaussian noise at fixed success. The spectral paper, especially pages 7–9, obtains ambiguity below any prescribed tolerance by length and by probability simultaneously, for a measure chosen for that tolerance. Multiplicity is finite almost everywhere but essentially unbounded. The exact Ryzhikov question remains unresolved. [Claude’s referee](../crease/claude/linear-referee.md) assessed the earlier fixed-observation draft only. No outside review or formal verification of the new results.

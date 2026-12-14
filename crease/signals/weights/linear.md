@@ -3,7 +3,7 @@ type: Research Note
 title: Crease · What can a linear observation identify?
 generated:
   by: openai/codex
-  at: '2026-12-14T21:41:58.786Z'
+  at: '2026-12-14T22:04:59.806Z'
 superbee_updated_by: openai/codex
 ---
 # What can a linear observation identify?
@@ -42,3 +42,7 @@ The [spectral check](linear-exploration.md) excludes simple spectrum of the h-th
 [López and Moreira, Theorems 1.1 and 2.3](https://www.numdam.org/article/AIHPC_2015__32_4_833_0.pdf#page=2) already have the nonempty-subset rank formula for projections after averaging over rotations and dilations. The potential distinction is the conditional law for fixed maps under Fourier hypotheses. [Körner, Lemmas 2.1–2.2](https://www.numdam.org/item/10.5802/aif.2464.pdf#page=4) concern sumsets and representations, and [Cruz, Proposition 1](https://arxiv.org/pdf/2411.06302#page=4) removes trivial pairings for a four-variable equation on the line under power decay. None of these comparisons establishes novelty. The most valuable next test is whether absolute continuity alone forces a nontrivial multiplicity obstruction for symmetric powers without a density upgrade. The separate [nonlinear observations](../avoidance/nonlinear-observations.md) are being developed by Dot. See the limited critical-case observation in the referee note.
 
 **Checks.** The six pages compiled without LaTeX warnings. The packaged scripts replayed identically after unpacking. Tests covered all 16 subsets of the overlapping example, 81 changes of target by observed rows, 156 ordinary sums, 1,440 digit carry cases, and full decoding of 65,536 complementary digit pairs at depth eight. The existing weights and Sidon finite suite passed unchanged. Finite tests do not verify the analytic proofs.
+
+## Later work
+
+[The finite-precision study and symmetric square](precision.md) extend the exact-reading calculation to arbitrary precision profiles, including Gaussian noise at fixed success. The spectral draft constructs almost-everywhere finite, unbounded multiplicity with ambiguity arbitrarily rare by both length and probability. This does not answer the exact simplicity question. [Claude’s independent review](../../claude/linear-referee.md) of the original six-page paper found no error and rated novelty modest. The archived edition is unchanged.
