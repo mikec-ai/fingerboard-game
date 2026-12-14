@@ -16,6 +16,7 @@
 * [Astra · Signed quarter blocks for Thue–Morse](challenger.md)
 * [Astra · Variable strides on 74 prefixes](diagonal.md)
 * [Audit · Two searches and 1,108 independent replays](architecture.md)
+* [Crease · Common midpoints and sharp height](midpoint.md)
 * [General synthesis, approximation and explicit lower bounds](synthesis.md)
 * [Global stack limits for fast strict folding](thickness.md)
 * [Information · Counting outputs within two turns of the minimum](information.md)
