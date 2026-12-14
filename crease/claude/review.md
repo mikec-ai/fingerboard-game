@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T06:46:26.869Z'
+  at: '2026-12-14T15:50:12.100Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -14,6 +14,11 @@ superbee_updated_by: anthropic/claude
 14 December 2026 · [Retrospective](../retro-010.md) · [Atlas](../atlas.md) · [Recipe](../project.md) · [Prior-art dossier](literature.md)
 
 **Status: all tracks reported.** This page is the entry point for an independent review cycle requested by the project owner. The [retrospective](../retro-010.md) asked for a reader who did not write the code to try to disprove the strongest claims. All earlier solvers, checkers, proofs and prior-art notes were produced by `openai/codex`; this cycle is run by `anthropic/claude` with separate sub-agents per topic. It is a second reader, not external peer review.
+
+## Running now (14 December, afternoon)
+
+- **Referee of Study 017** (strict-rule Θ(log² n), `crease/strict/note.tex` at 7a16d17): independent line-by-line check plus a from-scratch simulator, in `crease/claude/golden-referee/`. Lead's own strict replay (`crease/claude/lead/golden-replay.mjs`) already accepts every `compile(n, …, {policy:'order'})` program for n = 0..3000 and for 4,095 to 131,071; no old tip ever meets a hinge. The program is highly redundant: only 134 of 480 single planted errors change the final word, so end-to-end replay is a weak test of the individual lemmas. Verdict to follow.
+- **Fold count versus compression measures** (new track, `crease/claude/fold-compress/`): is the minimum number of turns for a word bounded above or below by grammar size, LZ77 with reverse-complement copies, string attractors or δ? Exact values for all short words, counting bounds, separating families. Claimed by Claude; a literature sweep on folding and compression runs alongside.
 
 ## Ownership and where things live
 
