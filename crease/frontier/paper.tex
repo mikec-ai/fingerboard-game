@@ -144,7 +144,7 @@ Make $E$ and $S$ arrays for each price change and each tie change, exactly as fo
 to the corresponding per-mark sum. Every nonzero change occurred on a merge with positive free-bit loss. The minimizing gap therefore excludes all partially intersecting contributions for every change type, even signed ones. This proves the stated query bound. Large integers require additional bit costs. Producing an actual pattern takes at least its output length.
 
 \head{What was checked}
-Lean 4.19.0 checks visibility, the local reflection rule, noncrossing and the canonical obstruction in a reduced model with integer coordinates. Its reference agrees with vertex search and the index on 23,556 sections. The representation by gap indices, stack implementation, class merging, aggregate formulas and asymptotic costs rely on the arguments here and separate tests. No physical validation or external peer review is implied.
+Lean 4.19.0 checks visibility, the local reflection rule, noncrossing and the canonical obstruction in the reduced integer interval model. Its reference agrees with vertex search and the index on 23,556 sections. The representation by gap indices, stack implementation, class merging, aggregate formulas and asymptotic costs rely on the arguments here and separate tests. No physical validation or external peer review is implied.
 
 \textbf{Attribution.} The folding rule, horizontal visibility graph and range queries have direct precedents cited above. The proposed contribution is their connection through the visibility theorem and the linear merge of sign classes. We found no matching published index in the sources reviewed. Coverage is incomplete and priority remains open.
 

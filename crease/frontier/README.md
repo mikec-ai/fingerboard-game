@@ -69,7 +69,7 @@ Fresh timings are for comparison. The viewer and table use frozen medians from s
 
 ## Rebuild the release
 
-Use a Git checkout with committed sources, a new destination outside it, Linux, unzip, Node 24 with npm, Lean 4.19.0, TeX Live, pdfinfo and Chromium at /usr/bin/chromium or via CHROMIUM. The [driver](../lab/release.mjs) extracts HEAD, installs from the lockfile, reruns the audits and builds the papers and portable viewers (four of each at Study 010, five at Study 011). Run individual checks directly from an extracted source zip.
+Use a Git checkout with committed sources, a new destination outside it, Linux, unzip, Node 24 with npm, Lean 4.19.0, TeX Live, pdfinfo and Chromium at /usr/bin/chromium or via CHROMIUM. The [driver](../lab/release.mjs) extracts HEAD, installs from the lockfile, reruns the audits and builds the papers and portable viewers (four of each at Study 010, five at Study 011, six at Study 012). Run individual checks directly from an extracted source zip.
 
 ```sh
 LEAN=/absolute/path/to/lean npm run crease:release -- --out /tmp/Crease-010

@@ -101,3 +101,20 @@ test('a review archive must run all three lab checks and include the interactive
     put('crease/review/'+f)
   }
 })
+
+test('012 archives include their Lean check, browser audit and eight-page paper',t=>{
+  const {root,put}=archive(t)
+  const files=['check.mjs','demo/export.mjs','demo/check.mjs','paper.tex']
+  for(const dir of ['frontier','review','slack']) for(const f of files) put('crease/'+dir+'/'+f)
+  assert.throws(()=>releasePlan(root),/lacks crease\/proof\/check-slack.mjs/)
+  put('crease/proof/check-slack.mjs')
+  const plan=releasePlan(root)
+  assert.deepEqual(plan.checks.slice(-2),['crease/slack/check.mjs','crease/proof/check-slack.mjs'])
+  assert.deepEqual(plan.demos.at(-1),['crease/slack/demo','Crease-012'])
+  assert.deepEqual(plan.papers.at(-1),['crease/slack/paper.tex','Crease-012',8])
+  for(const f of files){
+    put('crease/slack/'+f,'')
+    assert.throws(()=>releasePlan(root),{message:'Selected archive lacks crease/slack/'+f})
+    put('crease/slack/'+f)
+  }
+})

@@ -14,9 +14,13 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 012 · Fold to one
+
+[Try the deadline puzzle and run the audit](slack/README.md). On 31 equal panels, two of 1,461,494 hinge sequences finish in five turns. The new search spends only the remaining capacity and checks partial signs. The study includes sparse and million-panel experiments, an eight-page paper, Lean proofs and two timing protocols. Run `node crease/slack/check.mjs` on Node 24 or visit `/crease/slack/demo/` in development. The combined checks now cover Studies 009–012.
+
 ## Study 011 · What a fold remembers
 
-Try the [eight-panel experiment](review/README.md) at `/crease/review/demo/`. Two openings leave the same panels and different costs. The study includes a streaming decision procedure, an exact experimental mixed optimizer and a review of three earlier results. Run `node crease/review/check.mjs` on Node 24 without dependencies. Use `npm run crease:quick` or `npm run crease:check` for Studies 009–011.
+Try the [eight-panel experiment](review/README.md) at `/crease/review/demo/`. Two openings leave the same panels and different costs. The study includes a streaming decision procedure, an exact experimental mixed optimizer and a review of three earlier results. Run `node crease/review/check.mjs` on Node 24 without dependencies.
 
 ## Study 010 · Which pieces still fold?
 

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fold to one · Crease 012</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f4ed;--ink:#21251f;--dim:#55574e;--line:#cccbbf;--red:#b93414;--grape:#524195;--green:#c3f5a2;--peach:#ffad82;--mono:'Courier New',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 Arial,sans-serif}
+main{width:min(1150px,92%);margin:auto}
+header,footer,nav,.row,.brand,.legend,.controls,.settings,.actions{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{height:74px;border-bottom:1px solid}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1.6px;gap:9px}
+nav{gap:25px;font-weight:bold;font-size:14px}
+nav span{font:12px var(--mono);color:var(--red)}
+h1,h2,h3,p,figure,ol{margin:0}
+h1{font-size:clamp(57px,7.6vw,95px);letter-spacing:-.085em;line-height:.96;margin:15px 0 20px}
+h1 em{color:var(--red);font:italic 1.17em/.8 Georgia,serif;letter-spacing:-.078em}
+h2{font-size:clamp(30px,3.9vw,46px);letter-spacing:-.06em;line-height:1.06;margin:11px 0 14px;text-wrap:balance}
+h3{font-size:clamp(22px,2.7vw,32px);letter-spacing:-.045em;line-height:1.08}
+p{color:var(--dim);max-width:67ch;text-wrap:pretty}
+strong{color:var(--ink)}
+small,footer,summary,.eyebrow{font:bold 12px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.eyebrow{color:var(--red)}
+svg{display:block}
+button,summary{cursor:pointer;touch-action:manipulation;color:inherit}
+button{border:1px solid #bcbcae;border-radius:8px;font:bold 14px Arial,sans-serif;min-height:44px;background:transparent;padding:8px 14px}
+button:hover{border-color:var(--ink);filter:brightness(.95)}
+button:disabled{opacity:.47;cursor:default}
+:is(a,button,summary,input):focus-visible{outline:3px solid #5385ff;outline-offset:2px}
+section{padding:36px 0 40px}
+section+section{border-top:1px solid var(--ink)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+#play{grid-template-columns:minmax(0,43fr) minmax(0,57fr);align-items:center}
+#intro p{max-width:43ch}
+#settings{margin:22px 0 12px;border-block:1px solid var(--line);padding:12px 0}
+.settings{gap:26px}
+.setting{width:50%;min-width:0}
+.setting label{font-weight:bold;letter-spacing:-.02em}
+.setting strong{font:bold 29px var(--mono);letter-spacing:-.06em}
+input[type=range]{display:block;cursor:pointer;accent-color:var(--red);height:38px;width:100%;margin:0}
+#presets{display:flex;gap:7px}
+#presets button{padding:6px;flex:1}
+#presets [aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#headline{margin-top:19px;font-size:clamp(23px,2.5vw,30px);font-weight:bold;line-height:1.14;letter-spacing:-.055em}
+#wins{color:var(--red)}
+#intro .subtle{font-size:14px;margin-top:10px}
+.dark{border-radius:18px;background:var(--ink);color:var(--paper);padding:clamp(18px,2.2vw,26px)}
+.dark strong{color:inherit}
+.dark button{color:var(--paper);border-color:#8e9188}
+.dark button:hover{border-color:var(--green)}
+#turn{color:var(--peach)}
+#board{width:100%;background:radial-gradient(#44483f .8px,transparent 1px) center/16px 16px;margin:9px auto 6px}
+#track{font:bold 15px/1.6 var(--mono);display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+#track b{color:var(--green)}
+#track span{color:#dadad5}
+#track span:after{content:' →';color:#9b9e94}
+#track .bad{color:var(--peach)}
+#clear{border:0;text-decoration:underline;text-underline-offset:4px;padding:0;white-space:nowrap}
+#readout{border-top:1px solid #ffffff36;padding-top:13px}
+#readout label{font-weight:bold;font-size:17px}
+#fit{color:var(--green);font:bold 14px var(--mono);text-align:right}
+#picker{position:relative;flex:1;min-width:0}
+#bars{position:absolute;inset:8px 1px;display:flex;align-items:flex-end}
+#bars i{position:relative;flex:1;background:#72786e;box-shadow:inset -1px 0 var(--ink);border-radius:1px 1px 0 0}
+#bars .ok{background:var(--green)}
+#bars .selected:before,#bars .selected:after{position:absolute;content:'';left:50%;border-inline:6px solid transparent;transform:translateX(-50%)}
+#bars .selected:before{bottom:calc(100% + 2px);border-top:7px solid var(--peach)}
+#bars .selected:after{top:calc(100% + 2px);border-bottom:7px solid var(--peach)}
+#bars .selected:not(.ok){background:var(--peach)}
+#picker:focus-within{outline:2px solid var(--green);outline-offset:4px}
+#hinge{position:relative;appearance:none;opacity:0;height:48px}
+#hinge::-webkit-slider-thumb{appearance:none;height:48px;width:1px}
+#hinge::-moz-range-thumb{height:48px;width:1px;border:0}
+.controls{margin:8px 0 10px;gap:9px}
+.controls button{min-width:44px;padding:6px;font:22px var(--mono)}
+#hint{font-size:15px;color:#e7e8df;min-height:2.92em}
+#readout.blocked #fit{color:var(--peach)}
+#readout.finished .controls{display:none}
+#readout.finished #hint{margin-top:12px}
+.actions{gap:9px;margin-top:13px}
+.actions button{flex:1;padding:9px}
+.actions #fold{background:var(--green);border-color:var(--green);color:var(--ink)}
+.actions #fold.risky{background:var(--peach);border-color:var(--peach)}
+#playback:before{content:'';display:inline-block;border-left:9px solid currentColor;border-block:5px solid transparent;margin-right:7px}
+details{margin-top:14px}
+summary{padding:14px 0}
+details p{font-size:15px}
+p+p{margin-top:10px}
+#losses{color:var(--red)}
+#examples{margin-top:0}
+#examples .dark{padding:18px}
+#examples button{flex:1;padding:6px}
+#examples [aria-pressed=true]{background:var(--green);color:var(--ink)}
+#examples .row{gap:7px}
+#example{width:100%;margin:10px auto}
+#examples small{color:var(--green)}
+#examples p{color:#efece2}
+#case-result{font:bold 16px var(--mono);margin:15px 0 7px}
+#case-plan{font:14px var(--mono);color:var(--green);margin-top:8px}
+#case-plan:empty{display:none}
+#list{width:100%;border-collapse:collapse;text-align:right;font:15px var(--mono);font-variant-numeric:tabular-nums}
+th,td{padding:11px 3px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead th{font-size:13px}
+#list tbody tr.current{background:#e9e7db}
+#list tbody tr.current th{box-shadow:inset 3px 0 var(--red)}
+#list tbody th{padding-left:9px}
+#list th:last-child,#list td:last-child{padding-right:8px}
+#list tbody td:last-child{position:relative}
+#list .fraction{position:absolute;bottom:0;height:4px;left:4px;right:8px;background:#e5e3d7}
+#list .fraction i{display:block;height:100%;background:#5f9861}
+#share-note{font-size:13px;margin-top:11px}
+#list td:nth-child(2){color:var(--red)}
+#list tr:last-child td:last-child{color:#20652f;font-weight:bold}
+#arithmetic{background:#e8e5d9;border-radius:14px;padding:18px;margin-top:19px}
+#formula{display:block;font-size:clamp(24px,2.6vw,31px);font-weight:bold;letter-spacing:-.055em}
+#budget-note{margin-top:9px;font-size:15px}
+#cost{color:var(--green)}
+#ledger{list-style:none;padding:0;margin:15px 0 0;font:15px var(--mono)}
+#ledger li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:13px 0;border-top:1px solid #ffffff42}
+#ledger li b{font-weight:normal;color:var(--green)}
+#ledger li.pending{color:var(--peach)}
+#ledger li.pending b{color:var(--peach)}
+#receipt{display:flex;flex-direction:column}
+#cross{margin-top:auto;padding-top:18px}
+#cross small{font-size:11px;color:var(--peach)}
+#cover{width:100%;margin:10px 0 0}
+#balance{border-top:1px solid #ffffff42;padding-top:13px;font-weight:bold;font-size:20px;color:var(--paper);letter-spacing:-.04em}
+#receipt p{color:#e1e2dc;font-size:15px;margin-top:12px}
+#math{border-top:1px solid var(--line);margin-top:23px}
+#math p{max-width:82ch}
+#parts{font:bold 17px var(--mono);color:var(--grape)}
+footer{border-top:1px solid;padding:21px 0;color:var(--dim);font-size:11px}
+@media(max-width:940px){
+#play{grid-template-columns:minmax(0,45fr) minmax(0,55fr)}
+#presets button{font-size:13px}
+#list{font-size:14px}
+.actions{gap:6px}
+.actions button{padding:7px;font-size:13px}
+#ledger{font-size:14px}
+}
+@media(max-width:780px){
+.split,#play{grid-template-columns:1fr}
+main{width:min(91%,590px)}header{height:61px}.brand{font-size:24px}nav{gap:14px;font-size:13px}nav span{display:none}
+section{padding:23px 0}
+h1{font-size:clamp(53px,14vw,76px);margin:10px 0 13px}
+#settings{margin:13px 0 11px;padding:7px 0 11px}
+#headline{margin-top:13px}
+#play{gap:15px}
+#intro .subtle{margin-top:7px}
+#board{max-height:239px}
+#hint{font-size:14px}
+#fit{font-size:12px}
+#ledger li{padding:11px 0}
+#ledger{font-size:15px}
+#list{font-size:15px}
+}
+@media(max-width:405px){
+#presets{gap:5px}
+#presets button{font-size:12px;padding:3px}
+#list{font-size:13px}
+#list th{font-size:12px}
+#ledger{font-size:13px}
+#hint{font-size:13px}
+.dark{padding:14px}
+.actions button{padding:6px 3px}
+nav{font-size:12px;gap:11px}
+}
+@media(max-width:350px){
+#list{font-size:12px}#list th{font-size:11px}
+#ledger{font-size:12px}
+.actions button{font-size:12px}
+nav{gap:8px}
+}
+</style>
+</head>
+<body><main>
+<header><div class="brand"><svg viewBox="0 0 38 30" width="34" aria-hidden="true"><path fill="#ed481c" d="M0 0h28L10 30z"/><path fill="#8c2611" d="M10 30 16 9h22L23 30z"/><path fill="#ff784a" d="M10 30 16 9h22z"/></svg>Crease</div>
+<nav><a href="#play"><span>01</span> Fold</a><a href="#routes"><span>02</span> Routes</a><a href="#budget"><span>03</span> Budget</a></nav></header>
+<section id="play" class="split">
+<div id="intro">
+<div class="eyebrow">Study 012 &nbsp;/&nbsp; Paper algorithms</div>
+<h1>Fold to <em>one.</em></h1>
+<p>Fold equal panels down to a single stack. Each turn moves the shorter side. Every hinge is available, but a small fold might cost you the finish.</p>
+<div id="settings">
+<div class="settings">
+<div class="setting"><div class="row"><label for="panels">Panels</label><strong id="size"></strong></div>
+<input type="range" id="panels" min="3" max="64" value="31"></div>
+<div class="setting"><div class="row"><label for="turns">Turns</label><strong id="limit"></strong></div>
+<input type="range" id="turns" min="1" max="8" value="5"></div>
+</div>
+<div id="presets" role="group" aria-label="Preset panel and turn counts">
+<button data-n="15" data-k="4">15 in 4</button><button data-n="31" data-k="5">31 in 5</button><button data-n="31" data-k="6">31 in 6</button><button data-n="63" data-k="6">63 in 6</button>
+</div>
+</div>
+<div id="headline" aria-live="polite"><span id="wins"></span> of <span id="total"></span> <span id="verb"></span></div>
+<p class="subtle">A route stops at one stack or the turn limit. Half-folds count once. Bend directions are free.</p>
+</div>
+<div class="dark" id="machine">
+<div class="row"><small id="turn"></small><small id="width"></small></div>
+<svg viewBox="0 0 588 244" id="board" role="img">
+<defs>
+<linearGradient id="base" x1="0" y1=".7" x2="1" y2=".3"><stop stop-color="#f1a75c"/><stop offset=".37" stop-color="#ff7841"/><stop offset="1" stop-color="#ff4215"/></linearGradient>
+<linearGradient id="flap" x1=".1" y1="0" x2=".55" y2="1"><stop stop-color="#ff9b51"/><stop offset=".51" stop-color="#e54313"/><stop offset="1" stop-color="#881a0d"/></linearGradient>
+<linearGradient id="back" x1=".1" y1="0" x2=".8" y2="1"><stop stop-color="#daaaff"/><stop offset=".65" stop-color="#9564e4"/><stop offset="1" stop-color="#553296"/></linearGradient>
+<filter id="blur" x="-40%" width="180%" y="-150%" height="400%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".73" numOctaves="3"/></filter>
+</defs>
+<g id="sheet"></g>
+</svg>
+<div class="row"><div id="track" aria-label="Widths after each turn"></div><button id="clear">Start over</button></div>
+<div id="readout" aria-live="polite">
+<div class="row"><label id="position" for="hinge"></label><div id="fit"></div></div>
+<div class="controls">
+<button id="prev" aria-label="Previous hinge">−</button>
+<div id="picker"><div id="bars" aria-hidden="true"></div><input id="hinge" type="range" min="1" aria-label="Hinge position from left" aria-describedby="hint"></div>
+<button id="next" aria-label="Next hinge">+</button>
+</div>
+<p id="hint"></p>
+</div>
+<div class="actions"><button id="undo">Undo</button><button id="playback">Play a win</button><button id="fold">Fold left</button></div>
+</div>
+</section>
+<section id="routes" class="split">
+<div><div class="eyebrow">02 &nbsp;/&nbsp; Count the routes</div>
+<h2>Where do they drop out?</h2>
+<p id="fallout"></p>
+<p>One turn can halve the width at best. With <strong>t</strong> turns left, more than <strong>2<sup>t</sup></strong> panels across is too wide. We rule out the entire route the first time it crosses that limit.</p>
+<details id="scope"><summary>What counts as a route?</summary>
+<p>At width n, pick any of the n − 1 hinges. Fold all layers on the shorter side. At the exact middle we always move the left side, so a half-fold counts once. At any other width reduction there are two choices, one from each end.</p>
+<p>Count every choice sequence up to the deadline, stopping early at width one. Even after a route becomes too wide to win, we count its possible continuations to the deadline. The table counts routes and includes early finishes in the remaining column. It does not measure how many states a solver visits or how long it takes.</p>
+<p>The limit is sufficient here because the panels are equal and all signs are free. Folding as close to half as possible always works. This model omits thickness, collisions and layer order.</p>
+</details>
+<details id="examples"><summary>Can signs or widths rule out more?</summary>
+<div class="dark">
+<small>Separate test · Four panels in two turns</small>
+<svg id="example" role="img" viewBox="0 0 400 90"></svg>
+<div class="row" id="cases" role="group" aria-label="Panel and sign constraints"><button>Opposite</button><button>Same</button><button>Unequal</button></div>
+<div aria-live="polite"><div id="case-result"></div><p id="case-why"></p><p id="case-plan"></p></div></div>
+</details></div>
+<div><table id="list" aria-label="Whole routes first ruled out and remaining by turn">
+<thead><tr><th scope="col">Turn</th><th scope="col">Ruled out</th><th scope="col">Remaining</th></tr></thead>
+<tbody id="counts"></tbody></table>
+<p id="share-note">Each green line shows the share of the previous row’s routes still in contention.</p>
+</div>
+</section>
+<section id="budget">
+<div class="split">
+<div><div class="eyebrow">03 &nbsp;/&nbsp; Your route</div>
+<h2>What does a small fold cost?</h2>
+<p>Each panel left unmatched costs one unit on the first turn. The price doubles every turn after that. A perfect half-fold costs zero.</p>
+<div id="arithmetic"><small>Starting allowance</small><div id="formula"></div>
+<p id="budget-note"></p></div></div>
+<div class="dark" id="receipt">
+<small id="cost">Turn &nbsp; / &nbsp; Width &nbsp; / &nbsp; Cost</small>
+<ol id="ledger"></ol>
+<div id="balance"></div><p id="bill"></p>
+<div id="cross"><small id="caption"></small><svg id="cover" viewBox="0 0 468 56" role="img"></svg></div>
+</div></div>
+<details id="math"><summary>Why do powers of two count the finishes?</summary>
+<p id="binary"></p>
+<p>Start at the minimum possible deadline. If a turn leaves m panels from n, then 2m − n panels were unmatched. Multiply that difference by 1, 2, 4 and so on. Add the terms and the intermediate widths cancel. A finish spends exactly the starting allowance.</p>
+<p>Each unmatched panel contributes a power of two. When the right side moves, set aside one copy of that turn’s power. Double each remaining number and replace the set-aside sum with twice as many ones. This gives a partition of twice the allowance into powers of two.</p>
+<p>To recover the route, halve the count of ones. Its binary digits identify the right-side turns. Halve the other parts and restore each set-aside power. Working backward from one panel now determines every width. At the minimum deadline the allowance is less than half the starting capacity, so each backward step gives a valid turn.</p>
+<p id="parts"></p>
+</details>
+</section>
+<footer><span>Crease &nbsp;/&nbsp; Study 012</span><a href="#">Back to top ↑</a></footer>
+</main>
+<script type="module" src="./main.mjs"></script>
+</body></html>

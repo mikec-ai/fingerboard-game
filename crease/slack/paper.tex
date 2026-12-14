@@ -1,0 +1,198 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.93in,bottom=.96in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Fold to one},pdfauthor={Crease research project}]{hyperref}
+\definecolor{ink}{HTML}{162822}
+\definecolor{accent}{HTML}{B43A16}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 012 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Research draft for independent review \quad / \quad Fold to one}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\makeatletter\let\inputraw\@@input\makeatother
+\begin{document}\color{ink}\raggedbottom
+
+
+\pdfbookmark[0]{Fold to one}{title}
+\titleline{Fold to one}
+\tagline{A deadline for every turn \quad / \quad shortest mixed folding programs}
+
+\textbf{Can you fold a strip of 31 equal panels to one in five turns?} Try the hinge after panel 14. Seventeen panels remain. Even four perfect halvings fall short. Once you see why, you can rule out nearly every possible opening before examining a single crease sign.
+
+\begin{center}
+\begin{tikzpicture}[x=.46cm,y=.82cm,font=\small]
+ \foreach \i in {1,...,31} {
+   \pgfmathtruncatemacro{\a}{\i-1}
+   \ifnum\i<16 \fill[sea!22] (\a,2) rectangle +(0.94,.7);
+   \else \fill[ink!12] (\a,2) rectangle +(0.94,.7);\fi
+ }
+ \fill[accent!80] (30,2) rectangle +(.94,.7);
+ \draw[sea,very thick] (15,1.95)--(15,2.94);
+ \draw[sea,->,thick] (7.5,2.78) to[bend left=14] (22.5,2.78);
+ \node[anchor=north,sea] at (7.5,1.94) {15 moving};
+ \node[anchor=north] at (22.5,1.94) {16 stay};
+ \foreach \i/\n in {0/31,1/16,2/8,3/4,4/2,5/1}{
+  \node[circle,draw=sea!50,fill=sea!6,minimum size=.92cm,inner sep=0pt,font=\sffamily\bfseries] at (2+5.4*\i,.35) {\n};
+  \ifnum\i<5 \draw[ink!55,->] (3.3+5.4*\i,.35)--(6.1+5.4*\i,.35);\fi
+ }
+\end{tikzpicture}
+\end{center}
+
+\head{Two ways through}
+At each step pick any interior hinge, moving the shorter side and preferring the left on ties. Ignore mountain versus valley. Stop at one panel or the deadline. This counts 1,461,494 routes. Of those, 1,446,588 already miss the first width deadline. Just two finish. They open at 15 or 16. All four remaining turns are forced halvings. These are counts in the puzzle, independent of the running time of a solver.
+
+\head{What the deadline buys}
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{A count.} Let $D=2^k-N$ for $N$ panels and $k$ turns. At the minimum width budget the exact number of free equal-panel routes that finish is the number of partitions of $2D$ into powers of two. For prescribed creases and unequal widths this gives an upper bound.
+\item \textbf{An algorithm.} With a fixed small $D$, exact decision takes linear work. On a million-panel test, just 16 blocks of sign summaries and narrow boundary strips suffice for all 60 routes.
+\item \textbf{A limit.} Keeping every optimal continuation can require many distinct states, even at a fixed interval. Finding one optimal program may be easier.
+\end{itemize}
+
+\textbf{Performance.} We missed our $100\times$ target on the original six cases ($56.82\times$). A separately declared follow-up reached $348.47\times$ on six larger cases against our earlier solver. The two tests answer different questions. See page 8.
+
+\page{2 \quad Counting exactly what survives}{count}
+\head{One turn, one digit}
+Use a strip with positive integer panel widths. Every internal joint must bend through $180^\circ$ once. A turn bends all crossing layers at a single hinge. A panel interior cannot split. A marked M or V specifies a direction in the original material. A question mark leaves the direction free. There is no unfolding, thickness, final layer order or continuous collision test.
+
+Let $n_i$ count remaining panels before turn $i$, starting at $n_0=N$. In the reduced model a turn removes $f$ panels from one end, $1\le f\le\lfloor n_i/2\rfloor$. The unpaired count $d_i=n_i-2f=2n_{i+1}-n_i$ is nonnegative. With $n_k=1$, cancellation gives
+\[
+ \boxed{\displaystyle D=2^k-N=\sum_{i=0}^{k-1}2^i d_i.}
+\]
+An unmatched panel on turn three costs four units of the initial allowance. With $b$ turns left at width $n$, only $\max(1,n-2^{b-1})\le f\le\lfloor n/2\rfloor$ can work. The new deficit is $(2^b-n-d_i)/2$, at most half the old one. Once $2^i>D$, all subsequent turns are exact halves by count.
+
+\head{The counting theorem}
+Write $P(m)$ for the number of partitions of $m$ into powers of two, with repetitions allowed, and $A(D)=P(2D)$. At $k=\lceil\log_2N\rceil$, \textbf{exactly $A(D)$} normalized hinge scripts finish on free unit panels. Ignore senses. An exact half has one orientation after reflection symmetry. Each $d_i>0$ gives two choices of end.
+
+\claim{Proof} For $N>1$, $D<2^{k-1}$. In any binary partition of $D$ let $d_i$ be the multiplicity of $2^i$. Put $r_i=\sum_{j\ge i}2^{j-i}d_j$. Then $n_i=2^{k-i}-r_i$ gives the unique path. Its flap size is $2^{k-i-1}-r_i+r_{i+1}>0$, since $r_i\le D/2^i$. Thus every vector is legal. The case $N=1$ is empty. Marking one copy or none of each present size records the side. These are binary overpartitions. Double the unmarked parts and replace all marked parts of total weight $s$ by $2s$ ones. The binary expansion of half the number of ones recovers the flags. This is the classical \href{https://www.d.umn.edu/~jsellers/mary_overpars_jan17.pdf#page=5}{R{\o}dseth--Sellers bijection, \S2}.\done
+
+For $k$ above the minimum, pad shorter successful paths at width one with $d_i=1$ and a fixed flag. The end is recoverable, so $A(D)$ remains an upper bound. With $N=4,k=3$ there are five successful routes but ten partitions. The count also differs from the number of distinct signed words.
+
+\page{3 \quad Turning the count into a solver}{search}
+\head{Geometry and direction are separate tests}
+Keep the stationary interval in the original coordinates. At a hinge the moving side must fit. All reflected interior joints meet their partners, so the first $f-1$ pairs of gaps must be identical. The final moving gap may be shorter than its partner. Precomputed palindrome radii on the gap array answer this test in constant time. At equal panel counts pick the side with the narrower terminal gap. If both fit equally, the two survivors differ by reflection and reversal of senses. If tied, keep the left turn.
+
+For each reflected pair, intersect the survivor's allowed signs with the opposite of the moving signs. Reject an empty intersection. Consume the hinge in any permitted sense. A legal completion necessarily passes this test. Conversely a solution to the child fixes the opposite signs for all deleted partners. The hinge is independent. Thus child solutions lift to parent solutions. This is why the solver can search shapes without branching on free signs.
+
+\head{A running-time guarantee}
+Search depth first using the flap range on page 2. Apply changes directly to a writable copy of the pins and undo them on failure. Any attempted prefix in the width tree can finish on free unit panels by successive rounded halves. The tree has at most $A(D)$ leaves. Charge each edge to one descendant leaf. Along a path the sum of flap sizes is $N-1$. Updating and undoing one edge costs $O(f)$. Hence \code{within} takes $O(N A(D))$ time and $O(N)$ space including working memory. The cost model counts word operations and width comparisons.
+
+Try deadlines from $\lceil\log_2N\rceil$ upward. A linear feasibility scan detects impossibility and supplies a ceiling after the first failed budget. At the next deadline the deficit is $2D+N$. Double each part in a binary overpartition of $D$, preserving flags, then append $N$ ones, with the first flagged or unflagged. This gives two distinct encodings. Thus costs sum geometrically and the pure version takes $O(N A(D_*))$ for optimum $k_*$ and $D_*=2^{k_*}-N$. The \href{https://www.dwc.knaw.nl/DL/publications/PU00018536.pdf#page=1}{classical partition estimate} gives $\log_2 A(D)\sim\frac12(\log_2D)^2$.
+
+\textbf{Scope.} The default optimizer switches to Study 011 memoization after a failed deadline if the next deficit exceeds 64. Use \code{fallback: false} for the pure bound. Large deficits can make either strategy expensive.
+
+\head{Formal evidence}
+Lean 4.19 checks the mixed decision equivalence, width rule, forced suffix and count encoding. Across 222,966 budget queries, the functional reference, two JavaScript implementations and independent original-vertex search agreed. Both returned witnesses replayed for each of the 81,044 successes. These proofs do not certify mutable JavaScript, the next two pages or execution time.
+
+\page{4 \quad The missing marks in a perfect fold}{embedding}
+\head{A different way to check one shape}
+The previous search scans the actual marks whenever it tries a flap. We can also ask which marks a particular program omits from a perfect strip. This leads to a second algorithm for the tight deadline. Its timings are outside the comparison on page 8.
+
+Take $k=\lceil\log_2 N\rceil$. A perfect strip of $2^k$ panels has $2^k-1$ interior marks. Index them by $y$ from one. Write $y=2^j(2u+1)$. Give each level $j$ a freely chosen sign $s_j\in\{+1,-1\}$. The perfect word has sign
+\[
+                         s_j(-1)^u\quad\hbox{at mark }y .
+\]
+Under a midpoint reflection, each paired mark keeps its level and switches residue between $2^j$ and $3\cdot2^j$ modulo $2^{j+2}$. The midpoint is alone on its level. This proves the \href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.896.pdf#page=11}{classical paperfolding rule} by induction.
+
+\head{A shape specifies the deletions}
+Start with one panel. Reverse the chosen turns. If a right flap moved, retain the child word, append a new hinge sign and then the reversed complement of the last $f-1$ child signs. For a left flap, prepend the reversed complement of the first $f-1$ signs and then the hinge. In either direction embed this operation into a perfect doubling. Reflect the child's missing positions as well as its retained positions. Then delete $d_i$ more \emph{surviving} marks at the new outer end. The new number missing is twice the old number plus $d_i$.
+
+After a forced suffix of exact halves, the word starts complete. Induction now gives an embedding with exactly $D$ missing marks. The child occupies the stationary half. A reversal and sign change preserve the family of perfect words. Every new midpoint introduces a fresh level. Thus every legal signing has this form, and every level choice consistent with the pins gives a signing for this shape once its gap tests pass. Read the sense of each hinge at the midpoint of its current ideal interval, then keep the stationary half.
+
+\head{Two traps}
+Arbitrary deletion is too permissive. The perfect word \code{MMVMMVV} contains \code{MMMM} as a subsequence, but four consecutive M marks require four turns. Contiguous factors are too restrictive. The nine-panel word \code{MMMMVVVM} finishes in four turns at hinges 4, 7, 5 and 6. Its initial four mountains contradict alternation on the odd indices of any perfect word, even after a shift.
+
+\page{5 \quad Read the long strip just once}{register}
+\head{Precompute all the shifts that matter}
+Put $T=2^{\lceil\log_2(D+1)\rceil}$ and $W=2^k/T$. After $\log_2 T$ turns the deficit is zero. The remaining $W$ panels must halve exactly. For $W<T$ use direct search, since $N<T^2$. Otherwise $D<W$. View the ideal strip as $T$ consecutive blocks of $W$ panels.
+
+\claim{Safe interiors} In the reverse construction, perfect doublings reflect whole blocks. Extra omissions trim from the outer ends. With fewer than $W$ total deletions, no internal block boundary can disappear. Within each block the surviving interior marks remain contiguous. Therefore all original marks $x$ with
+\[
+                         bW<x<(b+1)W-D
+\]
+map to $y=x+\delta$ for a single shift $0\le\delta\le D$ in block $b$. Indeed every possible $y$ lies strictly inside that block. Keep at most $D+1$ raw marks per boundary.
+
+\claim{Summary} Store two bit masks for each block and shift. One records levels demanding M and the other those demanding V after the factor $(-1)^u$. A shared bit is a conflict. A pin can occupy a high level $2^j\ge T$ at only one shift, found by rounding $x$ up to a multiple of $T$. For lower levels collect M and V presence by residue modulo $2T$. For $q=T/2,T/4,\ldots,1$, inspect residues $q-\delta$ and $3q-\delta$ modulo $4q$, then merge residues for the next smaller modulus. This reads the interiors once and takes $O(N+T^2\log(2T))$ work.
+
+\claim{Cost} For each shape, keep the sorted holes under reflection and trim. Look up each interior, check each boundary directly and combine masks. This takes $O(T^2)$ operations plus $O(\log N)$ for geometry and the path. Count a width comparison, a word operation and extraction of the lowest set bit as constant time. A word holds a level mask. With the linear gap index, the resulting tight decision and witness cost is
+\[
+            O\bigl(N+A(D)(D+1)^2\bigr)\ \text{time},\qquad O(N+T^2)\ \text{space}.
+\]
+Indeed $A\ge D+1$ by ones and twos, $\log_2 A\le 2D$ by compositions, and $A\log N=O(N+A\log A)$. The small direct case satisfies the same time bound.
+
+\textbf{Test.} With $N=1{,}048{,}566$ and $k=20$, the 16 blocks have 11 possible shifts apiece. Two tests each examined all 60 shapes. One returned a program which replayed on the original vertices. The other rejected a run of 40 prescribed mountains. The full input still has to be read.
+
+\page{6 \quad Another view from reflected Gray codes}{gray}
+\head{A path through binary labels}
+The \href{https://arxiv.org/pdf/2202.01280v4#page=11}{binary reflected Gray code} lists the labels $G(x)=x\mathbin{\mathrm{xor}}\lfloor x/2\rfloor$ for $0\le x<2^k$. Its second half retraces the lower bits in reverse. Label each \emph{panel} by a selected Gray vertex. This construction deletes vertices. Page 4 instead deletes positions in a sign word. The two views retain different information.
+
+Select $N$ labels in increasing order of $x$. For bit $q$ starting at zero, let $S_q$ be the set of ranks of their low $q$ bits in the shorter Gray order. If $u=x\bmod 2^{q+1}$, the projected rank is $\min(u,2^{q+1}-1-u)$. For unit panels we propose the following exact test for the existence of a route within $k$ turns.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item Every successive pair changes exactly one bit $q$. Its common lower rank must equal $\max S_q$.
+\item For each bit choose which direction of change means M. Every pinned change of that bit must agree.
+\end{enumerate}
+
+\claim{Argument} Unfold a turn by taking a reflected part of the survivor's path on a fresh high bit. Orient the longer arm to reach its last occupied lower rank at the crossing. Reversing lower order changes its top bit and its phase, preserving lower tests. Conversely an edge on bit $q$ crosses a symmetric gap. Any intervening position in the $(q+1)$-bit order would have a strictly greater low-$q$ rank. Thus in any larger projection the edge joins consecutive occupied positions. Lower projections collapse it. At the highest changed bit the two arms therefore cover suffixes of the same lower list ending at its maximum. Fold the shorter onto the longer. Mirrored signs oppose by the phase rule. Repeat on the retained arm, reversing lower order when needed.
+
+\head{What the extra condition buys}
+Across 65,809 full-word membership tests up to four bits, the projected-rank test agreed with independent reachability. Omitting its maximum test admitted 56 wrong words despite a parity check. The four-bit ranks 0 through 9 followed by 14 and 15 admit \code{MMVMMVVMMVV} under the weaker test. Five folds are needed.
+
+For $D\le3$, skipped internal runs have even length by Hamming parity. A skipped pair replaces transitions $0,q,0$ by $q$. This changes its mark parity relative to any other occurrence of $q$, impossible because reflections preserve parity. At most one endpoint deletion remains, removing only a bit-zero edge. Thus this pair can only straddle the global midpoint. Test these positions and all endpoint trims in $O(p+k)$ for $p$ listed pins. For arbitrary $D$, \code{sparse} instead follows $p$ pins through the non-forced prefix and tests perfect phases once per remaining pin. With $h=\lceil\log_2(D+1)\rceil$ the work is $O(k+A(D)(1+p)(1+h))$ on 30-bit panel indices.
+
+\page{7 \quad When many futures share one solution}{pins}
+\head{What would a cache have to remember?}
+Fix $p\ge3$ prescribed signs. At one surviving interval and depth, a single strip can have $\Theta_p(N^p)$ pairwise incomparable sets of optimal continuation scripts. Each set records the accepted sequences of hinges and sides, allowing any compatible senses. All of the prefixes occur in globally shortest programs. Yet a single continuation works for all of them. This rules out a fixed-degree polynomial bound for explicit enumeration of the sets, leaving the complexity of selecting one optimum open.
+
+\claim{Upper bound} Each of the $p$ pins disappears or imposes one signed position. At a fixed interval $(1+2(N-1))^p$ records suffice.
+
+\head{How to build the lower bound}
+Let $P=2^m$ with $m\ge2p+6$, $F=P/64$, $B=2^{2p-1}$ and $W=12P$. Set $S_{p+1}=W$, $S_{i-1}=2S_i-P$, $N=S_0$. Put M pins at $N+W-2S_i$ for $1\le i\le p$. Choose offsets independently:
+\[
+ a_i=b_iF+2^{q_i}+u_iB,\quad q_i=\max(1,2i-2),\quad
+ 0\le u_i<F/B,\qquad (b_1,b_2,b_3,\ldots)=(35,41,43,\ldots).
+\]
+All later $b_i$ are 43. Turn left at $N-S_i+a_i/2$ for $1\le i\le p+1$ with $a_{p+1}=0$. Each of the first $p$ turns reflects one M to a V at offset $a_i$ from the final left edge $N-W$. The last turn moves no pin. The residual width is $W$. All $(F/B)^p$ vectors accept a right turn at local position $8P$ and exact halvings thereafter, since their valuations are distinct. Total cost $m+p+5$ equals the width lower bound.
+
+\head{How to tell two vectors apart}
+Their sums $a_1+a_j$ for $j>1$ together with $a_2+a_3$ recover every coordinate. Choose a differing sum. Halve three times retaining the left side and turn at half the chosen sum of the first vector. That vector pairs two equal V signs and fails. In the other vector the reflected pin misses its partner. The separated residue classes permit a finish by restricting exact halves of a padded power-of-two interval.
+
+The detailed separation proof, including the padding inequalities, is in \code{pins/README.md}. Tests check 173 directed separations, one with all 724,992 panels materialized. Checking the arithmetic exposed an incorrect upper bound on the padding origin. The corrected $37F$ bound covers all 36 test cases exceeding the earlier $36F$ value.
+
+\page{8 \quad Which speedup survives?}{timing}
+\head{A target set before the run}
+We compared Study 011's exact memoized optimizer against budget search using either copied signs or a reversible update log. All methods paid for the same initial probes, preprocessing, plan construction and independent replay on the original vertices. Each case and method used a fresh warmed Node 24.22.3 process on one host. Divide the reference median over seven timed batches by the rollback median, then take the geometric mean across cases. Ratios above one favor rollback.
+
+\begin{center}
+\small\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Family & Panels & Pairs & Prior / rollback & Copy / rollback\\
+\midrule
+Primary & 62 & 6/6 & 56.82 & 1.30\\
+Distributed & 46--58 & 6/6 & 8.06 & 1.05\\
+Scale & 30, 126 & 3/4 & --- & 1.06\\
+Controls & 3--62 & 9/9 & 1.06 & 1.03\\
+\midrule
+Follow-up & 110--122 & 6/6 & 348.47 & 1.09\\
+\bottomrule
+\end{tabular}
+\end{center}
+{\small Pairs refer to the prior optimizer. Every copy comparison completed. Raw samples, quartiles, peak process memory, input rules and all losses appear in \code{bench/}.}
+
+\textbf{The primary result misses $100\times$.} The first six strips deliberately let the previous optimizer start with a legal midpoint that cannot finish on time. The gain spans $1.89\times$ to $252.23\times$. An additional test, peeling to a power of two then halving, solved every primary case. This idea already appears for free panels in \href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf#page=4}{Cardinal et al., Lemma 1}. None of the six distributed cases admit either such opening. One earlier optimizer process exceeded the ten-second worker deadline on 126 panels. This includes warmup. We assign no time to that solve.
+
+\textbf{Follow-up.} After seeing those results we specified six new seven-turn cases, adding the power probe inside every timer and allowing 30 seconds per worker. Each route was planted through widths 62 and 32. The power probe settled none. The six ratios ranged from $170.23\times$ to $588.03\times$. At 118 panels with 36\% pins, median end-to-end cost fell from 34.332 to 0.058 ms. Copied projection was also fast. Rejecting impossible widths early explains most of the observed improvement.
+
+\head{Where the evidence ends}
+These are constructed examples. The comparisons concern our mixed solver, with no claim of global priority or an external performance record. See the \href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/study-012.md}{study log} for prior work, open questions and the scope of the internal review. Run \code{node crease/slack/check.mjs} from the extracted source to audit the experiments without repeating timings.
+\label{lastpage}\end{document}
