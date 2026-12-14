@@ -1,0 +1,8 @@
+s=(.8,.8,.8,.6) target X1 depth 4
+   k           : [1, 2, 3, 4]
+   mean log_b N: [0.525, 1.132, 1.723, 2.228]
+   increments  : [0.608, 0.59, 0.505]  predicted D = 0.6
+s=(.8,.8,.8,.6) target X3 depth 4
+   k           : [1, 2, 3, 4]
+   mean log_b N: [0.687, 1.435, 2.215, 2.998]
+   increments  : [0.749, 0.78, 0.783]  predicted D = 0.8

@@ -1,0 +1,19 @@
+deterministic digit control: typical fibre exponent = 0.5622 (formula would say 0.4)
+shared offset, base 32, 16 children, depth 5
+   k           : [1, 2, 3, 4, 5]
+   mean log_b N: [0.362, 0.778, 1.176, 1.55, 1.826]
+   increments  : [0.415, 0.398, 0.374, 0.276]  predicted D = 0.4
+overlap example analogue s=(.6,.6,.8,.8), target X1, base 32, depth 5
+   k           : [1, 2, 3, 4, 5]
+   mean log_b N: [0.224, 0.432, 0.633, 0.827, 0.991]
+   increments  : [0.208, 0.201, 0.194, 0.164]  predicted D = 0.2
+overlap example analogue s=(.6,.6,.8,.8), target X3, base 32, depth 5
+   k           : [1, 2, 3, 4, 5]
+   mean log_b N: [0.661, 1.397, 2.135, 2.881, 3.593]
+   increments  : [0.737, 0.738, 0.745, 0.713]  predicted D = 0.8
+single-scale Z_N model, s=(.6,.6,.9,.9), target X1: mean size-biased fibre count vs 1+N^0.2
+   N=2^14: mean count 7.79   1+N^0.2 = 7.96   N^0.8(naive) = 2353   density of E3+E4 = 1.000
+   N=2^16: mean count 10.22   1+N^0.2 = 10.19   N^0.8(naive) = 7132   density of E3+E4 = 1.000
+   N=2^18: mean count 12.94   1+N^0.2 = 13.13   N^0.8(naive) = 21619   density of E3+E4 = 1.000
+   N=2^20: mean count 16.91   1+N^0.2 = 17.00   N^0.8(naive) = 65536   density of E3+E4 = 1.000
+   N=2^22: mean count 21.83   1+N^0.2 = 22.11   N^0.8(naive) = 198668   density of E3+E4 = 1.000

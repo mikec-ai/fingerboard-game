@@ -1,0 +1,315 @@
+Conditional dimension under fixed linear observations                                       I NTERNAL PROOF REVIEW
+
+
+01   /   THE RESULT
+
+
+What remains after a linear measurement?
+Suppose we observe X + Z and Y + Z. Algebra allows a free choice of the shared offset Z. But if
+the three inputs live on thin sets, how large is the set of offsets consistent with a typical reading?
+We give a formula for any fixed pair of linear maps. Its hypotheses concern Fourier decay of the
+inputs and ranks of submatrices of the observation.
+Notation. Write X = ( X1 , . . . , Xh ), with Xi ∈ Rri and joint law ρ. For J ⊆ [h] let M J consist of the
+column blocks of M indexed by J, and Mi = M{i} . Put s( J ) = ∑i∈ J si for 0 < si ≤ ri . Take L of
+row rank d, T with m ≥ 1 rows and A = (TL ). We observe LX and ask about TX. Assume
+
+                                                 h
+                               |ρb(v)|2 ≤ C ∏(1 + |vi |)−si ,            v = ( v1 , . . . , v h ),             (1)
+                                                i =1
+                      s( J ) + rank L J c > d          (∅ ̸= J ⊆ [h]).                                         (2)
+
+Independent inputs with the individual squared Fourier bounds satisfy (1). The joint bound also
+permits dependence.
+
+Theorem 1. The observation LX has an L2 density. For almost every z under the law of LX, the conditional
+law Kz = L( TX | LX = z) has finite γ-energy for every 0 < γ < D , where
+                                           
+                                    D = min s( J ) + rank A J c − d .
+                                          J ⊆[ h]
+
+
+Every Borel set of positive Kz -mass has Hausdorff dimension at least D . If T factors through L, then D = 0
+and Kz is a point mass. Otherwise D > 0 and Kz is atomless.
+
+How to read the formula. Choose any group of inputs J. Charge their exponents s( J ) and
+count the remaining independent linear directions in ( LX, TX ). Subtract the d coordinates already
+observed. Page 3 shows why a smaller group can give a stricter limit than taking all inputs at
+once.
+When the answer is exact. Suppose ρ gives full mass to a product of compact sets Ei with
+dimB Ei = si . It suffices that the same law satisfies (1) with exponents approaching si from below.
+For almost every observation, the compatible values
+
+                 Fz = { Tx : x ∈ ∏i Ei , Lx = z}           satisfy   dimH Fz = dimB Fz = D .
+
+Moreover Kz is exact dimensional of dimension D . The exceptional set may depend on the chosen
+maps.
+Precedent. López and Moreira, Theorem 1.1 use the same minimum over nonempty J for
+projections after almost every block rotation and dilation. Here the empty set caps the answer by
+rank A − d. We fix the maps and study conditional laws under (1). Priority for this formulation
+remains open.
+
+
+
+
+Crease   /    December 2026                                                                                      1
+Conditional dimension under fixed linear observations                                 I NTERNAL PROOF REVIEW
+
+
+02   /   PROOF
+
+
+A Fourier identity and an integrability test
+Power counting. For linear maps Bi on a finite-dimensional Euclidean space H and bi > 0, we
+use          Z
+               ∏(1 + | Bi x|)−bi dx < ∞ if dim V < ∑ bi (0 ̸= V ≤ H ).
+                 H
+                                                                                         (3)
+                     i                                                   i:Bi V ̸=0
+
+Here is a proof for vector-valued maps. On each dyadic cell order the indices so 1 + | Bi x | ∈
+[2ni , 2ni +1 ) with 0 ≤ n1 ≤ · · · ≤ nk . Put H0 = H and Hj = i≤ j ker Bi . The hypothesis gives
+                                                              T
+
+Hk = 0. Choose independent scalar rows successively, adding dim Hi−1 − dim Hi rows of Bi to
+extend a basis of the previously spanned rows. These coordinates bound the cell volume by a
+constant times 2∑i ni (dim Hi−1 −dim Hi ) .
+With n0 = 0 the weighted cell contributes at most a constant times
+                                        k
+                                     2∑ j=1 (n j −n j−1 )(dim Hj−1 −∑i≥ j bi ) .
+Every coefficient of a gap is negative, by testing Hj−1 when nonzero. Sum geometric series over
+the gaps and then the finitely many orders. Compare Terrin and Taqqu on power counting for
+affine functionals.
+Density and disintegration. Apply (3) to Bi = Li⊤ on Rd . On a nonzero V let J be the active
+blocks, those with Bi V ̸= 0. Full row rank gives J ̸= ∅. Then dim V ≤ d − rank L J c < s( J ). Hence
+ρb( L⊤ ξ ) is square integrable, so LX has an L2 density f . For each η ∈ Rm , weight ρ by e−2πiη ·Tx
+and push forward by L. Testing against bounded functions gives density f (z)K         bz (η ). Plancherel
+yields                       Z                            Z
+                                f ( z )2 | K
+                                           bz (η )|2 dz =   |ρb( L⊤ ξ + T ⊤ η )|2 dξ.                 (4)
+                                                          Rd
+
+Energy. For 0 < γ < D ≤ m integrate (4) against |η |γ−m dη. The unit ball is harmless since
+ bz | ≤ 1. Outside, use (3) on Rd+m with Bi (ξ, η ) = L⊤ ξ + T ⊤ η and the extra map P(ξ, η ) = η of
+|K                                                      i        i
+exponent m − γ. If PV = 0, the density test applies. Otherwise, for the active original blocks J
+(possibly empty),
+                             dim V ≤ d + m − rank A J c < s( J ) + m − γ.
+                                                      f Iγ (Kz ) dz < ∞, where Iγ (ν) =
+                                                    R 2                                     RR
+Tonelli and the Fourier energy identity give                                                   |x −
+y|−γ dν( x )dν(y). The kernel is measurable, and f 2 dz and f dz have the same null sets. Take
+a countable sequence increasing to D if D > 0. Finite higher energy implies finite lower energy.
+Restricting the law to any positive-mass Borel set preserves finite energy and proves the dimension
+bound. We use the standard Riesz energy identity and criterion in Mattila, Geometry of Sets and
+Measures in Euclidean Spaces, Chapters 8 and 12.
+How many guesses? Fix a success probability 0 < α < 1. Given z, let Nz (r ) be the fewest radius-r
+balls carrying together at least α of Kz . Disjointize such a cover into pieces of masses ai inside the
+balls. Then
+                              Iγ (Kz ) ≥ (2r )−γ ∑ a2i ≥ (2r )−γ α2 /Nz (r ).
+                                                     i
+Thus lim infr↓0 log Nz (r )/ log(1/r ) ≥ D almost surely. Under the matching assumptions the
+upper box bound on the next page gives equality and a limit. This counts guesses at a chosen
+accuracy after seeing the observation.
+
+Crease   /   December 2026                                                                                 2
+Conditional dimension under fixed linear observations                       I NTERNAL PROOF REVIEW
+
+
+03   /   SHARPNESS
+
+
+What the ranks measure
+For J = ∅ the term in the minimum is rank A − d. It vanishes exactly when T factors through L.
+All other terms are positive by (2). This finishes Theorem 1.
+Matching upper bound. Let F = A(∏i Ei ). For every J, F is contained in the sum of A J (∏i∈ J Ei )
+and a bounded piece of im A J c . Cover both pieces at scale r and add the covering balls. Thus
+dimB F ≤ d + D . For each ε > 0 and dyadic r small enough, cover F by at most r −d−D−ε balls of
+radius r. The integral over z ∈ Rd of the number meeting the slice above z is O(r −D−ε ). Markov’s
+inequality and summability of r ε show that for Lebesgue almost every z, at most r −D−2ε balls meet
+the slice eventually. This bounds dimB Fz by D after letting ε decrease to zero. Absolute continuity
+transfers the conclusion to observation-almost every z.
+Disintegrating the joint law gives Kz ( Fz ) = 1 almost surely. Apply the lower bound with a
+countable sequence of exponent vectors approaching (si ). Strictness in (2) persists near the limit
+and the minimum is continuous. This proves equality.
+Local dimension. Finite γ-energy gives Kz ( B(y, r )) ≤ C (y)r γ for Kz -almost every y. Con-
+versely cover Fz by at most r −D−ε balls of radius r on sufficiently small dyadic scales. Those
+of mass below r D+2ε together have mass at most r ε . Almost every y thus eventually belongs
+to a heavier ball, contained in B(y, 2r ). Interpolating dyadic radii and letting ε ↓ 0 gives
+limr↓0 log Kz ( B(y, r ))/ log r = D almost surely, including the point mass case.
+One sum. For LX = ∑i Xi with ri = d and ∑ si > d, let T select a nonempty proper subset I of
+the inputs. The complementary columns of A have rank d| I \ J | + d 1{ I c \ J ̸=∅} . Minimizing gives
+min(s( I ), ∑i si − d). Omitting just one input gives the full representation dimension ∑i si − d,
+since the last input is determined by the sum and the others.
+One shared offset. For Lx = ( x1 + x3 , x2 + x3 ) and Tx = x3 with scalar inputs, take 0 < si < 1
+and ∑i si > 2. Any two columns of L are independent, so (2) holds. The stacked matrix is
+invertible. The minimum is ∑i si − 2, attained by taking every block.
+Why a proper subset matters.            Take Lx = ( x1 + x2 , x1 + x3 + x4 ), Tx = x1 , and s =
+(0.6, 0.6, 0.9, 0.9). Each deletion of one column leaves rank two, and deleting any two or three
+leaves rank at least one. Thus (2) holds. Both the total excess and the available extra rank are one.
+But columns 3 and 4 of A coincide, giving
+
+                              J = {1, 2} :     0.6 + 0.6 + 1 − 2 = 0.2.
+
+Indeed rank A J c counts the surviving groups among {1}, {2}, {3, 4}. The minimum takes the
+cheaper of total exponent and one in each group, then subtracts two. Under the matching
+assumptions the answer is exactly 0.2.
+
+
+
+
+Crease   /   December 2026                                                                          3
+Conditional dimension under fixed linear observations                                  I NTERNAL PROOF REVIEW
+
+
+04   /   INTEGRABILITY WITHOUT POWER DECAY
+
+
+Can the observation identify the target?
+Here is the qualitative result from Dot’s linear-observation note, with a direct estimate. It has a
+separate hypothesis from Theorem 1.
+
+Proposition 2. Let the blocks be independent, with h ≥ 2 and laws µi , each Li injective. Assume
+            bi ∈ L2/pi (Rri ), and
+0 < pi ≤ 1, µ
+
+                        ∑ pi ri = d,      dim V ≤ ∑ pi dim( Li⊤ V )             ( V ≤ Rd ).
+                         i                            i
+
+For each fixed T, either T = CL and TX = C ( LX ), or the conditional law of TX given LX is almost surely
+atomless. In the second case every measurable estimator g satisfies Pr[ TX = g( LX )] = 0.
+
+                 bi |2 . The Brascamp–Lieb inequality, Bennett–Carbery–Christ–Tao, Theorem 1.15
+Proof. Put Fi = |µ
+bounds the integral of ∏i Fi ( Li⊤ ξ + wi ) by C0 ∏i ∥ Fi ∥1/pi for any shifts wi . At zero shifts this gives
+the L2 density f of LX.
+If T does not factor through L, choose a row τ of T at distance δ > 0 from row L. Use (4) for the
+scalar√target τX with conditional law k z . Since at least one block of L⊤ ξ + tτ ⊤ has norm at least
+δ|t|/ h, we have
+                 Z
+                     f (z)2 |kbz (t)|2 dz ≤ C0 ∑ Fj 1{|·|≥δ|t|/√h} 1/p ∏ ∥ Fi ∥1/pi −→ 0.
+                                                                    j
+                                            j                           i̸= j
+
+Average over [− R, R]. The normalized character average      at x − y is bounded by one and tends
+to 1{ x=y} . Fubini and dominated convergence give f (z)2 (k z ⊗ k z )({ x = y})dz = 0. Thus k z is
+                                                       R
+almost surely atomless. An atom of the full target would give an atom of this row. Integrate the
+conditional probability of the singleton { g(z)} for the estimator claim.
+
+Ordinary and weighted sums. For h ≥ 2 and LX = ∑i Xi take pi = 1/h and use Hölder. If
+independent copies of a probability carried by a Borel E ⊂ Rd satisfy µ  b ∈ L2h , every summand
+                                                               ∗ h
+has atomless conditional law. The input is atomless since µ has a density. Disintegrating the
+joint law puts full mass on distinct-entry tuples in Eh with the given sum. Each previously used
+coordinate excludes a null set. We can therefore choose arbitrarily many disjoint representations,
+and no countable collection can carry the conditional law.
+Consequently countably many representations at every sum imply dimF E ≤ d/h, by choosing
+a decay exponent s > d/h if this fails. Invertible maps on each input preserve integrability.
+In particular, if dimF E > 1/2 on the line, each fixed t ̸= 0 admits four distinct points with
+x + ty = u + tv. The exceptional observations may depend on t.
+
+
+
+
+Crease   /    December 2026                                                                                 4
+Conditional dimension under fixed linear observations                        I NTERNAL PROOF REVIEW
+
+
+05   /   A QUESTION IN SPECTRAL THEORY
+
+
+A restriction on symmetric powers
+Ryzhikov’s 2024 paper, final question asks whether a unitary operator can have a symmetric
+power with simple absolutely continuous spectrum. The circle version of the preceding proof
+imposes a necessary condition on any such example. It does not decide the question.
+
+Proposition 3. Let U be unitary on a separable complex Hilbert space and h ≥ 2. If even one unit vector
+v satisfies
+                                        ∑ |⟨U n v, v⟩|2h < ∞,
+                                        n ∈Z
+
+then the symmetric tensor power U ⊙h has a nonzero absolutely continuous reducing part of countably
+infinite spectral multiplicity.
+
+Proof. On the cyclic reducing space of v, the spectral theorem gives multiplication by e2πix on
+L2 (σ ), where σ is a probability on the circle T = R/Z. The series condition is b σ ∈ ℓ2h (Z).
+               ∗ h                  2
+Equivalently σ = f dz with f ∈ L for normalized Haar measure dz.
+Take h independent samples from σ and condition on their sum z modulo one. For the first
+marginal k z of the conditional joint law, modulation and Parseval give
+              Z
+                  f (z)2 |kbz (m)|2 dz = ∑ |b            σ (n)|2h−2 −→ 0
+                                            σ (n + m)|2 |b                  (|m| → ∞).
+                                     n ∈Z
+
+Indeed the two sequences admit finite approximations in the conjugate spaces ℓh and ℓh/(h−1) ,
+with shift-independent error by Hölder. Average over integers − M, . . . , M. The character average
+converges boundedly to the diagonal indicator on the circle. As on page 4, k z and hence the whole
+conditional law are atomless for almost every sum.
+Represent each sample in [0, 1) and sort the tuple. This finite-to-one map preserves atomlessness
+of the conditional law. Symmetric functions identify with functions of the sorted tuple, and the
+operator acts by multiplication by e2πiz . Disintegration over z gives fibers equal to the L2 spaces
+of the sorted conditional laws. These are separable and infinite dimensional almost everywhere.
+The symmetric power of the cyclic space is reducing for U ⊙h .
+
+What this rules out. A candidate for simple spectrum must fail the displayed summability test
+for every unit vector. For example, any autocorrelation bound O((1 + |n|)− β ) with β > 1/(2h)
+suffices for the obstruction. Compare Kułaga-Przymus, criterion (1) for the role of conditional
+atoms. Absolute continuity alone gives an L1 density. Even if one finds a bounded-density vector
+in the symmetric power, it need not have the form v⊗h .
+
+
+
+
+Crease   /   December 2026                                                                           5
+Conditional dimension under fixed linear observations                           I NTERNAL PROOF REVIEW
+
+
+06   /   A COUNTEREXAMPLE
+
+
+Why restricting the inputs cannot close the gap
+Could one take a measure with absolutely continuous convolution and restrict it to get a square-
+integrable convolution? The following example defeats even separate reweightings of all inputs.
+
+Proposition 4. There is a singular probability σ on T such that, for every h ≥ 2, σ∗h is equivalent to Haar
+measure. Yet for any probabilities ν1 , . . . , νh ≪ σ their convolution has no L p density for any p > 1.
+
+                                                             j
+Proof. Use mixed bases Nj = 2 j for j ≥ 2 and D j = ∏k=2 Nk . Take independent digits a j . With
+probability 1/j freeze the digit at zero. Otherwise draw it uniformly from 0, . . . , Nj − 1. Let
+σ be the law of ∑ j≥2 a j /D j . Use the floor convention for digits. Infinitely many frozen zeros
+almost surely exclude tails of maximal digits. Under Haar measure the zero probabilities 2− j are
+summable, so σ is singular.
+For h independent copies, the probability that all h digits are frozen at level j is j−h . Almost
+surely this happens only finitely many times. Condition on the freeze flags, and after the last such
+level select one free digit at each place by the flags alone. Fix all digits except the selected ones.
+The selected digits form a uniform tail on an interval of positive length. Adding everything else
+translates this interval modulo one, proving absolute continuity. With probability ∏ j≥2 (1 − j−h ) >
+0 there is a free digit at every level. This gives a Haar component, proving equivalence.
+Now set bij = νi { a j = 0}. If the convolution has density g ∈ L p , 1 < p < ∞, Hölder gives
+
+                  h
+                 ∏ bij ≤ Pr{digit j of the sum is less than h} ≤ ∥ g∥ p (h 2− j )1−1/p .
+                 i =1
+
+Indeed when all input digits at j are zero, the lower places contribute a carry between 0 and h − 1.
+At every level some i thus has bij ≤ C 2−cj with c = (1 − 1/p)/h > 0. Assign the level to one such
+i. Some assigned set Ji has ∑ j∈ Ji 1/j = ∞. Independence of the freeze flags gives infinitely many
+zero digits along Ji almost surely under σ, hence also under νi . But ∑ j∈ Ji bij < ∞, a contradiction.
+Bounded densities are excluded as well.
+
+What happens to multiplicity. Swapping the first two samples’ digits at any levels preserves
+both their joint law and their sum. There are almost surely infinitely many differing digits.
+Conditioning on the sum preserves invariance under the countable group of finite swaps, so every
+typical tuple has an infinite orbit and the conditional law has no atoms. Sorting again preserves
+atomlessness. For multiplication by the circle character on L2 (σ ), every symmetric power of
+order h ≥ 2 therefore has Lebesgue spectral type and infinite multiplicity. Yet no unit vector
+has correlations in any finite ℓq . Otherwise, taking 2h ≥ q, the vector’s spectral probability |v|2 σ
+would have an h-fold convolution in L2 .
+
+
+
+
+Crease   /    December 2026                                                                              6
+
