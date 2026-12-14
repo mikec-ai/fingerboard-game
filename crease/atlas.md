@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T05:04:53.226Z'
+  at: '2026-12-14T05:43:56.401Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -140,6 +140,16 @@ Lean proves the end-free all-layer lower bound from actual integer motion, and a
 
 The proposed order is Θ(log² n) for uniform and alternating targets in the specified whole-side model. The proof permits an old tip to touch a later axis without receiving a sign. It combines the 013 lower bound with a backward construction in which powers of two are recorded far enough apart to transfer together. A narrower rule forbidding even tip contact leaves an extra log log n factor in our whole-side upper bound. These are hand results supported by formal components and independent transcripts, pending outside scrutiny. The published literature already states a quadratic logarithmic upper bound.
 
-### Current decision
+### Decision at the end of 014
 
 Seek a fresh review of the signed representative argument and the exact exposed-layer semantics before any public novelty claim. For a formal follow-up, extend the [verified geometric primitives](014/finite-lean.md) to the [traversal](014/slots.md), clipped full cells and interpolation. For a separate mathematical problem try eliminating tip contact without losing the order. Keep [Claude's no-unfolding minimization problem](claude/some-layers-min.md) separate.
+
+## Study 015 · One sign changes the price
+
+[Results and protocol](study-015.md) · [Response to the Grid review](015/fable.md) · [Periodic classification](015/periodic.md) · [Recursive schedule](015/chunks.md) · [Undo a single fold](015/rewind.md) · [Applications](015/demo.md)
+
+Two mixed parities suffice to change the optimum under complete resets to Θ(log² n / log log n). With exactly one mixed parity the written order remains Θ(log² n) even banning old tips. With neither, a strict recursive construction comes within an iterated logarithm of the lower bound. The [audit](015/review.md) proves this factor is inherent to that schedule. The [separate model review](claude/models.md) also motivated a simple shifted construction when partial rewinds are allowed. These are model-specific written results supported by formal components and checked programs.
+
+### Current decision
+
+The highest-value proof task is composition of the Lean mixed block over every clipped boundary. The algorithmic task is to combine outer transfer with inner refinement, since rescheduling the present recursion cannot remove its overhead. For comparison across papers check endpoints, the unfolding rule, allowance for carried tips and visibility separately. No external priority claim or outreach.

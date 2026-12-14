@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T05:04:54.119Z'
+  at: '2026-12-14T05:43:57.157Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -77,3 +77,11 @@ Independent controls use panel centers and faces, an original-vertex model, colo
 The interface between planners and checkers is a sequence of phases of fixed world hinges, moving sides and signs. Only a selective turn adds a layer count. The whole-side verifier rejects that field, preventing a silent downgrade. Share grid preparation among planners, and share the parity conversion where moving the other face does not alter geometry. Preserve three independent checks for whole-side coordinates, conservative exposed packets and compressed residue coverage. Sharing solver state with an oracle would have hidden boundary and scheduling mistakes.
 
 The checkpoint traversal needs only create, halve and drop callbacks. It is independent of signs and grid arithmetic. The grid abstraction is worthwhile because a power can be stored far from its ordinary coordinate, which lets unrelated powers share a sweep. Broad physical simulation and general compiler infrastructure stay separate until a new operation actually needs them. Use crease/construction/release.sh to rebuild and recheck the distribution.
+
+## 015 · Which interfaces worked twice?
+
+[Study](study-015.md) · [Progressions](015/strides.md) · [Adjoints](015/adjoint.md) · [Rewind comparison](015/rewind.md)
+
+The geometry emits fixed-world turns. Two adapters convert actual turns and real PCM layout schedules to ordered strided writes. Audit from these records alone. The general API requires a divisibility chain after projection by target period. Exact restriction to 27 material residues and count conservation made the long Chunks verification fit comfortably. Keep direct vertex replay, inverse ordered stacks and historical grid.audit independent from the emitter. The actual replay of a rewind batch retains the stem. Its expanded form is only an oracle for legality and last signs.
+
+The second reused interface is a bounded stack with create, halve and drop events. A traversal parameter supports a seven-level seed, twelve-level chunking and the equal-budget binomial controller. The five-level Grid outputs still reproduce the 014 CSV. The cheaper numerical schedule loses at the largest folding input. A universal controller objective would hide a real cost. Preserve the separate post-projection memory budget for audits and the physical setup count for scheduling. The two branches' Lean modules with similar names express different geometry. Rebuild each independently with sh crease/transfer/review.sh and sh crease/transfer/verify.sh.

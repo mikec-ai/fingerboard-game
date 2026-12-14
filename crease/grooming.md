@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-14T05:04:53.767Z'
+  at: '2026-12-14T05:43:58.053Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -31,3 +31,9 @@ A fresh A1 census matched the frozen report across 8,190 strips. Of 90,114 candi
 ## 014 · Check the contact convention
 
 A solver may count straight crossings at an axis where a different implementation also sees folded tips. Inspect both faces and both adjacent columns before declaring agreement. In [Study 014](study-014.md), the packet verifier deliberately rejects all-layer turns at any earlier tip. The coordinate model carries that packet without a fresh bend. Keep [these checks](014/review.md) distinct in future status updates. A clean replay from a different implementation is evidence only for the tested intersection of the models.
+
+## 015 · Check the branch actually exercised
+
+[Independent critique](015/review.md) · [Grid responses](015/fable.md) · [Unfold rules](015/rewind.md) · [Recipe](project.md)
+
+Small forced Grid runs can emit only singleton corrections. An earlier external stack checker stopped at 58, before contact at 116. The normal Chunks width never recurses throughout the supported interface. In future runs record the triggered mechanism, supply forced smaller parameters when the real threshold is unreachable, and keep both the production-mode and forced-mode witness. We have applied this gate to the forced-width sweeps, contact counts and three- and four-level nested tests. The ISAAC and journal Theorem 1 have different model and exponent. Always bind a claim to its actual edition.

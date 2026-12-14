@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T04:20:40.858Z'
+  at: '2026-12-14T05:43:57.596Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -77,3 +77,11 @@ The weakest point going forward is extrapolation from a model. Compare actual le
 One diagram may specify a final appearance, a cutting layout, an intermediate state, or the motion itself. Preserve this distinction when creating a test. The guide experiment already yielded a different optimization problem. Three folds prepare an eight-interval grid and the worst vertical clearance occurs for fifths. A useful next question concerns error amplification when a human misaligns an endpoint.
 
 Counting all the marks of one parity with a common target preserves the reflection argument. A sparse stencil can fail even for one congruence class modulo four. The same number of mountains and valleys can occur in a perfect halving pattern, an expensive pleat and a generic hard word. The estimates involving the published upper constant are illustrative and conditional on that construction.
+
+## 015 · Test a transfer in both directions
+
+[Study](study-015.md) · [Heated strip](015/adjoint.md) · [WAVE](015/strides.md) · [Experiments](015/demo.md)
+
+The folding traversal reproduces gradients at 1,024 nonlinear time steps, with 15 saved inputs versus 1,023 on a full tape. The matched binomial controller uses 713 fewer forward calls. Its direct substitution in Grid increases charged turns from 65,866 to 107,570 at 2^50−1. For a future weighted controller, count how long a record must live across physical period changes. A tiny independent optimal-control test should precede claims about general schedulers.
+
+A positive transfer uses the same exact ordered-write checker for fold programs and audio buffers. A missing silent sample escapes comparison with the materialized zero but fails coverage. Further work on arbitrary affine strides needs a concrete nonchain workload and a comparison with an existing dependence tool. Resist generalizing from the virtual-file demo.

@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.12
+title: Crease · Research recipe v0.13
 generated:
   by: openai/codex
-  at: '2026-12-14T05:04:55.229Z'
+  at: '2026-12-14T05:43:58.483Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.12
+# Crease · Research recipe v0.13
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -120,3 +120,10 @@ Before optimizing a solver again, look for a named gap with a precise shared set
 1. Identify the rotating face, stationary side, old tips, exposed crossings, propagation around folded ends, and both unbounded rays. When a geometric rule ignores tangent tips, check the order on both adjacent columns at a tie. Record what a stricter implementation rejects and provide the best witness that avoids this ambiguity.
 2. Verify a large transcript from its actual turns without passing private state from the planner. If compression is possible, specify the class of supported transcripts, prove the coverage argument, cross-check against direct replay and corrupt final writes deliberately. Test both practical heuristics and the worst-case proof construction on a large enough instance to activate the mechanism.
 3. Rebuild the release from committed sources. Run the checks on the extracted package, including the exact HTML copies. Distinguish machine-checked primitives, written inductions, a bounded replay, a claim about the literature and an independent review. Preserve the cases where a simpler older schedule still wins.
+
+## v0.13 · Verify that the intended mechanism ran
+
+1. Freeze the inputs, comparison family, contact and unfolding rules, and algorithm revision. Name whether a certificate used a fallback, adaptive width or guaranteed width. Add counters or a witness for each relevant branch, including the first bad boundary. A tiny passing example can miss the entire claimed mechanism.
+2. When the proof regime is unreachable, derive a symbolic ceiling with the rounding terms included. Force the same branch at smaller parameters, test against an independent oracle and distinguish proof, forced replay and default measurement. Try a lower bound on the proposed schedule itself before optimizing its constants.
+3. For transfers compare a strong matched baseline in the destination domain, then bring the winning method back. Measure losses. Price retained states separately from working memory and storage for the controller. For periodic layouts test one missing write whose expected value equals the default.
+4. When reviewers work from other branches record a pinned revision and isolate conflicting proof modules. Link the result to the rule and source edition it uses. Preserve review findings and correction notes side by side. Examples from [Study 015](study-015.md) include [the cost envelope](015/fable.md) and [partial rewinds](015/rewind.md).

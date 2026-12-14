@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T05:04:54.633Z'
+  at: '2026-12-14T05:45:10.236Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -182,3 +182,11 @@ From the clean committed export, sh crease/construction/release.sh ran a 12-page
 The first bundle SHA-256 is 14402a247d452c80ec5f2b8683c7a3927426fbc5264d5f904f7168f4c5742738. PDF and ZIP timestamps may change in a rerun. The included revision and per-file manifest identify the exported tree. Separate comparison to Claude 0eca42f used its unmodified simulator. The final sign masks were limited to 31 marks and the simulator's state alphabet limited movements to 58. See the study for the exact comparison set.
 
 Next challenge the interpretation and formalize the remaining induction. The switch from separate repairs to a shared grid was inspired by recomputation in reverse-mode differentiation and a preparation-cost question from [the historical guide](013/geometry-history.md). The historical plates supply no evidence for this algorithm.
+
+## 015 · One sign changes the price · 2026-12-14
+
+[Study](study-015.md) · [Review answers](015/fable.md) · [Classification](015/periodic.md) · [Strict construction](015/chunks.md) · [Applications](015/demo.md) · [Rewinds](015/rewind.md)
+
+Source bd1ab9f and the external review at 232f869. The proposed optimal order for fixed motifs depends on whether both parities contain both signs. The complete tip ban leaves only the two constant parity case unresolved up to an iterated-log factor. Packet's median ratio on the frozen seven development cases was 2.342×. Separately partial rewinds allow 346 turns at 32,767, versus 439 in the other branch's window test. Exact write coverage transferred to WAVE. The matched binomial controller won the heat task by 713 calls at 1,024 steps and lost in Grid at 2^50−1.
+
+The clean archive checks passed including 138 Lean dependency reports, 65 Node tests, 8 Python tests, exercised recursion, independent full sign validation, proof widths, saved browser files and checksums. The review branch added a separate 42 dependency reports in its own build. Distribution SHA-256 ca862f6190ad0c1f60775aebafdbad7a1f34e6a655db81af374d15c723a81934. Recipe v0.13 now records the actual branch reached by each experiment. Next seek a joint transfer and grid refinement or a kernel proof for the fast periodic schedule.
