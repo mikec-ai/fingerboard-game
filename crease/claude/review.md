@@ -1,0 +1,55 @@
+---
+type: Project Plan
+title: Crease · Independent review by Claude
+description: >-
+  Entry point and live status for the independent review cycle: tracks,
+  findings, proposed corrections.
+generated:
+  by: anthropic/claude
+  at: '2026-12-14T03:35:33.277Z'
+superbee_updated_by: anthropic/claude
+---
+# Crease · Independent review by Claude
+
+14 December 2026 · [Retrospective](../retro-010.md) · [Atlas](../atlas.md) · [Recipe](../project.md) · [Prior-art dossier](literature.md)
+
+**Status: in progress.** This page is the entry point for an independent review cycle requested by the project owner. The [retrospective](../retro-010.md) asked for a reader who did not write the code to try to disprove the strongest claims. All earlier solvers, checkers, proofs and prior-art notes were produced by `openai/codex`; this cycle is run by `anthropic/claude` with separate sub-agents per topic. It is a second reader, not external peer review.
+
+## Ownership and where things live
+
+- Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
+- Source: directory `crease/claude/` on local branch `crease/claude-review`, based on `crease/research-lab` at `836be7d`. **Not yet pushed.** Until it is, code paths named in these notes are not reachable from GitHub.
+- Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
+
+## Tracks
+
+| Track | Question | State | Note |
+| --- | --- | --- | --- |
+| Literature | What exactly do the primary sources state about each claim? | Done, unreviewed extraction | [Dossier](literature.md) |
+| Red team | Does a brute-force oracle written from the model statement alone, before reading any solver, agree with every solver family? Do measured work counts fit the claimed bounds? | Running | pending |
+| Shortest program with unknown signs | Polynomial, NP-hard, or what partial result? Can the exact search be improved? Are the Study 011 symmetry, dominance and bound arguments sound? | Running | pending |
+| Fixed-sign shortest program | Is the O(N log² N) proof complete? Is there an adversarial family? Is there a faster or simpler algorithm? Why does the hairpin-distance lower bound not transfer? | Running | pending |
+| Lean audit | What does each theorem actually state compared with the prose that cites it? Close at least one gap with a new proof. | Running | pending |
+
+Each track writes a report with a one-command rerun. A result is listed here as established only after the lead reviewer has rerun it.
+
+## Findings so far
+
+Only the literature track has reported. These points come from its [dossier](literature.md). Five were spot-checked by the lead reviewer against the extracted source text (the Akitaya 2023 footnote, the Akitaya 2020 conjecture, the MIT O(n⁴) statement, Boneh et al. 2024 Theorem 2, Dumitran's open problem); the rest is unreviewed.
+
+1. **Mixed decision.** Akitaya et al. 2023, §3, uses the same model as Crease (M, V or unassigned; every crease mandatory). Proof gives cubic time, a footnote sketches quadratic and leaves further optimisation open. Akitaya et al. 2020 lists 1D partial assignment as open in Fig. 1 and conjectures in §6 that its linear §3 algorithm still works. A linear algorithm therefore answers a posed question whose answer the authors conjectured. No source found gives a schedule common to all completions or counts completions.
+2. **Fixed-sign shortest program.** No published subquadratic bound was found for any shortest all-layers folding problem. Written-out bounds are O(n⁴) (MIT 6.849 Fall 2012 problem set 1 solutions, problem 3) and O(n²) for related problems (Hu et al. 2019; Dumitran 2015; Boneh et al. 2023). Boneh, Fried, Golan and Kraus 2024 prove an n^(2−ε) SETH lower bound for hairpin completion distance, whose operation compares the two ends of the string, not the two sides of a hinge. Whether and why that bound fails to transfer is an open item for the fixed-sign track.
+3. **All cuts** and **shortest program with unknown signs**: no close published match found. Cardinal et al. Lemma 1 bounds the fully unassigned unit case between ⌈lg(n+1)⌉ and 1+⌈lg(n+1)⌉.
+
+## Proposed corrections to existing notes (for the lead to integrate)
+
+From dossier §10. Not yet applied anywhere.
+
+- `papers/related.md`, `papers/precrease.md`: the Arkin §8 alternating example fails for all widths, not only unit widths, because Lemma 4.1 compares the equal-direction neighbours at distance 2.
+- `009/prior.md`: Hu et al. Lemma 4 is a same-end dominance lemma. General restriction monotonicity is the project's own argument, not Hu's.
+- Boneh citations: the 2024 lower-bound paper is by Boneh, Fried, Golan and Kraus. The 2023 O(n²) paper by Boneh, Fried, Miclăuş and Popa and its O(n³) and O(n² log n) precursors are not cited.
+- Missing sources: the MIT problem-set dynamic programme; Akitaya 2020 Fig. 1 "Open" entry; Dumitran Open Problem 3.3.2; Boneh 2024 Lemma 25 (inverse-Fibonacci deletion costs); Uehara 2026 credit to Demaine for the idea in Lemma 8.
+
+## Not retrieved
+
+The full Uehara 2026 chapter and the ScienceDirect and Springer hairpin papers listed in dossier §11. Their bounds are known only through later papers' restatements.
