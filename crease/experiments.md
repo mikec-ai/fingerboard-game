@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T22:44:28.491Z'
+  at: '2026-12-14T23:07:42.385Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -256,3 +256,11 @@ The independent script passed 2,004 exact address checks, 26 transport compariso
 All 65,518 Lean decisions through base 15 matched the endpoint oracle. At bases 2 through 14 the independent graph accounted for 359 one-cut passes, 97 further passes and 32,295 failures with exact replay. Across bases 2 through 64 the second search visited 372,434 accepted anchored masks, matched 189 optima and confirmed a larger maximum at 19 bases. Base 57 permits eight digits at tolerance 1/226. The graph and finite search do not enter the analytic proof.
 
 A clean Lean replay checked 416 safe declarations including 319 theorems in 45 modules. The executable decision, gap equivalence, sharp threshold for the delayed-only class and dimensions approaching one passed. The latter uses Mathlib’s Behrend bound and a decreasing tolerance. The broader spacing formula has 333 vertex controls and a hand argument. Dilation six fails. The offline comparison passed touch checks at three widths. Recipe v0.19 records the shared-choice controls and the equal-tolerance comparison.
+
+## 024 · Compare at equal tolerance · 14 December 2026
+
+[Release and limits](study-024.md) · [Reproduction at 7349a93](https://github.com/mikec-ai/fingerboard-game/blob/7349a9303811aa691814efa30b88afae13f521c6/crease/tradeoff/README.md) · [Interactive](../artifacts/crease-024-the-one-fourteenth-limit.md) · [Review](024/review.md)
+
+At tolerance 1/14 the two searches gave the same maximum digit count for every base from 2 through 256. No dimension above 1/2 in that range. A recursive family reaches log 64 / log 4073 at depth six and approaches log 2 / log (10/3). A two- or four-interval cover proves the latter is the maximum even for arbitrary subsets of the real line. A separate gluing argument attains it on one compact set. The Fourier measures approach it.
+
+Clean replay of 72 modules with 690 safe declarations including 569 theorems. All 33,208 Lean executable probes and 8,177 small-mask controls passed. At revision e695a869 of Fable’s work, nine trees spanning [1/20, 3/25] passed the independent certificate replay, with 324 leaves, 1,179 tangent checks and four negative controls. The broad parameter result is separate from the 1/14 Lean proof. Recipe v0.20 records the discrepancy between a finite plateau and an asymptotic optimum.

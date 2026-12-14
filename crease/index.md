@@ -8,7 +8,7 @@
 * [Crease · Experiment log](experiments.md)
 * [Crease · Keeping parallel studies coherent](grooming.md)
 * [Crease · Primary sources examined](literature.md)
-* [Crease · Research recipe v0.19](project.md)
+* [Crease · Research recipe v0.20](project.md)
 * [Crease · Retrospective after ten studies](retro-010.md)
 * [Crease · Study 007 · Mixed strips](study-007.md)
 * [Foundation milestone](foundation.md)

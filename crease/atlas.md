@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T22:44:27.765Z'
+  at: '2026-12-14T23:07:43.114Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -223,3 +223,9 @@ The limit coefficient identification from Study 021 is complete. Under its expli
 [Results and next steps](study-023.md) · [Independent review](023/review.md) · [Search](023/exploration.md)
 
 For fixed masks with per-parent cyclic shifts, a cubic test decides universal avoidance and a positive relative gap. Lean verifies the exact threshold for masks requiring the second cut and constructs examples with dimension approaching one as the gap shrinks. At base 57 the maximum rises from six to eight retained digits. Finite maximality comes from a separate exhaustive search.
+
+## Study 024 · The one-fourteenth limit
+
+[Proof and evidence](study-024.md) · [Independent review](024/review.md) · [Interactive explanation](../artifacts/crease-024-the-one-fourteenth-limit.md) · [Fable’s wider range](claude/transfer-values.md)
+
+The largest Hausdorff dimension of a subset of the line missing at least one of any three equally spaced targets by at least 1/14 of the spacing is log 2 / log (10/3). Lean proves the upper bound, compact attainment and matching suprema for cyclic masks, ordinary cells and full-support measures with subcritical decay. Independent rational arithmetic verified Fable’s nine wider-range case trees. The Lean value is specific to 1/14.

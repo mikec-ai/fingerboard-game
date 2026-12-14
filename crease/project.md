@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.19
+title: Crease · Research recipe v0.20
 generated:
   by: openai/codex
-  at: '2026-12-14T22:44:29.087Z'
+  at: '2026-12-14T23:07:43.921Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.19
+# Crease · Research recipe v0.20
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -167,3 +167,9 @@ When a local check fails on a boundary case, separate a true witness in the fina
 Before generalizing a local test, write down which choices are shared while two addresses have the same prefix, which become independent after they split, and which stay fixed across depths. Distinguish every history from one selected history. To claim necessity, construct one compatible infinite witness and replay its tail exactly. To claim sharpness, exhibit the matching target and compute its actual miss, including equality at the boundary.
 
 [Study 023](study-023.md) changed the verdict in base twelve by varying only the sharing rule. A failed first binary mask followed solely by singleton masks also defeats a proposed extension of necessity to changing schedules. Retain both controls when changing the construction. Compare dimension at the same tolerance before claiming a better tradeoff.
+
+## v0.20 · Compare the finite optimum with a growing family
+
+Fix the tolerance and the quantifiers before ranking examples. Preserve the full bounded search range alongside the winning witness. When a search appears to plateau, try a recurrence with a proved growth rate. Compute the first crossing in that family, then ask for a matching upper bound that drops the finite restrictions. A crossing in a constructed family does not locate the first crossing overall.
+
+[Study 024](study-024.md) found no improvement through base 256. The construction crossed 1/2 in base 4,073 and its asymptotic value guided a sharp upper bound for all real sets. Keep attainment, approximation of a supremum, and the arithmetic validity of another team's certificates as distinct entries. For interval certificates recheck both the endpoint implications and the numeric inequalities with outward bounds.

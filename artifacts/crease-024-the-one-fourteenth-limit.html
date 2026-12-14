@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The one-fourteenth limit · Crease 024</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f2e9;--ink:#132f2d;--teal:#016957;--muted:#48645f;--red:#a33416;--line:#b8c4b7;--white:#fffdf7}
+body{background:var(--paper);color:var(--ink);margin:0;font:17px/1.52 system-ui,sans-serif}
+main{max-width:950px;padding:26px clamp(16px,5vw,54px) 45px;margin:auto}
+h1,h2,.number{font:normal clamp(39px,6vw,67px)/1.05 Georgia,serif;letter-spacing:-.043em;margin:.38em 0}
+h2{font-size:clamp(31px,4.7vw,45px);margin:.3em 0}
+header,.row,.controls,footer{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:9px}
+header,.tag,footer{font:600 12px/1.45 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.075em}
+header{padding-bottom:13px;border-bottom:2px solid}
+p{max-width:70ch;margin:.75em 0}
+header a,footer a{color:inherit;text-underline-offset:3px}
+section{background:var(--white);border:1px solid var(--line);margin:24px 0;padding:clamp(14px,3vw,28px);border-radius:12px}
+.hero{background:var(--ink);color:#fffaf0;border:none;padding-top:22px}
+.hero .number{color:#adf4cb;font:normal clamp(40px,9vw,84px)/1 Georgia,serif;margin:6px 0 12px;letter-spacing:-.04em}
+.hero p{font-size:16px;color:#dfebdc}
+button,input{font:inherit;cursor:pointer;touch-action:manipulation;accent-color:var(--teal)}
+button{background:transparent;border:1px solid var(--line);color:var(--ink);font-size:15px;border-radius:6px;padding:8px 14px;min-height:44px}
+button[aria-pressed=true],button:active{background:var(--teal);color:white;border-color:var(--teal)}
+button:focus-visible,input:focus-visible{outline:3px solid #f3a342;outline-offset:3px}
+input{min-width:0;flex:1;height:44px;width:100%;margin:0}
+.controls{justify-content:flex-start;gap:8px}
+.controls button{flex:1}
+.tag{color:var(--muted)}
+.hero .tag{color:#cbdecd}
+output,.mono{font:600 15px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums}
+small,.detail{display:block;font-size:15px;line-height:1.47;color:var(--muted)}
+.big{font-size:1.16em;font-weight:600}
+#status{color:var(--teal)}
+#status.bad{color:var(--red)}
+#point{display:block;margin:0 auto;width:42%}
+#demo,#cover,#cantor,#growth{width:100%;display:block;margin:14px 0 8px;overflow:visible}
+#demo{height:100px}
+#cantor{height:92px}
+#cover{height:88px}
+.bottom{border-top:1px solid var(--line);padding-top:12px;margin-top:18px}
+#growth{height:136px}
+.stretch{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;padding:14px 0}
+.stretch div{display:flex;flex-direction:column;gap:4px}
+.stretch strong{font-size:clamp(17px,3.7vw,29px);font-variant-numeric:tabular-nums;font-weight:550}
+#tally{font:600 16px ui-monospace,monospace}
+#limit{font-size:clamp(16px,3vw,22px)}
+footer{padding-top:10px;line-height:1.9}
+@media(max-width:520px){body{font-size:16px}button{padding:7px 9px}.tag{font-size:11px}section{margin:17px 0}.stretch{gap:6px}
+#tally{font-size:14px}.mono{font-size:14px}header{font-size:11px}}
+</style>
+</head>
+<body>
+<main>
+<header><span>Crease &nbsp; / &nbsp; 024</span><span>Interactive proof notes</span></header>
+<h1>The one-fourteenth limit</h1>
+<p>Choose a set of points on a line. Place three equally spaced targets anywhere. At least one target must stay a fourteenth of the spacing away from every point in your set. How large can the set be?</p>
+<section class="hero">
+<div class="tag">Maximum Hausdorff dimension</div>
+<div class="number">0.57571664…</div>
+<div id="limit" class="mono">log 2 / log (10/3)</div>
+<svg role="img" aria-label="Each successive row keeps the two outer 30 percent pieces of each interval" id="cantor"></svg>
+<p>Keep the outer 30% at each end of each interval, forever. This familiar Cantor construction reaches the bound. The challenge is to rule out every larger dimension, even for irregular sets.</p>
+</section>
+<section>
+<div class="tag">01 &nbsp; / &nbsp; Three points</div>
+<h2>Move the middle point</h2>
+<p>The dots are your set. The shaded windows show a best fit to three equally spaced targets. A point exactly on an edge counts as a miss.</p>
+<svg role="img" id="demo" aria-label="Three points and their closest equal-spacing fit"></svg>
+<input id="point" aria-label="Middle point" type="range" min="140" max="560" step="1" value="300">
+<div class="row"><span class="tag">Middle position</span><output id="position" for="point"></output></div>
+<div class="controls bottom"><button id="mid">Halfway</button><button id="edge">At 3/7</button><button id="wide">At 3/10</button></div>
+<p class="big" id="status" aria-live="polite"></p>
+<small id="detail"></small>
+<p>With the outer points fixed at 0 and 1, the middle must stay out of (3/7, 4/7). Equivalently, the longer gap must be at least 4/3 times the shorter gap.</p>
+</section>
+<section>
+<div class="tag">02 &nbsp; / &nbsp; Upper bound</div>
+<h2>When two pieces get too wide</h2>
+<p>Scale a compact piece to span 0 to 1. Split at its central opening. If the two side intervals cover more than 60% of the span, their inner endpoints force two more openings.</p>
+<div class="controls"><button id="pair">Two pieces</button><button id="four">Four pieces</button></div>
+<svg role="img" id="cover" aria-label="A split at the central opening and the final covering intervals"></svg>
+<div class="row"><span class="tag">Combined width</span><output id="width"></output></div>
+<div class="row"><span class="tag">Sum of widths to power s</span><output id="cost"></output></div>
+<p id="splitText" class="detail"></p>
+<p>For any allowed set, two covering pieces have total width at most 0.60, or four have total width at most 0.36. For <i>s</i> = log 2 / log (10/3), equal widths give the largest possible sum of <i>s</i>-powers. Both budgets give a sum at most one.</p>
+<p>Each piece is at most half as wide as its parent. Repeat the split to cover the set at arbitrarily fine scales without increasing the total cost. That proves the upper bound.</p>
+</section>
+<section>
+<div class="tag">03 &nbsp; / &nbsp; Fixed cyclic patterns</div>
+<h2>Beyond the small search</h2>
+<p>Now divide each interval into a fixed number of cells and repeat a digit pattern. Every parent can rotate that pattern independently. All rotations must satisfy the rule.</p>
+<p>The best pattern through base 256 had dimension ½. Separating two identical copies again and again eventually beats it.</p>
+<div class="row"><label class="tag" for="level">Number of doublings</label><output id="readLevel" for="level"></output></div>
+<div class="row"><button id="down" aria-label="One fewer doubling">−</button><input type="range" min="1" max="40" step="1" id="level" value="6"><button id="up" aria-label="One more doubling">+</button></div>
+<svg id="growth" role="img" aria-label="Dimension rises toward the sharp bound as the number of doublings increases"></svg>
+<div class="stretch">
+<div><span class="tag">Digits</span><strong id="count"></strong></div>
+<div><span class="tag">Base</span><strong id="base"></strong></div>
+<div><span class="tag">Dimension</span><strong id="dimension"></strong></div>
+</div>
+<div class="controls"><button id="before">5 steps</button><button id="cross">6 steps</button><button id="far">40 steps</button></div>
+<p id="verdict" aria-live="polite"></p>
+<small>Start at digit 0. For span <i>d</i>, put a second copy after a gap of ⌈(4<i>d</i> + 7)/3⌉. To close the circle, the outer gap can be four cells shorter. Digits double at each step while the base grows by a factor approaching 10/3.</small>
+</section>
+<p class="detail">Lean verifies the upper bound for all subsets of the real line and constructs a compact maximizer by joining smaller copies. The cyclic examples approach the maximum and carry measures with subcritical Fourier decay. The diagrams illustrate the proof. They use rounded values for display.</p>
+<footer><a href="https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/balance/Fourteenth.lean">Read the theorem</a><a href="https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/tradeoff/README.md">Evidence and scope</a></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id),s=Math.log(2)/Math.log(10/3)
+const sea='#016957', rust='#a33416', ink='#132f2d', grey='#bcc7bc'
+function canvas(id){
+ const node=el(id)
+ node.replaceChildren()
+ const w=node.clientWidth
+ function add(tag,attrs,t=''){
+  const item=document.createElementNS('http://www.w3.org/2000/svg',tag)
+  for(const [k,v] of Object.entries(attrs))item.setAttribute(k,v)
+  item.textContent=t
+  node.append(item)
+ }
+ return {w,rect:(x,y,width,height,fill)=>add('rect',{x,y,width,height,fill,rx:1}),
+ line:(x,y,end,z,color,thick=1)=>add('line',{x1:x,x2:end,y1:y,y2:z,stroke:color,'stroke-width':thick}),
+ dot:(cx,cy,r,fill)=>add('circle',{cx,cy,r,fill}),
+ label:(x,y,t,anchor='middle',fill=ink)=>add('text',{x,y,'text-anchor':anchor,'font-size':13,'font-family':'monospace',fill},t)}
+}
+function cantor(){
+ const {w,rect}=canvas('cantor')
+ let intervals=[[0,1]]
+ for(let i=0;i<6;i++){
+  for(let [a,b] of intervals)rect(a*w,3+i*15,Math.max(.65,(b-a)*w),8,'#adf4cb')
+  intervals=intervals.flatMap(([a,b])=>[[a,a+.3*(b-a)],[b-.3*(b-a),b]])
+ }
+}
+function fit(){
+ const n=+el('point').value, y=n/700, err=(1-2*y)/4, miss=Math.abs(350-n),bad=miss<50
+ const {w,rect,line,dot,label}=canvas('demo')
+ const X=x=>w*(.15+.7*x)
+ for (const t of [-err,.5-err,1-err]) {
+  rect(X(t-1/28),20,.7*w/14,59,'#f6d4bb')
+  line(X(t),14,X(t),84,rust,1.4)
+ }
+ line(X(0),50,X(1),50,ink)
+ rect(X(3/7),46,.7*w/7,8,'#d47c57')
+ for(const value of [0,y,1]) dot(X(value),50,5.5,ink)
+ dot(X(y),50,4,bad?rust:sea)
+ label(X(0),98,'0');label(X(1),98,'1')
+ label(X(y),12,'y')
+ el('position').value=({300:'3/7',350:'1/2',400:'4/7',210:'3/10'})[n]||y.toFixed(4)
+ el('status').textContent=bad?'Too close to equal spacing':miss===50?'Allowed, exactly on the boundary':'Allowed, with room to spare'
+ el('status').classList.toggle('bad',bad)
+ el('detail').textContent='Best maximum error as a fraction of the spacing is '+(miss/700).toFixed(5)+'. The required minimum is 1/14 ≈ 0.07143.'
+}
+let dense=true
+function cover(){
+ const {w,rect,line,dot,label}=canvas('cover')
+ const X=x=>8+x*(w-16), p=dense?.4:.3, a=1-7*p/3, b=4*(1-p)/7
+ const row=[[0,p],[1-p,1]], pieces=dense?[[0,a],[b,p],[1-p,1-b],[1-a,1]]:row
+ for(const [u,v] of row)rect(X(u),25,X(v)-X(u),10,grey)
+ for(const [u,v] of pieces)rect(X(u),65,X(v)-X(u),13,sea)
+ for(const v of [0,p,1-p,1]){
+  line(X(v),23,X(v),81,ink)
+  dot(X(v),30,4,ink);label(X(v),15,''+v)
+ }
+ el('width').value=pieces.reduce((r,[u,v])=>r+v-u,0).toFixed(4)
+ el('cost').value=pieces.reduce((r,[u,v])=>r+(v-u)**s,0).toFixed(4)
+ el('splitText').textContent=dense?'The inner points 0.4 and 0.6 force two more gaps. Green shows the four intervals that remain.':'The two outer intervals have width 0.3 each. They use the entire budget, giving equality.'
+ el('four').setAttribute('aria-pressed',dense)
+ el('pair').setAttribute('aria-pressed',!dense)
+}
+const rows=[]
+let d=0n
+for(let i=1;i<=40;i++){
+ d=2n*d+(4n*d+9n)/3n
+ const M=d+(4n*d+9n)/3n-4n,K=2n**BigInt(i)
+ rows.push({M,K,D:Math.log(Number(K))/Math.log(Number(M))})
+}
+const fmt=n=>n<100000n?n.toLocaleString('en-US'):Number(n).toExponential(2)
+function growth(){
+ const n=+el('level').value,{M,K,D}=rows[n-1]
+ const {w,line,dot,label}=canvas('growth'), X=i=>5+i*(w-15)/39, Y=v=>122-(v-.36)*450
+ for(const [v,t] of [[s,'Maximum 0.5757'],[.5,'½']]){
+  line(0,Y(v),w,Y(v),v===s?sea:grey)
+  label(w-3,Y(v)-6,t,'end',v===s?sea:ink)
+ }
+ rows.forEach(({D},i)=>{if(i)line(X(i-1),Y(rows[i-1].D),X(i),Y(D),sea,2)})
+ dot(X(n-1),Y(D),6,rust)
+ el('readLevel').value=n
+ el('count').textContent=fmt(K);el('base').textContent=fmt(M)
+ el('dimension').textContent=D.toFixed(5)
+ el('verdict').textContent=n===6?'This family first passes ½ here. The 64 digits give 64² = 4,096, just above the base of 4,073.':K*K>M?'Above ½ and still '+(s-D).toFixed(5)+' short of the maximum.':'The square of the digit count is below the base, so the dimension is below ½.'
+ el('down').disabled=n===1;el('up').disabled=n===40
+ for(const [id,val] of [['before',5],['cross',6],['far',40]])el(id).setAttribute('aria-pressed',n===val)
+}
+for(const [id,value] of [['mid',350],['edge',300],['wide',210]]) el(id).onclick=()=>{el('point').value=value;fit()}
+for(const [id,value] of [['before',5],['cross',6],['far',40]]) el(id).onclick=()=>{el('level').value=value;growth()}
+el('down').onclick=()=>{el('level').stepDown();growth()};el('up').onclick=()=>{el('level').stepUp();growth()}
+el('four').onclick=()=>{dense=true;cover()};el('pair').onclick=()=>{dense=false;cover()}
+el('level').oninput=growth;el('point').oninput=fit
+function draw(){cantor();fit();cover();growth()}
+window.addEventListener('resize',draw);draw()
+</script>
+</body></html>
