@@ -1,0 +1,91 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.96in,right=0.96in,top=0.95in,bottom=0.95in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,booktabs,xcolor,fancyhdr,microtype}
+\usepackage[colorlinks=true,urlcolor=teal]{hyperref}
+\definecolor{ink}{HTML}{102F30}
+\definecolor{sea}{HTML}{19685A}
+\definecolor{clay}{HTML}{A04421}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{CREASE}\quad / \quad FOLDING LABORATORY}
+\fancyhead[R]{\sffamily\small STUDY 007 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Research note \quad / \quad Draft for independent review}
+\fancyfoot[R]{\thepage\quad / \quad 3}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\head}[1]{\par\vspace{4pt}{\color{sea}\large\bfseries #1}\par}
+\newcommand{\topline}[1]{{\fontsize{23}{27}\selectfont\color{ink}#1\par}\vspace{3pt}}
+\newcommand{\tagline}[1]{{\color{clay}\sffamily\small\bfseries #1}\par}
+\begin{document}\color{ink}
+\topline{Linear-time folding of a mixed strip}
+\tagline{DECISION AND WITNESS \quad / \quad ONE DIMENSION \quad / \quad ALL LAYERS}
+Can a strip with unevenly spaced creases be folded if some bends are prescribed and others are free? The geometry remains a slice of the input even while unknown bends gain assignments. This lets one mirror index serve every step of an existing greedy algorithm.
+
+\head{Result and scope}
+For $n$ ordered interior marks, compute feasibility and a fold sequence in $O(n)$ time and space, assuming unit-cost exact addition, subtraction, comparisons and indexing. A single turn folds every layer crossing one hinge through $180^\circ$. All prescribed marks must bend. No unfolding, extra hinges, thickness or shortest-sequence objective is included.
+
+Akitaya et al.\ [1] give a cubic algorithm and sketch a quadratic improvement in a footnote. They explicitly suggest trying techniques from [2,3]. We use their nearest-plausible rule and the palindrome machinery of this earlier work. The argument below refines the stated mixed bound. The literature check does not establish priority.
+
+\head{The gap test}
+Write $g_0,\ldots,g_n>0$ for panel widths. Boundaries $0,\ldots,n+1$ have positions given by prefix sums. Keep the longer side fixed, turning the left on a midpoint tie. The current paper spans $[l,r]$ in original boundary indices. A hinge at $h$ turning the left side would discard $k=h-l$ panels. There must be at least $k$ panels on the opposite side. The interior pairs must satisfy
+\[
+ g_{h-1-d}=g_{h+d}\qquad(0\leq d<k-1).
+\]
+The last pair needs only $g_{h-k}\leq g_{h+k-1}$. This allows the moving end to land inside a panel or on a mark. A mismatch earlier would place a straight mark over an unmarked interior point, preventing completion. For a right turn take $k=r-h$ and reverse the last inequality. For example, a single mark between widths 1 and 2 works even though those widths differ.
+
+\head{Replace repeated scans with a single query}
+Let $R_h$ count consecutive equal gap pairs starting at hinge $h$ on the original paper. After checking opposite-side room, accept if $R_h\geq k$. Reject if $R_h<k-1$. Otherwise the first mismatch is the last pair, so compare that pair in the moving direction. The room check ensures both entries are within the surviving interval. No assignments enter this test.
+
+\head{A hidden valley}
+Take widths $(2,1,1,2)$ with a mountain at mark 1, a valley at mark 2 and mark 3 unknown. Neither outer hinge works because the moving end would be too long. Turning at 2 pairs marks 1 and 3, reversing the face at 1. Mark 3 must therefore become a valley. If it had already been a mountain, no completion would exist. Both inputs have exactly the same gap index.
+
+\newpage
+\topline{Why the work stays linear}
+\tagline{A STATIC INDEX \quad / \quad TWO CURSORS \quad / \quad ONE CHARGE PER RETIRED MARK}
+\head{1. Compute all radii}
+Use even-length Manacher on the gap word. Maintain a rightmost palindrome $[p-s,p+s)$ of center $p$ and radius $s$. Process centers $h$ in increasing order. Outside the known region start at radius zero. If $p<h<p+s$, the safe starting radius is
+\[
+  \min\{R_{2p-h},\;p+s-h\}.
+\]
+Reflection in $p$ takes every pair inside that coverage to the corresponding reversed pair at the earlier center. If the earlier radius is smaller than the coverage, its next mismatch also reflects. Otherwise every successful comparison extends the right frontier. Allow one failed comparison per center. This gives linear total work, including construction.
+
+\head{2. Merge candidates in order of physical distance}
+Start left and right cursors at 1 and $n$. Compare the distances from each live cursor to its own current end. Advance the nearer cursor by one after consuming its candidate, preferring left on a tie. Test each direction only on its own half of the strip, giving the midpoint to the left. A missing candidate has infinite distance. Stop with failure if neither stream can yield a candidate and marks remain.
+
+For a fixed left end, each skipped left candidate has failed the geometric test. Shrinking the opposite end removes room and can never repair that failure. A candidate that crosses the midpoint is still eligible in the other stream. When the left end moves, the newly retired prefix ends at the consumed candidate, so the next left cursor already points to the first interior mark. The right argument is symmetric. Thus the first passing candidate has minimum physical distance to an end. Each cursor consumes at most $n$ entries.
+
+\head{3. Carry only forced assignments}
+By Lemma 3.1 of [1], if a solution exists, this hinge can go first. For each discarded interior mark, impose its opposite sign on its stationary partner, since the moving face reverses. Equal known signs conflict and certify failure at this choice. An unknown moving sign imposes nothing. Emit the hinge's current sign, choosing mountain when free. Keep the stationary side and repeat. The shorter-side reduction of [1,2] preserves exactly the remaining obligations. Each inspected pair is charged to a discarded mark. A final conflict can charge the part that would have been discarded. Together, chosen hinges and pair visits cost at most $n$.
+
+\newpage
+\topline{Evidence and a second application}
+\tagline{REFERENCE IMPLEMENTATION \quad / \quad INDEPENDENT SEARCH \quad / \quad LEAN 4}
+\head{Where the index helps}
+The direct implementation tests gaps one pair at a time in the same candidate order. With $n=2m$ marks and widths $2,1,\ldots,1,2$, every candidate on its own half matches until the last pair, then fails. Direct search makes $2\sum_{i=1}^m i=m(m+1)$ comparisons. Removing one interior panel creates a feasible midpoint. The outer signs are M and V, the rest unknown.
+
+\begin{center}
+\begin{tabular}{lrrrrr}
+\toprule
+ & & \multicolumn{2}{c}{Gap comparisons} & \multicolumn{2}{c}{Median ms}\\
+Family & Marks & Direct & Indexed & Direct & Indexed\\
+\midrule
+Blocked & 8,192 & 16,781,312 & 24,574 & 22.557 & 0.234\\
+Midpoint & 8,191 & 16,781,311 & 24,571 & 21.946 & 0.308\\
+Equal widths & 8,192 & 8,192 & 8,192 & 0.254 & 0.285\\
+\bottomrule
+\end{tabular}
+\end{center}
+Nine alternating rounds after warmup on Node 24.22.3, AMD EPYC 9V74. Includes validation, preprocessing and witness construction. Replay and diagnostic counters were separate. These designed examples measure local implementations. The index costs an extra array and was slower on equal widths. Raw results are in \texttt{crease/mixed/timings.json}.
+
+\head{Counting assignments when the strip stays fixed}
+Run the procedure with all signs free. If it fails there are no completions. Otherwise direct each discarded interior mark to its stationary partner, requiring opposite labels. Parents retire later, so these arrows form trees rooted at the selected hinges. Every feasible full labeling must satisfy the edges by applying Lemma 3.1 repeatedly to that labeling. Conversely, satisfying all edges makes the computed schedule valid. Each prescribed mark pins its root via path parity. Opposite pins at a root mean zero completions. Otherwise $f$ unpinned roots give $2^f$ distinct labelings. Two counters per root let a single edit update the conflict flag and exponent in constant time after linear preparation.
+
+\head{Verification boundary}
+All 292,602 small inputs agreed with independent vertex search. Lean checked radius reuse, query equivalence and abstract operation bounds. The published greedy lemma, graph argument and TypeScript correspondence rely on mathematical reasoning and tests. The implementation accepts positive integer widths with a safe total in JavaScript.
+
+\vfill
+{\small
+[1] Akitaya et al.\ (2023), \href{https://erikdemaine.org/papers/MixedSimpleFolds_TJM/paper.pdf}{Mixed Orthogonal Crease Patterns}, \S3, pp.\ 9--12 and footnote.\\
+{}[2] Arkin et al.\ (2004), \href{https://erikdemaine.org/papers/MapFolding/paper.pdf}{When Can You Fold a Map?}, \S4.\\
+{}[3] Akitaya et al.\ (2020), \href{https://erikdemaine.org/papers/InfiniteSimpleFolds_GC/paper.pdf}{Infinite All-Layers Simple Foldability}, \S3.
+}
+\end{document}
