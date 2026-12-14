@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.93in,bottom=.96in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={All cuts of a mixed folding strip},pdfauthor={Crease research project}]{hyperref}
+\definecolor{ink}{HTML}{162822}
+\definecolor{accent}{HTML}{B43A16}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 010 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Research draft for independent review \quad / \quad All cuts of a mixed folding strip}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\makeatletter\let\inputraw\@@input\makeatother
+\begin{document}\color{ink}\raggedbottom
+
+\pdfbookmark[0]{All cuts of a mixed folding strip}{title}
+\titleline{All cuts of a mixed folding strip}
+\tagline{HORIZONTAL VISIBILITY \quad / \quad PARTIAL SIGNS \quad / \quad EXACT REPAIR}
+
+\textbf{Abstract.} A strip has $N$ panels whose positive widths can vary. Each crease must bend, but only some mountain and valley directions are prescribed. Which pieces would fold if cut from the strip? We characterize the acceptable assignments by a horizontal visibility graph on panel widths. Its edges give nested or disjoint sets of creases. Matching reflected classes across those sets processes every constraint in linear total work, even when the explicit list of repeated constraints is quadratic.
+
+\head{Main result}
+In the all-layer model of page 2, one can prepare an index in $O(N)$ time and space with the following $O(1)$ queries on \emph{any} nonempty consecutive piece.
+\begin{itemize}\setlength\itemsep{0pt}
+\item Can all its marks bend? If impossible, locate a contained piece for which every proper subpiece works.
+\item How many complete sign patterns extend its pins?
+\item With additive prices for each direction, what is the cheapest valid pattern's cost and how many patterns attain it?
+\end{itemize}
+Counts of patterns are returned as exponents $e$ for $2^e$ distinct words. The index also gives the exact total number of feasible pieces. Bounds count width comparisons, price arithmetic and word operations. The formal and computational evidence covers different parts of the result.
+
+\head{A conflict hidden in eight panels}
+\begin{center}
+\begin{tikzpicture}[x=1.15cm,y=.73cm,font=\small]
+\foreach \x/\h in {0/3,1/1,2/1,3/2,4/2,5/1,6/1,7/3}{
+ \filldraw[fill=sea!14,draw=sea!65] (\x+.04,0) rectangle (\x+.96,\h);
+ \node at (\x+.5,.43){\h};
+}
+\draw[accent,very thick] (.5,2.75)--(7.5,2.75);
+\draw[accent,very thick] (.5,1.75)--(3.5,1.75) (4.5,1.75)--(7.5,1.75);
+\foreach \x/\s in {1/M,2/?,3/?,4/?,5/V,6/?,7/?}{
+ \node[font=\sffamily\bfseries] at (\x,-.48){\s};
+ \node[font=\scriptsize] at (\x,-1.02){\x};
+}
+\draw[sea,very thick] (1,-1.35) to[bend right=12] (7,-1.35);
+\draw[accent,very thick] (5,-1.35) to[bend right=20] (7,-1.35);
+\end{tikzpicture}
+\end{center}
+\textit{Figure 1.} Height represents panel width. The three orange sight lines force centers 4, 2 and 6 on their respective sections. Mark 1 forces 7 to be V. Mark 5 forces 7 to be M. Of the 36 sections only the whole strip fails. Removing the first or last panel leaves 16 or 8 possible sign patterns respectively. With one unit of cost to change either pin there are eight cheapest repairs.
+
+\page{2\quad A visibility test for every section}{geometry}
+\tagline{MODEL \quad / \quad NECESSITY \quad / \quad SUFFICIENCY}
+Number panels $0,\ldots,N-1$, with widths $g_i>0$. Write $[l,r]$ for the piece with panels $l$ through $r-1$ and interior marks $l+1,\ldots,r-1$. Cutting drops pins at the new edges. A full assignment gives a mountain or valley to each interior mark. Partial assignments leave some signs open. One completion must work throughout a query. Distinct turns realizing the same assignment do not increase its count.
+
+\head{Reduced motion model}
+A turn folds all layers crossing a marked position by $180^\circ$. There is no unfolding, splitting a panel, new crease or choice of individual layers. Thickness and final stack order are ignored. Use the reduction of \href{https://erikdemaine.org/papers/MapFolding/paper.pdf\#page=11}{Arkin et al., \S4} and \href{https://thaijmath.com/index.php/thaijmath/article/download/1563/1523\#page=10}{Akitaya et al., \S3}. Hold the longer side fixed. In a possible history a moving interior mark must meet a stationary mark of opposite sign. An unmatched mark strictly inside the overlap would be trapped against an unbroken panel. Contact with the flap's free edge does not impose a sign match. The surviving interval retains its original assignment.
+
+For a left turn at $h=l+k$ the first $k-1$ gap pairs and mark pairs must satisfy
+\[
+  g_{h-d}=g_{h+d-1},\quad s_{h-d}\ne s_{h+d}\quad(1\le d<k).
+\]
+Also $2k\le r-l$ and $g_l\le g_{h+k-1}$. Reverse for a right turn. Feasibility restricts to every subpiece of a completed strip. One proof trims a history, skipping turns outside the piece and reflecting a discarded side into its survivor. A retained turn may have to switch moving sides. Study 009 proves this restriction in the integer-coordinate model.
+
+\head{Which intervals matter?}
+Panels $a<b$ are \emph{visible} when every $g_i$ strictly between them is smaller than $\min(g_a,g_b)$. Their section is $[a,b+1]$. Adjacent panels always qualify. Three equal panels have no outer visibility edge.
+
+\claim{Visibility theorem} A full assignment works exactly when each contained visible section $[s,t]$ has even panel count, palindromic interior gaps $g_{s+1},\ldots,g_{t-2}$ and opposite signs at every reflected pair of distinct interior marks around $h=(s+t)/2$.
+
+\textit{Proof.} Restrict a solution to a visible section. A moving end cannot finish against an interior panel because each such panel is narrower. It must reach the far end panel. Hence the only possible hinge splits the panel count equally, and the overlap tests force the stated conditions.
+
+Conversely take a weakly smaller end panel, say the left, of any remaining section of at least two panels. Find the first panel to its right at least as wide. The far end guarantees existence. These panels are visible. The test on their section makes its midpoint a valid left turn, also on the entire remaining piece. Its survivor inherits every contained test. Induction ends at a single panel.\done
+
+For partial signs, require a single extension satisfying all these tests. Figure 1 shows why assigning unknown signs independently for each edge's local reflection test fails.
+
+\page{3\quad A linear number of sign comparisons}{classes}
+\tagline{NESTED MARK SETS \quad / \quad REFLECTION \quad / \quad CHARGING THE WORK}
+Horizontal visibility is a standard construction in time-series analysis. See \href{https://arxiv.org/pdf/1002.4526v1\#page=3}{Luque et al., Eq.~2}, \href{https://arxiv.org/pdf/1010.1850v1\#page=1}{Gutin, Mansour and Severini, Lemma 1} and \href{https://osnadocs.ub.uni-osnabrueck.de/bitstream/ds-202307069227/2/thesis_koehne.pdf\#page=48}{K\"ohne, \S3.2}. A crossing $a<c<b<d$ of edges $(a,b),(c,d)$ would imply $g_c<g_b<g_c$. Thus their mark sets $[a+1,b]$ and $[c+1,d]$ nest or are disjoint, including when edges share a single panel at the join.
+
+Scan from left to right with a stack of strictly decreasing widths. Each arrival sees the top. A shorter top is popped and the scan continues. An equal top is popped and the scan stops. A taller top remains and stops the scan. Push the arrival. Removed panels can never see past their remover. Each step pops a panel or ends a scan. This reports edges in increasing right-end order, inner ones first at a shared end. Check the even interior palindrome in constant time from Manacher radii on gaps.
+
+\head{Matching reflected classes}
+Adjacent edges give singleton leaves. Each nontrivial section owns a block of consecutive marks. Its maximal proper children partition the block. Indeed, list all occurrences of the maximum interior width between its two terminal panels, including the terminal panels as bookends. Consecutive listed panels are visible, and no proper visible child can jump over an interior maximum.
+
+On a section passing the geometry test, these children reflect in pairs around one central child. The interior is an even palindrome. Its maximum occurs an even number of times. Unequal terminal widths have no effect on proper visibility since each exceeds every interior width. The central child has the same center as its parent and already enforces all its internal reflections.
+
+Within each child, ignore pins temporarily. Opposite-sign equations form classes of marks with fixed relative polarities and one free bit per class. This holds initially. Reflection maps the equations in each left child bijectively to those in its right partner, preserving relative polarities. Match classes by increasing left minimum against decreasing right maximum. These extrema are mirror marks. Making that pair opposite enforces every reflected equation between the two classes. This joins two distinct classes and leaves one bit, proving the invariant. Pins constrain that bit. Two pins demanding equal senses at the matched extrema cause failure.
+
+\head{Keeping the two orders}
+Maintain two linked lists per block, one of minima in ascending order and one of maxima descending. After a join, the left minimum and right maximum are the new extrema. Keep these entries, storing opposite pin states if fixed. Splice the left lists onto the unchanged central minimum list, and the right lists onto the central maximum list. No scan through the center is required. A failed comparison blocks all ancestors, so their lists can be skipped.
+
+A stack of finished blocks exposes the child suffix for each new parent. Each child is consumed once. Each successful comparison removes a class forever, and at most one failed comparison occurs per failed block tested. This bounds the total work and storage by $O(N)$.
+
+\page{4\quad From one scan to constant-time answers}{queries}
+\tagline{BLOCKERS \quad / \quad FREE BITS \quad / \quad RANGE MINIMA}
+\head{Locate a minimal failure}
+Every impossible piece contains a visible section that fails. Indeed, the maximal contained visible blocks have disjoint mark sets. If each admitted a labeling for its entire subtree, their assignments could be combined. Conversely a failed section makes all containing pieces impossible by restriction. No relation can be carried over from a block that the cut breaks.
+
+For each right boundary $r$, let $P[r]$ be the largest start of a failed block that has ended so far, initially $-1$. Keep the earliest end at which that maximum was attained. Process ties in end order from inner to outer. Skip any new block whose start is at most the current maximum, since it contains an earlier failure. The strict increases are precisely the inclusion-minimal failures. Any earlier contained failure would have an equal or larger start. Any discarded failure contains a retained one.
+
+A query $[l,r]$ succeeds exactly when $l>P[r]$. Otherwise return the stored start and its first end. This chooses the latest start, which need not give the shortest obstruction anywhere in the piece. There are $r-1-P[r]$ successful pieces ending at $r$. Sum to count them all.
+
+\head{Count the compatible sign words}
+At a compatible merge one free choice is lost if at least one class was free. Two already pinned classes lose none. Assign that loss to the performing block $[s,t]$. Children inside a larger piece are merged exactly as they would be in isolation. Therefore on a feasible piece the exponent is its initial number of unpinned marks minus the loss over all fully contained blocks. A partially processed failure has no effect on a feasible query.
+
+Write $S[i]$ for total losses at $s<i$, and $E[i]$ for losses at $t\le i$. Form the array $C[i]=S[i]-E[i+1]$ for $0\le i<N$. This equals the loss of all blocks whose mark spans cover both positions $i$ and $i+1$. No singleton carries a loss. Then the contained loss is
+\[
+             E[r]-S[l]+\min_{l\le i<r} C[i].
+\]
+
+\textit{Proof.} The first difference counts contained spans once, spans containing both marks $l$ and $r$ with coefficient $-1$, and all others zero times. The negative terms cover every candidate gap. Set them aside. If no remaining positive span covers $l$, gap $l$ has no extra weight. Otherwise choose the largest remaining positive span covering $l$, ending at mark $e<r$. A remaining span covering both $e$ and $e+1$ would intersect it and extend farther. By nesting that contradicts maximality. Gap $e$ therefore has no extra weight. Nonnegative losses give the formula.\done
+
+\head{Constant-time range minimum}
+Use blocks of $\Theta(\log N)$ positions. A monotone stack of candidate minima fits in a word. Save its bit mask at every right end within a block, popping greater or equal values before each push. Mask out positions before the requested start and use the first set bit. The two partial blocks take constant time. For the middle use two overlapping power-of-two ranges of complete blocks. Their sparse table takes $O((N/\log N)\log N)$ time and space. See also \href{https://www3.cs.stonybrook.edu/~bender/newpub/BenderFa00-lca.pdf\#page=7}{Bender and Farach-Colton, \S\S3--5}. This assumes constant-time bit scans and word indexing.
+
+\page{5\quad What is the cheapest repair?}{price}
+\tagline{ADDITIVE PRICES \quad / \quad OPTIMAL TIES \quad / \quad VERIFICATION}
+A mark has two nonnegative integer prices, one for M and one for V. A hard pin permits only its specified sign and still pays that price. To allow a requested M to change for one unit, make the sign free and give it prices $(0,1)$. The objective is the sum on interior marks, independent of turn order. The count is over assignments, so a pattern that admits several histories still counts once.
+
+\head{A two-price calculation at each join}
+At a class extremum, subtract the class's M price from both prices, leaving $(0,d)$. Let $p$ describe the hard pin at that extremum or leave it free. Write $f(d,p)$ for the least allowed value and $z(d,p)$ for the indicator of a free class with $d=0$. Start with prefix sums of per-mark minima and tie indicators.
+
+A left extreme with difference $a$ and a right extreme with difference $b$ must take opposite senses. Let the left pin be $p$, the right pin $q$, and the induced left pin $u$ after checking agreement. The two relative costs, as seen from the left, are $b$ and $a$. Store $a-b$ on the left, its negative on the right. The changes to the best cost and exponent of optimal assignments are
+\begin{align*}
+ \Delta_{\rm cost}&=b+f(a-b,u)-f(a,p)-f(b,q),\\
+ \Delta_{\rm ties}&=z(a-b,u)-z(a,p)-z(b,q).
+\end{align*}
+Two already fixed, compatible classes never change either quantity. They stay pinned at every ancestor, so the cost of their forbidden orientation can be ignored. With prices $(3,5)$ on each of two free opposite marks, each mark individually prefers M. After the join the two choices tie at 8. Thus tie changes can have either sign.
+
+\head{One lookup serves all three quantities}
+Make $E$ and $S$ arrays for each price change and each tie change, exactly as for free-bit losses. Let $i$ be any minimizer for \emph{free-bit loss} on page 4. For each change type add
+\[
+                         E[r]-S[l]+S[i]-E[i+1]
+\]
+to the corresponding per-mark sum. Every nonzero change occurred on a merge with positive free-bit loss. The minimizing gap therefore excludes all partially intersecting contributions for every change type, even signed ones. This proves the stated query bound. Large integers require additional bit costs. Producing an actual pattern takes at least its output length.
+
+\head{What was checked}
+Lean 4.19.0 checks visibility, the local reflection rule, noncrossing and the canonical obstruction in a reduced model with integer coordinates. Its reference agrees with vertex search and the index on 23,556 sections. The representation by gap indices, stack implementation, class merging, aggregate formulas and asymptotic costs rely on the arguments here and separate tests. No physical validation or external peer review is implied.
+
+\textbf{Attribution.} The folding rule, horizontal visibility graph and range queries have direct precedents cited above. The proposed contribution is their connection through the visibility theorem and the linear merge of sign classes. We found no matching published index in the sources reviewed. Coverage is incomplete and priority remains open.
+
+\page{6\quad Evidence and limits}{evidence}
+\tagline{FULL INDEX BUILD \quad / \quad FEASIBILITY AND BLOCKERS \quad / \quad MILLISECONDS}
+\begin{center}\small\renewcommand{\arraystretch}{.91}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & & \multicolumn{3}{c}{Median time to prepare all cuts} & Best reference\\
+Family & Panels & Sliding & Adaptive & Visibility & / Visibility\\
+\midrule
+\inputraw crease/frontier/table.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Each cell uses a fresh Node 24.22.3 process on AMD EPYC 9V74 with warmup, then five builds with garbage collection requested before each. Ratios below one favor a reference. Inputs are fixed, one per family and size. Timing includes the total feasible-section count and failure witnesses. Per-cut word counts and prices are disabled. Every frontier and median is checked against the archive.
+
+Both local references use the Study 008 linear decision procedure. A successful whole-strip probe settles every piece. Sliding advances the right edge and retreats from failure by increasing the left edge, at most $2N$ probes after the initial check. Adaptive also tries trimming either end, then doubles a test width until failure and uses two binary searches to isolate the next minimal failure. Resume one panel past its start.
+
+Uniform and repaired inputs succeed immediately. The nested conflict disappears on either trim. Long blocker places two wide panels around a long odd section. Islands repeats a pair of wide panels every 64 positions. Short blockers use alternating widths 2 and 1. At 4,096 panels the new method wins three of six comparisons against the faster reference. The single-input timings do not estimate a typical speedup.
+
+\head{Independent checks}
+A vertex-chain search enumerated all compatible full words for widths 1--3 and all partial signs through seven panels. All 48,679,788 section checks across 1,793,613 parent strips agreed on feasibility, counts and failure witnesses. A separate test through six panels, with one price vector per geometry, matched 4,038,744 optimum queries. The corpora overlap. A symmetric million-panel strip with widths $500{,}000,\ldots,1,1,\ldots,500{,}000$ and free signs needs only 499,999 class joins for 124,999,750,000 implied pair checks, including repeats.
+
+\label{lastpage}\end{document}

@@ -1,9 +1,64 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, realpathSync, rmSync, symlinkSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
-import { checkPaper, destination } from './release.mjs'
+import { dirname, join } from 'node:path'
+import { checkPaper, destination, releasePlan } from './release.mjs'
+
+function archive(t) {
+  const root = mkdtempSync(join(tmpdir(),'release-plan-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  function put(path,content='fixture') {
+    mkdirSync(join(root,dirname(path)),{recursive:true})
+    writeFileSync(join(root,path),content)
+  }
+  put('package.json','{}')
+  for (const base of ['crease','crease/mixed/demo','crease/lab/demo']) {
+    put(base+'/check.mjs')
+    put(base+'/export.mjs')
+  }
+  for (const path of ['mixed/note.tex','mixed/paper.tex','lab/method.tex','lab/check.mjs'])
+    put('crease/'+path)
+  return {root,put}
+}
+
+test('a 009 archive keeps its complete plan and still requires the lab check', t => {
+  const {root} = archive(t)
+  const plan = releasePlan(root)
+  assert.deepEqual(plan.checks,['crease/lab/check.mjs'])
+  assert.deepEqual(plan.demos.map(([,name])=>name),['Crease-Lab','Crease-008','Crease-009'])
+  assert.deepEqual(plan.papers.map(([,,pages])=>pages),[3,8,8])
+  rmSync(join(root,'crease/lab/check.mjs'))
+  assert.throws(()=>releasePlan(root),/lacks crease\/lab\/check.mjs/)
+})
+
+test('partial frontier exports cannot be mistaken for an old study', t => {
+  const {root,put} = archive(t)
+  put('crease/frontier/model.ts')
+  const files = ['check.mjs','demo/export.mjs','demo/check.mjs','paper.tex']
+  for (const path of files) put('crease/frontier/'+path)
+  const plan = releasePlan(root)
+  assert.deepEqual(plan.checks,['crease/lab/check.mjs','crease/frontier/check.mjs'])
+  assert.deepEqual(plan.demos.at(-1),['crease/frontier/demo','Crease-010'])
+  assert.deepEqual(plan.papers.at(-1),['crease/frontier/paper.tex','Crease-010',6])
+  for (const path of files) {
+    const file = 'crease/frontier/'+path
+    rmSync(join(root,file))
+    assert.throws(()=>releasePlan(root),{message:'Selected archive lacks '+file})
+    put(file,'')
+    assert.throws(()=>releasePlan(root),{message:'Selected archive lacks '+file})
+    put(file)
+  }
+})
+
+test('a declared frontier script or proof requires the missing study folder', t => {
+  const {root,put} = archive(t)
+  put('package.json',JSON.stringify({scripts:{audit:'node crease/frontier/check.mjs'}}))
+  assert.throws(()=>releasePlan(root),/lacks crease\/frontier\/check.mjs/)
+  put('package.json','{}')
+  put('crease/proof/Frontier.lean')
+  assert.throws(()=>releasePlan(root),/lacks crease\/frontier\/check.mjs/)
+})
 
 test('a release needs its own fresh directory outside the checkout', t => {
   const root = realpathSync(mkdtempSync(join(tmpdir(), 'release-')))

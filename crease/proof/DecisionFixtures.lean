@@ -1,5 +1,32 @@
 import Decision
+import Frontier
 import Schedule
+
+-- The frontier specification uses integral coordinates. Report endpoints
+-- as original cut indices to make gaps of unequal widths observable.
+private def cutRow (word signs : String) : IO Unit := do
+  let gaps := word.toList.map (fun c => c.toNat - '0'.toNat)
+  let labels := signs.toList.toArray
+  let mut xs := #[0]
+  for gap in gaps do
+    xs := xs.push (xs.back! + gap)
+  let idAt := fun x => xs.idxOf x
+  let cut := fun x => decide (idAt x < xs.size)
+  let m := fun x => decide (0 < idAt x ∧ idAt x < gaps.length)
+  let pins := fun x => match labels[idAt x - 1]? with
+    | some 'M' => some true
+    | some 'V' => some false
+    | _ => none
+  let mut row := s!"cuts {word} {signs}"
+  for r in [1:xs.size] do
+    let endAt := xs[r]!
+    let start := Crease.Mixed.frontier m cut pins endAt
+    let failed := Crease.Mixed.blocker m cut pins endAt
+    let pair := match failed with
+      | none => "-"
+      | some (a,b) => s!"{idAt a},{idAt b}"
+    row := row ++ s!" {idAt start}/{pair}"
+  IO.println row
 
 /- Enumerate in lexicographic order, with M < V < ?. One line per
    geometry includes its gap word, script (or X) and acceptance bits. -/
@@ -30,3 +57,15 @@ def main : IO Unit := do
         let yes := Crease.Mixed.decision m p 0 (positions.size - 1)
         row := row.push (if yes then '1' else '0')
       IO.println row
+
+  -- All 1-4 panel mixed inputs over 1,2,3 plus indirect sign conflicts.
+  for n in [1:5] do
+    for code in [0:3^n] do
+      let widths := String.mk ((List.range n).map fun i =>
+        Char.ofNat (49 + (code / 3^i) % 3))
+      for label in [0:3^(n-1)] do
+        let signs := String.mk ((List.range (n-1)).map fun i =>
+          #['M','V','?'][label / 3^i % 3]!)
+        cutRow widths signs
+  for signs in ["M?M????", "M?V????", "???????", "??M???V"] do
+    cutRow "31122113" signs

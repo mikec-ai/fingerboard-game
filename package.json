@@ -21,8 +21,9 @@
     "test:crease:mixed:ui": "node crease/mixed/demo/export.mjs /tmp/Crease-Mirror.html && node crease/mixed/demo/check.mjs /tmp/Crease-Mirror.html",
     "test:crease:mixed:lean": "node crease/proof/check-mixed.mjs",
     "test:crease:decision": "node crease/proof/check-decision.mjs",
-    "crease:quick": "node crease/lab/check.mjs --quick",
-    "crease:check": "node crease/lab/check.mjs",
+    "crease:quick": "node crease/lab/check.mjs --quick && node crease/frontier/check.mjs --quick",
+    "crease:check": "node crease/lab/check.mjs && node crease/frontier/check.mjs",
+    "crease:frontier": "node crease/frontier/check.mjs",
     "crease:release": "node crease/lab/release.mjs"
   },
   "dependencies": {

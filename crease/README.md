@@ -1,6 +1,6 @@
 # Crease
 
-A research lab for shortest folding programs. Run from the repository root with Node 24 and the existing npm dependencies.
+A research lab for folding programs, feasibility and repair. Run from the repository root with Node 24 and the existing npm dependencies.
 
 | Task | Command |
 | --- | --- |
@@ -13,6 +13,10 @@ A research lab for shortest folding programs. Run from the repository root with 
 | Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
+
+## Study 010 · Which pieces still fold?
+
+The [mixed cut index](frontier/README.md) handles unequal panels and partially assigned marks. It reports feasible sections, minimal obstructions, the number of sign patterns and the cost of repairs. Try the eight-panel puzzle at `/crease/frontier/demo/`. Use `npm run crease:quick` for a short test of both [Study 009](lab/README.md) and Study 010. Use `npm run crease:check` for both full audits.
 
 ## The boundary between search and evidence
 

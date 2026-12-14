@@ -1,9 +1,9 @@
 // Node 24, Linux. Run from the repository root with a trusted source revision.
-// LEAN=/absolute/path/to/lean node crease/lab/release.mjs --out /tmp/Crease-009 [--commit HEAD]
+// LEAN=/absolute/path/to/lean node crease/lab/release.mjs --out /tmp/Crease-010 [--commit HEAD]
 // The output parent must exist. Each attempt gets a new directory, even on failure.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
-import { appendFileSync, copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync,
+import { appendFileSync, copyFileSync, lstatSync, mkdirSync, mkdtempSync, readFileSync,
   readdirSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { basename, dirname, join, resolve, sep } from 'node:path'
 import { parseArgs } from 'node:util'
@@ -25,6 +25,30 @@ export function destination(repo, requested) {
   if (out === repo || out.startsWith(repo + sep)) throw Error('Output must be outside the repository')
   mkdirSync(out)
   return out
+}
+
+// Inspect the extracted revision, never the checkout running this driver.
+// A partially packed study must fail before installation or script execution.
+export function releasePlan(cwd) {
+  const entry = path => lstatSync(join(cwd,path),{throwIfNoEntry:false})
+  const scripts = JSON.parse(readFileSync(join(cwd,'package.json'),'utf8')).scripts ?? {}
+  const checks = ['crease/lab/check.mjs']
+  const demos = [['crease','Crease-Lab'],['crease/mixed/demo','Crease-008'],['crease/lab/demo','Crease-009']]
+  const papers = [['crease/mixed/note.tex','Crease-007',3],['crease/mixed/paper.tex','Crease-008',8],
+    ['crease/lab/method.tex','Crease-009',8]]
+  if (entry('crease/frontier') || entry('crease/proof/Frontier.lean') ||
+      Object.values(scripts).some(cmd=>cmd.includes('crease/frontier/'))) {
+    checks.push('crease/frontier/check.mjs')
+    demos.push(['crease/frontier/demo','Crease-010'])
+    papers.push(['crease/frontier/paper.tex','Crease-010',6])
+  }
+  const required = [...checks,...demos.flatMap(([base])=>[base+'/export.mjs',base+'/check.mjs']),
+    ...papers.map(([path])=>path)]
+  for (const path of required) {
+    const file = entry(path)
+    if (!file?.isFile() || !file.size) throw Error('Selected archive lacks ' + path)
+  }
+  return {checks,demos,papers}
 }
 
 function release() {
@@ -67,25 +91,28 @@ function release() {
     run('git',['archive','--format=zip','--prefix=Crease/','--output='+zip,commit,'--',
       'crease','package.json','package-lock.json','tsconfig.json'],repo)
     run('unzip',['-q',zip,'-d',work],work)
-    if (!existsSync(join(cwd,'crease/lab/check.mjs')))
-      throw Error('Selected commit lacks crease/lab/check.mjs. Full release requires Study 009 or later.')
+    const plan = releasePlan(cwd)
+    report.plan = plan
     run('npm',['ci','--no-audit','--no-fund','--offline'])
     run('npm',['run','test:crease'])
     run('npm',['run','test:crease:lean'])
     node('crease/mixed/reproduction/run.mjs','--lean')
-    node('crease/lab/check.mjs')
+    for (const check of plan.checks) node(check)
 
-    for (const [base,name] of [['crease','Crease-Lab'],['crease/mixed/demo','Crease-008'],['crease/lab/demo','Crease-009']]) {
+    for (const [base,name] of plan.demos) {
       const html = join(out,name+'.html')
       node(base+'/export.mjs',html)
-      node(base+'/check.mjs',html)
+      node(base+'/check.mjs',html,...(name==='Crease-010' ? ['--full'] : []))
     }
-    for (const [base,name,pages] of [['note','Crease-007',3],['paper','Crease-008',8],['method','Crease-009',8]]) {
+    for (const [source,name,pages] of plan.papers) {
+      // Studies 008 and 010 both use paper.tex. Never share .aux or .pdf files.
+      const dir = join(work,name)
+      mkdirSync(dir)
+      const base = join(dir,basename(source,'.tex'))
       for (let pass=1; pass<=2; pass++)
-        run('pdflatex',['-halt-on-error','-interaction=nonstopmode','-output-directory='+work,
-          (base==='method' ? 'crease/lab/' : 'crease/mixed/')+base+'.tex'])
-      const pdf = join(work,base+'.pdf')
-      const texLog = readFileSync(join(work,base+'.log'),'utf8')
+        run('pdflatex',['-halt-on-error','-interaction=nonstopmode','-output-directory='+dir,source])
+      const pdf = base+'.pdf'
+      const texLog = readFileSync(base+'.log','utf8')
       report.papers[name] = checkPaper(texLog,run('pdfinfo',[pdf]),pages)
       copyFileSync(pdf,join(out,name+'.pdf'))
     }

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { linear } from '../mixed/linear.ts'
 import { ordinal } from '../mixed/ordinal.ts'
 import { possible, replay } from '../mixed/oracle.mjs'
+import { mixedIndex } from '../frontier/mixed.mjs'
 import { fixtures } from './check-modules.mjs'
 
 const lines = fixtures({
@@ -16,6 +17,9 @@ const lines = fixtures({
   Coarsening: ['Block.included_iff','Block.peak_le'],
   Peak: ['Mixed.script_included','Mixed.minimum_peak','Mixed.covered_le'],
   Trim: ['Mixed.reflect_history','Mixed.trim','Mixed.deeper'],
+  Frontier: ['Mixed.feasible_sub','Mixed.active_iff','Mixed.opening_iff','Mixed.sections_iff',
+    'Mixed.frontier_iff','Mixed.frontier_mono','Mixed.proper_trim','Mixed.canonical'],
+  Visibility: ['Mixed.visible_center','Mixed.visible_local','Mixed.visible_nested','Mixed.visibility_iff'],
 }, 'DecisionFixtures')
 
 function* words(alphabet, length) {
@@ -60,10 +64,43 @@ for (let n = 0; n <= 6; n++) {
     }
   }
 }
-assert.equal(row,lines.length)
 const summary = {cases,yes,no:cases-yes,differences,sha256:digest.digest('hex')}
 console.log(summary)
 assert.deepEqual(summary, {
   cases:292602, yes:99603, no:192999, differences:89811,
   sha256:'d20fc80fccca34bb208f7079045eec716d7780e129023b299fddfe58be5730d5',
 })
+
+// The Lean rows use physical positions internally and report cut indices.
+// Query every substrip independently with the vertex recursion. On failure
+// compare the canonical blocker to the index, then replay both trims.
+const sections = new Set()
+let queries = 0, blocked = 0
+for (const line of lines.slice(row)) {
+  const [tag,widths,signs,...answers] = line.split(' ')
+  assert.equal(tag,'cuts')
+  const gaps = Array.from(widths,Number)
+  const index = mixedIndex({gaps,signs})
+  sections.add(widths+'/'+signs)
+  assert.equal(answers.length,gaps.length)
+  const check = (l,r) => possible({gaps:gaps.slice(l,r), signs:signs.slice(l,r-1)})
+  for (let r=1; r<=gaps.length; r++) {
+    const [edge,pair] = answers[r-1].split('/')
+    const [a,b] = pair.split(',').map(Number)
+    for (let l=0; l<r; l++) {
+      const ok = check(l,r)
+      assert.equal(ok,l >= Number(edge),line)
+      assert.equal(index.possible(l,r),ok,line)
+      assert.deepEqual(index.blocker(l,r),ok ? null : {l:a,r:b},line)
+      if (!ok) {
+        assert.ok(!check(a,b) && check(a+1,b) && check(a,b-1),line)
+        blocked++
+      }
+      queries++
+    }
+  }
+}
+assert.equal(sections.size,2464)
+assert.equal(queries,23556)
+assert.equal(blocked,1701)
+console.log('Lean frontier and blocker checks', {strips:sections.size,queries,blocked})
