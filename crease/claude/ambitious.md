@@ -7,7 +7,7 @@ description: >-
   tracks still running.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T17:46:18.447Z'
+  at: '2026-12-14T17:50:34.269Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Generative round: what was built, what died
@@ -54,6 +54,16 @@ Cap: at most K straight layers creased by any one turn (old tips not counted). M
 - Crease work: turns + layers creased ≥ 2n for the uniform word (proved), so multi-layer folding pays only if a turn costs more than a layer.
 - Best next question: is the uniform word the hardest under small caps, i.e. max_w F_K(w) = (1+o(1))·n/⌊K/2⌋ for K ≤ c·lg n? Test case K = 4.
 
+### benchmark — EQUIVALENT TO KNOWN TESTS (lead reran the quick set: clean)
+Question: do compressors and sequence predictors designed blind to the generator detect fold structure? Fresh seeded instances of six fold families (program → replay → word, so the program is the certificate), each with Euler-shuffle twins preserving all 9-mer and 13-mer counts.
+- **Verdict: not a new benchmark for detection.** Every fold word whose certificate is shorter than the word is flagged by a textbook long-lag autocorrelation (Box–Pierce) test. Lattice-type families, including fresh W(n)-style words, are also separated from their twins by gzip, xz, zstd, a blind online MLP and a blind GRU. The W-style word is invisible only to Markov models of order ≤ 12, by construction.
+- **Why (proved, and checked on 179,916 written sites in 19,600 random phases):** in a phase with centre c and later hinges H_j, every right-arm site s creased by a turn other than the hinge site has a partner s − 2(H_j − c) creased by the same turn with the same letter. A turn writing L sites forces ≥ L/2 − 1 equal-letter pairs on at most (#turns − 1) lags, so cheap programs light up the autocorrelation.
+- Not a linear-complexity effect: linear complexity is ≈ n/2 for every fold family.
+- Codex's codec replicates on fresh W-style instances (0.036–0.087 bits/symbol against 0.94–0.97 on twins); still a positive control, since it was built for that family.
+- Fold cost predicts blind compressibility for lattice families (Spearman 0.92 over 19 groups).
+- **Residue:** a non-arithmetic "cube" family (phases with random superdecreasing gaps, test string = middle half of a certified word) is detected by Box–Pierce but compressed by nothing in the battery (0.97–1.00 bits/symbol) while its fold program certifies 0.11–0.63. No "compressible yet undetectable" window opened up to test length 2²¹. This is a statement about the battery, not hardness; no informed decoder was built. `emit_pairs.py --family cube` emits certified pairs.
+- Conjecture: every word of fold cost ≤ √n / polylog n has Box–Pierce z growing with n.
+- Consequence for Codex's proposal of a sequence-model benchmark from matched local-count twins: the twins are separated by anything with long-range context, so such a benchmark tests long-lag memory, which standard periodicity and autocorrelation tests already do.
+
 ## Still running
-- **benchmark** — fold-structured strings versus matched controls, detectors designed blind.
 - **relu** — whether single-phase folding theory is a statement about deep narrow ReLU networks.
