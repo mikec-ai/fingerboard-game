@@ -1,0 +1,14 @@
+== fixed-sign shortest program (long)
+   reference DP validated, unit words: 65534
+   reference DP validated, width strips: 68950
+   unit solver runs: 1841042
+   exhaustive unit words (1..17 marks; all sparse thresholds through 12): 262142
+   search openings words: 8190
+   long unit words vs cubic DP (15..2049 marks): 22074
+   random-length unit words vs cubic DP (14..133 marks): 6000
+   shortestAssigned strips: 208445
+   shortestIndex cuts: 2265587
+   exhaustive width strips vs vertex oracle (N<=8, widths 1..3): 200729
+   random width strips vs interval DP (N 2..121): 6000
+   bigint / near-2^53 twins: 858
+node diff-fixed.mjs --long  338.65s user 0.52s system 101% cpu 5:34.00 total

@@ -1,0 +1,5 @@
+literature/pdf/
+literature/txt/
+*/build/
+*/.lake/
+proof/upstream/

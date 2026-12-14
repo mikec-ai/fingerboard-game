@@ -1,0 +1,2 @@
+{"maxGeo":13,"maxAll":18,"maxConf":14,"words":{"geo":16382,"all":524286,"conf":32766,"mono":80740350,"lip":0}}
+node check_small.mjs 13 18 14  50.87s user 0.10s system 111% cpu 45.720 total
