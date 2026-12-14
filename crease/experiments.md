@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T03:15:31.653Z'
+  at: '2026-12-14T03:54:54.586Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -129,4 +129,26 @@ The kit contains the release and an extracted source copy. Unzip into a new dire
 bc82e2bf5b83c9590680c2eb595b8de78812930a9eded596ba8ff0beea8be645  Crease-source.zip
 db4c11776def134554bf26ad992d53f1f66c9ccbb2ceef8eed4630ae17acba02  Crease-011.html
 d955e21f8f8d4650f5ea280d037cceb2a5c4f49eafcad25adbb40ea7bd270214  Crease-011.pdf
+```
+
+## 012 · Can we eliminate the search? · 2026-12-14
+
+[Protocol and conclusions](study-012.md) · [Proof scope](012/proof.md) · [Primary timings](012/benchmark.md) · [Follow-up](012/scale.md) · [Viewer](012/demo.md) · [Release source](https://github.com/mikec-ai/fingerboard-game/tree/51ac0aba03e3d24a7c5a5c874bdc0ecb9967c0f1/crease/slack)
+
+The initial protocol landed on board at 4991557 against source 836be7d. The clean release uses 51ac0aba03e3d24a7c5a5c874bdc0ecb9967c0f1. With D = 2ᵏ−N the tight search has exactly P(2D) normalized positive shapes for unit panels with all signs free. P counts ordinary partitions into powers of two. At N = 31 and k = 5 only two of 1,461,494 histories finish. At 1,048,566 panels the registered sign checks covered all 60 shapes for a success and a failure. The [pin construction](012/pins.md) limits explicit-state approaches while leaving the cost of selecting one optimum open.
+
+- The six prespecified paired speedups had geometric mean 56.82× against Study 011, below the 100× target. A simple power probe passed every one. The distributed group gave 8.06× and ordinary controls 1.06×. One 126-panel baseline process exceeded its deadline and has no imputed time. After adding the probe for all methods, six later 110–122-panel cases gave 348.47×. These are designed cases with verification charged. The earlier trial stays a miss.
+- The original-vertex oracle, executable Lean decision and two JS searches agreed on 222,966 budget queries over 31,871 distinct strips. The 81,044 positives supplied 162,088 witnesses for independent replay. The joint [composition](012/compose.md) checked 124 dependency reports including ten cross-branch results from 51ac0ab and the independent review at 52f3351. Formal proofs do not certify JS timings.
+- Node 24.22.3 and Lean 4.19.0. The clean release completed all 41 steps and 121 Node research tests. Separately, all 148 existing game tests passed. Six portable viewers and six PDFs. The viewer checks included mobile and desktop Chromium. On extracting the archive, hashes matched all 15 release entries and the proof inputs. Running node crease/slack/check.mjs from Crease passed all 12 tests, the auxiliary audits, 74 completed primary archive measurements and 18 follow-up measurements.
+- Outside the timed protocol, [reset proof and controls](012/reset.md) reproduced exact backward costs through 15, independent forward agreement through 12, and 13 Lean dependency reports for the conditional potential argument. [Kneading tests](012/kneading.md) reran from the kit. Neither source priority nor the geometric hypotheses of the reset proof are machine-verified. No external outreach.
+
+### Delivered SHA-256 digests
+
+```text
+8194d2585191d99d64f455c4e15106dd6d51649bb7e6716a2d39e489b3fee9d0  Crease-012-bundle.zip
+7891b1c140ce9622e6b4c25741811174458cacb83a77f1d68a68e3b57c90faff  Crease-012-Reset.pdf
+e154deee0326c8d45405a731a251f97be81c3677ce7131838629d130d37b6ef9  Crease-012-Lean.zip
+5b763ca6e1ccff512238b45ab813f414bcb2639e06108706a8aeb5463dc07496  Crease-012.html
+b56d37258d851b44b8d0385e77266c7a8e6a3852a01a7c8f447ce18116bae29c  Crease-012.pdf
+1b22e36b1202a5f305ec2e85cff82db34d2ea0e6dbc0f260586fe794091259e3  Crease-source.zip
 ```

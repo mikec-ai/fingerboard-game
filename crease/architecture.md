@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T03:14:15.994Z'
+  at: '2026-12-14T03:54:51.449Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -52,3 +52,12 @@ Tested against source based on `b0244b6` with `npm run test:crease`. Type checki
 - `review/explore/span.mjs` supplies optional admissible bounds. Width, span and capacity are selectable. The singleton check stays isolated until the added pruning pays its cost. `review/oracle/vertex.mjs` imports nothing and does its own geometry. The portable interaction check uses it to verify the planner's displayed results.
 - Timed solver variants share certificates in `review/bench/methods.mjs`. Complete fresh queries are priced separately in `review/workload/`. The archived protocols retain raw samples and per-workload costs. `review/paper-check.mjs` checks all three printed summary tables against the measurements and deterministic state counts. No timing process runs in the release.
 - `crease:quick` exercises 009–011 including the bad cache. `crease:check` runs all three audits and `crease:review` runs 011 in isolation. The 011 release has five portable viewers and five papers, with the existing historical checkout tests. New work should keep independent checks runnable on the extracted source without Git.
+
+## 012 · Separate the budget, shape, signs and evidence
+
+[Plan and results](study-012.md) · [State compression](012/pins.md) · [Scale](012/scale.md) · [Layered composition](012/compatibility.md)
+
+- The shared boundary remains an ordered strip and original-index hinge, side and world sense. Use `within` to answer a budget question, `shortest` for the full minimum. Both reuse the existing linear gap radii and fold test. Rollback logs only previously free pins. The plain alternative reuses 011 projection. The pure optimizer iterates deadlines. The default can fall back to the prior exact memo solver on large deficits after the first budget failure.
+- `slack/register.mjs` precomputes allowed shifts on safe interiors for the minimum deadline. Keep this summary independent of the logged projection code. The mark-level replay and literal omission test detect signed orientation errors. The sparse parser takes a panel count and pinned indices, retaining the common move and decision interface. No dense array belongs in that path. The Gray-code formulation is another cross-check for small D.
+- The portable viewer and tests use the same partition table for display. An independent recurrence and literal leaves check the count. Release planning selects six papers, six viewers and an additional Lean check from the committed revision. Replaying the two timing archives verifies all five reported comparison rows. The normal release depends only on its own branch.
+- The [optional bridge](012/compose.md) joins the executable budget recurrence and an independent layered model without changing the import graph of either checkout. It has its own reproducible archive. The next missing connection is from the proof of existence to an actual certified list of turns.

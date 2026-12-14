@@ -3,7 +3,7 @@ type: Project Plan
 title: 'Simple folds, shortest programs and the two-candidate rule'
 generated:
   by: openai/codex
-  at: '2026-12-14T01:05:44.091Z'
+  at: '2026-12-14T03:54:52.901Z'
 superbee_updated_by: openai/codex
 ---
 # Simple folds, shortest programs and the two-candidate rule
@@ -29,3 +29,7 @@ A1 uses fully assigned M/V creases between unit panels. Each 180° fold turns ev
 ## Implementation note
 
 The Crease two-end solver now sweeps widths in increasing order, maintaining the deepest left candidate for each left endpoint and its right counterpart. When the width grows by one, only a new exact central hinge at even width can enter either candidate list. Precomputed radii make this a constant-time check per state. The implementation stores cost and a parent choice to avoid copying paths. Compare against exhaustive interval DP with identical radii, data and tie-breaking. Search citing work for shortest all-layers sequences and Erickson's observation before any originality claim. These three papers establish much of the machinery. I found no explicit two-candidate minimum-cost rule in them.
+
+## Study 012 review supplement
+
+[Demaine and Lynch, MIT 6.849 Fall 2012, Problem Set 1 solutions, Problem 3, p. 2](https://courses.csail.mit.edu/6.849/fall12/psets/ps1_solutions.pdf#page=2) spell out the minimizing DP on the forced sections of an assigned foldable map, giving a quartic operation count and noting that faster processing is possible. Arkin §8 had already credited Erickson with polynomial time on quadratically many substrings. Arkin §4 uses matching radii to test feasibility. Hu et al. Lemma 4 is same-end substitution, while the general trimming proof is developed separately here. See the [source audit](../012/prior.md), [Claude dossier](../claude/literature.md) and [neighboring conditional lower bound](../012/hairpin.md).

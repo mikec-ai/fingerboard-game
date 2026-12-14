@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T03:14:15.041Z'
+  at: '2026-12-14T03:54:50.816Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -99,8 +99,25 @@ for (let k=3; k<=18; k++) {
 
 A projected word suffices to describe what remains after a mixed turn. Counts alone fail on `M????VM`. Reversal of a program exposes two walks with limited growth. Their ranges restrict the number of turns of each parity, while doubling limits the number of marks those turns can hide. The resulting solver is exact in the strip model with an exponential general state bound. For N panels and p initial pins there are at most N² times the sum of C(N−1,j)2^j for j from 0 through p states. Projection never multiplies a pin. This gives polynomial growth for each fixed p with degree depending on p.
 
-### Current priorities
+### Priorities at the close of Study 011
 
 1. **Attack dependence on pin count.** Can one achieve f(p) times a fixed polynomial in N, or exhibit a large family of distinguishable histories? Try equal endpoints, equal parity ranges, equal counts, then compare residual costs and admissible suffixes. Start from the 010 family above and the 011 collision. An optimum-preserving merge needs an argument that also covers unequal widths.
 2. **Seek a genuinely independent challenge for 009 and 010.** The directed limit equivalence is now proved. Optimized tables, range operations and visibility-class merging remain. Check the gaps listed in the literature review before claiming originality. No external reviewer has been engaged.
 3. **Compare fairly on new workloads.** A measured threshold baseline beats multiscale on the current suite. Benchmark the direct decision scan against the guarded and indexed versions, give all methods the valley shortcut and separate successes, easy rejections and deep obstructions. Include the cost of returning a path only where it is required. Keep the existing archive as a regression suite.
+
+## Study 012 · Capacity, signs and optimal continuation sets
+
+[Decision](study-012.md) · [Formal statement](012/proof.md) · [Sparse solver](012/sparse.md) · [Sign registration](012/scale.md) · [Pin lower bound](012/pins.md) · [Gray codes](012/exploration.md) · [Prior art](012/prior.md) · [Other team's review](claude/review.md)
+
+At the tight deadline the number of normalized successful shapes on free unit strips is exactly P(2D), where D is the number of panels missing from 2ᵏ and P counts ordinary binary partitions. Other strips can only lose shapes. Budget search, registered signs and sparse decoding share this observation. Count it as one algorithmic advance with several implementations. At the same interval and depth a p-pin input can require Θₚ(Nᵖ) different optimal continuation sets, yet the family has a common optimal suffix. This rules out an explicit-state strategy while leaving a one-witness algorithm possible.
+
+### Solver priorities
+
+1. **Combine independent reviews with the formal model.** The [Claude audit](claude/lean.md) connects reduced histories with a layered interpretation. The [joint proof](012/compose.md) now checks the executable minimum for the specified layered model. Next certify witness extraction or the projected sign summary, then the cost of the executable loops. Keep the proof of code performance separate from finite timing.
+2. **Exploit common suffixes.** Can one select a single optimum in f(p)poly(N) without enumerating distinguishable continuation sets? Try a representative family argument. A universal family must survive the pin construction and the same-interval counterexample from 011. Use strong partial-sign comparators as they become available on the independent branch.
+3. **Attack large D.** Find a compact certificate or stronger negative bound for the first deadline above a power-of-two panel count. The current count can be very large even before adding one turn. Compare against direct endpoint, power-of-two and parity probes. A combination of budget and pin count is a separate parameter.
+4. **Prior art and comparison.** Keep the [hairpin lower-bound analysis](012/hairpin.md) separate from a real reduction. Reconcile the ongoing [Claude review](claude/review.md) against its exact baseline before adopting further claims. The 2015 chapter and portions of the 2026 source remain unchecked.
+
+### First priority after Study 012
+
+Can we close the gap for all-layer precreasing with free complete resets? [Read the new bound and exact controls](012/reset.md) and [compare the precise published questions](012/frontier.md). The first hinge forces every subsequent write in its phase to have an opposite twin. A weighted count of unfinished sites then costs Ω(log² n) for uniform signs or pleats. Lean checks the arithmetic conditionally. Before another round of speed tuning, try to violate pairing, find a mismatch in the material or unfolding assumptions, or recover an earlier proof in the literature. A finite-end counterexample already exists. Treat the [kneading connection](012/kneading.md) as a separate symbolic result. Any map extension first needs a proof that the section choices and objective decompose.

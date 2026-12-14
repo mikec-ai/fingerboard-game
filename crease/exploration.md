@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T03:14:15.531Z'
+  at: '2026-12-14T03:54:51.895Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -53,3 +53,19 @@ The dedicated explorer borrowed the range of a running digital sum from constrai
 On all 88,573 ternary unit words through ten marks, the width lower bound matched 56,801 minima. Adding the walk bound raised this to 75,729 and binary capacity to 76,329. The separate singleton test reached 77,725 but still gave five when `MMMM?MV` needed six. These are bound tests, with separate exhaustive tests of the integrated optimizer. Perfect-halving patterns are classical. See the sources before attributing novelty.
 
 Only capacity was selected as the default. In the 40-strip search ablation it improved 573 states to 535 after applying the walk bound. The larger change came from comparing projected children and then using the walks. Next look for a limit on effective pin positions that survives deleting a flap. Any new promise must respect unequal widths and the eight-panel counterexample. Measure the cost of evaluating it separately.
+
+## 012 · Binary overpartitions, deletion codes and Gray paths
+
+[Overpartitions](012/review.md) · [Decoder](012/exploration.md) · [Registered signs](012/scale.md) · [Sparse generalization](012/sparse.md)
+
+Each nonzero deficit digit uses one of two ends, so the width trajectories are binary overpartitions. The count identity is classical. The equality with the number of winning shapes holds at the tight deadline with free equal panels. An exhaustive hinge recurrence agrees through 2,048 panels. A looser budget or a pin can make the inequality strict.
+
+The dedicated explorer examined deletion channels. Perfect sign embeddings can only delete a constrained set of marks. Arbitrary subsequences admit four consecutive mountains in a perfect three-turn word, yet they require four turns. Gray-code paths give another description on unit panels. Simply constraining bit changes and parity admits 56 false positives in 65,809 membership tests. The projected-rank condition eliminates those failures. For D≤3 only endpoint trims and a central pair deletion need be considered. Together these ideas suggested the block summary and an exact sparse solver without allocating all panels.
+
+The weakest point going forward is extrapolation from a model. Compare actual legal operations and targets before adopting compression or dynamical-systems results. The [hairpin distance test](012/hairpin.md) provides two separating instances and an asymptotic family. Neither a shared substring graph nor an evocative analogy transfers a lower bound.
+
+## 012 follow-up · Two ways a fold can reflect information
+
+[Testing kneading theory](012/kneading.md) found a precise intersection. Under a fixed coding of space as time, only one infinite perfect word survives. At four turns, 100111011000110 is a valid perfect word that fails shift dominance. Using admissibility for pruning would lose valid optima. Reproduce the finite checks and the separate numerical slope illustration in the note.
+
+[Pairing after a reset](012/frontier.md) uses a different symmetry. Every transverse crossing after the first in a phase has an opposite twin. Across phases the quantity to charge is the weighted number of blank or wrong marks. Try to break this argument with [two exact controls](012/reset.md) before pursuing broader problems. Selective layer folds, partial rewinds and finite ends each require their own accounting.

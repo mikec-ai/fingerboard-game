@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.9
+title: Crease · Research recipe v0.10
 generated:
   by: openai/codex
-  at: '2026-12-14T03:14:13.935Z'
+  at: '2026-12-14T03:54:49.744Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.9
+# Crease · Research recipe v0.10
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -90,3 +90,18 @@ The [ten-study retrospective](retro-010.md) found that two simple tests certify 
 3. **Make the evidence travel.** Run the new study from its extracted archive with one documented command. Check published data rows against the archived samples. Identify the exact statement checked by Lean and list the remaining bridge to executable code. Keep the cross-domain precedent and the folding-specific inference distinct. Evidence from project agents is internal evidence.
 
 Use `node crease/review/check.mjs` for 011 and `npm run crease:quick` for 009–011 during development. The full release from 011 has five papers and five offline viewers.
+
+## v0.10 · Count the right objects and keep independent baselines
+
+[Study 012](study-012.md) found a useful identity and a misleadingly easy benchmark. Apply these rules before accepting the next gain.
+
+1. Define exactly what a counter measures. Commit the objects, equivalence of mirrored sides, treatment of direction choices, exact versus at-most budget and stopping rule. Include a small strict test outside the equality regime. In 012 the binary partition formula gives five successful normalized scripts an upper bound of ten at four panels in three turns. The viewer counts dead leaves as well. The solver need not visit those leaves.
+2. A shortcut found after freezing is a test of the claim. Preserve the original result, add the shortcut to every appropriate method on a new declared family and report each group separately. The primary 100× target in 012 was missed even though the new seven-turn family exceeded it. Include timeouts without replacing missing samples, and separate preparation, verification and search counters.
+3. When another investigator has their own code, pin both revisions. Read their actual statements and check the union of dependencies in a scratch directory. Distinguish a proof of a numerical recurrence from a proof about original material, or a runtime bound on an implementation. Reference the other investigator's records in place. Send corrections through our shared records and leave their source branch under their control.
+4. For a related hardness result write both legal moves and targets explicitly. Seek a smallest separator in each direction. A counterexample to direct identity leaves a nontrivial reduction open. Retain citations to an algorithm and its lower bound separately when author lists differ.
+
+For 012 use `node crease/slack/check.mjs`. The release builds six papers and six viewers. The cross-branch proof is an additional check with its own pinned inputs. The normal release has no dependency on a sibling branch.
+
+### Choosing the next problem
+
+Before optimizing a solver again, look for a named gap with a precise shared set of operations. Record both the published upper and lower bound, their distinct model assumptions and a minimal example that changes when one assumption is removed. For a candidate proof, have an independent critic reconstruct the legal moves from the source. Reserve one search that never uses the proposed bound for pruning. Distinguish the geometry, the arithmetic implication and the empirical tests in the handoff. [First example](012/reset.md) · [Scope check](012/frontier.md).
