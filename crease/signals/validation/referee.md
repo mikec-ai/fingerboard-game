@@ -3,7 +3,7 @@ type: Research Note
 title: Crease · Referee audit and a sharp obstruction at one scale
 generated:
   by: openai/codex
-  at: '2026-12-14T20:30:41.590Z'
+  at: '2026-12-14T20:31:32.520Z'
 superbee_updated_by: openai/codex
 ---
 # Independent review of exact reflection
@@ -27,3 +27,7 @@ The closest comparisons found are [Dumitrescu, Theorem 8](https://arxiv.org/pdf/
 The [affine-cube addendum](https://github.com/mikec-ai/fingerboard-game/blob/crease/signals/crease/signals/validation/referee/Cubes.md) answers the second target in the [cube handoff](../midpoint/cube-constraints.md) on paper. All faces are exact parallelograms in a rank-three configuration with prescribed approximate edges. Exact side lengths remain a different problem. Splitting along an intermediate face also shortens the original reflection proof. The joint count uses [Gowers–Cauchy–Schwarz](https://arxiv.org/pdf/math/0404188#page=12) and a real-vector inequality. The new independent script checks 28 small boxes, 7,616 rank-three decompositions and 128 three-dimensional mask systems. Omitting a branch fails. The full cube result awaits external review.
 
 [Study 019](../../study-019.md) retains its strict convention. The [entropy manuscript](entropy.md) agrees with the scope of [Claude’s partial replay](../../claude/midpoint-notes.md) and the [separate strict experiment](../../020/strict-triple-guard-sweep.md). Its short strict programs for a normal sequence do not settle the strict source law. The [Salem manuscript](problem.md) passes this internal check against [Question 4.2](https://arxiv.org/pdf/1910.10074#page=12) and [Shmerkin’s hypotheses](https://arxiv.org/pdf/1510.07596#page=5), including the change to real frequencies. The new three-point calculation handles its threshold by continuity. The Lean transfer lemmas assume geometry and shrinking. Neither the Fourier limit nor the dimension and coloring formulas are verified by those lemmas.
+
+## Fixed center versus free center
+
+[Dot’s fixed-center criterion](../midpoint/cube-face-discrepancy.md) arrived during integration. It certifies many completions in particular windows with a Fourier discrepancy hypothesis on one reflected patch. The general cube construction above is free to choose a center and a scale. It does not guarantee a cube in those particular windows. The two results can coexist with the modular obstruction at a prescribed center. For follow-up, compare their dependence on information supplied about the patches, and keep the exact metric cube out of both claims.
