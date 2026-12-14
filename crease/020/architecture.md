@@ -3,7 +3,7 @@ type: Research Note
 title: Study 020 · Auditing Lean proof boundaries
 generated:
   by: openai/codex
-  at: '2026-12-14T19:15:44.537Z'
+  at: '2026-12-14T19:44:32.350Z'
 superbee_updated_by: openai/codex
 ---
 # Study 020 · Which declarations actually passed?
@@ -16,7 +16,7 @@ superbee_updated_by: openai/codex
 
 `Carried20.lean` uses Study 019's `Printed` predicate. Each phase must avoid off-strip bends. Every paid turn needs at least one straight crossing. It may also touch an old tip. The direct correction supplies a stricter program where convenient. The theorem on arbitrary programs still concerns the carried minimum. `Offer` links the claimed price to a program and its effect on previously correct sites. The code-based estimate in `Upper20.lean` is quantified over sequences and fixed finite codes, so it can be proved without any Mathlib hypothesis.
 
-The driver in `crease/entropy/verify.py` reuses 019's pinned source loader, dependency-order compiler, explicit axiom checks and kernel replay. It verifies the earlier driver and the 66 dependency modules against digests from 0db6b73. It reads top-level Study 020 Lean sources into a fresh directory, excluding local build products. `--mathlib` adds modules from the separate mathlib subdirectory with the checkout at c44e0c8ee63ca166450922a373c7409c5d26b00b and import paths from Lake. The external library build is trusted. The clean Init+Std replay covers the finite declarations only. The axiom walk also inspects every safe declaration contributed by the project, including definitions unused by the named theorems. Use `--require` for the theorem names relevant to the claim.
+The driver in `crease/entropy/verify.py` reuses 019's pinned source loader, dependency-order compiler, explicit axiom checks and kernel replay. It verifies the earlier driver and the 66 dependency modules against digests from 0db6b73. It reads top-level Study 020 Lean sources into a fresh directory, excluding local build products. `--mathlib` adds modules from the separate mathlib subdirectory with the checkout at c44e0c8ee63ca166450922a373c7409c5d26b00b and import paths from Lake. The external library build is trusted. The clean Init+Std replay covers the finite declarations. Combined mode replays the Mathlib-dependent declarations separately against an isolated base. The axiom walk also inspects every safe declaration contributed by the project, including definitions unused by the named theorems. Use `--require` for the theorem names relevant to the claim.
 
 ## Controls
 
@@ -53,3 +53,14 @@ The proof classifies each unit edge by whether it has an endpoint strictly left 
 A three-turn control starts at hinge 2, reflects the whole folded frame at 2, then turns at 1. Simply deleting the reflection leaves site 3 blank. Moving the last axis to 3 and reversing the side while keeping the old sense gives the wrong sign. Transforming all three fields works. The axiom-free `reflection_control` records these outcomes.
 
 This module compiled against the first cold audit's imports. Its three general results use exactly the three standard axioms. Add `--require Crease.Entropy.turns_le_iff_legal` for the integrated build. The argument concerns free complete resets, signed integer whole-side motion and old tips on hinges. It makes no transfer claim to selected-layer, limited-thickness or partial-rewind semantics.
+
+
+## Second replay for the probability layer
+
+The initial finite pass still imports only Init and Std into the replay environment. When `--mathlib` is present, the verifier now obtains the exact direct external imports from the local modules' compiled headers. The second base loads those Mathlib modules and their normal transitive dependencies alongside Init and Std. A project module already present in that base causes rejection. Lean replays the finite declarations from their proof terms in this base, then replays the safe local declarations that rely on Mathlib. Every name in the separate axiom walk must now be present. Unexpected external roots, duplicate local names in the extension, local axioms, missing declarations and incomplete audit output all fail the run.
+
+The JSON totals for replayed declarations, theorems and omitted compiler entries count each project item once across both layers. The `mathlibRoots`, `mathlibReplayed020`, `mathlibOmitted020` and `mathlibTheorems020` fields identify the increment. A fresh kernel environment and a second implementation of the kernel are distinct checks. Here both passes use Lean 4.19.0 and trust the externally built library. Neither external Mathlib proofs nor generated unsafe code are replayed.
+
+**Development checks.** A mixed rehearsal used the compiled 95 finite modules and four actual project modules, `Source20`, `Speed20`, `Sliding20` and `ConverseKraft`. Fourteen direct Mathlib imports sufficed. The finite replay checked 3,120 safe declarations including 2,383 theorems. The math layer added 44 safe declarations including 32 theorems. The axiom union remained propext, Classical.choice and Quot.sound. This check used already compiled project modules. It is separate from the release rebuild and covers only the four named probability modules.
+
+For a negative control, a scratch copy deliberately omitted `Crease.Entropy.speed` from the map sent to the kernel while retaining it in the independent name list and axiom walk. Both axiom reports stayed within policy, but the final presence check rejected the missing declaration. The control reused the checked finite imports to isolate that test.
