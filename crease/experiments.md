@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T02:15:40.328Z'
+  at: '2026-12-14T02:41:19.741Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -84,3 +84,21 @@ The greedy negative control shrank to MMMMVVM, five turns against four. Narrowin
 The fast check runs 1,212 comparisons. In two local runs of the full cut experiment the scalar vertex reference and batched sign masks took about 58 and 4 seconds respectively including comparisons and hashing. This is a development observation, not a controlled timing study. Both gave digest da47db9bab947ba15ae13ad6314a2238e4712e8b7de5fc8ac8662dbc0c5cda5c. The [recipe](project.md) now calls for batched audits, one archived measurement source, and an integrated release from the actual zip.
 
 Clean release c09dea01f238369f4dd8813867cb55ed4196b249 passed. The exported zip has SHA-256 042239c30b2cb641c463b1b0dac1ba86a4919a54422da0ff1843f46a8aa8cf5c. The archive passed 21 A1, 31 mixed and 32 lab tests, Lean checks, three portable viewer checks in Chromium, all three PDF audits and checksum verification. The older Study 008 PDF retains one underfull line on source line 258. The new eight-page note had no underfull or overfull warnings. The separate game suite passed 148 tests. The source remains local. No deployment or external review took place.
+
+## Study 010 · All pieces of a partially assigned strip · 14 December 2026
+
+[Goal, result and team notes](study-010.md) · [Independent search](010/oracle.md) · [Proof limits](010/proof.md) · [Review](010/review.md) · [Interactive experiment](010/demo.md)
+
+Local source `be934d9afe2eb9d844e4315444a665430a953887` on crease/research-lab. The goal was subquadratic preparation and constant-time feasibility and minimal-obstruction queries. The result is linear preparation and space in the stated arithmetic model, with constant-time queries for these plus count exponents, additive cost and optimal tie exponents. This is a single structural result under internal review. It concerns ideal all-layer folding with every mark used. Publication priority and physical validity remain open.
+
+An early weighted graph had an out-of-range sentinel on a translated puzzle. The corrected implementation survived exhaustive comparison. We replaced it with a visibility scan and reflected sign classes. The two largest bottlenecks turned out to be repeating constraints and reconciling decisions across cuts. The reduced failure M???V?? on widths 3,1,1,2,2,1,1,3 passes every separate local reflection test. Only the entire piece fails. Whenever the seven signs are edited, one assignment must satisfy every surviving reflection. The cheapest edit costs one and admits eight complete solutions across both possible edits.
+
+The final small oracle matched 48,679,788 interval decisions over 1,793,613 parents, 37,931,724 feasible and 10,748,064 impossible. Digest `12d22c004d28d5154f283a6d222c4034b068d9479646bf92af00717c5e4cd42f`. A separate overlapping run checked 4,038,744 optimum queries. The new Lean bridge covers 2,464 strips and 23,556 sections including 1,701 blocked. The visibility equivalence and canonical obstruction are machine checked in the reduced integer model. The representation, fast algorithms and cost arguments remain outside Lean.
+
+The symmetric million-panel test exercised the real index with counts enabled. Every one of the 500,000,500,000 sections is feasible. Of 124,999,750,000 reflected pair occurrences with repeats, the scan needs 499,999 joins. The full strip admits 2^500,000 patterns. The browser uses an exact formula beyond 65,536 panels and explicitly labels it.
+
+The final benchmark uses 18 input rows, three methods and five warmed samples per cell. Input SHA-256 `44d49cba37801fee4641d7542ec2a0a2453e9367fd50f3f6ca05bd86c63ca53f`, archived timings SHA-256 `a6ea5f4fb6c3a1605dccb5948275907fa5eb1d055e0635c6a103297e88e7f8c9`. At 4,096 panels the new feasibility and blocker build was faster on long blockage, islands and short obstructions, by 5.33×, 6.41× and 4.73× against the faster reference on each input. It lost on uniform, nested and repaired cases. For nested, the sliding median was 219.719 ms, the adaptive median 0.673 ms and ours 1.231 ms. Testing the adaptive alternative reversed the conclusion. Counts of sign patterns and price queries were disabled during timing. These are local measurements on fixed instances.
+
+The [updated recipe](project.md) adds adaptive and immediate-success comparisons, padded failures, a mixed negative control and a replay of every interactive puzzle setting. The underlying release checks also cover past studies. No outside reviewer or device testing.
+
+Release from the committed archive passed all 28 stages and 11 checksums. Source zip SHA-256 `d345ab15365d621a3efb0d255edd86bb345bf92b91a80cc3dba0215c84538816`. All 21 A1, 31 mixed, 35 lab and 15 frontier tests passed, plus Lean, the four portable Chromium viewers and four PDF audits. The new puzzle sweep checked all 2,187 states. The older Study 008 retained the underfull line at 258. The six-page Study 010 note had no such warning. The game regression suite separately passed all 148 tests. The code stays local with no site deployment. The [atlas](atlas.md) adds a separately checked family distinguishing feasibility from minimum turns for the next experiment.

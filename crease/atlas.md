@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T02:14:19.861Z'
+  at: '2026-12-14T02:41:19.237Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -23,7 +23,7 @@ superbee_updated_by: openai/codex
 
 The [initial survey](literature.md) is historical. Primary notes identify examined sections, algorithm assumptions, pinpoints, reproduction probes and missing evidence. The matrix compares hand-coded techniques, without automatic review of whole repositories. No priority or state-of-the-art claim.
 
-## Next opportunities, in order
+## Foundation opportunities at the time
 
 1. **Prove the capacity reduction or break it.** Review the smallest failure and the proof obligation that every merge of coincident straight marks persists until all bend together. Try to disprove equal future costs for two histories with the same signed loads. Include lost feasibility. Keep this model separate from physical claims.
 2. **Measure costs of reuse.** Compare cold single inputs, repeated families, and a frozen unseen mixture. Measure solved fraction, exact cost, elapsed time and peak bytes including key construction. Reject any claim of faster code from entry counts alone. Archive adversarial uniform, alternating and Fibonacci cases.
@@ -50,9 +50,45 @@ The live implementation is in the local research branch. The next bridge to form
 
 A single strip supports multiple queries. For fully signed strips, restriction makes the optimum monotone under trimming and makes feasibility hereditary. Two directional mirror limits per mark feed both the shortest program and the obstruction scans. For partially signed strips, a geometry-only partition with relative signs serves peak load, counts and repair. A cost table indexed only by surviving boundaries would lose promises made to unknown marks.
 
-### Next tests in order
+### Queue at the close of Study 009
 
 1. Try to falsify the near-linear optimization result against the full revised Uehara chapter and algorithms for shortest two-ended word derivations. Ask an external reviewer only with authorization. Close the formal gap from gap comparisons to coordinate turns and formalize the light-turn exchange, including failed searches and exact threshold crossings.
-2. Test whether inclusion-minimal obstructions can be recovered in linear or near-linear time under partial assignments. Reject merely checking opposite fixed marks. The forced relative signs of marks can persist through many turns. Begin with mixed vertex enumeration and an independently computed frontier by sliding endpoints.
+2. **Resolved in [Study 010](study-010.md).** Test whether inclusion-minimal obstructions can be recovered in linear or near-linear time under partial assignments. Reject merely checking opposite fixed marks. The forced relative signs of marks can persist through many turns. Begin with mixed vertex enumeration and an independently computed frontier by sliding endpoints.
 3. Reduce the extra logarithm in the optimization index. Charge all binary lifting tables, sorted events, reconstruction and retained versions. The threshold solver still beats the hierarchy on the archived 16,384-mark families. Keep the practical reference when attacking the worst case.
 4. Investigate the shortest route under a cap on simultaneous fresh-bend weight. An arbitrary history can merge partition groups. Equal surviving endpoints can hide different accumulated weights. Begin with a separation example or prove a sufficient state representation before proposing an algorithm.
+
+## Study 010 · Which constraints survive a cut?
+
+[Result](study-010.md) · [Prior art](010/review.md) · [Lean](010/proof.md) · [Oracle](010/oracle.md) · [Scale](010/demo.md) · [Exploration](010/exploration.md)
+
+The second Study 009 question has a linear answer. A visible pair of panels forces a midpoint fold on its own substrip. The spans of affected marks nest or are disjoint. A cut keeps exactly the spans with both terminal panels present. Pair reflected sign classes once per join. The resulting static index supports all mixed-sign cut decisions, minimal failures, completion exponents, additive repair and optimal tie counts. See the result for cost assumptions and scope. Treat this as a single advance pending external review.
+
+### Current priorities
+
+1. **Shortest program with unknown signs.** Use the same pins M???V?? from the puzzle but set all eight widths to 1. Every completion folds. Three turns require three exact halvings. The first equates mark 1 with the opposite of 7, the second equates 7 with the opposite of 5. Hence 1 and 5 must agree. A test that forgets this promise accepts three turns. The exact optimum is four. Complete to MMMMVVM and turn left onto right at 1, 4, 6 and 7 with senses M, M, V, M. The independent A1 vertex search confirms 20 completions of optimum four, eight of five and four of six. Determine which additional constraints a chosen opening introduces beyond those forced by visibility. Try to compress only those unresolved promises.
+2. **Formal and independent review.** Check whether known folding algorithms imply the visibility theorem and sign-class reduction. The [review](010/review.md) lists uncovered sources. Finish the gap-to-coordinate bridge and prove the class and range-minimum arguments. Track the shortest-program priority question in parallel with that work.
+3. **Remaining optimization work.** Keep the Study 009 logarithmic-factor and capacity questions separate. Retain the practical threshold baseline. For a fast rejection explanation, try replayable parity paths tied to visible spans. An inclusion-minimal interval gives a location, while a proof of impossibility should explain it.
+
+### A family for the shortest-program challenge
+
+Take N=2^k equal unit panels with k≥3. Prescribe just marks 1 and N/2+1. The minimum is k if their signs agree and k+1 otherwise. Each turn leaves at least half the width. To reach width one in k turns, every turn has to halve. Choose the left half as moving by symmetry. The first halving puts mark 1 on N−1 with reversed orientation. The second also puts mark N/2+1 there with reversed orientation. Both remain straight until the final turn. Equal pins permit this schedule using the opposite world sense at N−1. If pins disagree, first fold the leftmost panel at 1. This consumes the first pin. The same k hinges N/2, 3N/4, …, N−1 now work, with only the second pin to satisfy. The initial extra fold leaves the midpoint turn legal since its left part is shorter by one panel.
+
+This handoff observation was tested separately from the release. Repeat with the exported source at the repository root and Node in module mode. All 64 choices through 262,144 panels passed. An initial test put the constrained sense one step too early. Alignment after the second turn is distinct from bending on the last turn.
+
+```js
+import { replay } from './crease/mixed/oracle.mjs'
+for (let k=3; k<=18; k++) {
+  const n=2**k, h=n/2
+  const gaps=Array(n).fill(1)
+  const turns=Array.from({length:k},(_,i)=>n-(h>>i))
+  for (const p of ['M','V']) for (const q of ['M','V']) {
+    const strip={gaps,signs:p+'?'.repeat(h-1)+q+'?'.repeat(h-2)}
+    const moves=turns.map((at,i)=>({at,left:true,sense:i===k-1 ? (q==='V'?'M':'V') : 'M'}))
+    let ok=true
+    try { replay(strip,{foldable:true,moves}) } catch { ok=false }
+    if (ok!==(q===p)) throw Error('Halving mismatch')
+    if (!ok) moves.unshift({at:1,left:true,sense:p})
+    replay(strip,{foldable:true,moves})
+  }
+}
+```

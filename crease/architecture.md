@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T02:14:20.390Z'
+  at: '2026-12-14T02:39:52.781Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -33,3 +33,12 @@ Tested against source based on `b0244b6` with `npm run test:crease`. Type checki
 - `lab/dyadic.mjs` handles one-shot and repeated queries. Reconstruction consumes the same saved decisions. The transient sweep rolls back updates. The online version uses `lab/persistent.mjs` for path copying. Single-threshold planning shares the deepest light jumps.
 - `mixed/partition.ts` gives the root and parity per mark. Counts, pin edits, minimum peak and cheapest assignment share that representation. A fixed assignment and an unassigned geometry allow different queries. A universal planner class would hide these preconditions.
 - `lab/check.mjs` runs a quick or full audit. The three portable pages, three PDFs, log and report are built from the exported source by one command. Keep timed runs separate from ordinary code tests.
+
+## 010 · Share only the cut contract and the independent census
+
+[Study](study-010.md) · [Release](010/architecture.md) · [Checks](010/oracle.md)
+
+- `lab/windows.mjs` prepares a shared query interface from the largest impossible start at each right boundary. Study 009 computes this from fixed signs. Study 010 builds it from visible sections. The baseline computes it with repeated fresh decisions. Independent tests bypass this interface when computing expected answers.
+- `lab/vertex-masks.mjs` batches complete words at original vertices across both test suites. It imports no planner, geometry or price logic. `frontier/challenge.mjs` automatically trims failures and preserves the type of discrepancy.
+- `frontier/mixed.mjs` owns the visibility scan and merging. `frontier/rank.mjs` adds optional counts, costs and ties with one shared minimizing gap from `frontier/rmq.mjs`. Keep the fast default free of pricing allocations. Reusing the whole-strip parity forest after cutting would preserve invalid relations. The preflight note gives a counterexample.
+- A selected revision with Study 010 supplies four viewers and four papers. The driver distinguishes missing files from a historical checkout. Separate TeX output paths protect the two sources called paper.tex. The 2,187-state editor audit is part of a full release. The older 15-row timing preflight was superseded by 18 inputs and three methods.

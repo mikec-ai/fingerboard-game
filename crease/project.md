@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.6
+title: Crease · Research recipe v0.7
 generated:
   by: openai/codex
-  at: '2026-12-14T02:14:19.291Z'
+  at: '2026-12-14T02:39:50.963Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.6
+# Crease · Research recipe v0.7
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -62,3 +62,13 @@ A footnote changed the baseline from cubic to quadratic. Check notes, preprints 
 3. Run `npm run crease:check` for the full solver audit. Archive raw measurements once, feed both the document and the interactive comparison from them, and verify the archive digest. Keep fresh timings separate. Report easy and adverse inputs, including complete losses. A better worst-case bound may come with a worse measured implementation.
 4. At handoff run `npm run crease:release -- --out /tmp/new-directory` from a committed checkout with the listed tools. Use a new path. Verify SHA256SUMS, the actual source revision, portable pages, evidence report, limitations, and central Superbee sync. The [release contract](009/architecture.md) replaces the manual sequence of copying files, rebuilding figures, running proofs and writing checksums.
 5. Keep the next target in the [atlas](atlas.md). Distinguish a new question from a stronger answer to an old one. Keep original hypotheses, failures and later additions visible. The release gate runs on demand.
+
+## v0.7 · Challenge the structure and the comparison
+
+In [Study 010](study-010.md), exploiting a nested family of constraints removed the need for a general dynamic graph. An adversarial input that defeated a sliding baseline became easy for a reference that tried the two end trims. Future full-index studies should use both lessons.
+
+1. Ask when two constraints really cross. Try equal adjacent heights, nontrivial chains through missing values and both reflected directions. Charge separately for repeated constraints, distinct constraints and independent merges. Retain the earlier approach and its failure mechanism in the notebook.
+2. Run `npm run crease:quick` on each change. It now checks 1,212 unit-strip outputs plus 3,126 mixed sections. Include a known-bad solver that must fail. Translate small failures by padding and slicing. This exposed an old sentinel tied to graph size instead of position. Treat a timeout as an unresolved run. For counts and prices, search for ties that increase as well as decrease.
+3. Give a reference a cheap success probe and try an adaptive search when output is sparse. Test a hard case for the first baseline and an easy case for the strongest alternative. Match query sets and disclose which optional features were disabled. Keep all raw samples and disclose winners per family and size.
+4. Recheck an independent implementation after simplifying the proof. Distinguish a theorem about reduced motion from tests of a fast implementation. Make the source archive the input to the final check. The current release tests four viewers, including every sign edit in the new puzzle, runs both lab audits, and builds four papers. Verify the transition between computed and formula-based displays separately.
+5. Record the smallest example that will challenge the next project. On eight unit panels, M???V?? admits every completion but any three-turn program would contradict the two pins. The [atlas](atlas.md) records a four-turn witness and an independent census.
