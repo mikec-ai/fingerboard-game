@@ -1,0 +1,76 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which fold could you skip? · Crease</title><link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}body{background:#f6f4eb;color:#183b37;max-width:1070px;margin:auto;padding:34px 22px;font:16px/1.48 system-ui,sans-serif}h1,h2,p{margin:0 0 .75rem}h1,h2{font:normal clamp(36px,5.6vw,62px)/1.06 Georgia;letter-spacing:-.04em}h2{font-size:27px}small,.caps{color:#006950;font:650 12px/1.55 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.08em}main{display:grid;grid-template-columns:1.05fr 1fr;gap:3.5%;margin:22px 0;padding-top:22px;border-top:1px solid #adbbb2}section{min-width:0}#grid{display:grid;grid-template-columns:repeat(16,1fr);gap:2px}#grid div{display:grid;place-items:center;aspect-ratio:1;font:600 clamp(9px,1.4vw,14px) ui-monospace,monospace;border-radius:3px;background:#e0e1d8}#grid .M,.M{background:#096e5c;color:white}#grid .V,.V{background:#c9e7dc;color:#174a41}#grid .bad,.bad{background:#b23f24;color:white}#grid .new{outline:2px solid #1b2827;outline-offset:-2px}#grid div:hover{outline:2px solid #112e2a}header,.bar{display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap}.key{display:inline-block;padding:1px 5px;border-radius:3px}.caption{font-size:14px;color:#3d5751}#step{font:normal 27px/1.3 Georgia;margin:10px 0 4px}.strip{min-height:88px;padding:14px 18px;background:#133934;color:#f5f3e9;margin:13px 0;border-radius:6px}.strip small{color:#ace3cd}#choice{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0 18px}button{border:1px solid #97aea5;color:inherit;background:white;font:inherit;border-radius:5px;cursor:pointer;padding:7px 10px}#choice button{font:600 15px ui-monospace,monospace;padding:10px 0}#choice button[aria-pressed=true]{text-decoration:line-through;background:#b23f24;color:white;border-color:#b23f24}button:disabled{opacity:.45;cursor:auto}button:hover:enabled{border-color:#172826;box-shadow:0 1px #172826}input{width:100%;margin:15px 0;accent-color:#086453}footer{border-top:1px solid #adbbb2;padding-top:18px}a{color:inherit}#inspect{min-height:22px}.primary{background:#096e5c;color:white}#grid{margin:9px 0}#score{font-size:18px}#desc{min-height:44px}
+@media(max-width:740px){main{grid-template-columns:1fr;gap:18px}body{padding:20px 14px}#grid{gap:1px}#grid div{font-size:clamp(9px,2.8vw,15px)}#grid .new{outline-width:1px}.bar{gap:4px}button{font-size:14px;padding:7px}#desc{min-height:0}}
+</style>
+<body>
+<header><small>Crease &nbsp; / &nbsp; Thue–Morse</small><small>256 marks · 12 phases</small></header>
+<h1>Which fold could you skip?</h1>
+<p>Try removing a turn from the opening phase. All 13 choices still fold legally. Can any of them leave the right pattern?</p>
+<main><section>
+<header><small>Ink on the opened strip</small><small id="view"></small></header>
+<div id="grid" role="img" aria-label="Marks one through 256, in rows of sixteen"></div>
+<p class="caption"><span class="key M">M</span> Mountain &nbsp; <span class="key V">V</span> Valley &nbsp; <span class="key bad">!</span> Mismatch &nbsp; · Blank</p>
+<p id="inspect" class="caption">Read each row from left to right. Outlines show the latest writes.</p>
+</section><section>
+<small>01 &nbsp; / &nbsp; Skip a hinge in phase one</small>
+<div id="choice"></div>
+<small>02 &nbsp; / &nbsp; Follow the program</small>
+<div id="step"></div><div id="desc" class="caption"></div>
+<input type="range" id="slider" min="0" max="57" value="57" aria-label="Paid turn">
+<div class="bar"><button id="prev">← Back</button><button id="next">Next →</button><button id="first">End phase 1</button><button id="last" class="primary">Finish</button></div>
+<div class="strip" aria-live="polite"><small id="motion"></small><div id="score"></div></div>
+<p id="explain"></p>
+</section></main>
+<footer><h2>How a single turn writes many signs</h2>
+<p>The strip folds at integer hinges. Every layer on the right moves left. A reversed layer takes the opposite sign. In this sequence, the reflections bring together odd positions whose requested signs agree once orientation is taken into account. Later phases correct the even positions without touching those finished odd marks.</p>
+<p>The target begins with M. Replace each M with MV and each V with VM, eight times. A complete reopening costs nothing and preserves the latest ink. The grid shows the original material positions arranged in rows for reading. It illustrates the mathematical model, with no claim about thickness or physical motion.</p>
+<p class="caption">All 14 programs passed strict ordered-stack replay. The displayed writes come from an independent coordinate replay. <a href="https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals/batches.md">Proof and measurements</a></p></footer>
+<script>
+const data=/*DATA*/null
+const el=id=>document.getElementById(id)
+if(!data)document.body.textContent='Build this page with node crease/signals/trace.mjs followed by the output path.'
+else{
+let drop=0,frames=[],ink=[],index=0
+const turns=data.cases[0].filter(f=>f[0]===1).map(f=>f[1])
+for(let i=0;i<256;i++){
+ const tile=document.createElement('div')
+ const inspect=()=>{el('inspect').textContent='Site '+(i+1)+'  ·  Target '+data.target[i]+'  ·  Ink '+(ink[i]||'blank')}
+ tile.onmouseenter=inspect;tile.onclick=inspect;el('grid').append(tile)
+}
+function show(value){
+ index=Math.max(0,Math.min(frames.length,value));el('slider').value=index
+ ink=Array(256).fill('')
+ for(const [,,,sites,letters] of frames.slice(0,index))sites.forEach((s,k)=>ink[s-1]=letters[k])
+ const [p,h,sense,sites]=frames[index-1]||[0,0,'',[]],newest=new Set(sites)
+ let bad=0,blank=0
+ ink.forEach((letter,i)=>{
+  const wrong=!!letter&&letter!==data.target[i]
+  bad+=Number(wrong);blank+=Number(!letter)
+  const cell=el('grid').children[i]
+  cell.textContent=letter||'·'
+  cell.className=(wrong||(!letter&&index===frames.length)?'bad':letter)+(newest.has(i+1)?' new':'')
+ })
+ el('step').textContent=index?'Turn '+index+' of '+frames.length+' · Phase '+p:'Flat start'
+ el('desc').textContent=index?'Hinge '+h+' · '+sense+' on forward layers · '+sites.length+' new '+(sites.length===1?'write':'writes')+'.'+(index>1&&frames[index-2][0]!==p?' Unfolded before this turn.':''):'No marks have been written yet.'
+ el('motion').textContent='Legal · '+(drop?'Hinge '+drop+' skipped':'All turns retained')
+ el('score').textContent=(256-bad-blank)+' correct · '+bad+' wrong · '+blank+' blank'
+ el('view').textContent=index===frames.length?'Final':'After '+index+' turns'
+ el('inspect').textContent='Read each row from left to right. Outlines show the latest writes.'
+ el('prev').disabled=!index;el('next').disabled=index===frames.length
+ el('explain').textContent=index<frames.length?'Temporary mistakes are allowed. The last write at each mark decides its sign.':drop?'The missing turn affected '+(bad+blank)+' odd positions. Later phases work only on even positions, so they cannot repair those gaps or wrong signs.':'All signs match. Try skipping 66, then 62. The two changes leave the same number of unfinished sites in different ways.'
+}
+function select(h){
+ drop=h===drop?0:h;frames=data.cases[drop];el('slider').max=frames.length
+ ;[...el('choice').children].forEach((b,i)=>b.setAttribute('aria-pressed',turns[i]===drop?'true':'false'))
+ show(frames.length)
+}
+for(const hinge of [...turns,0]){
+ const b=document.createElement('button');b.textContent=hinge||'Reset';b.onclick=()=>select(hinge)
+ b.setAttribute('aria-label',hinge?'Skip hinge '+hinge:'Reset');el('choice').append(b)
+}
+el('slider').oninput=e=>show(+e.target.value);el('prev').onclick=()=>show(index-1);el('next').onclick=()=>show(index+1)
+el('first').onclick=()=>show(frames.filter(f=>f[0]===1).length);el('last').onclick=()=>show(frames.length);select(0)
+}
+</script></body></html>

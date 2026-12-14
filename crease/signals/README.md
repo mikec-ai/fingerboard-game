@@ -2,7 +2,11 @@
 
 Independent Crease experiments in signal design and nonperiodic targets. Start with [the offline nine-mark puzzle](Crease-Signals.html), [the shared notebook](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals.md) or [the signed Thue–Morse construction](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals/challenger.md). Based on the Study 016 sources at 2776b5b.
 
-## Try a real program
+## New result · Signed batches
+
+[All-prefix proof, example and audit guide](BATCHES.md). The new planner uses 363 turns at 65,536 marks. Run `sh crease/signals/check-batches.sh` separately to check it. The earlier construction below remains the frozen control.
+
+## Try the original program
 
 From the repository root, use Node 24.2+ and Python 3.10+ with standard libraries. The clean reproduction needs no npm install. To rerun all signal checks use the following command.
 
