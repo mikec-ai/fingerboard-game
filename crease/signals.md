@@ -3,7 +3,7 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T14:57:24.897Z'
+  at: '2026-12-14T14:58:31.650Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
@@ -31,3 +31,18 @@ Reproduce with sh crease/signals/verify.sh. The suite passed from a clean extrac
 - Groomer owns signals/review. Check evidence and duplication against the [atlas](atlas.md), [exploration queue](exploration.md) and [research recipe](project.md). Lead alone syncs.
 
 The model uses the infinite line, all layers of a whole side, integer hinges, no exterior marks, complete free resets and persistent last signs. Count paid turns on one blank strip per target. Costs of two separately made strips add. Freeze the nine-mark corpus, the two twelve-mark controls, and all normalized Golay pairs of lengths eight and ten. Compare full target sets through at least nine marks. Reject any capacity estimate that counts paths as distinct outputs. Include ties, discrepancies, reproducible commands, limitations and a follow-up. No physical performance or priority claim.
+
+## Integration with Study 017 · 14 December 2026
+
+After the signals release, [Study 017](study-017.md) reported a strict O(log²(n+1)) uniform construction. Its [geometric Lean checks](017/lean.md) and [written scheduling argument](017/golden.md) cover different steps. Applying the hand upper bound separately to the O(√n) constant progressions of the [rotation decomposition](signals/aperiodic.md) gives **O(√n log²(n+1)) strict turns for every single-interval rotation coding**, including Fibonacci. This conditional corollary removes the earlier iterated logarithm. The nonperiodic rotation defines the target in this experiment. Study 017 uses a rotation to schedule corrections on a uniform target. Its [spectral test](017/transfer.md) concerns sets of touched sites while [ours](signals/design.md) concerns the final sign sequence.
+
+I combined clean source 7a16d17 with only crease/signals from 4e247d7. For each target below, retain the minimum-run stride, compile each constant piece separately and replay the lifted plan with the strict stack checker. All 24 new plans passed full sign and zero-contact checks. Counts are paid turns at 4,096 / 16,384 / 65,536. The Packet column is the original control.
+
+| Target | Packet | 017 practical | 017 order |
+| --- | --- | --- | --- |
+| Fibonacci | 2,762 / 9,894 / 31,842 | 2,762 / 9,894 / 31,842 | 4,096 / 16,384 / 65,536 |
+| Thue–Morse | 3,840 / 15,360 / 61,440 | 3,840 / 15,360 / 61,440 | 4,096 / 16,384 / 65,536 |
+| MMVV | 928 / 1,844 / 2,628 | 928 / 1,608 / 2,296 | 17,272 / 62,644 / 120,180 |
+| Uniform | 461 / 657 / 896 | 402 / 574 / 772 | 15,661 / 30,045 / 53,271 |
+
+For reproduction, use the words, stride_counts, runs and REPLAY functions of aperiodic.py at the three lengths. Supply the argument list [word, q, list(runs(word,q))] per case, choosing q by min(stride_counts(word)). In the in-memory REPLAY snippet import compile from ../strict/compile.mjs instead of packet and use [...compile(n,first,{policy})] with policy set to 'practical' or 'order'. Remove only the Packet-specific cap audit.cost ≤ word.length. Keep the original sign and zero-contact assertions. The asymptotic compiler can exceed singleton cost at finite sizes. The direct signed Thue–Morse compiler still wins on all three lengths. This check used an isolated overlay and did not merge branches.
