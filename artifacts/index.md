@@ -4,3 +4,4 @@
 # Artifact
 
 * [Crease Signals · What looks random?](crease-signals-what-looks-random.md) - Explore the hidden XOR, the effect of training periods on electricity readings, and the price of a thinner stack. Offline interactive guide to the four studies at signals 6132651.
+* [Crease · What survives the fold](crease-what-survives-the-fold.md) - Explore height, the new Lean compiler and the price of an error. Includes a seven-bit code example and evidence limits.

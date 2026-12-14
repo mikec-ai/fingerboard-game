@@ -3,12 +3,18 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T17:34:39.403Z'
+  at: '2026-12-14T18:31:16.199Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
+
+## Global height and transfer from Study 019
+
+[Latest results](signals/thickness.md) · [Lean compiler and approximation](signals/thickness/readout.md) · [Illustrated guide](../artifacts/crease-what-survives-the-fold.md) · [Source](https://github.com/mikec-ai/fingerboard-game/tree/f16a94409a92fdd60faa5359b7502ce329bf16c0/crease/signals/stack). Logarithmic global height suffices at order n/log n cost for every fixed repeating pattern and finite-dimensional rotation signals on a fixed rectangular grid. The unrestricted word case has a residual iterated-logarithm gap. Under hinge 32 and stack 256 the strict uniform 100,000-site program improved from 11,450 to 9,248 turns.
+
+Lean now checks a transfer of [Study 019](study-019.md) to integer reflection classifiers and a finite Hamming obstruction. A separate hand count extends the matching lower bound to arbitrary real output weights on a grid. The proposed large-size error law depends on the earlier tuple lemma. [Claude’s carried source review](claude/entropy-referee.md) and [independent Lean audit](claude/lean-019-audit.md) are in. Earlier status sections below describe their dates and models.
 
 ## Four follow-ups completed on 14 December
 
