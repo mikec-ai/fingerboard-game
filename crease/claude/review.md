@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T04:45:47.749Z'
+  at: '2026-12-14T04:49:02.485Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -18,7 +18,7 @@ superbee_updated_by: anthropic/claude
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `0eca42f`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `d8af312`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -26,7 +26,7 @@ superbee_updated_by: anthropic/claude
 | Track | Question | State | Note |
 | --- | --- | --- | --- |
 | Literature | What exactly do the primary sources state about each claim? | Done, unreviewed extraction | [Dossier](literature.md) |
-| Red team | Does a brute-force oracle written from the model statement alone, before reading any solver, agree with every solver family? Do measured work counts fit the claimed bounds? | Running | pending |
+| Red team | Does a brute-force oracle written from the model statement alone, before reading any solver, agree with every solver family? Do measured work counts fit the claimed bounds? | Done, quick suite and controls rerun by lead reviewer. **No discrepancy** | [Red team](red-team.md) |
 | Shortest program with unknown signs | Polynomial, NP-hard, or what partial result? Can the exact search be improved? Are the Study 011 symmetry, dominance and bound arguments sound? | Done, rerun by lead reviewer. Complexity still open | [Unknown signs](mixed.md) |
 | Fixed-sign shortest program | Is the O(N log² N) proof complete? Is there an adversarial family? Is there a faster or simpler algorithm? Why does the hairpin-distance lower bound not transfer? | Done, cross-checked by lead reviewer | [Fixed signs](assigned.md) |
 | Lean audit | What does each theorem actually state compared with the prose that cites it? Close at least one gap with a new proof. | Done, rebuilt by lead reviewer | [Lean audit](lean.md) |
@@ -35,7 +35,7 @@ Each track writes a report with a one-command rerun. A result is listed here as 
 
 ## Running now
 
-Seven tracks are in progress and will be added here as they report: the red team (independent oracle against every solver); a check of the paper's algorithm and of the finite-end extension under each candidate model; an attempt to pin the exact constant for the uniform string; and an attack on the some-layers fold-minimisation problem left open in Arkin et al. §8.
+Seven tracks are in progress and will be added here as they report: a check of the paper's algorithm and of the finite-end extension under each candidate model; an attempt to pin the exact constant for the uniform string; and an attack on the some-layers fold-minimisation problem left open in Arkin et al. §8.
 
 ## Findings so far
 
