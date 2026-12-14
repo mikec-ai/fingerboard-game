@@ -45,4 +45,3 @@ A sharper bound replaces 8 by 4. For k = j+2 set z = 2a−y. Then d ≤ min(2a,y
     E ≤ [j z − (j+2) max(0,z−j−1)] / (2a) ≤ j(j+1)/(2a).
 
 For k ≥ j+3 the short bound's first expression decreases with k and gives at most (j+2)²/(2a)−1. This is at most j(j+1)/(2a) when j ≥ 3. For j = 0,1,2 evaluate g(2y+k−1)−g(y)−k at k = j+3 and integers a ≤ y < 2a. The maxima are 0, 1/2 and 1/2 respectively. Increasing k cannot increase this quantity since g has slope at most one. Thus the same upper bound applies in all cases. The finite sum of positive excesses is strictly below the infinite sum of j(j+1)/2^(j+1), which is 4. Total paid turns exceed g(n+1)−4. This gives m(m+1)/2−3 as an integer lower bound on finite strips with n = 2^m−1. The constant is not claimed optimal.
-

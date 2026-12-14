@@ -48,4 +48,3 @@ Preserve the ordered strip and original-world move contracts from the [architect
 - The registered dyadic method and the Gray-code probe are distinct hypotheses. Route another budget solver through the decision contract. Attach a full shortest-search guarantee separately. Preserve the frozen benchmark method list and report added methods on a new protocol.
 - The interactive table now imports `partitionTable` from `slack/count.mjs` and `within` from `slack/search.mjs`. The independent recurrence in `slack/count.test.mjs` passed all tight budgets through 2,048 panels including normalized ties. A standalone count previously rounded log₂(2^49+1) down to 49. Bit length of n−1 gives the exact budget for safe integers. The integrated count module now rejects impossible table sizes.
 - A change of material or a layer cap would invalidate the projection equivalence. Give such a model a separate verifier before considering reuse of the search rules.
-
