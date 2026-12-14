@@ -87,3 +87,368 @@ most centres with radius > b in any window of b marks: 2 (claim: at most 2)
    strips with 17..40 marks: twelve option sets cross-checked: 19990
    skipped as too slow for the plain search: 10
 
+### diff-deep.mjs --long  (243.9s, exit 0)
+== deep test, 8..22 panels (long)
+   wordTables validated against vertex oracle (geometries, N<=7): 1220
+   geometries: 9600
+   sign words: 246907
+   priced cut queries: 12689567
+   cut queries: 32015403
+   minimal-obstruction listings: 259210
+   decision/schedule runs: 2962884
+   shortestMixed runs: 3486804
+   bound evaluations (unit): 184992
+   assignment states: 246907
+   repair states: 180714
+   shortestIndex cut costs: 1476802
+
+### diff-affine.mjs --long  (90.6s, exit 0)
+   [info] longest subspace list met by the reference: 1 (1 = every cut's foldable set is a single subspace)
+== affine-reference test, 20..200 panels, many free marks (long)
+   affine reference validated against word tables (queries): 36000
+   geometries: 504
+   sign words: 11533
+   cut queries: 13841600
+   decision/schedule runs: 172995
+   assignment states: 11533
+   repair states: 11533
+   bigint / near-2^53 twin indices: 8152
+   priced cut queries: 6958447
+
+### attack-bounds.mjs --long  (167.5s, exit 0)
+== lower-bound attack by unfolding (long)
+   T=1: all distinct words reachable by 1 unfoldings: 2
+   shortestMixed on unfolded words: 11836
+   T=2: all distinct words reachable by 2 unfoldings: 8
+   T=3: all distinct words reachable by 3 unfoldings: 60
+   T=4: all distinct words reachable by 4 unfoldings: 808
+   T=5: all distinct words reachable by 5 unfoldings: 20864
+   T=6: all distinct words reachable by 6 unfoldings: 1041936
+   T=7: words reachable by 7 unfoldings (not deduplicated): 137911552
+   random unfoldings, T 3..11: 2000000
+   pin releases (bound monotonicity): 2100599
+
+### checker-fuzz.mjs --long  (7.9s, exit 0)
+== checker fuzz (long)
+   rejected lists: 226169
+   unit fixed lists through the A1 verifiers: 133333
+   accepted lists: 173831
+
+### diff-internals.mjs --long  (3.8s, exit 0)
+== internal building blocks (long)
+   rangeArgMin queries: 1200000
+   visible geometries: 20000
+   radii geometries: 20000
+   limits strips: 12000
+   mirrorLimits words: 5000
+   batch / policy words (13..64 marks): 6000
+
+### diff-large.mjs --long  (1037.8s, exit 0)
+== long strips (long)
+   own quadratic reference validated against cubic (words): 108
+   solver runs on long unit words: 1116
+   words vs cubic all-hinges DP (2500..4097 marks): 60
+   words vs own quadratic DP (4095..16385 marks): 120
+   words cross-compared only (32767..300000 marks): 156
+   cut queries on long pinned strips: 2834580
+   long pinned width strips (N 127..1025): 140
+
+### complexity.mjs --long  (440.9s, exit 0)
+
+== sparse (unit, fixed signs)   claimed O(N sqrt N);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536
+   equal                        0.38    0.27    0.19    0.13    0.09    0.07    0.05   last-doubling exponent 1.00
+   alternating                  0.38    0.27    0.19    0.13    0.09    0.07    0.05   last-doubling exponent 1.00
+   random                       0.87    0.77    0.56    0.42    0.31    0.24    0.17   last-doubling exponent 1.03
+   paperfold                    4.98    5.69    5.01    5.69    5.02    5.68    5.01   last-doubling exponent 1.32
+   paperSuffix                  5.46    6.77    5.52    6.74    5.57    6.75    5.51   last-doubling exponent 1.21
+   fibonacciWord                0.62    0.44    0.31    0.22    0.15    0.11    0.08   last-doubling exponent 1.00
+   thueMorse                    0.56    0.39    0.28    0.20    0.14    0.10    0.07   last-doubling exponent 1.00
+   runs23                       1.43    1.21    0.99    0.73    0.62    0.42    0.31   last-doubling exponent 1.10
+   runs2                        0.44    0.31    0.22    0.15    0.11    0.08    0.05   last-doubling exponent 1.00
+   accordion sqrt(n/2)          4.07    4.58    4.15    3.69    3.99    4.29    4.29   last-doubling exponent 1.50
+   accordion sqrt(2n)           3.51    3.33    3.20    3.14    3.04    3.01    2.94   last-doubling exponent 1.47
+   accordion n^(1/3)            3.05    3.22    2.69    2.75    2.94    2.34    2.31   last-doubling exponent 1.48
+   accordion 8                  2.86    2.58    1.75    1.62    1.30    1.00    0.81   last-doubling exponent 1.19
+   unfolded                     4.46    4.65    4.00    3.98    3.98    3.44    4.44   last-doubling exponent 1.87
+   multi-scale accordion        5.03    5.79    4.77    5.66    5.02    5.64    5.03   last-doubling exponent 1.33
+   worst normalised growth over the last three doublings: x1.16 (accordion sqrt(n/2))
+
+== dyadic (unit, fixed signs)   claimed O(N log^2 N);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144
+   equal                        7.43    7.19    6.98    6.81    6.66    6.53    6.41    6.31    6.21   last-doubling exponent 1.14
+   alternating                  7.43    7.19    6.98    6.81    6.66    6.53    6.41    6.31    6.21   last-doubling exponent 1.14
+   random                      10.93   10.62   10.33    9.96    9.88    9.63    9.53    9.35    9.25   last-doubling exponent 1.15
+   paperfold                   22.46   22.80   23.02   23.15   23.25   23.30   23.32   23.32   23.30   last-doubling exponent 1.16
+   paperSuffix                 29.37   31.05   31.19   32.07   31.69   32.68   32.45   32.30   32.73   last-doubling exponent 1.18
+   fibonacciWord               12.41   11.93   11.53   11.19   10.89   10.63   10.41   10.21   10.03   last-doubling exponent 1.14
+   thueMorse                   11.06   10.70   10.40   10.14    9.92    9.73    9.56    9.40    9.27   last-doubling exponent 1.14
+   runs23                      15.52   14.94   14.38   13.75   13.32   12.96   12.64   12.36   12.09   last-doubling exponent 1.13
+   runs2                       10.22    9.96    9.74    9.56    9.40    9.26    9.13    9.02    8.92   last-doubling exponent 1.15
+   accordion sqrt(n/2)         19.96   15.92   16.06   13.12   14.89   13.64   14.68   12.30   13.10   last-doubling exponent 1.26
+   accordion sqrt(2n)          17.37   14.87   15.06   12.35   13.98   14.07   15.15   12.08   13.44   last-doubling exponent 1.32
+   accordion n^(1/3)           18.40   18.36   13.70   16.38   15.62   13.90   13.78   12.72   11.42   last-doubling exponent 1.01
+   accordion 8                 15.00   14.95   12.82   14.36   14.24   14.86   13.33   11.82   11.17   last-doubling exponent 1.08
+   unfolded                    22.61   21.31   20.52   21.04   21.12   20.33   22.09   19.80   22.55   last-doubling exponent 1.35
+   multi-scale accordion       22.82   22.84   21.89   22.28   23.87   23.25   22.92   23.18   23.02   last-doubling exponent 1.15
+   worst normalised growth over the last three doublings: x1.11 (unfolded)
+
+== dyadic vs N log N (for reference)   claimed -;  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144
+   equal                       74.32   79.07   83.81   88.53   93.23   97.91  102.57  107.21  111.83   last-doubling exponent 1.14
+   alternating                 74.32   79.07   83.81   88.53   93.23   97.91  102.57  107.21  111.83   last-doubling exponent 1.14
+   random                     109.29  116.85  123.94  129.49  138.31  144.43  152.41  159.03  166.56   last-doubling exponent 1.15
+   paperfold                  224.60  250.81  276.18  300.98  325.50  349.51  373.14  396.41  419.49   last-doubling exponent 1.16
+   paperSuffix                293.75  341.54  374.30  416.93  443.61  490.22  519.20  549.02  589.16   last-doubling exponent 1.18
+   fibonacciWord              124.14  131.18  138.38  145.43  152.45  159.46  166.57  173.60  180.62   last-doubling exponent 1.14
+   thueMorse                  110.56  117.66  124.79  131.83  138.90  145.88  152.90  159.83  166.79   last-doubling exponent 1.14
+   runs23                     155.19  164.39  172.57  178.74  186.54  194.43  202.19  210.04  217.55   last-doubling exponent 1.13
+   runs2                      102.15  109.55  116.93  124.28  131.60  138.88  146.13  153.36  160.56   last-doubling exponent 1.15
+   accordion sqrt(n/2)        199.65  175.10  192.73  170.50  208.43  204.56  234.95  209.08  235.88   last-doubling exponent 1.26
+   accordion sqrt(2n)         173.73  163.55  180.73  160.57  195.65  211.00  242.45  205.33  241.94   last-doubling exponent 1.32
+   accordion n^(1/3)          184.04  201.98  164.38  212.92  218.70  208.48  220.54  216.30  205.54   last-doubling exponent 1.01
+   accordion 8                150.03  164.41  153.83  186.64  199.41  222.84  213.24  200.99  201.03   last-doubling exponent 1.08
+   unfolded                   226.06  234.37  246.28  273.49  295.69  304.96  353.49  336.52  405.98   last-doubling exponent 1.35
+   multi-scale accordion      228.17  251.27  262.68  289.69  334.23  348.74  366.74  394.09  414.33   last-doubling exponent 1.15
+   worst normalised growth over the last three doublings: x1.33 (unfolded)
+
+== shortestAssigned (unequal widths, fixed signs)   claimed O(N log^2 N);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072
+   unfolded widths 1..3        17.76   23.03   20.22   17.51   18.52   21.00   18.88   17.88   last-doubling exponent 1.10
+   unfolded unit               22.55   21.37   20.52   21.05   21.13   20.37   22.08   19.80   last-doubling exponent 1.02
+   unit accordion sqrt(2n)     17.41   14.90   15.09   12.36   13.99   14.07   15.17   12.08   last-doubling exponent 0.85
+   unit paperfold              22.03   22.42   22.69   22.86   22.97   23.04   23.08   23.10   last-doubling exponent 1.18
+   ruler + paperfold            5.65    5.43    5.24    5.08    4.94    4.82    4.71    4.62   last-doubling exponent 1.15
+   tent + random                6.76    6.60    6.33    6.23    6.08    5.96    5.84    5.74   last-doubling exponent 1.15
+   comb 2,1 + accordion         5.65    5.43    5.24    5.08    4.94    4.82    4.71    4.62   last-doubling exponent 1.15
+   worst normalised growth over the last three doublings: x1.01 (unit paperfold)
+
+== shortestIndex build + 1000 cost queries   claimed O(N log^2 N) + 1000 O(log N);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536
+   unfolded widths 1..3        18.71   24.34   21.47   18.36   19.52   22.67   20.06   last-doubling exponent 1.01
+   unfolded unit               23.77   22.57   21.77   22.52   22.74   22.00   23.89   last-doubling exponent 1.31
+   unit accordion sqrt(2n)     18.39   15.70   15.94   13.18   14.98   15.19   16.54   last-doubling exponent 1.31
+   unit paperfold              23.18   23.59   23.99   24.30   24.56   24.78   24.95   last-doubling exponent 1.20
+   ruler + paperfold            4.97    4.69    4.47    4.28    4.12    3.99    3.87   last-doubling exponent 1.14
+   tent + random                6.33    6.53    5.89    6.20    6.09    5.99    5.90   last-doubling exponent 1.16
+   comb 2,1 + accordion         4.94    4.67    4.45    4.27    4.11    3.98    3.86   last-doubling exponent 1.14
+   worst normalised growth over the last three doublings: x1.25 (unit accordion sqrt(2n))
+
+== cutIndex build (fixed signs)   claimed O(N);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576
+   unfolded widths 1..3        16.04   15.05   15.07   16.12   16.61   15.09   16.62   16.24   16.27   15.14   15.16   last-doubling exponent 1.00
+   unfolded unit               15.04   15.05   15.06   15.08   15.09   15.09   15.11   15.12   15.14   15.14   15.15   last-doubling exponent 1.00
+   unit accordion sqrt(2n)     15.04   15.04   15.04   15.04   15.05   15.06   15.06   15.06   15.06   15.06   15.06   last-doubling exponent 1.00
+   unit paperfold              15.06   15.09   15.11   15.13   15.16   15.18   15.20   15.23   15.25   15.27   15.30   last-doubling exponent 1.00
+   ruler + paperfold           14.50   14.50   14.50   14.50   14.50   14.50   14.50   14.50   14.50   14.50   14.50   last-doubling exponent 1.00
+   tent + random               14.00   14.00   14.00   14.00   14.00   14.00   14.00   14.00   14.00   14.00   14.00   last-doubling exponent 1.00
+   comb 2,1 + accordion        14.50   14.50   14.50   14.50   14.50   14.50   14.50   14.50   14.50   14.50   14.50   last-doubling exponent 1.00
+   worst normalised growth over the last three doublings: x1.00 (unit paperfold)
+
+== review/scan.mjs schedule   claimed O(N);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576
+   unit / free                  2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   unit / sparse pins           2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   unit / pinned                2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   ruler / free                 1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   ruler / sparse pins          1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   ruler / pinned               1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   valley K,1..1,K / free       3.00    3.00    3.00    3.00    3.00    3.00    3.00    3.00    3.00    3.00    3.00   last-doubling exponent 1.00
+   valley K,1..1,K / sparse pins     2.20    2.01    2.02    2.02    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   valley K,1..1,K / pinned     2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   nested valleys / free        2.51    2.50    2.50    2.50    2.50    2.50    2.50    2.50    2.50    2.50    2.50   last-doubling exponent 1.00
+   nested valleys / sparse pins     2.20    2.01    2.02    2.02    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   nested valleys / pinned      2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   V shape / free               2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   V shape / sparse pins        2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   V shape / pinned             2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   tent / free                  2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   tent / sparse pins           2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   tent / pinned                2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   random 1..3 / free           1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   random 1..3 / sparse pins     1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   random 1..3 / pinned         1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   unfolded widths / free       2.28    2.00    2.00    2.36    2.70    2.00    2.83    2.40    2.44    2.00    2.00   last-doubling exponent 1.00
+   unfolded widths / sparse pins     2.28    2.00    2.00    1.12    1.01    2.00    1.01    1.01    1.01    2.00    2.00   last-doubling exponent 1.00
+   unfolded widths / pinned     1.04    2.00    2.00    1.00    1.00    2.00    1.00    1.00    1.00    2.00    2.00   last-doubling exponent 1.00
+   ruler mod 3 / free           1.01    1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   ruler mod 3 / sparse pins     1.01    1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   ruler mod 3 / pinned         1.01    1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   comb 2,1 / free              1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   comb 2,1 / sparse pins       1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   comb 2,1 / pinned            1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   staircase blocks / free      2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   staircase blocks / sparse pins     2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   staircase blocks / pinned     2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00    2.00   last-doubling exponent 1.00
+   unfolded, half freed         2.28    2.00    2.00    2.36    2.70    2.00    2.83    2.40    2.44    2.00    2.00   last-doubling exponent 1.00
+   ruler + paperfold signs      1.01    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00    1.00   last-doubling exponent 1.00
+   worst normalised growth over the last three doublings: x2.00 (unfolded widths / pinned)
+
+== mixed/ordinal.ts   claimed O(N);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576
+   unit / free                  5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00   last-doubling exponent 1.00
+   unit / sparse pins           5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00   last-doubling exponent 1.00
+   unit / pinned                5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00   last-doubling exponent 1.00
+   ruler / free                 7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   ruler / sparse pins          7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   ruler / pinned               7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   valley K,1..1,K / free       6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50   last-doubling exponent 1.00
+   valley K,1..1,K / sparse pins     5.20    5.01    5.02    5.02    5.00    5.00    5.00    5.00    5.00    5.00    5.00   last-doubling exponent 1.00
+   valley K,1..1,K / pinned     5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00    5.00   last-doubling exponent 1.00
+   nested valleys / free        7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   nested valleys / sparse pins     4.70    4.51    4.52    4.52    4.50    4.50    4.50    4.50    4.50    4.50    4.50   last-doubling exponent 1.00
+   nested valleys / pinned      4.50    4.50    4.50    4.50    4.50    4.50    4.50    4.50    4.50    4.50    4.50   last-doubling exponent 1.00
+   V shape / free               7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   V shape / sparse pins        7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   V shape / pinned             7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   tent / free                  6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50   last-doubling exponent 1.00
+   tent / sparse pins           6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50   last-doubling exponent 1.00
+   tent / pinned                6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50    6.50   last-doubling exponent 1.00
+   random 1..3 / free           7.43    7.43    7.44    7.45    7.44    7.45    7.44    7.44    7.44    7.44    7.44   last-doubling exponent 1.00
+   random 1..3 / sparse pins     7.43    7.43    7.44    7.45    7.44    7.45    7.44    7.44    7.44    7.44    7.44   last-doubling exponent 1.00
+   random 1..3 / pinned         5.44    7.43    7.44    7.45    7.44    7.45    3.44    7.44    7.44    7.44    7.44   last-doubling exponent 1.00
+   unfolded widths / free       6.14    5.00    5.00    6.18    6.35    5.00    6.41    6.20    6.22    5.00    5.00   last-doubling exponent 1.00
+   unfolded widths / sparse pins     6.14    5.00    5.00    4.19    4.02    5.00    4.01    4.01    4.01    5.00    5.00   last-doubling exponent 1.00
+   unfolded widths / pinned     4.05    5.00    5.00    4.01    4.00    5.00    4.00    4.00    4.00    5.00    5.00   last-doubling exponent 1.00
+   ruler mod 3 / free           7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14   last-doubling exponent 1.00
+   ruler mod 3 / sparse pins     7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14   last-doubling exponent 1.00
+   ruler mod 3 / pinned         7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14    7.14   last-doubling exponent 1.00
+   comb 2,1 / free              7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   comb 2,1 / sparse pins       7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   comb 2,1 / pinned            7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   staircase blocks / free      5.94    5.97    5.97    5.98    5.98    5.99    5.99    6.00    6.00    6.00    6.00   last-doubling exponent 1.00
+   staircase blocks / sparse pins     5.94    5.97    5.97    5.98    5.98    5.99    5.99    6.00    6.00    6.00    6.00   last-doubling exponent 1.00
+   staircase blocks / pinned     5.94    5.97    5.97    5.98    5.98    5.99    5.99    6.00    6.00    6.00    6.00   last-doubling exponent 1.00
+   unfolded, half freed         6.14    5.00    5.00    6.18    6.35    5.00    6.41    6.20    6.22    5.00    5.00   last-doubling exponent 1.00
+   ruler + paperfold signs      7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00    7.00   last-doubling exponent 1.00
+   worst normalised growth over the last three doublings: x1.25 (unfolded widths / pinned)
+
+== frontier mixedIndex build (plain)   claimed O(N);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576
+   unit / free                  8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00   last-doubling exponent 1.00
+   unit / sparse pins           8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00   last-doubling exponent 1.00
+   unit / pinned                8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00   last-doubling exponent 1.00
+   ruler / free                11.97   11.98   11.99   11.99   12.00   12.00   12.00   12.00   12.00   12.00   12.00   last-doubling exponent 1.00
+   ruler / sparse pins         11.97   11.98   11.99   11.99   12.00   12.00   12.00   12.00   12.00   12.00   12.00   last-doubling exponent 1.00
+   ruler / pinned              11.97   11.98   11.99   11.99   12.00   12.00   12.00   12.00   12.00   12.00   12.00   last-doubling exponent 1.00
+   valley K,1..1,K / free      12.00   12.00   12.00   12.00   12.00   12.00   12.00   12.00   12.00   12.00   12.00   last-doubling exponent 1.00
+   valley K,1..1,K / sparse pins    11.60   11.27   11.07   11.07   11.00   11.01   11.01   11.00   11.00   11.00   11.00   last-doubling exponent 1.00
+   valley K,1..1,K / pinned    11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   last-doubling exponent 1.00
+   nested valleys / free       12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   last-doubling exponent 1.00
+   nested valleys / sparse pins    12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   last-doubling exponent 1.00
+   nested valleys / pinned     12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   12.21   last-doubling exponent 1.00
+   V shape / free              11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   last-doubling exponent 1.00
+   V shape / sparse pins       11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   last-doubling exponent 1.00
+   V shape / pinned            11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   11.00   last-doubling exponent 1.00
+   tent / free                  8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50   last-doubling exponent 1.00
+   tent / sparse pins           8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50   last-doubling exponent 1.00
+   tent / pinned                8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50    8.50   last-doubling exponent 1.00
+   random 1..3 / free          11.05   11.00   11.03   11.05   11.06   11.05   11.06   11.05   11.05   11.05   11.05   last-doubling exponent 1.00
+   random 1..3 / sparse pins    11.05   11.00   11.03   11.05   11.05   11.05   11.05   11.05   11.05   11.05   11.05   last-doubling exponent 1.00
+   random 1..3 / pinned        11.04   10.99   11.02   11.04   11.04   11.04   11.04   11.04   11.04   11.04   11.04   last-doubling exponent 1.00
+   unfolded widths / free      10.81    8.00    8.00   11.03   11.58    8.00   11.98   11.07   11.21    8.00    8.00   last-doubling exponent 1.00
+   unfolded widths / sparse pins    10.81    8.00    8.00   11.03   11.56    8.00   11.97   11.07   11.20    8.00    8.00   last-doubling exponent 1.00
+   unfolded widths / pinned    10.80    8.00    8.00   11.01   11.12    8.00   11.61   11.01   11.13    8.00    8.00   last-doubling exponent 1.00
+   ruler mod 3 / free          10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   last-doubling exponent 1.00
+   ruler mod 3 / sparse pins    10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   last-doubling exponent 1.00
+   ruler mod 3 / pinned        10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   10.71   last-doubling exponent 1.00
+   comb 2,1 / free             10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   last-doubling exponent 1.00
+   comb 2,1 / sparse pins      10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   last-doubling exponent 1.00
+   comb 2,1 / pinned           10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   10.50   last-doubling exponent 1.00
+   staircase blocks / free      8.94    8.97    8.97    8.98    8.98    8.99    8.99    9.00    9.00    9.00    9.00   last-doubling exponent 1.00
+   staircase blocks / sparse pins     8.94    8.97    8.97    8.98    8.98    8.99    8.99    9.00    9.00    9.00    9.00   last-doubling exponent 1.00
+   staircase blocks / pinned     8.94    8.97    8.97    8.98    8.98    8.99    8.99    9.00    9.00    9.00    9.00   last-doubling exponent 1.00
+   unfolded, half freed        10.81    8.00    8.00   11.03   11.58    8.00   11.98   11.07   11.21    8.00    8.00   last-doubling exponent 1.00
+   ruler + paperfold signs     11.97   11.98   11.99   11.99   12.00   12.00   12.00   12.00   12.00   12.00   12.00   last-doubling exponent 1.00
+   worst normalised growth over the last three doublings: x1.00 (staircase blocks / free)
+
+== frontier mixedIndex build (counts) + 1000 exponent/blocker queries   claimed O(N) + 1000 O(1);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144, 524288, 1048576
+   unit / free                 20.82   17.50   15.83   15.01   14.62   14.43   14.36   14.33   14.34   14.36   14.38   last-doubling exponent 1.00
+   unit / sparse pins          20.85   17.50   15.83   15.01   14.62   14.43   14.36   14.33   14.34   14.36   14.38   last-doubling exponent 1.00
+   unit / pinned               20.85   17.50   15.83   15.01   14.62   14.43   14.36   14.33   14.34   14.36   14.38   last-doubling exponent 1.00
+   ruler / free                21.03   19.57   18.86   18.52   18.37   18.31   18.30   18.30   18.32   18.35   18.38   last-doubling exponent 1.00
+   ruler / sparse pins         21.02   19.56   18.86   18.52   18.37   18.31   18.30   18.30   18.32   18.35   18.38   last-doubling exponent 1.00
+   ruler / pinned              21.02   19.56   18.86   18.52   18.37   18.31   18.30   18.30   18.32   18.35   18.38   last-doubling exponent 1.00
+   valley K,1..1,K / free      25.84   22.51   20.84   20.02   19.62   19.43   19.36   19.34   19.34   19.36   19.38   last-doubling exponent 1.00
+   valley K,1..1,K / sparse pins    25.07   21.05   18.98   18.15   17.62   17.46   17.37   17.34   17.34   17.36   17.38   last-doubling exponent 1.00
+   valley K,1..1,K / pinned    23.85   20.50   18.83   18.01   17.62   17.43   17.36   17.33   17.34   17.36   17.38   last-doubling exponent 1.00
+   nested valleys / free       21.32   19.82   19.08   18.74   18.59   18.53   18.51   18.52   18.54   18.56   18.59   last-doubling exponent 1.00
+   nested valleys / sparse pins    21.28   19.80   19.08   18.74   18.59   18.53   18.51   18.52   18.54   18.56   18.59   last-doubling exponent 1.00
+   nested valleys / pinned     21.28   19.80   19.08   18.74   18.59   18.53   18.51   18.52   18.54   18.56   18.59   last-doubling exponent 1.00
+   V shape / free              22.37   19.78   18.51   17.84   17.53   17.39   17.34   17.32   17.33   17.35   17.38   last-doubling exponent 1.00
+   V shape / sparse pins       22.54   19.81   18.48   17.84   17.54   17.39   17.34   17.32   17.33   17.35   17.38   last-doubling exponent 1.00
+   V shape / pinned            22.54   19.81   18.48   17.84   17.54   17.39   17.34   17.32   17.33   17.35   17.38   last-doubling exponent 1.00
+   tent / free                 21.32   18.00   16.33   15.51   15.12   14.93   14.86   14.83   14.84   14.86   14.88   last-doubling exponent 1.00
+   tent / sparse pins          21.35   18.00   16.33   15.51   15.12   14.93   14.86   14.83   14.84   14.86   14.88   last-doubling exponent 1.00
+   tent / pinned               21.35   18.00   16.33   15.51   15.12   14.93   14.86   14.83   14.84   14.86   14.88   last-doubling exponent 1.00
+   random 1..3 / free          20.50   18.88   18.21   17.88   17.75   17.67   17.67   17.66   17.68   17.70   17.73   last-doubling exponent 1.00
+   random 1..3 / sparse pins    20.45   18.87   18.20   17.88   17.74   17.67   17.66   17.66   17.68   17.70   17.73   last-doubling exponent 1.00
+   random 1..3 / pinned        20.11   18.58   17.88   17.56   17.41   17.35   17.34   17.34   17.36   17.38   17.41   last-doubling exponent 1.00
+   unfolded widths / free      24.17   17.49   15.83   18.73   19.42   14.43   19.85   18.17   18.39   14.36   14.38   last-doubling exponent 1.00
+   unfolded widths / sparse pins    24.20   17.50   15.83   18.47   19.16   14.43   19.75   18.13   18.36   14.36   14.38   last-doubling exponent 1.00
+   unfolded widths / pinned    20.04   17.50   15.83   17.54   17.50   14.43   17.90   17.31   17.45   14.36   14.38   last-doubling exponent 1.00
+   ruler mod 3 / free          19.79   18.31   17.58   17.24   17.09   17.03   17.01   17.02   17.04   17.06   17.09   last-doubling exponent 1.00
+   ruler mod 3 / sparse pins    19.77   18.30   17.58   17.24   17.09   17.03   17.01   17.02   17.04   17.06   17.09   last-doubling exponent 1.00
+   ruler mod 3 / pinned        19.77   18.30   17.58   17.24   17.09   17.03   17.01   17.02   17.04   17.06   17.09   last-doubling exponent 1.00
+   comb 2,1 / free             19.56   18.08   17.36   17.02   16.87   16.81   16.80   16.80   16.82   16.85   16.88   last-doubling exponent 1.00
+   comb 2,1 / sparse pins      19.55   18.08   17.37   17.03   16.87   16.81   16.80   16.80   16.82   16.85   16.88   last-doubling exponent 1.00
+   comb 2,1 / pinned           19.55   18.08   17.37   17.03   16.87   16.81   16.80   16.80   16.82   16.85   16.88   last-doubling exponent 1.00
+   staircase blocks / free     21.76   18.47   16.80   16.00   15.60   15.43   15.35   15.33   15.34   15.36   15.38   last-doubling exponent 1.00
+   staircase blocks / sparse pins    21.79   18.47   16.80   16.00   15.60   15.43   15.35   15.33   15.34   15.36   15.38   last-doubling exponent 1.00
+   staircase blocks / pinned    21.79   18.47   16.80   16.00   15.60   15.43   15.35   15.33   15.34   15.36   15.38   last-doubling exponent 1.00
+   unfolded, half freed        24.05   17.50   15.83   18.56   19.22   14.43   19.61   18.03   18.23   14.36   14.38   last-doubling exponent 1.00
+   ruler + paperfold signs     21.03   19.57   18.86   18.52   18.37   18.31   18.30   18.30   18.32   18.35   18.38   last-doubling exponent 1.00
+   worst normalised growth over the last three doublings: x1.00 (comb 2,1 / free)
+
+== frontier mixedIndex build (prices)   claimed O(N);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144
+   unit / free                 19.08   19.10   19.13   19.16   19.19   19.22   19.25   19.28   19.31   last-doubling exponent 1.00
+   unit / sparse pins          19.08   19.10   19.13   19.16   19.19   19.22   19.25   19.28   19.31   last-doubling exponent 1.00
+   unit / pinned               19.08   19.10   19.13   19.16   19.19   19.22   19.25   19.28   19.31   last-doubling exponent 1.00
+   ruler / free                23.05   23.09   23.12   23.15   23.19   23.22   23.25   23.28   23.31   last-doubling exponent 1.00
+   ruler / sparse pins         23.05   23.09   23.12   23.15   23.19   23.22   23.25   23.28   23.31   last-doubling exponent 1.00
+   ruler / pinned              23.05   23.09   23.12   23.15   23.19   23.22   23.25   23.28   23.31   last-doubling exponent 1.00
+   valley K,1..1,K / free      25.60   25.61   25.64   25.66   25.69   25.72   25.75   25.78   25.81   last-doubling exponent 1.00
+   valley K,1..1,K / sparse pins    24.19   23.06   22.39   22.41   22.20   22.26   22.27   22.28   22.32   last-doubling exponent 1.00
+   valley K,1..1,K / pinned    22.08   22.10   22.13   22.16   22.19   22.22   22.25   22.28   22.31   last-doubling exponent 1.00
+   nested valleys / free       23.30   23.32   23.34   23.37   23.40   23.43   23.46   23.50   23.53   last-doubling exponent 1.00
+   nested valleys / sparse pins    23.30   23.32   23.34   23.37   23.40   23.43   23.46   23.50   23.53   last-doubling exponent 1.00
+   nested valleys / pinned     23.29   23.32   23.34   23.37   23.40   23.43   23.46   23.50   23.53   last-doubling exponent 1.00
+   V shape / free              22.08   22.10   22.13   22.16   22.19   22.22   22.25   22.28   22.31   last-doubling exponent 1.00
+   V shape / sparse pins       22.08   22.10   22.13   22.16   22.19   22.22   22.25   22.28   22.31   last-doubling exponent 1.00
+   V shape / pinned            22.08   22.10   22.13   22.16   22.19   22.22   22.25   22.28   22.31   last-doubling exponent 1.00
+   tent / free                 19.58   19.60   19.63   19.66   19.69   19.72   19.75   19.78   19.81   last-doubling exponent 1.00
+   tent / sparse pins          19.58   19.60   19.63   19.66   19.69   19.72   19.75   19.78   19.81   last-doubling exponent 1.00
+   tent / pinned               19.58   19.60   19.63   19.66   19.69   19.72   19.75   19.78   19.81   last-doubling exponent 1.00
+   random 1..3 / free          22.73   22.62   22.71   22.76   22.82   22.83   22.87   22.88   22.92   last-doubling exponent 1.00
+   random 1..3 / sparse pins    22.71   22.61   22.70   22.75   22.81   22.82   22.86   22.88   22.91   last-doubling exponent 1.00
+   random 1..3 / pinned        22.12   22.10   22.15   22.20   22.23   22.26   22.29   22.32   22.35   last-doubling exponent 1.00
+   unfolded widths / free      22.85   19.10   19.13   23.41   25.05   19.22   25.98   23.72   24.03   last-doubling exponent 1.02
+   unfolded widths / sparse pins    22.85   19.10   19.13   23.40   24.96   19.22   25.90   23.69   24.01   last-doubling exponent 1.02
+   unfolded widths / pinned    21.88   19.10   19.13   22.17   22.31   19.22   22.86   22.29   22.44   last-doubling exponent 1.01
+   ruler mod 3 / free          21.79   21.81   21.84   21.87   21.90   21.93   21.96   22.00   22.03   last-doubling exponent 1.00
+   ruler mod 3 / sparse pins    21.79   21.81   21.84   21.87   21.90   21.93   21.96   22.00   22.03   last-doubling exponent 1.00
+   ruler mod 3 / pinned        21.79   21.81   21.84   21.87   21.90   21.93   21.96   22.00   22.03   last-doubling exponent 1.00
+   comb 2,1 / free             21.58   21.60   21.63   21.66   21.69   21.72   21.75   21.78   21.81   last-doubling exponent 1.00
+   comb 2,1 / sparse pins      21.58   21.60   21.63   21.66   21.69   21.72   21.75   21.78   21.81   last-doubling exponent 1.00
+   comb 2,1 / pinned           21.58   21.60   21.63   21.66   21.69   21.72   21.75   21.78   21.81   last-doubling exponent 1.00
+   staircase blocks / free     20.02   20.08   20.10   20.14   20.17   20.21   20.24   20.28   20.31   last-doubling exponent 1.00
+   staircase blocks / sparse pins    20.02   20.08   20.10   20.14   20.17   20.21   20.24   20.28   20.31   last-doubling exponent 1.00
+   staircase blocks / pinned    20.02   20.08   20.10   20.14   20.17   20.21   20.24   20.28   20.31   last-doubling exponent 1.00
+   unfolded, half freed        22.58   19.10   19.13   23.11   24.57   19.22   25.44   23.43   23.70   last-doubling exponent 1.02
+   ruler + paperfold signs     23.05   23.09   23.12   23.15   23.19   23.22   23.25   23.28   23.31   last-doubling exponent 1.00
+   worst normalised growth over the last three doublings: x1.25 (unfolded widths / free)
+
+== mixed assignments() build + N edits   claimed O(N) + N O(1);  columns: work / f(N) at N = 1024, 2048, 4096, 8192, 16384, 32768, 65536, 131072, 262144
+   unit                         8.33    8.32    8.33    8.34    8.33    8.34    8.33    8.33    8.33   last-doubling exponent 1.00
+   ruler                        8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00   last-doubling exponent 1.00
+   valley K,1..1,K             10.32   10.32   10.33   10.34   10.33   10.34   10.33   10.33   10.33   last-doubling exponent 1.00
+   nested valleys               8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00   last-doubling exponent 1.00
+   V shape                      8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00   last-doubling exponent 1.00
+   tent                         9.82    9.82    9.83    9.84    9.83    9.84    9.83    9.83    9.83   last-doubling exponent 1.00
+   random 1..3                  8.44    8.43    8.44    8.45    8.44    8.45    8.44    8.44    8.44   last-doubling exponent 1.00
+   unfolded widths              9.58    8.30    8.32    9.70   10.03    8.33   10.16    9.73    9.77   last-doubling exponent 1.01
+   ruler mod 3                  8.14    8.14    8.14    8.14    8.14    8.14    8.14    8.14    8.14   last-doubling exponent 1.00
+   comb 2,1                     8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00    8.00   last-doubling exponent 1.00
+   staircase blocks             9.26    9.29    9.30    9.32    9.31    9.34    9.33    9.33    9.33   last-doubling exponent 1.00
+   worst normalised growth over the last three doublings: x1.17 (unfolded widths)
+
+== shortestIndex.cost(l,r): work per query (claimed O(log N)); mean and max over 20000 random cuts
+   unfolded widths 1..3           37/109    41/112    42/103    46/126    44/110    49/136    53/145
+   unfolded unit                  37/105    38/108    43/119    50/126    46/115    53/140    51/149
+   unit accordion sqrt(2n)        33/105     28/88    36/133     30/98    40/168    36/168    43/191
+   unit paperfold                  42/83     47/88     51/93     54/98    58/103    61/108    64/113
+   ruler + paperfold                5/15      4/16      4/17      4/18      4/19      4/20      4/21
+   tent + random                   12/15     13/16     14/17     14/18     15/19     15/20     16/21
+   comb 2,1 + accordion             5/14      4/15      4/16      4/17      4/18      4/19      4/20
+

@@ -6,3 +6,12 @@ ok   diff-mixed.mjs            67.9s
 ok   diff-cuts.mjs             82.9s  
 ok   diff-repair.mjs            2.7s  
 ok   diff-shortmixed.mjs      145.1s  
+ok   diff-deep.mjs            243.9s  
+ok   diff-affine.mjs           90.6s  
+ok   attack-bounds.mjs        167.5s  
+ok   checker-fuzz.mjs           7.9s  
+ok   diff-internals.mjs         3.8s  
+ok   diff-large.mjs          1037.8s  
+ok   complexity.mjs           440.9s  
+all 15 scripts clean; full output in /Users/collier/projects/fingerboard-game-crease/crease/claude/oracle/out/run-long.txt
+node run.mjs --long --complexity  2479.73s user 16.63s system 94% cpu 44:14.46 total

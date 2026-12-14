@@ -1,0 +1,212 @@
+### selftest.mjs  (0.8s, exit 0)
+selftest ok: 24 hand-worked, 3536 unit words, 22143 width words, 3000 random
+
+### claims.mjs  (0.4s, exit 0)
+claims ok: 18 README statements reproduced by the independent oracle
+
+### lemma-spacing.mjs  (2.0s, exit 0)
+n=2: max total radius 2 (1.00 n, 1.00 n log2 n)
+n=3: max total radius 4 (1.33 n, 0.84 n log2 n)
+n=4: max total radius 6 (1.50 n, 0.75 n log2 n)
+n=5: max total radius 8 (1.60 n, 0.69 n log2 n)
+n=6: max total radius 10 (1.67 n, 0.64 n log2 n)
+n=7: max total radius 13 (1.86 n, 0.66 n log2 n)
+n=8: max total radius 16 (2.00 n, 0.67 n log2 n)
+n=9: max total radius 19 (2.11 n, 0.67 n log2 n)
+n=10: max total radius 22 (2.20 n, 0.66 n log2 n)
+n=11: max total radius 25 (2.27 n, 0.66 n log2 n)
+n=12: max total radius 28 (2.33 n, 0.65 n log2 n)
+n=13: max total radius 31 (2.38 n, 0.64 n log2 n)
+n=14: max total radius 34 (2.43 n, 0.64 n log2 n)
+n=15: max total radius 38 (2.53 n, 0.65 n log2 n)
+n=16: max total radius 41 (2.56 n, 0.64 n log2 n)
+n=17: max total radius 45 (2.65 n, 0.65 n log2 n)
+n=18: max total radius 49 (2.72 n, 0.65 n log2 n)
+n=19: max total radius 53 (2.79 n, 0.66 n log2 n)
+n=20: max total radius 56 (2.80 n, 0.65 n log2 n)
+n=21: max total radius 60 (2.86 n, 0.65 n log2 n)
+most centres with radius > b in any window of b marks: 2 (claim: at most 2)
+
+### diff-fixed.mjs  (11.2s, exit 0)
+== fixed-sign shortest program
+   reference DP validated, unit words: 8190
+   reference DP validated, width strips: 36182
+   unit solver runs: 160251
+   exhaustive unit words (1..13 marks; all sparse thresholds through 10): 16382
+   search openings words: 2046
+   long unit words vs cubic DP (15..513 marks): 4524
+   random-length unit words vs cubic DP (14..133 marks): 1200
+   shortestAssigned strips: 76193
+   shortestIndex cuts: 885540
+   exhaustive width strips vs vertex oracle (N<=7; widths 1..3 through 7 panels, 1..2 at 8): 74649
+   random width strips vs interval DP (N 2..121): 1200
+   bigint / near-2^53 twins: 172
+
+### diff-mixed.mjs  (30.4s, exit 0)
+== mixed decision / schedule / exponent
+   solver runs: 2846386
+   common-schedule replays: 967020
+   exhaustive strips (plan [[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,2],[8,2],[5,4]]): 515514
+   exhaustive unit mixed words: 88572
+   minimumPins targets: 13125
+   assignment edits: 48680
+   medium strips (N 9..88, <=10 free marks) vs enumerated interval DP: 500
+   long-strip replays: 145
+   long pinned strips vs interval DP: 9
+   long strips cross-compared: 30
+
+### diff-cuts.mjs  (10.1s, exit 0)
+== cut indices
+   cut queries: 22108867
+   fixed strips through cutIndex: 60761
+   exhaustive strips through mixedIndex (plan [[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,2],[8,2],[5,4]]): 515514
+   priced cut queries: 864428
+   exhaustive unit mixed words: 29523
+   medium strips (N 11..129, <=7 free marks): 70
+   pinned strips (N 2..301) through both indices: 60
+
+### diff-repair.mjs  (0.5s, exit 0)
+== repair and peak load
+   repair states checked: 22155
+   repair geometries: 1477
+   peak strips checked: 11080
+
+### diff-shortmixed.mjs  (15.7s, exit 0)
+   [info] capacityBound tight on 1197249 of 2391483 unit words
+== shortest mixed program and lower bounds
+   unit words: quotient invariance + projection recurrence (1..10 marks): 88572
+   width strips: quotient invariance + projection recurrence: 199287
+   unit words with all bounds checked (1..13 marks): 2391483
+   shortestMixed runs: 2054637
+   unit mixed words (all 12 option sets through 9 marks, defaults through 11): 265719
+   width strips (plan [[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,2],[8,2]]): 158583
+   random strips, 9..16 marks, vs vertex oracle: 800
+   strips with 17..40 marks: twelve option sets cross-checked: 2498
+   skipped as too slow for the plain search: 2
+
+### diff-deep.mjs  (14.4s, exit 0)
+== deep test, 8..22 panels
+   wordTables validated against vertex oracle (geometries, N<=7): 1220
+   geometries: 1040
+   sign words: 26753
+   priced cut queries: 1197970
+   cut queries: 3003070
+   minimal-obstruction listings: 28081
+   decision/schedule runs: 321036
+   shortestMixed runs: 381042
+   bound evaluations (unit): 20100
+   assignment states: 26753
+   repair states: 22614
+   shortestIndex cut costs: 138516
+
+### diff-affine.mjs  (5.9s, exit 0)
+   [info] longest subspace list met by the reference: 1 (1 = every cut's foldable set is a single subspace)
+== affine-reference test, 20..200 panels, many free marks
+   affine reference validated against word tables (queries): 9000
+   geometries: 96
+   sign words: 2191
+   priced cut queries: 1143776
+   cut queries: 2321442
+   decision/schedule runs: 32865
+   assignment states: 2191
+   repair states: 2191
+   bigint / near-2^53 twin indices: 1510
+
+### attack-bounds.mjs  (6.1s, exit 0)
+== lower-bound attack by unfolding
+   T=1: all distinct words reachable by 1 unfoldings: 2
+   shortestMixed on unfolded words: 1094
+   T=2: all distinct words reachable by 2 unfoldings: 8
+   T=3: all distinct words reachable by 3 unfoldings: 60
+   T=4: all distinct words reachable by 4 unfoldings: 808
+   T=5: all distinct words reachable by 5 unfoldings: 20864
+   T=6: words reachable by 6 unfoldings (not deduplicated): 1582992
+   random unfoldings, T 3..11: 200000
+   pin releases (bound monotonicity): 209967
+
+### checker-fuzz.mjs  (0.7s, exit 0)
+== checker fuzz
+   rejected lists: 34169
+   unit fixed lists through the A1 verifiers: 20000
+   accepted lists: 25831
+
+### diff-internals.mjs  (0.6s, exit 0)
+== internal building blocks
+   rangeArgMin queries: 240000
+   visible geometries: 4000
+   radii geometries: 4000
+   limits strips: 2500
+   mirrorLimits words: 1000
+   batch / policy words (13..64 marks): 1200
+
+### diff-large.mjs  (76.3s, exit 0)
+== long strips
+   own quadratic reference validated against cubic (words): 108
+   solver runs on long unit words: 405
+   words vs cubic all-hinges DP (3000 marks): 3
+   words vs own quadratic DP (4095..8193 marks): 72
+   words cross-compared only (32767..100000 marks): 35
+   cut queries on long pinned strips: 817290
+   long pinned width strips (N 127..513): 40
+
+### controls.mjs  (43.0s, exit 0)
+killed   [diff-fixed.mjs] sparse: midpoint legality off by one
+           FAILFAST crash {"solver":"sparse@2","input":"M","error":"TypeError: Cannot read properties of undefined (reading '0')"}
+killed   [diff-fixed.mjs] sparse: heavy hinge window ignores radius
+           FAILFAST wrong optimum {"solver":"sparse@1","word":"MVMMM","got":3,"want":4}
+killed   [diff-fixed.mjs] dyadic: left reach ignores room on the right
+           FAILFAST wrong optimum {"solver":"dyadic","word":"VVMM","got":2,"want":3}
+killed   [diff-fixed.mjs] dyadic: jump chain may leave the scale
+           FAILFAST crash {"solver":"dyadic","input":"VVVMMM","error":"Error: Missing dyadic child"}
+killed   [diff-fixed.mjs] limits: overhang allowed on the wrong side
+           FAILFAST illegal plan {"solver":"shortestAssigned","gaps":[2,1],"signs":"M","reason":"move 0: longer side moved"}
+killed   [diff-fixed.mjs] limits: 32-bit window keeps scanning past a clash in the next word
+           FAILFAST wrong optimum {"solver":"assigned","word":"VMMMVVMVVMMVVVMMVMMMVVMMVMMVVVMMVMMMVVMVVMMVVVMVVMMMVVMMVMMVVVMVVMMMVVMVVMMVVVMMVMMMVVMMVMMVVVMVVM
+killed   [diff-fixed.mjs] two-ends: tie broken without checking cost
+           FAILFAST wrong optimum {"solver":"twoEnds","word":"MVVMMM","got":4,"want":3}
+killed   [diff-mixed.mjs] scan: transferred pin keeps its sign
+           FAILFAST illegal plan {"solver":"schedule(leftOnTie)","gaps":[2,1,1,2],"signs":"VMM","reason":"move 1: stated sense V contradicts signs"}
+killed   [diff-mixed.mjs] scan: equal end panels treated as smaller-left regardless of policy... inner width check skipped
+           FAILFAST wrong decision {"solver":"schedule(leftOnTie)","gaps":[3,2,1,3],"signs":"VMM","got":true,"want":false}
+killed   [diff-mixed.mjs] ordinal: inner radius requirement relaxed
+           FAILFAST wrong decision {"solver":"ordinal","gaps":[3,2,1,2],"signs":"VMM","got":true,"want":false}
+killed   [diff-mixed.mjs] assignments: parity ignored
+           FAILFAST assignments wrong exponent {"g":[2,1,1,2],"w":"V?M","got":null,"want":2}
+killed   [diff-cuts.mjs] mixedIndex: equal panel does not end visibility
+           FAILFAST wrong cut decision {"solver":"mixedIndex","gaps":[2,1,1],"signs":"MM","l":0,"r":3,"got":false,"want":true}
+killed   [diff-deep.mjs] mixedIndex: unknown sign never fixed after a merge
+           FAILFAST wrong cut decision {"solver":"mixedIndex","gname":"nested windows","gaps":"3,1,1,2,2,1,1,3","signs":"M?VVV??","l":0,"r":8,"want":false}
+killed   [diff-deep.mjs] mixedIndex: left representative not updated
+           FAILFAST wrong priced optimum {"gname":"nested windows","gaps":"3,1,1,2,2,1,1,3","signs":"?VMM?M?","prices":"[[0,1],[2,2],[1,0],[2,2],[2,2],[1,1],[1,0
+killed   [diff-deep.mjs] mixedIndex: min-list splice dropped
+           FAILFAST crash {"solver":"mixedIndex","input":{"gname":"nested windows","gaps":"3,1,1,2,2,1,1,3","signs":"???????"},"error":"Error: Class counts diffe
+killed   [diff-deep.mjs] mixedIndex: max-list splice dropped
+           FAILFAST crash {"solver":"mixedIndex","input":{"gname":"nested windows","gaps":"3,1,1,2,2,1,1,3","signs":"???????"},"error":"Error: Class counts diffe
+killed   [diff-cuts.mjs] mixedIndex: window symmetry never checked
+           FAILFAST crash {"solver":"mixedIndex","input":{"gaps":[3,2,2,1,1,3],"signs":"VMVMM"},"error":"Error: Class counts differ"}
+killed   [diff-affine.mjs] mixedIndex: equal pins accepted in deep windows
+           FAILFAST wrong cut decision {"solver":"mixedIndex","gname":"nested windows h<=6","gaps":"2,1,1,1,1,1,1,1,1,3,3,2,1,1,1,1,2,2,2,2,2,2,1,1,1,1,2,3,3,1,1
+killed   [diff-deep.mjs] rank: price delta not negated on the right representative
+           FAILFAST wrong priced optimum {"gname":"nested windows","gaps":"3,1,1,2,2,1,1,3","signs":"???????","prices":"[[0,1],[0,0],[1,0],[0,2],[2,1],[1,2],[0,0
+killed   [diff-cuts.mjs] rank: merges straddling the cut not excluded
+           FAILFAST wrong cut exponent {"solver":"mixedIndex","gaps":[2,1,1,2],"signs":"?MM","l":1,"r":2,"got":1,"want":0}
+killed   [diff-cuts.mjs] rmq: wrong block boundary
+           FAILFAST wrong cut exponent {"solver":"mixedIndex","N":34,"gaps":"1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1","signs":"VMMMVV
+killed   [diff-cuts.mjs] windows: off-by-one in opening test
+           FAILFAST wrong cut decision {"solver":"cutIndex","gaps":[1,2],"signs":"M","l":0,"r":2,"got":false,"want":true}
+killed   [diff-repair.mjs] repair: parity ignored
+           FAILFAST target is not an optimal foldable word {"g":[2,1,1,2],"prices":"[[null,\"0\"],[\"0\",\"0\"],[\"1\",\"1\"]]","target":"MMV"}
+killed   [diff-repair.mjs] load: loads summed per mark instead of per class
+           FAILFAST stated loads differ from replayed loads {"g":[2,1,1,2],"signs":"?MM","weights":[3,3,8],"got":[3,8],"want":[3,11]}
+killed   [diff-shortmixed.mjs] shortestMixed: dominance compares against free marks
+           FAILFAST wrong optimum {"gaps":[1,1,1,1,1,1,1,1,1],"signs":"V?VVMM?M","o":{"quotient":true,"dominance":true,"bound":"capacity"},"got":5,"want":4}
+killed   [diff-shortmixed.mjs] shortestMixed: quotient drops two pins of a parity
+           FAILFAST quotient changes the optimum {"w":"MMM","canonical":"??M","opt":3,"other":2}
+killed   [diff-shortmixed.mjs] shortestMixed: side closed after any legal child
+           FAILFAST wrong optimum {"gaps":[1,1,1,1,1,1,1,1,1],"signs":"V?VVMM?M","o":{"quotient":true,"dominance":true,"bound":"capacity"},"got":5,"want":4}
+killed   [diff-shortmixed.mjs] capacityBound: one allocation must fit both ways
+           FAILFAST unsound bound {"bound":"capacityBound","w":"VMM","value":3,"opt":2}
+killed   [attack-bounds.mjs] spanBound: free mark treated as mountain
+           FAILFAST unsound bound {"bound":"spanBound","word":"???","value":3,"foldsIn":2}
+controls: 29 mutants killed, 0 survived
+
