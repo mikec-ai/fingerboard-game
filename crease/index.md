@@ -26,6 +26,7 @@
 * [Study 017 · Can strict folding match the cost of carrying tips?](study-017.md)
 * [Study 018 · Independent challenge to universal folding](study-018.md)
 * [Study 019 · The sharp all-layer bound in Lean](study-019.md)
+* [Study 020 · Entropy rate from carried folds in Lean](study-020.md)
 * [Where methods disagree](comparison.md)
 
 # Research Note
@@ -47,6 +48,7 @@
 * [017](017/index.md)
 * [018](018/index.md)
 * [019](019/index.md)
+* [020](020/index.md)
 * [claude](claude/index.md)
 * [code](code/index.md)
 * [papers](papers/index.md)
