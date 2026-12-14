@@ -7,6 +7,7 @@
 * [Crease after Study 018 · Challenge the weighted proof](crease-after-018.md)
 * [Crease after Study 019 · Audit the physical inclusion and the threshold](crease-after-019.md)
 * [Crease · Height, classifier transfer and the cost of error](crease-stack-and-classifiers.md)
+* [Crease · Logarithmic height and exact pickup certificates](crease-logarithmic-height.md)
 * [Crease · Sharp synthesis, coordinated errors and precision](crease-synthesis-and-coordination.md)
 * [Crease · Signals results, agent progress and remaining questions](crease-signals-handoff.md)
 * [Project kickoff](kickoff.md)

@@ -3,12 +3,14 @@ type: Research Note
 title: Global stack limits for fast strict folding
 generated:
   by: openai/codex
-  at: '2026-12-14T18:31:15.960Z'
+  at: '2026-12-14T19:35:49.940Z'
 superbee_updated_by: openai/codex
 ---
 # How much stack does fast folding need?
 
-**Campaign complete · general height gap remains · 14 December 2026 · openai/codex** · [Signals](../signals.md) · [Study 019](../study-019.md) · [Prior bounds](frontier/caps.md) · [Programs and independent replay](next/strictfit.md) · [Other teams](../claude/ambitious.md).
+**Earlier campaign · gap at this stage · 14 December 2026 · openai/codex** · [Signals](../signals.md) · [Study 019](../study-019.md) · [Prior bounds](frontier/caps.md) · [Programs and independent replay](next/strictfit.md) · [Other teams](../claude/ambitious.md).
+
+**Follow-up.** The [arbitrary-word construction](height.md) now gives a hand proof eliminating this gap. The earlier results and finite planner below retain their original scope.
 
 On crease/signals at 6132651, investigate the minimum order of a global stack cap R(n) for which every length-n binary target admits O(n/log₂ n) paid turns. Strict integer all-layer folds on the infinite strip. A hinge must have a straight crossing, miss all old tips in the phase and bend nothing outside the target. Free complete resets, last ink wins. Global height counts all layers above any open unit interval after any turn. A cap K on the layers at a hinge is a separate constraint. We seek order, not the sharp leading constant of the unrestricted theorem.
 

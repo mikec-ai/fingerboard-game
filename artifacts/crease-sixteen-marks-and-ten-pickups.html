@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crease · Two proofs you can test</title>
+<style>
+:root{--ink:#15343a;--sea:#006f68;--line:#ccd7d2;--warm:#a84224;--light:#e2efeb;--gold:#efae48}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1090px;padding:28px 32px;background:#f9faf6;color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,nav,.row,.label,.legend{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header,footer{padding:0 0 16px;border-bottom:1px solid var(--line)}
+.tag,header b{color:var(--sea);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
+a{color:var(--sea);text-underline-offset:3px}nav,small,footer{font-size:14px}
+section{padding:48px 0 42px;border-bottom:1px solid var(--line)}
+h1,h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.03em;margin:14px 0}
+h1,h2{font-size:clamp(37px,4.4vw,56px)}h3{font-size:28px}
+p{max-width:76ch;margin:12px 0 18px}p.lead{font:20px/1.45 Georgia,serif;max-width:71ch}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:4%;align-items:center;margin:26px 0}
+.figure{background:white;padding:22px;border:1px solid var(--line);border-radius:12px}
+#marks{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:14px 0 18px;font-variant-numeric:tabular-nums}
+.mark{display:grid;place-content:center;text-align:center;color:#4e676b;background:#f0f2ee;min-height:60px;font-size:13px;border-radius:5px}
+.mark b{font-size:16px}.ok{background:var(--light);color:#005e54}.err{background:#fce3d8;color:var(--warm)}
+input[type=range]{display:block;width:100%;margin:13px 0;accent-color:var(--sea);cursor:pointer}
+input[type=checkbox]{accent-color:var(--sea);width:16px;height:16px;vertical-align:text-bottom;margin:0 6px 0 0}
+button{background:var(--sea);color:white;cursor:pointer;font:inherit;font-weight:600;border:0;border-radius:6px;padding:11px 18px}button:hover{background:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin:22px 0}
+.stats div{border-top:1px solid var(--line);padding-top:9px;font-size:14px}.stats b{font:36px/1.2 Georgia,serif;display:block;color:var(--sea)}
+#grid{display:grid;grid-template-columns:repeat(18,1fr);gap:3px;margin:16px 0}
+.cell{display:grid;place-items:center;aspect-ratio:1;position:relative;border-radius:3px}.cell:after{content:"";width:62%;aspect-ratio:1;display:block;border-radius:50%}
+.block:after{border-radius:2px;background:#c8cfcd;width:45%}.need:after{border:1px solid #5d817e}.done:after{background:var(--sea);border-color:var(--sea)}
+.now{background:#fff1d8}.need.now:after{background:var(--gold);border-color:#a26012}
+.legend{justify-content:flex-start;font-size:13px;gap:6px 12px}.legend span{display:flex;align-items:center;gap:3px}.legend i{width:18px}
+#proof{background:var(--light);padding:15px;border-radius:6px;margin:16px 0 0}#proof b{display:block}
+details{font-size:14px;margin-top:14px}summary{cursor:pointer;color:var(--sea);font-weight:600}
+footer{border:0;padding:20px 0}small{color:#486266}
+@media(max-width:760px){body{padding:16px}section{padding:28px 0}.cols{grid-template-columns:1fr;gap:12px;margin:22px 0}.figure{padding:14px}.mark{font-size:12px}#grid{gap:2px}h3{font-size:25px}p.lead{font-size:18px}}
+</style></head>
+<body>
+<header><b>Crease &nbsp; / &nbsp; Signals</b><nav><a href="#folds">Folding</a><a href="#atoms">Atom pickups</a><span>14 Dec 2026</span></nav></header>
+<main>
+<section id="folds">
+<div class="tag">01 &nbsp; / &nbsp; Stack height</div>
+<h1>Sixteen marks in eleven folds</h1>
+<p class="lead">A fold moves every layer at once. Can we make both sides of a stack useful, even when the marks are unevenly spaced?</p>
+<div class="cols">
+<div class="figure">
+<div class="label"><b>Requested mountains</b><span id="count"></span></div>
+<div id="marks"></div>
+<label for="step" class="label">Paid turns <b id="stepText"></b></label>
+<input type="range" min="0" max="11" value="11" id="step">
+<label><input type="checkbox" id="flip"> Reverse the last fold’s sign</label>
+</div>
+<div><h3>One midpoint, two distances</h3>
+<p>Pair up sites with the same midpoint. Choose a symmetric group on the left at each distance. Folding reproduces each group on the right, exactly where the reflected marks belong.</p>
+<div class="stats" aria-live="polite"><div><b id="written"></b>Total writes</div><div><b id="peak"></b>Peak layers anywhere</div><div><b id="load"></b>Most bends in a turn</div><div><b id="wrong"></b>Wrong requested signs</div></div>
+<small>Each card gives a material position and its mark. M means mountain, V means valley, and a dash means untouched. Sites appear in order with the gaps compressed.</small>
+<details><summary>Check the geometry</summary><p id="program"></p><p>Each hinge is traced back through earlier folds. Each reflected branch reverses the sign. The stack is counted between the resulting tips, including the exterior rays.</p></details>
+</div></div>
+<p>This is one phase on a strip with 102,963 marked positions. Other bends are allowed outside these 16 requests. Finishing a whole word takes further phases. The general height bound has a written proof under free, complete resets. The example checks only this phase.</p>
+</section>
+<section id="atoms">
+<div class="tag">02 &nbsp; / &nbsp; Neutral-atom benchmark &nbsp; · &nbsp; 17 × 18, case 006</div>
+<h2>Can nine pickups do the job?</h2>
+<p class="lead">Each pickup chooses rows and columns together. It reaches every intersection, so even one blocked square rules out the entire choice.</p>
+<div class="cols"><div class="figure">
+<div class="label"><b>Required sites covered</b><span id="covered"></span></div>
+<div id="grid" role="img" aria-label="Pickup matrix"></div>
+<div class="legend"><span><i class="cell need"></i>Needed</span><span><i class="cell done need"></i>Covered</span><span><i class="cell need now"></i>Current</span><span><i class="cell block"></i>Blocked</span></div>
+<p><small>Blank cells are unrestricted. Required sites can be covered more than once.</small></p>
+<label for="pick" class="label">Pickups applied <b id="pickText"></b></label>
+<input type="range" min="0" max="10" value="10" id="pick">
+</div>
+<div><h3>Ten work. Can we rule out nine?</h3>
+<p>Slide through the ten choices. The shaded cells are all the intersections for the current pickup. Every required site is covered by the end.</p>
+<p>To prove a minimum, assign nonnegative weights to the sites. For each possible set of rows, take every allowed column. Dropping a column can never increase the weight.</p>
+<button type="button" id="run">Check all 131,071 row sets</button>
+<div id="proof" hidden aria-live="polite"></div>
+<details><summary>Where the numbers come from</summary><p>The verifier uses integer weights from the accompanying certificate. Unlisted sites have weight zero. The total counts each site once. Even if some are reached repeatedly, the sum of the pickup weights must be at least that total.</p></details>
+</div></div>
+<p>This independent optimization test uses the static pickup model in <a href="https://ceur-ws.org/Vol-4269/paper47.pdf#page=9">Decataldo, Bianchini and Santi, Table 1</a> and their <a href="https://github.com/fradeca01/Min-AOD-cover/tree/2b395db866e8517cf50a978849065cb9cdb01e87">synthetic benchmark</a>. The published search found ten here but timed out before proving optimality. The proof gives no reduction in pickups or evidence of faster hardware.</p>
+</section></main><footer>Both checks run locally. The folding argument and the pickup certificate are separate results.</footer>
+<script>
+const $=id=>document.getElementById(id),fmt=x=>x.toLocaleString("en-US");
+const axes=[51482,45182,45152,45151,44942,44941,482,422,421,2,1],senses='MMMVMVMMVMV';
+const targets=[1050,-1050,8500,-8500].flatMap(h=>(Math.abs(h)==1050?[-40,-5,5,40]:[-80,-10,10,80]).map(t=>3+6*(8580+h+t))).sort((x,y)=>x-y);
+function requireThat(p){if(!p)throw Error("Invalid witness")}
+function fold(){
+ let k=+$("step").value,ink=new Map(),load=0,peak=1,steps=[];
+ for(let i=0;i<k;i++){
+  let sense=i===10&&$("flip").checked?'M':senses[i],xs=[[axes[i],1]];
+  steps.push(fmt(axes[i])+' '+sense);
+  for(let j=i-1;j>=0;j--){
+   let h=axes[j];
+   xs=xs.flatMap(([x,d])=>{requireThat(x!==h);return x<h?[[x,d],[2*h-x,-d]]:[]})
+  }
+  requireThat(xs.length>0);load=Math.max(load,xs.length);
+  for(let [x,d] of xs){requireThat(x>0&&x<=102963&&!ink.has(x));ink.set(x,d>0?sense:sense==='M'?'V':'M')}
+  let y=0,dir=-1,last=null,jumps=new Map(),stack=0;
+  for(let x of [...ink.keys()].sort((x,y)=>x-y)){
+   if(last!==null)y+=dir*(x-last);
+   dir=-dir;last=x;jumps.set(y,(jumps.get(y)||0)+2*dir);
+  }
+  for(let [,delta] of [...jumps].sort((a,b)=>a[0]-b[0])){stack+=delta;peak=Math.max(peak,stack)}
+  requireThat(stack===2)
+ }
+ $("marks").innerHTML=targets.map(x=>'<div class="mark '+(!ink.has(x)?'':ink.get(x)==='M'?'ok':'err')+'"><b>'+(ink.get(x)||'–')+'</b>'+fmt(x)+'</div>').join('');
+ $("count").textContent=targets.filter(x=>ink.get(x)==='M').length+' / 16 correct';
+ $("wrong").textContent=targets.filter(x=>ink.get(x)==='V').length;
+ $("stepText").textContent=k+' / 11';$("load").textContent=load;$("written").textContent=ink.size;$("peak").textContent=peak;
+ $("program").textContent=k?'Right-side turns in world coordinates — '+steps.join(' → '):'Flat strip.'
+}
+const {a,choices,points,weights}={"a":[[-1,1,-1,1,1,1,1,1,-1,0,1,1,0,1,-1,1,0,0],[1,0,-1,1,0,1,1,1,0,-1,0,1,1,0,1,1,-1,1],[1,-1,1,0,0,1,-1,1,1,1,0,-1,-1,1,0,0,-1,1],[0,1,0,0,0,-1,0,1,-1,0,0,1,-1,-1,-1,-1,0,0],[1,1,-1,1,1,1,1,0,1,0,0,-1,1,1,-1,1,0,0],[1,-1,-1,0,0,-1,0,1,1,1,-1,1,0,-1,0,0,0,0],[-1,0,0,0,-1,1,0,1,-1,1,-1,-1,-1,1,1,-1,1,1],[0,0,1,0,-1,-1,1,-1,1,1,1,1,0,0,1,1,0,1],[-1,0,1,-1,0,1,1,1,0,1,0,1,-1,0,0,1,1,1],[-1,0,1,1,-1,-1,0,-1,-1,1,1,1,0,1,0,1,0,1],[1,-1,0,0,1,1,1,1,1,-1,1,0,1,1,1,-1,1,1],[1,1,1,1,1,1,0,1,1,-1,1,1,0,1,0,0,1,0],[1,0,1,-1,-1,1,0,1,1,-1,1,1,1,-1,0,1,0,1],[-1,-1,0,0,1,1,1,1,-1,1,0,1,-1,0,1,0,0,1],[-1,1,1,-1,1,0,1,1,1,1,1,-1,-1,1,1,1,1,0],[0,1,1,0,-1,0,1,0,-1,-1,1,-1,-1,1,1,1,-1,0],[1,1,-1,1,1,1,1,1,1,0,0,1,1,-1,0,-1,0,0]],"choices":[[72209,10557],[123921,338],[49281,52564],[52288,75536],[92205,2434],[69906,38957],[2084,11175],[9282,152225],[262,203493],[4736,167860]],"points":[[0,1],[0,3],[0,4],[0,5],[0,6],[0,7],[0,10],[0,13],[0,15],[1,3],[1,12],[1,14],[2,0],[2,2],[2,13],[2,17],[3,1],[3,7],[3,11],[4,1],[4,3],[4,4],[4,5],[4,6],[4,12],[4,13],[4,15],[5,0],[5,7],[5,8],[5,9],[5,11],[6,13],[6,14],[6,16],[6,17],[7,2],[7,6],[7,10],[7,14],[7,15],[7,17],[8,2],[8,6],[8,15],[8,16],[8,17],[9,3],[9,10],[9,13],[9,15],[9,17],[10,0],[10,4],[10,6],[10,10],[10,12],[10,13],[10,14],[10,17],[11,1],[11,3],[11,4],[11,5],[11,10],[11,13],[11,16],[12,12],[13,4],[13,6],[13,11],[13,14],[13,17],[14,4],[14,7],[14,16],[15,1],[15,2],[15,6],[15,10],[15,13],[15,14],[15,15],[16,1],[16,3],[16,4],[16,5],[16,6],[16,7],[16,12]],"weights":[7623,13004,0,0,0,0,39910,0,0,0,1345,33184,0,13004,0,31839,56054,15695,0,0,11211,11211,0,8969,7623,1794,1345,46637,0,0,39910,448,13004,32735,32735,0,448,26906,18834,1345,0,0,0,19731,11659,34081,0,7623,0,0,28251,52466,0,0,0,448,0,0,0,0,0,32735,6726,0,0,0,33184,51121,28700,5830,0,17040,15695,0,0,0,19283,12556,0,0,13901,0,0,0,15695,0,0,18386,20179,0]};
+const has=(m,i)=>(m>>i)&1,hit=([r,c],i,j)=>has(r,i)&&has(c,j);
+function pickups(){
+ let k=+$('pick').value,total=0,count=0,html='';
+ a.forEach((row,i)=>row.forEach((x,j)=>{
+  let active=k&&hit(choices[k-1],i,j),done=choices.slice(0,k).some(p=>hit(p,i,j));
+  requireThat(x!==0||!done);if(x===1){total++;if(done)count++}
+  html+='<div class="cell '+(x===0?'block':x===1?'need'+(done?' done':''):'')+(active?' now':'')+'" title="Row '+(i+1)+', column '+(j+1)+'"></div>'
+ }));
+ if(k===10)requireThat(count===total);
+ $('grid').innerHTML=html;$('pickText').textContent=k+' / 10';$('covered').textContent=count+' / '+total;
+ $('grid').setAttribute('aria-label','17 by 18 grid. '+count+' of '+total+' required sites covered after '+k+' pickups.')
+}
+function check(){
+ const bad=a.map(row=>row.reduce((s,x,j)=>x===0?s|(1<<j):s,0));
+ let maximum=0,total=weights.reduce((s,w)=>s+w,0);
+ requireThat(points.length===weights.length&&points.every(([i,j],k)=>a[i][j]===1&&Number.isInteger(weights[k])&&weights[k]>=0));
+ for(let rows=1;rows<1<<17;rows++){
+  let banned=0,mass=0;
+  for(let i=0;i<17;i++)if(has(rows,i))banned|=bad[i];
+  for(let k=0;k<points.length;k++){let [i,j]=points[k];if(has(rows,i)&&!has(banned,j))mass+=weights[k]}
+  maximum=Math.max(maximum,mass)
+ }
+ requireThat(maximum*9<total&&choices.length===10);
+ $('proof').innerHTML='<b>Ten pickups are necessary.</b>One pickup reaches at most '+fmt(maximum)+' units of weight. Nine reach at most '+fmt(9*maximum)+'. The required sites carry '+fmt(total)+', leaving a gap of '+fmt(total-9*maximum)+'.';
+ $('proof').hidden=false
+}
+$('run').onclick=check;$('pick').oninput=pickups;$('step').oninput=$('flip').oninput=fold;fold();pickups()
+</script></body></html>

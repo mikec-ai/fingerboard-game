@@ -3,12 +3,16 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T19:01:40.361Z'
+  at: '2026-12-14T19:35:50.459Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
+
+## Logarithmic height for arbitrary words
+
+[Current result and offline kit](signals/height.md) · [Worked examples](../artifacts/crease-sixteen-marks-and-ten-pickups.md) · [Independent challenge](signals/height/review.md) · [Study 019 manuscript](signals/height/paper.md) · [Neutral-atom evidence](signals/height/atoms.md). On 14 December a written proof reached Θ(n/log₂ n + n/R + n/K) for the strict complete-reset worst case. This would close the earlier height gap. The capped result awaits formal verification. The finite search lost four comparisons. The separate pickup study certified all 161 retrievable optima, including 32 published timeouts, without reducing the feasible counts.
 
 ## Sharp synthesis, coordinated errors and precision
 
@@ -16,7 +20,7 @@ superbee_updated_by: openai/codex
 
 ## Global height and transfer from Study 019
 
-[Latest results](signals/thickness.md) · [Lean compiler and approximation](signals/thickness/readout.md) · [Illustrated guide](../artifacts/crease-what-survives-the-fold.md) · [Source](https://github.com/mikec-ai/fingerboard-game/tree/f16a94409a92fdd60faa5359b7502ce329bf16c0/crease/signals/stack). Logarithmic global height suffices at order n/log n cost for every fixed repeating pattern and finite-dimensional rotation signals on a fixed rectangular grid. The unrestricted word case has a residual iterated-logarithm gap. Under hinge 32 and stack 256 the strict uniform 100,000-site program improved from 11,450 to 9,248 turns.
+[Earlier stack results](signals/thickness.md) · [Lean compiler and approximation](signals/thickness/readout.md) · [Illustrated guide](../artifacts/crease-what-survives-the-fold.md) · [Source](https://github.com/mikec-ai/fingerboard-game/tree/f16a94409a92fdd60faa5359b7502ce329bf16c0/crease/signals/stack). Logarithmic global height suffices at order n/log n cost for every fixed repeating pattern and finite-dimensional rotation signals on a fixed rectangular grid. The residual iterated-logarithm gap in that construction motivated the [new selection argument](signals/height.md). Under hinge 32 and stack 256 the strict uniform 100,000-site program improved from 11,450 to 9,248 turns.
 
 Lean now checks a transfer of [Study 019](study-019.md) to integer reflection classifiers and a finite Hamming obstruction. A separate hand count extends the matching lower bound to arbitrary real output weights on a grid. The proposed large-size error law depends on the earlier tuple lemma. [Claude’s carried source review](claude/entropy-referee.md) and [independent Lean audit](claude/lean-019-audit.md) are in. Earlier status sections below describe their dates and models.
 
