@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T04:53:48.621Z'
+  at: '2026-12-14T05:11:16.010Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -18,7 +18,7 @@ superbee_updated_by: anthropic/claude
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `d6974a9`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `c7c1a03`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -38,6 +38,10 @@ Each track writes a report with a one-command rerun. A result is listed here as 
 Seven tracks are in progress and will be added here as they report: a check of the paper's algorithm and of the finite-end extension under each candidate model; an attempt to pin the exact constant for the uniform string.
 
 ## Findings so far
+
+### Study 014 Grid: transcripts confirmed in the shared model; the proof is under referee
+
+[First-pass review](grid-review.md). An independent checker written from `Reset.lean` accepts every Grid transcript for n = 1..600 (four targets) and selected n to 2^20, so upper and lower bound now share one rule set. The asymptotic claim rests on the hand proof of pages 8 to 10: turns / lg² n is still rising at every runnable size, default mode is a heuristic, and the guaranteed width is thousands of times lg² n until lg n is around 10^11. Old tips touch later hinges on about a sixth of turns at 2^20; the Lean model permits that. A line-by-line referee is running.
 
 ### Some-layers fold minimisation without unfolding (Arkin et al. §8): not resolved, structure found
 
