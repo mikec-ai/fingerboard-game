@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T01:06:41.579Z'
+  at: '2026-12-14T02:14:20.390Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -24,3 +24,12 @@ Tested against source based on `b0244b6` with `npm run test:crease`. Type checki
 
 - Implemented in 19aefbe. The Chromium test compares the viewer’s evidence text against the frozen totals. This avoids bundling study data but couples the test to visible wording. If more studies appear, generate a compact summary at build time instead.
 - Keep capped folds separate from the A1 planner. Identical surviving intervals can carry different bend loads. Share a program format only after specifying how a verifier identifies the model and its cap.
+
+## 009 · Reuse the computed representation
+
+[Study](study-009.md) · [Release](009/architecture.md) · [Dyadic proof review](009/dyadic.md) · [Cut index](009/cuts.md)
+
+- `lab/limits.mjs` prepares directed reaches for fixed signs, using `mixed/linear.ts` for palindrome lengths of gaps. The rolling sign windows pass tests at and across bit boundaries. Both `lab/assigned.mjs` and `lab/cuts.mjs` use it. The vertex oracle and reference optimizer stay independent.
+- `lab/dyadic.mjs` handles one-shot and repeated queries. Reconstruction consumes the same saved decisions. The transient sweep rolls back updates. The online version uses `lab/persistent.mjs` for path copying. Single-threshold planning shares the deepest light jumps.
+- `mixed/partition.ts` gives the root and parity per mark. Counts, pin edits, minimum peak and cheapest assignment share that representation. A fixed assignment and an unassigned geometry allow different queries. A universal planner class would hide these preconditions.
+- `lab/check.mjs` runs a quick or full audit. The three portable pages, three PDFs, log and report are built from the exported source by one command. Keep timed runs separate from ordinary code tests.

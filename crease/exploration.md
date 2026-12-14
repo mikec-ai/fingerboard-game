@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T01:40:03.662Z'
+  at: '2026-12-14T02:14:20.821Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -31,3 +31,9 @@ During active parallel research, the lead designates one exploration owner. The 
 [Counting and forcing](008/exploration.md) survived [independent challenge](008/review.md). The universal schedule means a fixed geometry has one partition common to every longest history. The assignment editor now lists a minimum additional set of marks for revealing the desired full assignment, after accounting for compatible pins. This conclusion is specific to all-layer folding. Hull and Damian et al. give direct precedents for graph counting and forests in origami. A priority claim would need more evidence.
 
 The rejection-path idea remains open. Try a pair of pins with contradictory parity across two or more turns. Start with the delayed conflict preset, then perturb the path, endpoint and original widths. Require a verifier to reconstruct each claimed forced relation from valid extreme geometry. A conflict under an arbitrary successful geometry schedule may eliminate only some assignments.
+
+## 009 · Two cross-domain transfers and one testing shortcut
+
+[Repetition coding](009/repair.md) gives two prices per root after parity correction. [Tree range queries](009/dyadic.md) reduce weighted terminal pairs to rectangles on traversal orders. [Minimal forbidden factors](009/cuts.md) suggest looking for blocked sections whose two immediate trims work. Each technique required a separate argument about folding.
+
+The largest challenge reused work across every sign word of one geometry. A coordinate state carries one bit per possible word. The two bend directions filter that set. Union across hinges counts the possible words without summing overlapping histories. This exponential representation belongs in small independent tests. A separate exhaustive run with a scalar vertex oracle produced the same digest.

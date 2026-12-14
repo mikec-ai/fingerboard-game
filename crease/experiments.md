@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T01:40:35.799Z'
+  at: '2026-12-14T02:15:40.328Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -72,3 +72,15 @@ Uneven positive widths, M/V/? assignments, no unfolding. A static mirror index a
 Removing the global distance comparison preserved all 292,602 decisions while changing 89,811 answer objects. Either extreme on its own half works. The comparison-only implementation needs no width sums, so it supports exact integer widths even beyond machine word size. This is a linear comparison bound. Lean checked the full reduced decision and a geometry script common to every feasible complete labeling, separately from the radius-index proof. The TypeScript refinement and forest consequences are outside that formal theorem.
 
 The common route is longest. Its groups recover a minimum forcing set for any feasible target. All 9,754 longest histories in a separate census had the claimed coverage and partition within each geometry. The 1,756,068 forcing checks passed. An arbitrary schedule can lose words, and pins can make unrelated marks appear coupled. Independent reviewers flagged both the earlier linear conjecture and the possibility of a short prior-work corollary. No claim of priority or peer review. Source 2686b6f is local. [Recipe v0.5](project.md) now distinguishes common solution sets, exact traces and verified predicates.
+
+## 009 · From decisions to provable optima · 14 December 2026
+
+[Study](study-009.md) · [Prior work](009/prior.md) · [Counterexamples](009/challenge.md) · [Multiscale proof](009/dyadic.md) · [Cut index](009/cuts.md) · [Load and repair](009/repair.md) · [Formal scope](009/proof.md) · [Release](009/architecture.md)
+
+Source c09dea0 on the local branch. The shortest-program argument reaches O(N log² N) time and O(N log N) space even for unequal panels with fixed signs. The separate obstruction sweep indexes all sections in linear time. The common geometry schedule minimizes peak fresh-bend weight simultaneously for every nonnegative weighting. These remain candidates for independent review. Derived results reuse both earlier work and standard techniques.
+
+The greedy negative control shrank to MMMMVVM, five turns against four. Narrowing the band without changing jumps fails on MMVV at threshold two. The single threshold beat the local quadratic comparator on all five 16,384-mark fixtures but lost on two at 512. All 45 benchmark witnesses replayed. The archived timing digest is 44f2434c419d45d7231f3d4672a6e17d4bd2c615c27ce9bab528070e9c862253.
+
+The fast check runs 1,212 comparisons. In two local runs of the full cut experiment the scalar vertex reference and batched sign masks took about 58 and 4 seconds respectively including comparisons and hashing. This is a development observation, not a controlled timing study. Both gave digest da47db9bab947ba15ae13ad6314a2238e4712e8b7de5fc8ac8662dbc0c5cda5c. The [recipe](project.md) now calls for batched audits, one archived measurement source, and an integrated release from the actual zip.
+
+Clean release c09dea01f238369f4dd8813867cb55ed4196b249 passed. The exported zip has SHA-256 042239c30b2cb641c463b1b0dac1ba86a4919a54422da0ff1843f46a8aa8cf5c. The archive passed 21 A1, 31 mixed and 32 lab tests, Lean checks, three portable viewer checks in Chromium, all three PDF audits and checksum verification. The older Study 008 PDF retains one underfull line on source line 258. The new eight-page note had no underfull or overfull warnings. The separate game suite passed 148 tests. The source remains local. No deployment or external review took place.

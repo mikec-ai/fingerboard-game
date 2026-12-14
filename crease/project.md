@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.5
+title: Crease · Research recipe v0.6
 generated:
   by: openai/codex
-  at: '2026-12-14T01:40:04.591Z'
+  at: '2026-12-14T02:14:19.291Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.5
+# Crease · Research recipe v0.6
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -52,3 +52,13 @@ A footnote changed the baseline from cubic to quadratic. Check notes, preprints 
 - For a claim about every solution, try to disprove it with sets of solutions, including cases with several histories. Test the universal claim before adding fixed choices. Then vary the pins. A single witness cannot establish a count or an extremum.
 - Compare identical traces only under identical policies. Otherwise verify both witnesses, isolate the claimed invariant and try changing the representation. Reversals, width ranks and changed sign pins require different predictions.
 - Verify the published edition and ask a separate reader to argue that the contribution is already implied. Include their strongest objection. Rerun the exact archive from a clean directory, verify the manuscript against raw numbers and retain the case where the new idea loses.
+
+## v0.6 · Automate the challenge and release
+
+[Study 009](study-009.md) added a fast counterexample search, a reproducible release, and three different ways to reuse the structure of a strip. Aim for **3–10 independent advances**. Keep a candidate in the portfolio only with a precise claim, a matching benchmark or mathematical comparator, an independently checkable failure condition, and an account of how prior work could imply it. Count related corollaries once. Reserve state-of-the-art language for results that survive an external priority and correctness check.
+
+1. During changes to assigned unit solvers run `npm run crease:quick`. It compares 1,212 outputs. Pass a trusted new candidate to the [failure reducer](009/architecture.md) and preserve its smallest known failure as a regression. For other models introduce a matching negative control before optimizing.
+2. Before scaling, look for independent queries sharing one input. Group them by exact geometry or symmetry only when that preserves the result. Record the mapping back to witnesses and compare against ungrouped cases. The [obstruction challenge](009/cuts.md) batches sign words into masks and freezes the digest from independent searches.
+3. Run `npm run crease:check` for the full solver audit. Archive raw measurements once, feed both the document and the interactive comparison from them, and verify the archive digest. Keep fresh timings separate. Report easy and adverse inputs, including complete losses. A better worst-case bound may come with a worse measured implementation.
+4. At handoff run `npm run crease:release -- --out /tmp/new-directory` from a committed checkout with the listed tools. Use a new path. Verify SHA256SUMS, the actual source revision, portable pages, evidence report, limitations, and central Superbee sync. The [release contract](009/architecture.md) replaces the manual sequence of copying files, rebuilding figures, running proofs and writing checksums.
+5. Keep the next target in the [atlas](atlas.md). Distinguish a new question from a stronger answer to an old one. Keep original hypotheses, failures and later additions visible. The release gate runs on demand.

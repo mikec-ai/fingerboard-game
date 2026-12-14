@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T01:40:03.192Z'
+  at: '2026-12-14T02:14:19.861Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -43,3 +43,16 @@ A static index can serve the entire decision problem even when a fold changes th
 One can exhaust the left end and then the right. No sums of widths are needed. Each new root is a free sign before pins. A common geometry schedule maximizes the number of turns and supports a linear-time minimum forcing set. Lean proves the reduced decision and common schedule. The forest deductions, connection to layers and full optimized runtime use separate arguments.
 
 The live implementation is in the local research branch. The next bridge to formalize is from the gap test to the coordinate model, including contact exactly at the outer edge, followed by the equivalence of both directional sweeps to the specification. For human-facing explanations keep the rejection-certificate experiment in the [exploration queue](exploration.md).
+
+## Study 009 · Which structure survives each objective?
+
+[Portfolio](study-009.md) · [Single threshold](009/challenge.md) · [Multiple scales](009/dyadic.md) · [Failure witnesses](009/cuts.md) · [Partition](009/review.md) · [Prior art](009/prior.md)
+
+A single strip supports multiple queries. For fully signed strips, restriction makes the optimum monotone under trimming and makes feasibility hereditary. Two directional mirror limits per mark feed both the shortest program and the obstruction scans. For partially signed strips, a geometry-only partition with relative signs serves peak load, counts and repair. A cost table indexed only by surviving boundaries would lose promises made to unknown marks.
+
+### Next tests in order
+
+1. Try to falsify the near-linear optimization result against the full revised Uehara chapter and algorithms for shortest two-ended word derivations. Ask an external reviewer only with authorization. Close the formal gap from gap comparisons to coordinate turns and formalize the light-turn exchange, including failed searches and exact threshold crossings.
+2. Test whether inclusion-minimal obstructions can be recovered in linear or near-linear time under partial assignments. Reject merely checking opposite fixed marks. The forced relative signs of marks can persist through many turns. Begin with mixed vertex enumeration and an independently computed frontier by sliding endpoints.
+3. Reduce the extra logarithm in the optimization index. Charge all binary lifting tables, sorted events, reconstruction and retained versions. The threshold solver still beats the hierarchy on the archived 16,384-mark families. Keep the practical reference when attacking the worst case.
+4. Investigate the shortest route under a cap on simultaneous fresh-bend weight. An arbitrary history can merge partition groups. Equal surviving endpoints can hide different accumulated weights. Begin with a separation example or prove a sufficient state representation before proposing an algorithm.
