@@ -12,7 +12,11 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 | Regenerate the method comparison | `node crease/research/compare.mjs` or add `--json` |
 | Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
 
-The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Study 020’s probability argument also uses Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 and 021 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+
+## Study 021 · Selecting shifts for Fourier decay
+
+[Proof guide and verification](balance/README.md). For prescribed digit masks, Lean proves that one sequence of cyclic shifts controls every real frequency. Under an explicit population growth condition, the [limiting coefficients have power-law decay](balance/Decay.lean). The measure and dimension arguments remain separate.
 
 ## Study 020 · Entropy and the price of a fold
 
