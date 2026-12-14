@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T02:41:19.741Z'
+  at: '2026-12-14T02:51:32.955Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -102,3 +102,9 @@ The final benchmark uses 18 input rows, three methods and five warmed samples pe
 The [updated recipe](project.md) adds adaptive and immediate-success comparisons, padded failures, a mixed negative control and a replay of every interactive puzzle setting. The underlying release checks also cover past studies. No outside reviewer or device testing.
 
 Release from the committed archive passed all 28 stages and 11 checksums. Source zip SHA-256 `d345ab15365d621a3efb0d255edd86bb345bf92b91a80cc3dba0215c84538816`. All 21 A1, 31 mixed, 35 lab and 15 frontier tests passed, plus Lean, the four portable Chromium viewers and four PDF audits. The new puzzle sweep checked all 2,187 states. The older Study 008 retained the underfull line at 258. The six-page Study 010 note had no such warning. The game regression suite separately passed all 148 tests. The code stays local with no site deployment. The [atlas](atlas.md) adds a separately checked family distinguishing feasibility from minimum turns for the next experiment.
+
+## Retrospective after 010 · 14 December 2026
+
+[Assessment](retro-010.md) · [Recipe v0.8](project.md). Source be934d9, original board charter d6778a1, results through 97ad84a. The release checksums, quick suite and 8,190-word census passed from the archive. The separate diagnostic attempts two certificates on the 15 existing Study 009 timing rows. Equal and alternating signs force single-panel steps. The paperfold inputs meet the halving lower bound by repeatedly folding the left half onto the right, rounding down. All nine certified costs match each of the three archived methods. The tests abstained on the other six. On the small census, all 162 certified optima matched independent vertex search. This is a post hoc benchmark coverage check. No new speed ratio or population estimate follows.
+
+For eight unit panels and pins M????VM, enumerate all 16 full words. Replay a right fold at either 7 or 6 followed by a right fold at 4, then enumerate every legal retained-side continuation over the four remaining panels. The possible residual words are {MMM, MMV} in the first case and {MMM, MVM} in the second, with best remaining lengths two versus three. Same boundaries, depth and sign totals cannot justify caching one cost. The accompanying review kit contains the Node script and expected output, outside the frozen release. No new solver or outside review is claimed.
