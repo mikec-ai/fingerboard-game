@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { createHash } from 'node:crypto'
 import { readFileSync } from 'node:fs'
+import { patternsOfLength } from './patterns.mjs'
 import { search } from './strip/search.ts'
 import { largest, leftmostLargest } from './strip/policies.ts'
 import { twoEnds } from './strip/two-ends.ts'
@@ -16,8 +17,7 @@ let discovery
 for (let n = 1; n <= 12; n++) {
   const row = { n, cases: 2**n, greedyLoss: 0, largestLoss: 0, openingLoss: 0, checkedOpenings: 0 }
   const failures = []
-  for (let bits = 0; bits < row.cases; bits++) {
-    const s = bits.toString(2).padStart(n, '0').replaceAll('0','M').replaceAll('1','V')
+  for (const s of patternsOfLength(n)) {
     const checked = p => verify(s, p).moves.length
     const full = search(s)
     const optimum = checked(full.program())

@@ -2,6 +2,7 @@
 // Both searches keep the longer side stationary, moving the left on ties.
 // Turning the other side mirrors the result and preserves all future costs.
 import assert from 'node:assert/strict'
+import { patternsOfLength } from '../patterns.mjs'
 import { minimum } from '../oracle.mjs'
 
 // Concrete search. Cache geometry across patterns of a given length. Leave
@@ -114,8 +115,7 @@ export function measureCapacity() {
   let patterns = 0, cases = 0, disagreements = 0, witness, firstDoubling, firstMismatch
   for (let n = 1; n <= maxBends; n++) {
     const root = chains(n)
-    for (let i = 0; i < 2**n; i++) {
-      const pattern = i.toString(2).padStart(n,'0').replaceAll('0','M').replaceAll('1','V')
+    for (const pattern of patternsOfLength(n)) {
       const costs = vertexCosts(pattern)
       const concrete = costs(root)
       assert.equal(concrete[1], n, pattern)

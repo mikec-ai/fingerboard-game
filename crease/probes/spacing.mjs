@@ -1,3 +1,5 @@
+import { patternsOfLength } from '../patterns.mjs'
+
 // A1 viable left openings. Signs and hinge positions in the proof are 1-based.
 // A hinge h needs room for h panels on each side. Its h-1 mirrored sign
 // pairs must be opposite. Deliberately independent of the planner's cache.
@@ -34,8 +36,7 @@ export function measureSpacing() {
   const maxBends = 16
   let patterns = 0, triples = 0, equalities = 0
   for (let n = 1; n <= maxBends; n++) {
-    for (let mask = 0; mask < 2**n; mask++) {
-      const pattern = mask.toString(2).padStart(n, '0').replaceAll('0','M').replaceAll('1','V')
+    for (const pattern of patternsOfLength(n)) {
       patterns++
       const sizes = leftSizes(pattern)
       // Count every triple, including nonconsecutive sizes. If y=c-b<a,

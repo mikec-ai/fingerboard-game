@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
+import { patternsThrough } from '../patterns.mjs'
 import { batch, canonical } from '../strip/shared.ts'
 import { verify } from '../strip/verify.ts'
 import { minimum } from '../oracle.mjs'
@@ -15,8 +16,7 @@ function signature(s) {
 test('one decision per signature, matching independent shortest costs', () => {
   const solver = batch()
   const classes = new Map()
-  for (let i = 2; i < 8192; i++) {
-    const s = i.toString(2).slice(1).replaceAll('0','M').replaceAll('1','V')
+  for (const s of patternsThrough(12)) {
     const label = signature(s)
     const { key } = canonical(s)
     if (classes.has(label)) assert.equal(classes.get(label), key)
@@ -51,8 +51,7 @@ test('ablate both symmetries on the entire batch with the same recurrence', () =
     return {key: reverse < s ? reverse : s, mirrored: reverse < s}
   })
   const both = batch()
-  for (let i = 2; i < 8192; i++) {
-    const s = i.toString(2).slice(1).replaceAll('0','M').replaceAll('1','V')
+  for (const s of patternsThrough(12)) {
     const costs = [raw, parity, mirror, both].map(b => verify(s,b.solve(s)).moves.length)
     assert.equal(new Set(costs).size, 1, s)
   }

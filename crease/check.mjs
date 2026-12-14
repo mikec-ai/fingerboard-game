@@ -2,6 +2,8 @@ import {verify} from './strip/verify.ts'
 import {chromium} from 'playwright'
 import assert from 'node:assert/strict'
 import {readFileSync} from 'node:fs'
+const { rows } = JSON.parse(readFileSync(new URL('studies.json', import.meta.url)))
+const total = key => rows.reduce((sum, row) => sum + row[key], 0).toLocaleString('en-US')
 const browser=await chromium.launch({executablePath:process.env.CHROMIUM || '/usr/bin/chromium',args:['--no-sandbox']})
 try{
   for(const width of [320,390,844,1200]){
@@ -11,6 +13,8 @@ try{
     await page.setContent(readFileSync(process.argv[2],'utf8'))
     const read=id=>page.locator('#'+id).textContent()
     assert.equal(await read('cost1'),'4 folds')
+    const evidence = await page.locator('footer').textContent()
+    for (const key of ['cases','greedyLoss','largestLoss']) assert.ok(evidence.includes(total(key)))
     await page.screenshot({path:'/tmp/crease-'+width+'.png',fullPage:true})
     for(let i=0;i<4;i++)await page.tap('#next')
     assert.equal(await read('made1'),'Complete ✓')
