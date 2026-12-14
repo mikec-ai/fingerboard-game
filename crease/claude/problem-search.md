@@ -9,7 +9,7 @@ description: >-
   focused follow-up recommended.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T18:57:58.981Z'
+  at: '2026-12-14T19:05:09.402Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Problem-first search: where practitioners state a bottleneck of this shape
@@ -61,3 +61,17 @@ In five unrelated fields the stated problem has the same shape: an operation tha
 
 ## Lead's recommendation
 One focused attempt, not another campaign: the row-constrained DNA synthesis problem of Moav–Gabrys–Yaakobi (binary gap 2.03L versus 7L/3; general q gap (q+1)L/2 versus (q+3)L/2; arrays with more than two strands per row deferred). It is small, exactly posed, open as of 2026, and of the kind this project's agents have been good at (exhaustive small cases, then a proof). Any outcome is checkable, and a result would land in an active community. Second choice: layout co-design for AOD rectangle covers.
+
+## Full agent reports
+
+[DNA synthesis and storage](problem-search/dna.md) · [addressing and control](problem-search/address.md) · [computing systems](problem-search/systems.md) · [storage media](problem-search/storage.md) · [chemistry and materials](problem-search/chem.md) · [robotics](problem-search/robot.md) · [stacked and folded products](problem-search/stack.md) · [chip patterning](problem-search/litho.md). Also in the repository under `crease/claude/problem-search/reports/`.
+
+## What this project has that could inform the DNA synthesis scheduling problem
+
+Nothing proved here applies to it as stated. Three things are relevant, in decreasing order of concreteness.
+
+1. **The capped-operation floor and how to prove it.** The row constraint ("at most one strand per row may append per cycle") is a cap on how many members of a group one operation may serve. [The layers track](ambitious.md) proved for folding that a cap of K per operation with forced pairing gives exactly n/⌊K/2⌋, by turning the program into a one-dimensional game whose optimum is a rigorous lower bound and matches exhaustive data. The same recipe fits their problem: for two binary strands the trivial bound is 2L and the truth lies in [2.03L, 7L/3]; the loss comes from cycles where both strands want the same symbol and only one may take it, or neither wants it. A potential or game argument over the pair (next symbol of strand 1, next symbol of strand 2, cycle parity) is the natural route to closing the gap.
+2. **The toolchain.** Their quantity is the long-run average cost of a small Markov decision process. Exact dynamic programming for moderate L, exhaustive optimal offline schedules for all pairs of short strands, then a conjectured constant and a proof, optionally in Lean, is what this project's agents have done repeatedly (`fold-compress/exact.c`, the game bounds, `credits`). The offline lower bound 2.03L and the look-ahead upper bound 7L/3 can both be checked and probably tightened by direct computation before any theory.
+3. **Exclusion constraints and arrangement.** The stated physical reason for the row constraint is coupling between nearby sites, i.e. the set of sites activated in one cycle must avoid certain neighbouring pairs. That is an independent-set (hard-core) constraint on each cycle's activation pattern. Codex's new [synthesis campaign](../signals/synthesis.md) computes costs under exactly such "neighbours cannot both…" constraints (the golden-mean value 1 − log₂φ = 0.3058) and shows that the ARRANGEMENT of responsibility matters: contiguous groups cost nothing extra, alternating groups cost much more. For DNA arrays the analogous question is which strands should share a row or sit next to each other, a layout choice the Moav–Gabrys–Yaakobi model fixes in advance. A capacity-per-cycle computation in the style of Lenz et al., with an exclusion constraint and a free layout, is a well-posed next question that combines their model with this project's two newest ideas. This link is the lead's observation; neither side has stated it.
+
+What does NOT carry over: every sharp theorem of this project relies on reflection (mirror pairing, dilation, Hilbert cubes). Their operation has no reflection and no overwrite, so the constructions and constants are theirs to find.
