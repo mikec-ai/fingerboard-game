@@ -1,5 +1,7 @@
 # Crease 021 · Selecting shifts for Fourier decay
 
+**Follow-up.** [Study 022](Measure.md) identifies the limit with a probability measure and proves a quantitative avoidance example of exact Hausdorff dimension 1/2. This page describes the coefficient argument in isolation.
+
 [Limit theorem](Decay.lean) · [Nested construction](Tower.lean) · [One step](Increment.lean) · [Internal review](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/021/review.md)
 
 Divide a unit interval into equal cells. Inside each occupied cell, keep the children specified by a set of digits. Each parent can rotate that set around its own list of children. Can we select these rotations to make the Fourier coefficients small at high frequencies?
@@ -49,4 +51,4 @@ python3 -B crease/balance/verify.py --mathlib /path/to/mathlib4 \
 python3 -B crease/balance/check.py
 ```
 
-The verifier recompiles in a temporary directory, audits axioms, and replays 109 local safe declarations including 68 theorems against the trusted external build. The numerical script independently recomputes endpoint sums after greedy selection. It also checks a shared-shift counterexample with exact arithmetic and tries smaller meshes. The alternative sampling argument remains a [separate experiment](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/021/exploration.md).
+The verifier recompiles in a temporary directory, audits axioms, and replays the local safe declarations against the trusted external build. The [frozen Study 021 revision](https://github.com/mikec-ai/fingerboard-game/tree/3992127a3a63e7a245d1e9b67f36c08a1bfa5802/crease/balance) had 109 such declarations including 68 theorems. The current command also builds the [follow-up](Measure.md#reproduction). The numerical script independently recomputes endpoint sums after greedy selection. It also checks a shared-shift counterexample with exact arithmetic and tries smaller meshes. The alternative sampling argument remains a [separate experiment](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/021/exploration.md).

@@ -12,11 +12,15 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 | Regenerate the method comparison | `node crease/research/compare.mjs` or add `--json` |
 | Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
 
-The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 and 021 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 022 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+
+## Study 022 · Three points, one gap
+
+[Proof guide](balance/Measure.md) · [Interactive example](balance/Spacing.html) · [Theorem](balance/Half.lean). Lean verifies a compact set of Hausdorff dimension 1/2 and a probability measure with subcritical Fourier decay. Every three equally spaced targets of gap r have at least one target at distance ≥ r/14 from this set.
 
 ## Study 021 · Selecting shifts for Fourier decay
 
-[Proof guide and verification](balance/README.md). For prescribed digit masks, Lean proves that one sequence of cyclic shifts controls every real frequency. Under an explicit population growth condition, the [limiting coefficients have power-law decay](balance/Decay.lean). The measure and dimension arguments remain separate.
+[Proof guide and verification](balance/README.md). For prescribed digit masks, Lean proves that one sequence of cyclic shifts controls every real frequency. Under an explicit population growth condition, the [limiting coefficients have power-law decay](balance/Decay.lean). Study 022 connects this to a measure and computes the dimension for fixed masks.
 
 ## Study 020 · Entropy and the price of a fold
 

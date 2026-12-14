@@ -1,9 +1,10 @@
-"""Rebuild Study 021 with Lean and Mathlib v4.19.0 and replay local proofs.
+"""Rebuild Studies 021 and 022 with Lean and Mathlib v4.19.0 and replay local proofs.
 
 Run python3 -B verify.py --mathlib /path/to/mathlib4 --require Namespace.theorem
 Repeat --require for additional checkpoints. The pinned external build is trusted.
 """
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from graphlib import TopologicalSorter
 import json
 import os
@@ -73,7 +74,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--mathlib', required=True, type=Path)
     parser.add_argument('--require', action='append', default=[])
+    parser.add_argument('--jobs', type=int, default=1, help='concurrent Lean builds, two threads each')
     args = parser.parse_args()
+    if args.jobs < 1:
+        parser.error('--jobs must be positive')
     root = args.mathlib.resolve()
     env = {k: v for k, v in os.environ.items() if k not in ('LEAN_PATH', 'LEAN_SRC_PATH', 'LEAN_SYSROOT')}
 
@@ -98,7 +102,7 @@ def main():
         imports = re.findall(r'(?m)^[ \t]*import[ \t]+(\S+)', source)
         graph.add(name, *(m for m in imports if m in files))
     print(version, 'Mathlib', PIN, flush=True)
-    with TemporaryDirectory(prefix='crease-021-') as tmp:
+    with TemporaryDirectory(prefix='crease-balance-') as tmp:
         env['LEAN_PATH'] = os.pathsep.join([tmp, *(str((root / p).resolve()) for p in paths if p)])
 
         def run(*cmd, source=None):
@@ -108,9 +112,19 @@ def main():
                 raise SystemExit(f'Lean rejected {cmd}\n{proc.stdout}')
             return proc.stdout
 
-        for name in graph.static_order():
+        def build(name):
             (Path(tmp) / (name + '.lean')).write_text(files[name])
-            print(name, run('-o', name + '.olean', name + '.lean').strip(), flush=True)
+            return run('-o', name + '.olean', name + '.lean').strip()
+
+        # Only independent modules share a build batch. Keep log order stable
+        # and retain a single fresh replay of the entire declaration inventory.
+        graph.prepare()
+        with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+            while graph.is_active():
+                batch = graph.get_ready()
+                for name, report in zip(batch, pool.map(build, batch)):
+                    print(name, report, flush=True)
+                graph.done(*batch)
         imports = ''.join(f'import {name}\n' for name in files)
         audit = AUDIT.replace('@MODULES@', json.dumps(list(files))).replace(
             '@REQUIRED@', json.dumps(args.require, ensure_ascii=False))
