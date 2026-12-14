@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crease 018 • Paying only for new creases</title>
+<style>
+*{box-sizing:border-box}
+:root{color:#162f32;background:#f6f4ed;font:16px/1.47 system-ui,sans-serif;--sea:#046756;--fire:#ab401c}
+body{max-width:976px;margin:auto;padding:clamp(15px,4vw,48px)}
+header,.line,.controls,nav,footer{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header,footer{padding:10px 0;border-top:1px solid #8f9b91}
+small,.label,header{font:600 11px/1.4 system-ui;letter-spacing:.115em;text-transform:uppercase}
+h1{font:normal clamp(33px,6.2vw,63px)/1.03 Georgia,serif;letter-spacing:-.045em;margin:.45em 0 .25em}
+p{margin:10px 0 20px;max-width:72ch}
+nav{background:#e7e7dd;padding:4px;gap:2px;border-radius:9px}
+button{font:inherit;font-weight:600;color:inherit;background:none;border:none;padding:10px 16px;border-radius:6px;cursor:pointer}
+button:hover{background:#ffffff65}
+button[aria-pressed=true]{color:white;background:#173639}
+button:focus-visible,input:focus-visible{outline:3px solid #ef9752}
+article{background:#fffef9;border:1px solid #ced3c6;border-radius:15px;margin:16px 0;padding:clamp(12px,3.2vw,32px);box-shadow:0 9px 25px #28433009}
+#summary{font:normal clamp(21px,4.1vw,38px)/1.3 Georgia,serif;letter-spacing:-.02em}
+.new{color:var(--sea)}.old{color:var(--fire)}
+#plot{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(3px,1.1vw,10px);margin:22px 0 12px}
+.mark{position:relative;display:grid;place-items:center;background:#f1f0ec;color:#65716e;border:1px dashed #caccc4;min-height:clamp(39px,6.5vw,61px);border-radius:6px;font:600 clamp(11px,2vw,17px)/1 monospace;padding:5px 0}
+.mark.new{background:#d9ede5;color:var(--sea);border:1px solid #add6c7}
+.mark.old{background:#fde6d7;color:var(--fire);border:1px solid #edc1a5}
+.mark svg{width:24px;height:14px}
+.mark.hot{outline:2px solid currentColor;outline-offset:-2px}
+#legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px}
+#legend span:before{content:'● ';font-size:15px}
+input{accent-color:var(--sea);min-height:32px;margin:0;cursor:pointer}
+#turn{display:block;width:100%;margin:10px 0 0}
+#ticks{display:flex;justify-content:space-between;font-size:12px;color:#51605e;margin:0 4px 16px;font-variant-numeric:tabular-nums}
+.line{align-items:baseline;flex-wrap:wrap}
+#status{min-height:3.2em;margin:10px 0 5px}
+label{cursor:pointer;display:flex;gap:8px;align-items:center;font-size:14px}
+#wrong{width:18px}
+#message{font-size:14px;line-height:1.55}
+#message.bad{color:var(--fire);font-weight:600}
+footer{color:#526159;font-size:12px}
+@media(max-width:620px){.controls{align-items:stretch;flex-direction:column}.controls button{font-size:14px;padding:10px 8px;flex:1}.mark svg{height:10px}#status{min-height:5.2em}p{font-size:14px}#legend{gap:9px;font-size:12px}#ticks{font-size:10px}}
+</style>
+<header><b>CREASE &nbsp; / &nbsp; 018</b> <span>Replay &nbsp;·&nbsp; 12,288 marks</span></header>
+<h1>One fold, six valleys</h1>
+<p>Each label follows a point on the original strip. Four folds bring six regions together. The next three folds each write six valleys. Watch what happens when a point already has the right sign.</p>
+<div class="controls"><nav aria-label="Correction batch">
+<button>Batch 1</button><button>Batch 2</button><button>Batch 3</button></nav>
+<label><input type="checkbox" id="wrong"> Try an equal final jump</label></div>
+<article>
+<div class="line"><div id="summary" aria-live="polite"></div><small id="title"></small></div>
+<div id="plot"></div>
+<div id="legend"><span class="new">New valley</span><span class="old">Already correct</span><span>Waiting</span></div>
+<input type="range" aria-label="Turn number" id="turn" min="1" max="7" value="7" step="1">
+<div id="ticks"></div>
+<div id="status" aria-live="polite"></div>
+</article>
+<div id="message"></div>
+<p style="font-size:13px;color:#485c58">The table follows only the requested valley sites. Each final fold also creates six mountains on sites reserved for later repair. The strip opens flat between batches and keeps the last sign at each mark.</p>
+<footer><span>Actual program with smaller test parameters</span><span>Strict folds · Offline</span></footer>
+<script>
+const rows=__DATA__;
+const $=id=>document.getElementById(id);
+const buttons=[...document.querySelectorAll('button')];
+let batch=2;
+function draw(){
+ const data=rows[batch], n=Number($('turn').value), bad=$('wrong').checked;
+ const illegal=bad&&n===7;
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',batch===i));
+ const axes=data.axes.slice();if(bad)axes[6]=data.bad;
+ let fresh=0, reused=0;
+ $('plot').innerHTML=data.forward.map((row,i)=>row.map(x=>{
+    const seen=i+5<=n&&! (illegal&&i===2), old=data.reused.includes(x);
+    if(seen)old?reused++:fresh++;
+    return '<div class="mark '+(seen?old?'old':'new':'')+(seen&&n===i+5?' hot':'')+'" title="Turn '+(i+5)+'"><svg viewBox="0 0 28 14" fill="none" stroke="currentColor" stroke-width="2"><path d="'+(seen?'M1 2 L14 11 L27 2':'M1 7 H27')+'"/></svg>'+x+'</div>';
+ })).flat().join('');
+ $('summary').innerHTML='<span class="new">'+fresh+' new</span> &nbsp;·&nbsp; <span class="old">'+reused+' reused</span>';
+ $('title').textContent='Turn '+n+' of 7';
+ $('ticks').innerHTML=axes.map((h,i)=>'<span style="font-weight:'+(n===i+1?800:400)+'">'+h+'</span>').join('');
+ const label='<b>Axis '+axes[n-1]+'.</b> ';
+ $('status').innerHTML=label+(illegal?'<span class="old">Rejected. A previously folded tip is on this hinge. The last six writes cannot be made.</span>':n<=4?'Setup fold '+n+' bends '+data.counts[n-1]+' material '+(n===1?'point':'points')+'. The requested valleys will be written on turns 5 through 7.':'Six requested valleys and six opposite signs. '+(batch===2?'Site '+data.reused[n-5]+' was already correct after batch 1.':'All six valleys in this row are new.'));
+ $('message').className=bad?'bad':'';
+ $('message').textContent=bad?'The final jump is now 6, equal to the previous jump. The earlier fold lands exactly on the next axis. Compare the last turn with this option off.':'The final three jumps are 1, 6 and 12. Each longer jump clears the previous fold. In batch 3, three of the 18 valley sites also appear in batch 1, so this phase resolves 15 new requests.';
+}
+buttons.forEach((b,i)=>b.onclick=()=>{batch=i;draw()});
+$('turn').oninput=draw;
+$('wrong').onchange=draw;
+draw();
+</script>
+</html>

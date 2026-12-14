@@ -14,6 +14,10 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 018 · Paying only for new creases
+
+[Independent proof review, construction and reproduction](referee/README.md). The proposed sharp bound is (1+o(1)) n/log₂ n turns for the hardest binary targets in the strict complete-reset model. A weighted average of symmetric pairs and a binomial count give a new hand argument. Lean verifies the finite mass inequalities. Build the interactive example with `python3 -B crease/referee/viewer.py /tmp/Folds.html`.
+
 ## Study 017 · Folding by the golden ratio
 
 [Proof, implementation and replay guide](strict/README.md). A Fibonacci sequence of whole-side folds and an irrational rotation give a proposed strict Θ(log² n) construction for uniform and alternating signs with complete resets. Lean verifies the two geometric endings. The rotation and scheduling proof is written separately. Build the viewer with `node crease/strict/golden/build.mjs /tmp/Golden.html` and run `sh crease/strict/verify.sh` for the combined audit.

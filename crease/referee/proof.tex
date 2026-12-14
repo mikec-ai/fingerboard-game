@@ -1,0 +1,223 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.93in,right=.93in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Paying only for new creases},pdfauthor={Crease research project}]{hyperref}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\definecolor{ink}{HTML}{142D31}
+\definecolor{accent}{HTML}{B14625}
+\definecolor{sea}{HTML}{086A5F}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 018 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Internal research draft \quad / \quad Strict whole-side folding with complete resets}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{endpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\begin{document}\color{ink}\raggedbottom
+\titleline{Paying only for new creases}
+\tagline{A shorter argument for the proposed sharp universal bound}
+
+Start with a flat strip. Prescribe a mountain or a valley at each site from 1 to $n$. How many paid turns suffice even for the hardest prescription?
+
+\claim{Proposed theorem} In the model below, if $F(n)$ is the largest of these minima,
+\[
+                    F(n)=(1+o(1))\,n/\lg n .
+\]
+Here $\lg$ denotes base two. The upper bound has a deterministic polynomial-time construction. This is a hand proof for review. The signals team's \href{https://github.com/mikec-ai/fingerboard-game/blob/f19af7a/crease/signals/referee.md}{second argument} proposed this same coefficient using Fourier analysis. We give a different derivation with one weighted average, a greedy rule and a binomial count.
+
+\head{The idea in eighteen marks}
+In an actual phase on a 12,288-mark test strip, four turns bring six neighborhoods together. Each of three further turns writes six requested valleys and six opposite signs elsewhere. The chart gives the original labels of the valleys. The orange entries were already correct when this phase began.
+\begin{center}
+\begin{tikzpicture}[x=1.85cm,y=.55cm]
+\foreach \i/\row in {1/{3050,4778,4970,5018,5210,6938},2/{3056,4784,4976,5024,5216,6944},3/{3068,4796,4988,5036,5228,6956}}{
+\node[anchor=east,font=\small] at (.42,-\i) {Turn \the\numexpr\i+4\relax};
+\foreach \v [count=\j] in \row {
+\ifnum\j=3 \def\tone{accent}\else\def\tone{sea}\fi
+\fill[\tone!9] (\j-.47,-\i-.45) rectangle (\j+.47,-\i+.45);
+\node[\tone,font=\sffamily\small\bfseries] at (\j,-\i) {\v};}}
+\end{tikzpicture}
+\end{center}
+The phase is useful because it fixes fifteen new marks. Requiring all eighteen to be new would reject it. The proof gives each group a minimum number of new marks and lets their identities vary.
+
+\head{Rules and counting}
+On the infinite line, reflect one whole side of the current stack in an integer axis. Each paid turn must bend a straight crossing. Each phase starts flat. Every forward crossing (material-to-world slope $+1$) takes the chosen sign and each reversed one its opposite. No folded tip may lie on a later axis in the phase. No exterior point may bend. Complete resets to flat are free and retain each site's latest sign.
+
+Encode a turn by one of its original crossing labels, side, sense and a reset bit. These determine its axis given the preceding history. At most $\sum_{i=0}^k(8n)^i$ words cost at most $k$. For $k=\floor{(n-\sqrt n)/(\lg n+3)}$ this is $o(2^n)$. This proves the lower bound even for almost every word. Only the upper bound needs the following construction.
+
+\page{What one phase can write}{phase}
+\tagline{Two ways to multiply the number of sites reached by a turn}
+
+Work right to left first. The new coordinate at axis $p$ is $p-|x-p|$. Start with an apex $H$ and fold there. Height $z=H-x_{\rm world}$ now equals the original distance to $H$. An axis at depth $a$ updates height to $a+|z-a|$.
+
+\head{Symmetric radii}
+Choose $k$ positive even integer radii $R_i$ in strictly increasing order, $R_{i+1}\ge8R_i$, and a band $U<R_1$. After the apex, use depths
+\[
+        C_i=(R_i+R_{i+1})/2\quad (1\le i<k),\qquad R_k.
+\]
+The midpoints have just two straight crossings each. Indeed $C_i>2C_{i-1}$ with $C_0=0$, and all changes at earlier midpoints occur at heights at most $2C_{i-1}$.
+
+Before midpoint $i$ (before the final radius turn for $i=k$), the level $R_i+v$ for $|v|\le U$ has exactly one straight preimage near each $H\pm R_h$, $h\le i$, at distance $|v|$. This holds initially for $i=1$. To obtain $R_{i+1}+v$ after midpoint $i$, invert to $R_i-v$ and $R_{i+1}+v$. The latter exceeds $2C_{i-1}$ and contributes just the two untouched outer preimages. Both levels strictly straddle $C_i$. This proves the induction through $i=k$. Folding at $R_k$ thus puts identical peaks at all $H\pm R_i$. Each level $0<v\le U$ below the new top has a forward crossing $v$ left of each peak and a reversed crossing $v$ right. For $k=0$ use the original apex alone.
+
+\head{Binary refinement}
+Take positive even gaps $G_1,\ldots,G_d$, $D=\sum_iG_i$ and offsets $0=t_0<t_1<\cdots<t_h=T$. Require
+\[
+  U=D/2+T,\qquad G_i>\sum_{l>i}G_l+2T,\qquad
+  t_i-t_{i-1}\text{ strictly increasing}.
+\]
+From the current top descend successively by $G_i/2$. Each peak at $y$ splits into peaks at $y\pm G_i/2$. Indeed, inverting a distance $v$ below the new top uses distances $G_i/2\pm v$ from the preceding one, reversing the inner branch. The needed $v$ is at most $T+\sum_{l>i}G_l/2<G_i/2$, so both levels are positive and within the available band. At $v=0$ there is one straight predecessor level.
+
+Finally, fold at offsets $t_1,\ldots,t_h$ below the last top. A jump $b$ moves material at most $b$ below that axis, so the next larger jump clears it. At each offset only the left and right arms of each peak cross. Reflecting the entire construction about $H$ interchanges sides and makes the right arms forward. The phase costs $1+k+d+h$ turns.
+
+\page{Where the other signs go}{lanes}
+\tagline{Reserve two classes for future corrections}
+
+In a local interval $1,\ldots,m$, finish the sites congruent to 2 modulo 3. Handle the two lanes $X(i)=f+6i$, $f=2,5$, separately. Recurse on $3i$ and $3i-2$ in fresh phases. Scale and translate every local axis by the same embedding. A reflection about a lattice axis cannot move a point from outside the lattice onto it, so no other site bends. Each subproblem starts flat and writes every requested sign regardless of earlier ink.
+
+\head{From translations to folds}
+Pick a pivot $b$ and bases $b=b_1,b_2,\ldots,b_h$ lying on one side in order of increasing distance, with strictly increasing jumps from $b$. Let $g_i$ be the binary gaps in lane units and $r_l$ the optional symmetric radii. Write $A$ for the subset sums of the $g_i$, and $E$ for $\{\pm r_l\}$, or $\{0\}$ without radii. The intended writes have labels
+\[
+                 X(b_i+a+e),\qquad a\in A,\quad e\in E.
+\]
+Use $G_i=6g_i$, $R_l=6r_l$. For bases below $b$ take $z=2$, and for those above take $z=-1$ and reflect the phase. Use
+\[
+         H=X(b)+z+D/2,\qquad t_i=|z|+6|b_i-b|.
+\]
+The first jump is $1$ or $2$, then every jump is a multiple of six. Choose the desired sign at each tail turn and any sign at setup. The peaks from page 2 are precisely $X(b)+z+6(a+e)$, since the binary splits replace $D/2$ by arbitrary subset sums. Thus every intended write is forward. Setup axes and their preimages are 1 modulo 3, since all setup jumps are multiples of 3. Reversed arms are 0 modulo 3. Both classes will be overwritten by the recursion.
+
+\head{Initialize and repair}
+Omit any lane endpoint with $X(i)+4>m$ and write it singly. Let $N$ be the remaining count, numbered from zero. Write the majority sign throughout the lane in consecutive blocks given by the binary expansion of $N$. For a block of $2^a$ sites use binary gaps $2^{a-1},\ldots,1$ in lane units, no radii and a single offset 2 with the block's first index as pivot. Separation holds since each physical gap exceeds the sum of later gaps by six. All mirrors fit.
+
+Let $L=\floor{\lg n},\ s=\floor{\lg L}+1,\ C=L^4$. Repair minority marks in the first and last $2\ceil{N/C}+1$ positions singly. Partition the interior minority requests into pending $S$ and already repaired $R$, initially all pending. Each batch writes the minority sign on distinct sites of $S\cup R$, then moves all newly resolved sites from $S$ to $R$. Only setups and mirrors touch the deferred classes.
+
+\page{Pairing without a concentration case}{pairing}
+\tagline{The shortest interval containing a given number of points}
+
+A binary refinement needs translations of the same pattern at well-separated gaps. At one step let $m$ possible bases occupy an interval of $M$ integers. Put $q=\ceil{m/C}$. Choose the \emph{shortest} interval containing $q$ bases, of width $w$ in integers. Partitioning into $C$ pieces gives $w\le\ceil{M/C}$. Every interval of width $w$ contains at most $q$ bases, since otherwise removing one end leaves $q$ in width $w-1$.
+
+Pair the chosen bases with all bases outside the interval expanded by $8w$ on each side. At least $q(m-17q)$ ordered pairs remain. The signed differences occupy at most $M+w$ values. Choose a most frequent signed shift of magnitude at least $8w$, always starting in the chosen interval. Store its magnitude as the next gap and the lower endpoints as new bases. They fit in a single translated interval of width $w$, even for negative shift. Their number $m'$ satisfies
+\[
+                m'(M+w)\ge q(m-17q).
+\]
+Each new base works both alone and shifted, with every earlier subset sum. Iteration preserves this property. The two matched intervals are disjoint. All subsequent gaps together sum to at most $w-1$ inside the chosen lower interval, and all subsequent bases lie in it. Thus each choice of subset and final base gives a distinct translation. In physical units the present gap is at least $48w$, later gaps sum to at most $6(w-1)$ and $T\le6(w-1)+2$, proving separation.
+
+\head{One quantity controls survival}
+For $M\ge C^2$, $m\ge C$ and $C\ge64$, write $\rho=m/M$, $\rho'=m'/w$ and $\alpha=1-37/C$. Using $m\le qC\le2m$ and $w/M\le(1+1/C)/C$ gives
+\[
+   m'\ge\alpha m\rho/C,\qquad \rho'\ge\alpha\rho^2.
+\]
+Indeed the count factor is at least $(1-34/C)/(1+2/C)\ge1-36/C$ and converting to density costs a further divisor $1+1/C$. With $r$ pairings left, define
+\[
+  B_r=\frac{M(\alpha\rho)^{2^r}}{C^r}
+      =\frac{\alpha m(\alpha\rho)^{2^r-1}}{C^r}\le m .
+\]
+Direct substitution gives $B'_{r-1}\ge B_r$. Thus an initial reserve larger than $C^2$ keeps all steps valid. A density estimate alone would miss an interval shrinking too fast. The finite inequalities and their induction are checked in \texttt{Mass.lean}.
+
+\head{Many final offsets}
+Bisect the span of surviving bases at its integer midpoint, retain the half with more bases (left on ties) and record the discarded extreme until one pivot remains. Starting with $m$ bases takes at least $\lg m$ steps. At least half the extremes are on one side. If $[l,r]$ loses $r$, any later discarded right point $y$ obeys $y-b\le(l+r)/2-b\le(r-b)/2$ for the final pivot $b\ge l$. Reflect for the left. In reverse order distances therefore at least double. Greedily take increasing jumps. Only the second distance can fail, at exact doubling. Including the pivot gives at least $(\lg m)/2$ offsets.
+
+\page{Choosing radii that many centers share}{credit}
+\tagline{One weighted average replaces a search for regularity}
+
+Write $u=|S|/N$, $v=|R|/N$, $p=u+v\le1/2$. In the dense case $u\ge1/J$ use
+\[
+ J=\floor{s^{1/8}},\quad t=J^7,\quad K=8J^2,\quad
+ \tau=\frac{1-v+1/J}{u}\le2J.
+\]
+All estimates are for sufficiently large $n$. For any integer $J\le j<2J$, seek $k\le K$ radii such that many centers $c$ have all $2k$ endpoints $c\pm r_i$ in $S\cup R$ and at least $j$ in $S$.
+
+Give pending marks weight $\tau$, reusable marks weight one and all other integers weight zero. Call the weight function $f$. It sums to $N(1+1/J)$. Choose a scale $l$ uniformly in $1,\ldots,t$. Take $W=\floor{N/t^{2l}}$ and $r=|A-B|$ for independent uniform $A,B$ in $0,\ldots,W-1$. We use the distribution for averaging only. Let $Z(c)=\E[f(c-r)f(c+r)]$. For each fixed scale,
+\[
+ \sum_c\E[f(c-r)f(c+r)\mid l]
+ =\sum_y\left(\frac1W\sum_{a=0}^{W-1}f(y+2a)\right)^2
+ \ge \frac{N^2(1+1/J)^2}{N+2W}.
+\]
+Substitute $c=y+A+B$ and use Cauchy--Schwarz on at most $N+2W$ terms. Only $0\le c<N$ contribute. Both parities occur. The average of $Z$ is at least $(1+1/J)^2/(1+2/t^2)$. Since $Z\le4J^2$, at least a $1/(4J^3)$ fraction of centers eventually have $Z\ge1+1/J$ (subtract the threshold before dividing). Keep these centers.
+
+\head{Make one choice for all centers}
+In provisional draws count endpoints with multiplicity, including zero or repeated radii. After $i$ draws a surviving center with $b$ pending endpoints encountered so far has credit
+\[
+     \tau^b\max\{0,K-i-2J\max(0,j-b)\}.
+\]
+At the first $b\ge j$ freeze its credit forever and record its prefix length. A nonfrozen center disappears at any invalid pair. For a nonfrozen center with positive residual factor $w=K-i-2J(j-b)$, let $a$ be the probability both next endpoints are reusable. A valid pair with any new endpoint adds at least $2J$ to the remaining factor relative to $w-1$, even on overshoot. Thus expected next credit divided by $\tau^b$ is at least
+\[
+              (w-1)Z+2J(Z-a)\ \ge\ w+1 .
+\]
+This uses the original draw law for every center simultaneously. Frozen centers retain their credit even if a later radius would miss.
+
+\page{From average to actual folds}{composition}
+\tagline{Every retained point supplies an entire legal pattern}
+
+Exclude used scales and draws with $r<W/t$. At step $i$ the excluded probability is at most $(i+3)/t$, counting at most $2W/t+1$ choices for the second endpoint. Indeed $W_{\min}=\floor{N/t^{2t}}\gg t$ because $\lg N=L-O(s)$ as shown on page 7. The loss from zeroing excluded outcomes in the preceding per-center estimate is at most
+\[
+         K\tau^2(i+3)/t=O(J^6/t)=o(1).
+\]
+For frozen centers keep their credit fixed. Nonpositive residual factors need just nonnegativity. Hence choosing a permitted draw maximizing total next credit cannot decrease the total. A permitted draw exists since $t\gg K$. Radii from distinct scales have ratio at least $t$, and the smallest is at least $W_{\min}/t\gg N/C$, because $(2t+1)\lg t=o(s)$.
+
+Initially each retained center has credit at least $K/2$. After $K$ steps only frozen centers can have positive credit, at most $K\tau^{j+1}$ each. Grouping by first success and keeping the largest group gives a common prefix of $k$ radii for a fraction at least
+\[
+         \frac{1}{4J^3\cdot 2\tau^{j+1}\cdot K}
+               \ \ge\ \frac{1}{128J^6\tau^j}
+\]
+of all $N$ centers. Stop at that prefix and sort its radii. Each such center has $j$ or $j+1$ pending endpoints, at different positions if necessary.
+
+\head{Choose the batch size}
+Put $P=L-\floor{L/\floor{\sqrt s}}$, $B=\lg(256J^6)$ and $A=\lg\tau$. Choose $d$ maximal with $2^d(B+JA)\le P$, then $j$ maximal in $[J,2J)$ with $2^d(B+jA)\le P$. For large $n$, $1\le d\le s$. Partition the $N$ positions into cells of width $M=\ceil{N/C}$, padding the last cell. Choose one with the most successful centers from this prefix. There are at most $C$ cells. Its density $\rho$ is at least the global density divided by $1+C/N$, hence $2^d\lg(1/\rho)\le P$.
+
+For $L^{-2}\le u<1/J$, omit all radii and use $S$ directly with $M=N$, $\rho=u$, $d$ maximal with $2^d\lg(1/u)\le P$. Both cases give the following lower bound on the page 4 reserve, since $2^d=O(L)$ and $\lg M=L-O(s)$,
+\[
+ \lg B_d \ge L-O(s)-P-O(L/C)-O(s^2)\gg s^2 .
+\]
+Thus every pairing succeeds and the final fan supplies $h\ge s^2$ offsets. Each translation uses one of the retained centers. With radii, the sums of binary gaps and the span of bases are each at most $M-1$ in lane units. Hence $D/2+T\le9(M-1)+2<6r_1$. Signed copies cannot intersect, since their separation exceeds the cell width.
+
+\page{The exact cost of reuse}{cost}
+\tagline{An integer identity gives the leading coefficient}
+
+\claim{Safety at the ends} The extreme refined peaks are obtained with empty or full subset sums and the extreme signed radii. All setup bends lie between them by the inversions on page 2. Each peak has an intended site at its first offset, at distance at most two. The tail reaches at most $T$ from a peak. Since the first pairing has width at most $\ceil{N/C}$, the excluded margins on page 3 more than cover $T+2$. Thus no exterior mark bends.
+
+\claim{Charge per correction} With radii, the $h2^d$ disjoint translations fix at least $hj2^d$ pending sites at cost $1+k+d+h=(1+o(1))h$. Let
+\[
+        a(u)=\lg((1-p+u)/u)\ge1 .
+\]
+Here $A=a(u)+O(1/J)$ uniformly. Maximality gives $P/2^d<B+(j+1)A$ if $j<2J-1$ and $P/2^d<2(B+JA)$ otherwise. In either case the price per new mark is at most $(1+o(1))a(u)/P$. Without radii the corresponding price is at most $(1+o(1))2\lg(1/u)/P$. Use the common numerator
+\[
+                   a(u)+2\ind_{u<1/J}\lg(1/u).
+\]
+It can only increase as $u$ decreases. Give a batch reducing $m$ pending sites to $m-b$ the distinct ranks $m,m-1,\ldots,m-b+1$. Each rank's price at $u=i/N$ dominates the batch price, including a batch crossing the threshold.
+
+\claim{The cancellation} For $q=pN$ initial interior minority sites, extending the main charge to all $q$ ranks gives
+\[
+     \sum_{i=1}^q \lg\frac{N-q+i}{i}
+         =\lg\binom Nq\le N .
+\]
+The extra sparse charges total at most $2\lg(N^l/l!)\le 2l\lg(eN/l)=o(N)$ for $l=\floor{N/J}$, zero if $l=0$. The factorial bound follows by integrating $\ln x$ from 1 to $l$. Thus each lane costs at most $(1+o(1))N/L$ for its batches.
+
+\claim{Whole strip} Stop recursion at the least level $b$ with $(2/3)^b\le L^{-2}$. Then $b=O(s)$, and every surviving nonterminal lane has $\lg N=L-O(s)$ since each child has one third of the parent's length up to bounded rounding. There are $O(2^b)=L^{O(1)}$ nodes. The lane lengths sum to at most $n$. Leaves cost at most $n/L^2+O(2^b)$ singles. Margins, remainders below density $L^{-2}$, endpoints and initializations add $O(n/C+n/L^2+2^b L^2)=o(n/L)$. All errors are uniform. This proves the proposed bound.\hfill$\square$
+
+\page{What the audit establishes}{audit}
+\tagline{An algorithm, a hand proof and bounded tests have different roles}
+
+\claim{Effectivity} Compute $Z$ using the triangular integer weights $W$ at zero and $2(W-r)$ at $0<r<W$, with denominator $W^2$ at each scale. Use a common denominator across scales and multiply all credits by the denominator of $\tau$ to power $j+1$. Compare $2^d(B+jA)\le P$ by testing $(256J^6\tau^j)^{2^d}\le2^P$ exactly. All these integers have polynomial bit length. Scan allowed radii explicitly, one step at a time. No enumeration of radius tuples is needed. Each pairing scans a polynomial number of point pairs. Each successful batch removes at least one request. For small instances lacking the stated parameters or a valid choice, finish the lane's pending sites singly. The proof rules out such additional fallback for sufficiently large inputs.
+
+\head{What changed in the review}
+The \href{https://github.com/mikec-ai/fingerboard-game/blob/345f0e3/crease/signals/all-words.tex}{first signals draft} uses binary groups and a concentration case. We found no fatal error. Repricing that argument alone lowers its upper coefficient from 1.8 to 1.781494149. Under its exact parameters the first possible minority batch needs $6\cdot60^4(3\cdot2^{33})+6$ marks. A compressed witness checks that threshold assuming ideal storage. The 26 finite benchmark rows never exercise that batch. The asymptotic constants here are also very large.
+
+The \href{https://github.com/mikec-ai/fingerboard-game/blob/f19af7a/crease/signals/referee.md}{follow-up on the signals branch} first proposed the sharp coefficient in this project, with reusable sites and perturbed square radii. We replace the Fourier argument with weighted symmetric pairs and a first-success credit, replace concentration by shortest intervals, and price reuse with an exact binomial product. These are project comparisons. We have not established publication priority.
+
+\head{Reproduction and limits}
+\texttt{compiler.py} and \texttt{credit.py} implement the proposed construction. For the example on page 1, a smaller test schedule uses widths 12, 108, 972, three radii 4, 36, 324 and no binary refinement. The third correction phase's axes are 4993, 5113, 6073, 6937, 6938, 6944 and 6956. Changing the last to 6950 creates a forbidden contact. A second test combines three radii with a binary split. Independent replay checks the complete target in both cases. These scaled controls demonstrate the mechanism only.
+
+Lean verifies finite reserve inequalities under explicit counting hypotheses. The original packet geometry has a separate formal check. Neither verifies the new end-to-end theorem. Open questions include independent external review, useful finite thresholds and polynomial-time generation of explicit worst-order examples.
+
+\small
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf\#page=9}{Cardinal et al., \emph{Algorithmic Folding Complexity}, pp. 2--3 and 9}, ask after Theorem 4 for an all-layer analogue of their $(4+\varepsilon)n/\lg n$ upper bound. A full reset here is a reverse unfolding of the entire phase. Alternating orientations persist when a stack is reversed and each layer flips. The upper construction uses only these more restrictive moves. No claim about paper of positive thickness or finite machinery follows.
+\label{endpage}\end{document}
