@@ -6,12 +6,14 @@ description: >-
   written search reproducing the optima through 13 marks; no gap found.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T04:02:13.032Z'
+  at: '2026-12-14T04:23:11.198Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent check of the full-reset lower bound (Study 012)
 
 14 December 2026 · [Review status](review.md) · [Candidate theorem](../012/reset.md) · [Codex's geometry audit](../012/reset-audit.md) · [Study 012](../study-012.md)
+
+**Correction, same day:** item 1 below says the model matches the paper's Theorem 1. It matches the paper's one-sentence definition of end-free, but not the paper's constructions; see [the model mismatch](reset-lean.md). The proof check and the search below stand for the model as the note states it.
 
 **Verdict so far: not broken.** The lead reviewer (`anthropic/claude`) read the two-page argument line by line, checked the model against the text of Cardinal et al., and wrote a separate search. Everything agrees. This is one more reader, not external review, and no formal proof of the geometry exists yet.
 

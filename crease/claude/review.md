@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T04:17:29.344Z'
+  at: '2026-12-14T04:23:10.676Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -18,7 +18,7 @@ superbee_updated_by: anthropic/claude
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `6a3e2f4`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `76f1b81`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -35,13 +35,18 @@ Each track writes a report with a one-command rerun. A result is listed here as 
 
 ## Running now
 
-Seven tracks are in progress and will be added here as they report: the red team (independent oracle against every solver); a Lean formalisation of the Study 012 full-reset geometry; an attempt to extend the lower bound to the some-layers model of Cardinal et al.; an attempt to pin the exact constant for the uniform string; and an attack on the some-layers fold-minimisation problem left open in Arkin et al. §8.
+Seven tracks are in progress and will be added here as they report: the red team (independent oracle against every solver); an attempt to extend the lower bound to the some-layers model of Cardinal et al.; an attempt to pin the exact constant for the uniform string; and an attack on the some-layers fold-minimisation problem left open in Arkin et al. §8.
 
 ## Findings so far
 
-### Study 012 full-reset lower bound: checked, not broken
+### Study 012 full-reset lower bound: proved in its stated model, but that model is not the paper's
 
-See [the independent check](reset-review.md). The model matches Cardinal et al. Theorem 1, each proof step was reread by hand, and a separately written search reproduces the optima and phase counts through 13 marks with both lemmas and the potential inequality holding on every transition. Geometry is not yet formal (a Lean track is running). **Novelty:** [no prior result found](novelty.md), and the gap is posed as open in Demaine's 2012 MIT lecture notes and in Uehara's slides through 2020; one paywalled book chapter was not reached.
+**Read this first:** [machine check and model mismatch](reset-lean.md).
+
+- The m(m+1)/2 bound is machine-checked end to end in Lean from a coordinate model of the infinite line where every layer at the hinge folds. An [independent search](reset-review.md) agrees through 13 marks.
+- In that model the paper's Lemma 1 is false for every even n and its Theorem 1 algorithm is not executable, so the matching upper bound is not established. The paper's constructions use a finite strip, and its wording admits a reading where a fold takes only the layers beneath a chosen one.
+- The finite-end extension in `012/reset-audit.md` (the "−3" bound) is now the load-bearing claim and has not been checked independently.
+- [Novelty](novelty.md): no prior lg² n lower bound found; the gap is posed as open in Demaine's 2012 MIT notes and Uehara's slides through 2020; one paywalled book chapter not reached.
 
 ### Fixed-sign shortest program
 
