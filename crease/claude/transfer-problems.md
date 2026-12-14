@@ -10,7 +10,7 @@ description: >-
   candidate (Tian–Shang), two NEAR.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T21:53:15.717Z'
+  at: '2026-12-14T21:58:17.375Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Open questions the avoidance transfer principle might settle (search results)
@@ -65,4 +65,30 @@ Possible avenue noted: new deterministic Salem constructions (Lai–Shi–Xie, a
 
 Independently reached the same three items (Tian–Shang DIRECT but unverified; Liang–Pramanik interval families NEAR for two variables, needing a degenerate-shape extension for three or more; Cruz's Sidon question NO). New boundary noted: Shmerkin's own remark that it is unclear whether Keleti's dimension-one sets avoiding "rectangles" x, x+r, y, y+r can be made Salem is the same signed-coefficient obstruction. Restriction-sharpness, Diophantine-approximation and "Fourier decay forces patterns" literatures ask containment or regularity questions, not avoidance: no qualifying targets. Consistency check: the positive-characteristic analogue predicts Salem 3-AP-free sets at the cap-set exponent, compatible with R. Fraser's theorem.
 
-**Remaining beat (approximate/blurred patterns): pending.**
+## Approximate and blurred patterns beat (agent 2)
+
+Thin literature (Rödl–Sales has one citing paper). One new candidate, and it turns out not to need the principle.
+
+### A 2026 question that existing results already answer in the negative (lead's check)
+
+**Karamanlis–Kravaris, "Metric embeddings of cubes into dense subsets of cubes", arXiv 2603.04644, Question 10.4.** Path(1+ε, δ, k) is the least N such that every D ⊂ [N] with |D| ≥ δN contains a (1+ε)-bi-Lipschitz image of [k] (free scale r). Their Theorem 1.2: exp(Ω(k log(1/δ))) ≤ Path ≤ exp(O(k ε⁻¹ log(1/δ))). Question 10.4 asks whether the upper bound is sharp up to universal constants, i.e. whether Path = exp(Ω(k ε⁻¹ log(1/δ))) for all k, δ and 0 < ε < 0.01. (Statements read from the arXiv HTML by a fetch agent; Question 10.4 and the definitions verbatim-based, Theorem 6.1's constants not verified.)
+
+**Answer: no.** Two steps, both elementary:
+1. An η/5-approximate k-term progression (|xᵢ − (a + iλ)| ≤ (η/5)λ) is a (1+η)-bi-Lipschitz path for η ≤ 1/2: all |xᵢ − xⱼ|/|i − j| lie in [λ(1 − 2η/5), λ(1 + 2η/5)] and (1 + 0.4η)/(1 − 0.4η) ≤ 1 + η.
+2. Dumitrescu (arXiv 1004.1654, Theorem 6, 2011), with separation 1 and density δ: a δ-dense subset of [N] contains an ε′-approximate k-AP once N ≥ 2(k⌈1/ε′⌉)^j, j = ⌈log(2/δ)/log(k/(k−1))⌉ ≤ k·log(2/δ) + 1.
+
+Hence **Path(1+η, δ, k) ≤ exp(O(k · log(k/η) · log(1/δ)))**. For fixed k and η → 0 this is exp(o(k η⁻¹ log(1/δ))), so no universal constant makes the conjectured lower bound true. Numerically, with the paper's own constant 0.1: at k = 3, δ = 0.1, η = 10⁻³ the logarithm of this upper bound is about 77 against 691 for the conjectured lower bound; at η = 10⁻⁶ about 133 against 690,776. Rödl–Sales Proposition 3.7 gives the same conclusion with exponent 1 − 1/(4k log k · log(1/ε)).
+
+- The paper cites both Dumitrescu's Theorem 6 (as exp(O_ε(k log k log(1/δ))), ε-dependence suppressed) and Rödl–Sales Proposition 3.7 (as "a different proof"), but does not extract their ε-dependence. So the true dependence on ε is at most logarithmic in the exponent; the paper's ε⁻¹ comes from removing only a fraction ε/k per step.
+- **This does not use the transfer principle or anything from this project.** It is a literature observation of the kind the survey warned about, in the other direction: a recent question already settled by older work. What the principle would add is the exact δ-exponent: Path ≍_{k,ε} δ^{−1/(1−d_P)} with d_P the supremal dimension of sets avoiding (1+ε)-paths (NEAR: the path pattern is a polytope of shapes, not a product of windows).
+- Caveats: the agent could not read the paper's Section 6 verbatim; the second half of Question 10.4 (growth in k for fixed distortion C) is untouched.
+
+Other items on this beat: Tian–Shang again (the agent flags that "nontrivial" may allow coincident coordinates for three or more variables, which would break the gap floor: check the definition before claiming a direct fit); Fraser's logarithmic-density bound for integer sets avoiding approximate k-APs (arXiv 1809.01409, Lemma 2.3), which the N^d law would sharpen to the exact exponent; Fraser–Yu, Yavicoli, Erdős-similarity variants, Lafont–McReynolds: no fit. DeepMind's December 2026 Lean formalisation of Rödl–Sales confirms its main theorems with parameter-range errata and lists no open problems.
+
+## Summary after all four beats
+
+- **Direct, inside the family:** Tian–Shang's finite rational approximate-zero problem (definition to be checked); Salem version of Keleti's single-pattern theorem (corollary of Theorem 2).
+- **Near:** intervals of forbidden weights (sandwich); bi-Lipschitz paths (non-product shapes); three or more variables with collisions.
+- **Boundaries with known obstructions:** countable lists; two-sided/Sidon/rectangle equations (cap 1/2); positive characteristic (cap sets); no width floor.
+- **By-product:** Karamanlis–Kravaris Question 10.4 (first half) is answered negatively by Dumitrescu 2011 / Rödl–Sales 2021.
+- **Conclusion:** within one-dimensional, one-sided convex linear patterns the principle is close to a complete answer. No stated question outside that family was found that it settles as it stands. Reach beyond it depends on the extensions now being attempted (higher dimensions, exact patterns, degenerate shapes).
