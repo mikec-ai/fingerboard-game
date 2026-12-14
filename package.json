@@ -19,7 +19,8 @@
     "test:crease:ui": "node crease/export.mjs /tmp/Crease-Lab.html && node crease/check.mjs /tmp/Crease-Lab.html",
     "test:crease:mixed": "tsc -p crease && node --test crease/mixed/*.test.ts crease/mixed/*.test.mjs && node crease/mixed/census.mjs",
     "test:crease:mixed:ui": "node crease/mixed/demo/export.mjs /tmp/Crease-Mirror.html && node crease/mixed/demo/check.mjs /tmp/Crease-Mirror.html",
-    "test:crease:mixed:lean": "node crease/proof/check-mixed.mjs"
+    "test:crease:mixed:lean": "node crease/proof/check-mixed.mjs",
+    "test:crease:decision": "node crease/proof/check-decision.mjs"
   },
   "dependencies": {
     "three": "0.187.0"

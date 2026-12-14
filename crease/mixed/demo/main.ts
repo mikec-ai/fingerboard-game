@@ -1,3 +1,4 @@
+import './routes.ts'
 import './comparison.ts'
 import { assignments } from '../assignments.ts'
 import { linear } from '../linear.ts'

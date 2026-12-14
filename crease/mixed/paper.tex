@@ -1,0 +1,278 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=0.95in,right=0.95in,top=0.93in,bottom=0.96in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,citecolor=teal,
+ pdftitle={A universal folding schedule for mixed strips},
+ pdfauthor={Crease research project}]{hyperref}
+\definecolor{ink}{HTML}{102F30}
+\definecolor{sea}{HTML}{166956}
+\definecolor{clay}{HTML}{A04421}
+\definecolor{mist}{HTML}{E1F1EB}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{sea}\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 008 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Research draft for independent review \quad / \quad Mixed strips}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{clay}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\sides}{\{\mathrm{M},\mathrm{V}\}}
+\newcommand{\subhead}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\newcommand{\citep}[2]{\hyperlink{ref#1}{[#1, #2]}}
+\newcommand{\reference}[2]{\par\hangindent=2em\hypertarget{ref#1}{\makebox[2em][l]{[#1]}}#2\par}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\begin{document}\color{ink}\raggedbottom
+\pdfbookmark[0]{A universal folding schedule for mixed strips}{title}
+\titleline{A universal folding schedule for mixed strips}
+\tagline{ONE DIMENSION \quad / \quad ALL LAYERS \quad / \quad PARTIAL MOUNTAIN AND VALLEY LABELS}
+
+\textbf{Abstract.} A strip must bend at every marked point. Some bends have a prescribed sign. We give a linear-time decision and witness algorithm using only comparisons of individual panel widths. The algorithm specializes an earlier exchange argument to either end and maintains a static palindrome index. On feasible geometry, one schedule of hinges works for \emph{every} feasible assignment of signs. If it has $c$ turns, there are exactly $2^c$ feasible complete assignments before pins, and no successful schedule takes more turns. A forest gives minimum forcing sets and constant-time updates to the count exponent. Lean verifies an executable decision procedure and the common-schedule theorem for the reduced integer model. We distinguish these proofs from the complexity argument and implementation tests.
+
+\head{Why the choice of hinge matters}
+Consider four equal panels with three marks. Read their signs in original order. A turn through all layers gives each crossing layer the same bend in the world frame. A flipped layer therefore receives the opposite sign in its own frame.
+
+\begin{center}
+\begin{tikzpicture}[x=1.03cm,y=1cm,font=\small]
+\foreach \x/\name in {0/End first,7.7/Center first}{
+ \begin{scope}[xshift=\x cm]
+ \node[anchor=west,font=\small\sffamily\bfseries,color=sea] at (-.1,1.15){\name};
+ \foreach \i in {0,1,2,3}{\draw[fill=mist,draw=sea!65] (1.47*\i,0) rectangle ++(1.47,.66);}
+ \foreach \i/\label in {1/M,2/V,3/M}{
+  \fill[ink] (1.47*\i,.33) circle (7.7pt);
+  \node[white,font=\scriptsize\bfseries] at (1.47*\i,.33){\label};}
+ \end{scope}
+}
+\foreach \x/\id in {1.47/1,2.94/2,4.41/3}{\node at (\x,-.33){turn \id};}
+\foreach \x/\id in {1.47/2,2.94/1,4.41/2}{\node at (7.7/1.03+\x,-.33){turn \id};}
+\draw[thick,clay] (7.7/1.03+1.47,.66) to[bend left=25] (7.7/1.03+4.41,.66);
+\node[sea] at (2.94,-.97){3 turns $\cdot$ 8 words $\cdot$ MVM succeeds};
+\node[clay] at (7.7/1.03+2.94,-.97){2 turns $\cdot$ 4 words $\cdot$ MVM fails};
+\end{tikzpicture}
+\end{center}
+\textit{Figure 1.} The labels below the strip give the turn on which each mark bends. A center fold superposes the two outer marks with opposite orientations. Their two M signs cannot then be realized together. End folds leave their choices independent.
+
+\head{What the result adds}
+Akitaya et al.\ \citep{1}{Lemma 3.1} choose a plausible hinge nearest an end in physical distance. Their proof suggests an extra freedom. We can exhaust candidates from the left before trying the right. This removes all distance sums. Every strictly increasing transformation of the widths with positive outputs preserves the indexed turns and senses of the left-first planner.
+
+The 2023 article gives a cubic algorithm, sketches a quadratic one and asks about further optimization on p.~1036. Earlier work already supplies much of the argument. In particular, the 2020 paper explicitly conjectures an extension to partial signs. Section 7 discusses the possibility that linear time is implicit in those papers. We make no priority claim.
+
+\vfill
+{\small\itshape Prepared with AI coding and research agents. This draft has undergone internal adversarial checks. Independent expert review, priority assessment and physical testing remain open.}
+
+\subhead{2\quad The model and its reduction}{model}
+\tagline{PAIRS MATCH STRICTLY INSIDE THE OVERLAP \quad / \quad EDGE CONTACT IS FREE}
+\head{Specification}
+Let $n$ ordered marks separate $n+1$ rigid panels of positive widths $g_0,\ldots,g_n$. Write $x_0=0$ and $x_{i+1}=x_i+g_i$. Marks $1,\ldots,n$ initially carry symbols in $\{\mathrm{M},\mathrm{V},?\}$. An unknown must bend and may take either sign. A full word $s$ extends the given signs when it agrees at every prescribed mark.
+
+A turn bends all layers crossing one hinge through $180^\circ$, choosing either world sense. A layer ending at the hinge does not cross it. No turn splits a panel, undoes a bend or adds a crease. Every turn bends at least one fresh mark. There is no demand on final width or layer order. These are ideal, zero-thickness simple folds as in \citep{1}{\S3}. Reflecting the opposite side mirrors the whole result, with subsequent world senses adjusted. We therefore keep a longer side fixed, allowing either side in a tie.
+
+\head{A recursive decision problem}
+Use coordinates $a,b$ for the ends of the current strip and $h$ for an interior marked point. Let $m(u)$ indicate the presence of a mark. Call $h$ \emph{plausible} when
+\[
+  m(u)=m(v) \quad\text{whenever } a<u<h<v<b,\quad u+v=2h.
+\]
+It is \emph{valid for $s$} if also $s(u)\ne s(v)$ for every such pair of marks. A signed interval has a \emph{route} when it contains no interior mark, or some valid $h$ leaves a route on $[h,b]$ if $2h\le a+b$, or on $[a,h]$ if $2h\ge a+b$. Both options are available at equality. A mixed interval is feasible if some extending word has a route. The quantifier ranges over all choices of first hinge.
+
+\head{Why the reduced interval suffices}
+For a fixed complete assignment, a straight mark placed strictly inside an unmarked panel can never bend. Until a fold separates their positions, the two points travel together. Separating coincident points would itself require splitting the panel or moving only some layers. Likewise, two superposed straight marks must eventually bend together. Reflection reverses one orientation, requiring opposite signs on the original strip. These observations force both tests on every successful first turn.
+
+Conversely, for a valid turn the stationary strip covers the entire new projection. At every interior point covered by both sides, straight marks coincide with compatible world senses, or both sides are rigid there. A moving edge ending exactly at a mark adds no crossing layer there. Thus each stationary continuation lifts through the overlaid flap. This invariant applies again after every turn, including when several layers have accumulated. It also explains why a mark landing exactly on an endpoint is excluded from the tests. This reduction follows the strip interpretation in \citep{2}{\S4} and \citep{1}{\S3}.
+
+\begin{center}
+\begin{tikzpicture}[x=1.52cm,y=1cm,font=\small]
+\draw[sea,line width=1.7pt] (0,0) -- (7,0);
+\draw[clay,line width=1.7pt] (3,.12) -- (6,.12);
+\draw[clay,dashed,->] (0,.04) to[bend left=14] (6,.15);
+\foreach \x/\name in {0/0,2/2,3/3,4/4,7/7}{\draw[ink] (\x,-.09) -- (\x,.09);
+\node[below] at (\x,-.06){\name};}
+\foreach \x in {2,3,4}{\fill[ink] (\x,0) circle (2.3pt);}
+\draw[clay,fill=white,line width=1pt] (6,.12) circle (2pt);
+\node[below,clay] at (6,-.06){6};
+\end{tikzpicture}
+
+{\small\textit{Figure 2.} For widths $(2,1,1,3)$ turning at coordinate 3 pairs the marks at 2 and 4. The left edge reaches 6 inside the last panel. The paired marks need opposite signs.}
+\end{center}
+\vfill
+{\small\textbf{Formal boundary.} Lean starts at the recursive interval definition with natural-number coordinates. The argument connecting it to projected layers is mathematical. The independent vertex search in Section 6 tests that connection on finite inputs.}
+
+\subhead{3\quad Why either extreme preserves all words}{extreme}
+\tagline{RESTRICTION \quad / \quad REFLECTION \quad / \quad A COMMON SCHEDULE}
+
+\claim{Lemma 1} Fix a full word. An interval has a route if and only if every subinterval containing an interior mark has some valid hinge, using only marks interior to that subinterval.
+
+\emph{Proof.} Induct on a route. For the empty route the condition is vacuous. For a first hinge $h$, any subinterval containing $h$ in its interior inherits validity there because it tests fewer pairs. Subintervals of the retained side use the induction hypothesis. Reflect any subinterval on the discarded side through $h$ into the retained side. Its interior marks correspond exactly, with all signs complemented by validity of $h$. The induction hypothesis supplies a valid hinge there. Reflect it back. Complementing both signs preserves opposition. This covers intervals touching the hinge or an endpoint.
+
+Conversely take a valid hinge on the whole interval whenever marked. The condition persists on either permitted remainder. Each step removes at least that hinge, so the process ends.\done
+
+\claim{Lemma 2} An \emph{extreme} is a leftmost plausible hinge on the left half or a rightmost plausible hinge on the right half, including the midpoint. For any full word admitting a route, any extreme can be taken first with the same word.
+
+\emph{Proof.} Adapt the reflected-window argument of \citep{1}{Lemma 3.1}. For a left extreme $h$, consider $[a,2h-a]$. This interval has $h$ inside. By Lemma 1 there is a valid hinge $q$ there. The geometry is symmetric about $h$, so $2h-q$ is also plausible in that interval. We have used no symmetry of the signs. If $q\ne h$, one of these two positions lies strictly to the left of $h$. Its entire comparison window lies inside $[a,2h-a]$ and reaches the same left edge. It is therefore plausible on the whole strip, contradicting extremality.
+
+Thus $q=h$. Every pair needed for validity of $h$ lies inside the window. Lemma 1 gives a route on the retained side. Reflection proves the other case.\done
+
+\claim{Theorem 1} Repeatedly taking a geometry-determined extreme produces a single schedule of hinges and sides that works for every feasible full word. At a tie fix a side independently of signs.
+
+\emph{Proof.} Every feasible interval with an interior mark has a plausible hinge. Its least one is in the left half or all are in the right half. Apply Lemma 2 to each feasible word and repeat on the same retained interval. The converse is immediate since a successful execution is a route.\done
+
+\head{Deciding a partial word}
+Let $A_i\subseteq\sides$ be the allowed signs at a surviving mark. For the selected hinge choose any allowed sign. For each discarded mark $i$ and its stationary partner $j$, set
+\[
+ A_j\gets A_j\cap\{\overline z:z\in A_i\},\qquad
+ \overline{\mathrm M}=\mathrm V,\quad \overline{\mathrm V}=\mathrm M .
+\]
+An empty set is fatal. Necessity follows from Lemma 2. For sufficiency, extend a solution on the remainder by complementing each partner and inserting the chosen hinge sign. Reflection pairs are disjoint, so this meets every original constraint. The executable Lean reference may let empty sets propagate until their group bends. The optimized planner reports conflicts immediately.
+
+\subhead{4\quad A linear comparison algorithm}{algorithm}
+\tagline{INDEX THE WIDTHS ONCE \quad / \quad TWO MONOTONE SWEEPS}
+
+Use \emph{indices} $l,r,h$ on this page. The current interval spans boundaries $l$ through $r$, initially $0$ through $n+1$. A left turn at $h$ would consume $k=h-l$ panels. Its geometry test is exactly
+\[
+ k\le r-h,\qquad
+ g_{h-1-d}=g_{h+d}\ (0\le d< k-1),\qquad g_{h-k}\le g_{h+k-1}. \tag{1}
+\]
+Indeed, while interior marks remain on the moving side, the next mark on each side must be at the same distance. A nearer unpaired one would meet an open panel, or the stationary paper would end too soon. After $k-1$ matches the moving end must reach at most the next stationary boundary. These conditions also suffice, imply the moving side is no longer, and permit equality at the edge. For a right turn put $k=r-h$, require $k\le h-l$ and reverse the last inequality.
+
+\head{Static mirror index}
+Let $R_h$ be the number of consecutive matching pairs starting at distance zero in the original gap word. After the room test, $R_h<k-1$ rejects and $R_h\ge k$ accepts. Otherwise perform only the last comparison in (1). Folds leave a contiguous slice of the original widths. Marks may gain constraints, but no surviving gap changes.
+
+Compute all $R_h$ by the even-palindrome version of Manacher's algorithm [4]. Maintain a rightmost known window $[p-s,p+s)$. At center $h>p$, start at zero if $h\ge p+s$, otherwise at $\min(R_{2p-h},p+s-h)$. The window reflects those pairs to known equal pairs. If the reflected radius stops inside the window, its mismatch reflects too. Otherwise every further success extends the frontier. Expand to the first failure or edge, then replace the window if the right frontier advanced. At most $n$ failures and $n+1$ frontier advances suffice.
+
+\head{Algorithm 1 \enspace Left first, then right}
+{\small
+\vspace{-4pt}\begin{tabbing}
+\quad\=\quad\=\quad\=\quad\=\kill
+Build $R$. Initialize $(l,r)\gets(0,n+1)$ and allowed signs from the input.\\
+\textbf{for} direction $\delta$ in $(+1,-1)$ \textbf{do}\\
+\> $h\gets l+1$ for $+1$, or $r-1$ for $-1$\\
+\> \textbf{while} $l<h<r$ \textbf{do}\\
+\>\> \textbf{if} the geometry test passes in direction $\delta$ \textbf{then}\\
+\>\>\> Apply the sign rule on page 3. Reject on conflict. Record the turn.\\
+\>\>\> Replace $l$ by $h$ for $+1$, or $r$ by $h$ for $-1$.\\
+\>\> $h\gets h+\delta$\\
+Accept and return the recorded sequence exactly when $r=l+1$.
+\end{tabbing}\vspace{-6pt}}
+
+\claim{Theorem 2} Algorithm 1 decides feasibility and constructs a witness in $O(n)$ time and space given unit-cost indexing and exact comparisons of widths.
+
+\emph{Proof.} A success takes the first plausible candidate from its end and resumes at the next interior mark. A failed left test stays failed while $l$ is fixed and $r$ decreases, since only room can disappear in (1). Thus no left-directed test can pass during the right sweep. The same hinge may still pass from the right, as for widths $(2,1)$. Each success is extreme. Apply Theorem 1 and the sign rule. Each direction tests at most $n$ positions. Charge sign work to discarded marks, including a final prospective discard on conflict. Each mark pays once.\done
+
+{\small\textbf{Order matters.} For $(3,1,1,5,5)$ and $(4,2,2,5,5)$ with all signs free, physical priority starts at marks 2 and 4 respectively. Algorithm 1 uses $2,3,4$ on both. Rank individual widths to preserve (1). Ranking cumulative positions would erase unequal gaps.}
+
+\subhead{5\quad A longest route and a forcing set}{forest}
+\tagline{THE NUMBER OF INDEPENDENT SIGNS EQUALS THE MAXIMUM NUMBER OF TURNS}
+\head{From a schedule to a forest}
+A schedule fixes the hinges and moving sides, leaving senses free. Consider any successful schedule on the unpinned geometry, of length $t$. Make the original marks vertices. On each turn give every discarded interior mark an edge to its surviving reflected partner. Retire the hinge as a root. A partner always retires strictly later than its child. Each vertex retires exactly once, with one outgoing edge or as a root. This yields a forest with $t$ components.
+
+An edge requires opposite signs. Its endpoints describe the two current representatives, including obligations acquired from earlier turns. Conversely, a word satisfying every edge makes every scheduled turn valid, by reading the schedule in order. Root signs are independent. Every other sign is fixed by its path parity to a root. Thus a schedule with $t$ turns realizes exactly $2^t$ complete words. Equivalently, one component consists of all original marks bending together on one turn.
+
+\claim{Theorem 3} On feasible geometry let $c$ be the length of the schedule of Theorem 1. There are $2^c$ feasible full words. The largest possible number of turns is $c$. Every longest schedule realizes all feasible words and gives the same partition of the original marks.
+
+\emph{Proof.} Theorem 1 shows that the $2^c$ words realized on this schedule exhaust the feasible set. Any other successful schedule realizes a subset, so $2^t\le2^c$. Equality forces equality of sets. Two marks lie together in a component precisely when their relative sign is constant over that entire set. In different components one root can flip independently, changing that relation. Thus the partition is intrinsic, even when the directed edges or turn order differ.\done
+
+The argument uses the full feasible set \emph{before} pins. Any feasible partial or full labeling still admits the same maximum $c$. A shorter schedule can discard words, as in Figure 1. Minimizing turns is a different optimization problem.
+
+\head{Pins, counts and uniqueness}
+A prescribed sign pins its root after adjusting for parity. Conflicting pins give zero words. Otherwise, with $f$ unpinned components there are $2^f$ completions. Given a feasible target extending the pins, a set of its additional signs forces exactly that target if and only if it meets each unpinned component. Missing one allows a root flip, and hitting all fixes every root. Thus the minimum additional size is $f$. The number of minimum sets is the product of the unpinned component sizes, with empty product one.
+
+Process the discarded vertices in reverse retirement order to store the root and parity of each in linear time. Two counters per root count the two kinds of pins. Keep totals of conflicted and free roots. A change at one mark updates at most two counters and the totals in constant time. The query returns zero completions or the exponent $f$. Writing $2^f$ explicitly takes $f+1$ binary digits. Listing one minimum set by scanning unpinned roots takes $O(n)$ time.
+
+\vfill
+{\small\textbf{Example.} For widths $(2,1,1,2)$, the center is the only plausible first hinge. Mark 1 attaches to 3. The roots are 2 and 3. Fixing 1 to M forces 3 to V. Revealing 2 then determines the whole word. Giving 3 the sign M instead makes the instance impossible.}
+
+\subhead{6\quad Proofs and attempts to falsify them}{evidence}
+\tagline{LEAN 4.19.0 \quad / \quad STANDARD LIBRARY \quad / \quad SEPARATE VERTEX SEARCH}
+\head{Machine-checked statements}
+Under \code{crease/proof}, \code{Model.lean} defines \code{Route} and \code{Feasible} on natural coordinates. In namespace \code{Crease.Mixed}, for any mark function $m$, partial sign function $p$ and interval $[a,b]$, \code{decision\_iff} proves
+\[
+ \texttt{decision}\ m\ p\ a\ b = \texttt{true}\quad\Longleftrightarrow\quad
+ \exists s,\ \texttt{Agrees}\ m\ p\ s\ a\ b\ \land\ \texttt{Route}\ m\ s\ a\ b.
+\]
+\code{hereditary} in \code{Hereditary.lean} and \code{ofGood} in \code{Reduction.lean} give Lemma 1. \code{Extreme} proves forced compatibility. \code{Pick} scans actual integer positions. \code{Reduction} proves the partial-sign equivalence and \code{Decision} terminates by decreasing span. Independently, \code{Schedule} proves \code{universal}. If some word admits a route, the computed list of hinges works exactly for all words admitting routes. The two final theorems report only \code{propext}, \code{Classical.choice} and \code{Quot.sound}. No external greedy theorem is assumed.
+
+\code{Gap} and \code{Index} separately verify the directional query, the executable even-radius table and a bound of $2N-1$ gap comparisons for $N=n+1$ widths. \code{Scan} bounds abstract cursor traces. The reference decision scans coordinates and has no linear runtime claim. The conversion to gaps, implementation correspondence, full cost bound and forest deductions are manual. The TypeScript implementation is tested separately.
+
+\head{Independent comparisons}
+The vertex search tracks the coordinates of all original joints. At each straight joint it checks only that step for split panels and incompatible world bends. It tries hinges until one succeeds or all fail, mapping vertices $v$ to $|v-h|$. The opposite moving side gives a mirror image. Memoization of failed tuples is sound since bent joints never need a new sign. This search does not test future symmetry.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.45\linewidth}r r@{}}
+\toprule
+Exhaustive universe & Cases & Feasible\\
+\midrule
+Mixed words, $0\le n\le5$, gaps 1--3 & 199,290 & 64,917\\
+Mixed words, $n=6$, gaps 1--2 & 93,312 & 34,686\\
+Full words, $1\le n\le6$, gaps 1--3 & 167,958 & 32,222\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two rows compare Lean, two indexed planners and vertex search. Every decision agreed. Replaying both planners checked successful witnesses and the prefixes on failure. In 89,811 cases changing priority changed the answer object, including prefixes. On each unpinned geometry the left-first planner's hinge list or failure agreed with the Lean script. All counts and 291,382 single-mark edits matched independent completion counts.
+
+The third row overlaps the others. Separate enumeration on its 3,276 geometries found 18,870 successful histories up to the moving-side convention, including 9,754 longest. Every longest history gave the full feasible set and the same partition on its geometry. All 1,756,068 forcing queries agreed. On 1,344 additional stress inputs, transforming each width $g$ to $2^{160}+g^3$ left the ordinal planner's entire answer unchanged. Only the smaller 1,024 stress cases also received unrestricted search.
+
+\subhead{7\quad Prior work, measurements and limits}{limits}
+\tagline{WHAT TO CREDIT \quad / \quad WHAT TO REPRODUCE}
+\head{How much is already implicit?}
+Arkin et al.\ \citep{2}{\S4} give the endpoint inequality and discuss preserving the order of lengths. Akitaya et al.\ \citep{3}{\S3} give a deterministic linear algorithm for assigned or unassigned strips. In \S6 they conjecture an extension to partially assigned strips. The later mixed result \citep{1}{\S3} supplies the key exchange proof. Its leftmost-hinge argument already suggests Lemma 2. The bound here may therefore follow by a short combination of prior techniques. We establish it directly and do not assert the correctness of a literal wildcard substitution in the 2020 algorithm.
+
+The component count has a direct graph precedent in Hull \citep{5}{Theorems 3.3--3.4}. Damian et al.\ \citep{6}{\S3} use crimp forests for forcing sets in flat folding. Here all layers must turn. For instance, MVM on $(2,1,1,2)$ permits a crimp of its first two marks under the flat-folding rules. It fails our all-layer test on page 5. The model-specific step is completeness of the constraints from a single schedule.
+
+\head{Cost of indexing under matched physical priority}
+The archived Study 007 benchmark compares two implementations of the same nearest-distance order. One scans gap pairs directly, the other uses the index. This isolates the index and gives no timing estimate for the left-first policy. On $n=2m$ marks with widths $(2,1,\ldots,1,2)$, every directed candidate on its half fails at its last comparison, costing $m(m+1)$ direct comparisons. Removing one interior panel creates the midpoint case. The outer signs are M and V, the rest free.
+
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Gap comparisons} & \multicolumn{2}{c}{Median ms per call}\\
+Family & Marks & Direct & Indexed & Direct & Indexed\\
+\midrule
+Blocked & 8,192 & 16,781,312 & 24,574 & 22.557 & 0.235\\
+Midpoint & 8,191 & 16,781,311 & 24,571 & 21.946 & 0.308\\
+Equal widths & 8,192 & 8,192 & 8,192 & 0.254 & 0.285\\
+\bottomrule
+\end{tabular}
+\end{center}
+Nine alternating rounds after warmup on Node 24.22.3, AMD EPYC 9V74, including construction and output. Replay and diagnostic counts ran separately. Equal widths expose the indexing overhead. All 15 rows and raw samples are in \code{crease/mixed/timings.json}.
+
+\head{Reproduction}
+With Node 24 run \code{node crease/mixed/reproduction/run.mjs}. Add \code{-{}-lean} with npm and Lean 4.19.0 installed for the proof builds and cross-language tests. Add \code{-{}-ui} after \code{npm ci} with Chromium installed for the interactive examples. The time bound assumes exact, constant-cost order tests. The ordinal implementation accepts positive safe integers or positive BigInts. Comparing long integers has a bit cost. Ranking individual widths preserves (1), but sorting to obtain ranks would be additional work.
+
+\subhead{8\quad Review guide and references}{sources}
+\tagline{EVIDENCE BY CLAIM \quad / \quad QUESTIONS FOR INDEPENDENT REVIEW}
+\head{Where to start}
+All paths are relative to \code{crease/}. The reference model and vertex search use different state spaces. Start with their rules before inspecting the fast implementation.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.32\linewidth}p{.61\linewidth}@{}}
+\toprule
+Claim & Source and challenge\\
+\midrule
+All admissible routes & \code{proof/Model.lean} and \code{mixed/oracle.mjs}. Check a contact exactly at an edge and a crease buried in a panel.\\[5pt]
+Every feasible word survives & \code{proof/Schedule.lean} and \code{proof/Extreme.lean}. Test a left extreme farther away than the right extreme.\\[5pt]
+Mixed decision & \code{proof/Decision.lean} and \code{proof/check-decision.mjs}. Check both directions of restoration when signs conflict.\\[5pt]
+Linear comparison bound & \code{mixed/ordinal.ts}, \code{mixed/linear.ts} and \code{proof/Index.lean}. Verify that old radii remain usable after both endpoints move.\\[5pt]
+Longest and forcing claims & \code{mixed/longest.mjs} and \code{mixed/assignments.ts}. Try a shorter history with a different partition and test the fixed-target interpretation of forcing.\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{Limits and open questions}
+The search covered the final journal edition, the earlier all-layer algorithms, adjacent forcing-set work and citation records. It did not establish absence of another mixed linear theorem. An independent review should assess whether the strongest statement already follows directly from the published search lemmas. Other open tasks include a checked refinement from the coordinate proof to the gap-based program and a proof relating the interval abstraction to layer histories. No extension to partial-layer folds, material thickness, shortest schedules or two-dimensional patterns is implied.
+
+\head{References}
+{\small
+\reference{1}{H.~Akitaya, J.~Brunner, E.~D.~Demaine, D.~Hendrickson, V.~Luo and A.~Tockman.
+\href{https://thaijmath.com/index.php/thaijmath/article/download/1563/1523\#page=10}{Complexity of Simple Folding of Mixed Orthogonal Crease Patterns}. \emph{Thai Journal of Mathematics} 21(4), 1025--1046 (2023). See pp.~1034--1036 and the footnote on p.~1036.}
+\reference{2}{E.~M.~Arkin et al. \href{https://erikdemaine.org/papers/MapFolding/paper.pdf}{When Can You Fold a Map?} \emph{Computational Geometry} 29(1), 23--46 (2004).}
+\reference{3}{H.~A.~Akitaya, C.~Avery, J.~Bergeron, E.~D.~Demaine, J.~Kopinsky and J.~S.~Ku.
+\href{https://erikdemaine.org/papers/InfiniteSimpleFolds_GC/paper.pdf}{Infinite All-Layers Simple Foldability}. \emph{Graphs and Combinatorics} 36, 231--244 (2020). See \S\S3 and 6.}
+\reference{4}{G.~Manacher. A new linear-time \textquotedblleft on-line\textquotedblright{} algorithm for finding the smallest initial palindrome of a string. \emph{Journal of the ACM} 22(3), 346--351 (1975).}
+\reference{5}{T.~C.~Hull. \href{https://arxiv.org/abs/1601.02727v1}{Coloring Connections with Counting Mountain-Valley Assignments}. arXiv:1601.02727v1 (2016).}
+\reference{6}{M.~Damian et al. \href{https://arxiv.org/abs/1703.06373v1}{Minimum Forcing Sets for 1D Origami}. arXiv:1703.06373v1 (2017).}
+}
+\label{lastpage}
+\end{document}

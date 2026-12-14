@@ -4,7 +4,7 @@ type Counts = { trials: number, comparisons: number }
 
 // Even Manacher radii on the *original* gap word. A radius r at hinge h
 // covers gaps [h-r, h+r). The furthest known palindrome is [lo, hi).
-export function radii(gaps: readonly number[], counts?: Counts) {
+export function radii(gaps: readonly number[] | readonly bigint[], counts?: Counts) {
   const radius = new Array<number>(gaps.length).fill(0)
   let lo = 0, hi = 0
   for (let h = 1; h < gaps.length; h++) {
@@ -25,7 +25,7 @@ export function radii(gaps: readonly number[], counts?: Counts) {
 
 // The first k-1 gaps must match exactly. At the kth pair an overhang
 // on the stationary side is fine. 'room' is in panels, not distance.
-export function fits(gaps: readonly number[], radius: readonly number[],
+export function fits(gaps: readonly number[] | readonly bigint[], radius: readonly number[],
                      h: number, left: boolean, k: number, room: number, counts?: Counts) {
   if (k > room || radius[h] < k-1) return false
   if (radius[h] >= k) return true

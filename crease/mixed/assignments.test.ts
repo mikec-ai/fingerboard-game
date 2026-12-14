@@ -20,3 +20,19 @@ test('indirect conflicts through unknown marks appear and clear on a single edit
   assert.equal(assignments([2,1,2]).exponent(),null)
   assert.equal(assignments([1]).exponent(),0)
 })
+
+test('one extra pin per unforced group works with exact large widths', () => {
+  const h = 1n << 512n
+  const editor = assignments([h+1n,h,h,h+1n])
+  assert.deepEqual(editor.minimumPins(),[2,3])
+  editor.set(1,'M')
+  assert.deepEqual(editor.minimumPins(),[2])
+  editor.set(2,'V')
+  assert.deepEqual(editor.minimumPins(),[])
+  editor.set(3,'M')
+  assert.equal(editor.minimumPins(),null)
+  editor.set(1,'?')
+  assert.deepEqual(editor.minimumPins(),[])
+  assert.equal(assignments([2,1,2]).minimumPins(),null)
+  assert.deepEqual(assignments([1]).minimumPins(),[])
+})

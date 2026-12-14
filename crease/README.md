@@ -43,3 +43,9 @@ A new planner implements `(pattern: string) => Program`. Check a saved witness w
 ## Study 007 · Mixed, uneven strips
 
 [Read the method and limitations](mixed/README.md). Open `/crease/mixed/demo/` on the development server. This is a separate decision problem. The A1 optimum and its verifier do not apply.
+
+## Study 008 · One schedule for every feasible assignment
+
+[Manuscript](mixed/paper.tex) · [Proof and reproduction guide](mixed/README.md) · [Interactive example](mixed/demo/index.html#routes)
+
+The comparison-only solver avoids coordinate sums. Lean now verifies an executable decision and a common schedule in the reduced interval model. The counting and longest-route results follow by a separate forest argument. For the dependency-free Node 24 checks run `node crease/mixed/reproduction/run.mjs` at the root.

@@ -1,11 +1,12 @@
-import { linear } from './linear.ts'
+import { ordinal } from './ordinal.ts'
+import type { OrderedStrip } from './model.ts'
 
 // A geometry compiles into disjoint trees of opposite-sign constraints.
 // Counts are over completed M/V assignments, regardless of route multiplicity.
 // Expose log2(count), or null for zero. Materializing the integer can cost n bits.
-export function assignments(gaps: readonly number[]) {
+export function assignments(gaps: OrderedStrip['gaps']) {
   const n = gaps.length - 1
-  const plan = linear({ gaps, signs: '?'.repeat(Math.max(0,n)) })
+  const plan = ordinal({ gaps, signs: '?'.repeat(Math.max(0,n)) })
   const parent = new Array<number>(n+1)
   const order: number[] = []
   let lo = 0, hi = n+1
@@ -52,5 +53,12 @@ export function assignments(gaps: readonly number[]) {
     adjust(i, sign, 1)
     signs[i] = sign
   }
-  return { set, exponent: () => plan.foldable && !conflicts ? free : null }
+  const exponent = () => plan.foldable && !conflicts ? free : null
+  // For a feasible target extending the current pins, revealing these
+  // additional marks suffices and is minimal. Listing roots costs O(n).
+  function minimumPins(): number[] | null {
+    if (exponent() === null) return null
+    return plan.moves.map(m => m.at).filter(h => !pins[0][h] && !pins[1][h])
+  }
+  return { set, exponent, minimumPins }
 }

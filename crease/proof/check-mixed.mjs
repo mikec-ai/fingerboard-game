@@ -1,22 +1,12 @@
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
-import { fileURLToPath } from 'node:url'
 import { fits, radii } from '../mixed/linear.ts'
+import { fixtures } from './check-modules.mjs'
 
-const cwd = fileURLToPath(new URL('.', import.meta.url))
-function check(args, expected) {
-  const lines = execFileSync(process.env.LEAN ?? 'lean', args, {cwd,encoding:'utf8'}).trim().split('\n')
-  for (const name of expected) {
-    const line = lines.shift()
-    assert.ok(line.startsWith("'Crease."+name+"' "))
-    assert.match(line, / (does not depend on any axioms|depends on axioms: \[propext, (Classical.choice, )?Quot.sound\])$/)
-    console.log(line)
-  }
-  return lines
-}
-assert.deepEqual(check(['Scan.lean'],['Scan.scan_bound']),[])
-const lines = check(['--run','Gap.lean'],
-  ['lookup','seed','center','preprocess','persists','query_correct'].map(t => 'Gap.'+t))
+const lines = fixtures({
+  Scan: ['Scan.scan_bound'],
+  Gap: ['lookup','seed','center','preprocess','persists','query_correct'].map(t => 'Gap.'+t),
+  Index: ['Gap.index_exact','Gap.comparison_bound'],
+}, 'GapFixtures')
 let row = 0
 for (let n=2; n<=7; n++) {
   for (let code=0; code<3**n; code++) {

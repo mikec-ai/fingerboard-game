@@ -9,6 +9,7 @@ main{max-width:990px;margin:auto;padding:20px 3%}
 header,.line,.controls,.marks,nav{display:flex;align-items:center;gap:10px}
 header,.line,nav{justify-content:space-between}
 header{border-bottom:1.5px solid;padding-bottom:10px}
+header a{color:#166451;display:inline-flex;align-items:center;min-height:44px;text-underline-offset:4px}
 strong{font:italic bold 30px Georgia;letter-spacing:-1.8px}
 small,label{font:600 11px/1.35 monospace;letter-spacing:.09em;text-transform:uppercase}
 h1{font:normal clamp(39px,6vw,63px)/1.1 Georgia;letter-spacing:-.055em;margin:20px 0 6px}
@@ -43,10 +44,26 @@ footer{border-top:1px solid #c6cbc2;padding-top:16px;margin-top:22px;font-size:1
 #bench input{accent-color:#11725c;min-height:32px}
 #bench label{display:flex;align-items:center;gap:8px}
 #uniform{flex:none;width:18px}#size{width:100%}
+#routes{margin-top:30px;padding-top:20px;border-top:1px solid #b9c4b9}
+#routes h2{font:normal clamp(30px,4vw,42px)/1.1 Georgia;letter-spacing:-.04em;margin:6px 0 15px}
+#route-lab{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:26px}
+#route-board{background:radial-gradient(ellipse at 50% 80%,#1a4747,#102a2d);color:#fffdf3;padding:14px;border-radius:13px}
+#route-board svg{margin:0}
+#route-board .line{gap:4px}
+#route-board button{flex:1;border-color:#ffffff45}
+#route-board button[aria-pressed=true]{background:#d2f2d9;color:#0c3633}
+#pattern-count{display:block;text-align:center;margin-top:8px;color:#d2f2d9}
+#route-patterns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:8px 0 13px}
+#route-patterns button{border-radius:7px;padding:7px 0;font:600 16px monospace;letter-spacing:.08em;background:#dcead9;border:1px solid transparent}
+#route-patterns button.blocked{background:#f2ded2;color:#75351d;text-decoration:line-through 2px}
+#route-patterns button[aria-pressed=true]{outline:2px solid #163834;outline-offset:1px}
+#route-patterns button:hover{border-color:currentColor}
+#route-explanation{font-size:15px;margin:3px 0 0;min-height:4.35em}
+@media(max-width:760px){#route-lab{grid-template-columns:1fr;gap:14px}#route-board{padding:10px}#route-board svg{max-height:165px}}
 </style>
 </head>
 <body><main>
-<header><strong>Crease</strong><small>Folding laboratory / Study 007</small></header>
+<header><strong>Crease</strong><small>Study 007 &nbsp; / &nbsp; <a href="#routes">Study 008 ↓</a></small></header>
 <h1>The mirror test</h1>
 <p>A single mark can make a whole strip impossible to fold. Watch what happens when two marks meet.</p>
 <nav>
@@ -91,5 +108,24 @@ footer{border-top:1px solid #c6cbc2;padding-top:16px;margin-top:22px;font-size:1
 <div class="line"><small>Mirror index</small><output id="indexed"></output></div>
 <div class="meter"><div id="indexed-bar"></div></div>
 <p id="effect"></p></section>
+<section id="routes" aria-labelledby="route-title">
+<small>Study 008 · Four equal panels</small>
+<h2 id="route-title">One extra turn, twice the choice</h2>
+<div id="route-lab">
+<div id="route-board">
+<div class="line" role="group" aria-label="First fold">
+<button id="end-first">End first</button><button id="center-first">Center first</button>
+</div>
+<svg id="route-diagram" role="img" viewBox="0 0 448 160" text-anchor="middle" font-family="monospace"><g id="route-paper"></g></svg>
+<small id="pattern-count" aria-live="polite"></small>
+</div>
+<div>
+<small>Pick a pattern · M mountain / V valley</small>
+<div id="route-patterns" role="group" aria-label="Three crease directions"></div>
+<div aria-live="polite"><small id="route-result"></small>
+<p id="route-explanation"></p></div>
+</div>
+</div>
+</section>
 <script type="module" src="./main.ts"></script>
 </main></body></html>

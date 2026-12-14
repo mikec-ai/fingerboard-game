@@ -63,6 +63,18 @@ for (let n = 0; n <= 6; n++) {
       const exp = editor.exponent()
       const count = exp === null ? 0 : 2**exp
       assert.equal(count,compatible(full,signs))
+      const pins = editor.minimumPins()
+      if (pins === null) assert.equal(count,0)
+      else {
+        assert.equal(pins.length,exp)
+        const target = [...full].find(word => [...signs].every((ch,i) => ch === '?' || ch === word[i]))
+        const fixed = [...signs]
+        for (const i of pins) {
+          assert.equal(fixed[i-1],'?')
+          fixed[i-1] = target[i-1]
+        }
+        assert.equal(compatible(full,fixed.join('')),1)
+      }
       countsDigest.update(JSON.stringify([gaps,signs,count])+'\n')
       const strip = { gaps, signs }
       const counts = { trials: 0, comparisons: 0 }

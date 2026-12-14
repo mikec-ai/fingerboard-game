@@ -1,0 +1,37 @@
+{
+  "seed": 817223,
+  "groups": {
+    "small": {
+      "cases": 1024,
+      "foldable": 515,
+      "maxBends": 14
+    },
+    "random": {
+      "cases": 64,
+      "foldable": 0,
+      "maxBends": 1023
+    },
+    "planted": {
+      "cases": 64,
+      "foldable": 64,
+      "maxBends": 1023
+    },
+    "edited": {
+      "cases": 64,
+      "foldable": 31,
+      "maxBends": 1023
+    },
+    "perturbed": {
+      "cases": 64,
+      "foldable": 15,
+      "maxBends": 1023
+    },
+    "scaled": {
+      "cases": 64,
+      "foldable": 64,
+      "maxBends": 1023
+    }
+  },
+  "inputs": "501dde71c26b07b58de4dd2a352b7f0883df02cb26fdecb7c1c9de7dbff6bb01",
+  "traces": "6bb4ce0dcb36103ff91e293eb313e45d456cf14d98ea728c8ee4b1b7cfe9567b"
+}
