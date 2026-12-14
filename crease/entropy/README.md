@@ -44,3 +44,7 @@ python3 -B crease/entropy/verify.py --output /tmp/crease-020-std \
 The verifier pins the earlier proof sources, builds from scratch and replays safe declarations in Lean's kernel using Init and Std. It checks the axiom dependencies of the project, including declarations without an explicit print command. Only propext, Classical.choice and Quot.sound are allowed. The default run covers the finite proof. A source law requires an additional probability argument.
 
 [Superbee study and review record](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/study-020.md)
+
+## Independent finite controls
+
+Run `python3 -B crease/entropy/check.py`. The script recomputes prices with integer binomial coefficients, tracks a short fold sequence on an explicit array, samples all phases of periodic sources and enumerates dictionaries with overlapping entries. Deliberate changes test what fails without the spare bit in the code, with one fewer guard column, with only a single block alignment or with excessive dictionary weight. These small checks test the interpretation of the proof. They do not reach its length threshold.
