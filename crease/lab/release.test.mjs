@@ -83,3 +83,21 @@ test('final TeX page counts and typography diagnostics gate release', () => {
   assert.throws(() => checkPaper('','',8))
   assert.deepEqual(checkPaper('Underfull \\hbox',info,8), {pages:8,underfull:['Underfull \\hbox']})
 })
+
+test('a review archive must run all three lab checks and include the interactive challenge',t=>{
+  const {root,put}=archive(t)
+  const files=['check.mjs','demo/export.mjs','demo/check.mjs','paper.tex']
+  for(const f of files) put('crease/frontier/'+f)
+  put('crease/proof/Light.lean')
+  assert.throws(()=>releasePlan(root),/lacks crease\/review\/check.mjs/)
+  for(const f of files) put('crease/review/'+f)
+  const plan=releasePlan(root)
+  assert.deepEqual(plan.checks,['crease/lab/check.mjs','crease/frontier/check.mjs','crease/review/check.mjs'])
+  assert.deepEqual(plan.demos.at(-1),['crease/review/demo','Crease-011'])
+  assert.deepEqual(plan.papers.at(-1),['crease/review/paper.tex','Crease-011',6])
+  for(const f of files) {
+    put('crease/review/'+f,'')
+    assert.throws(()=>releasePlan(root),{message:'Selected archive lacks crease/review/'+f})
+    put('crease/review/'+f)
+  }
+})

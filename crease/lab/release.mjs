@@ -1,5 +1,5 @@
 // Node 24, Linux. Run from the repository root with a trusted source revision.
-// LEAN=/absolute/path/to/lean node crease/lab/release.mjs --out /tmp/Crease-010 [--commit HEAD]
+// LEAN=/absolute/path/to/lean node crease/lab/release.mjs --out /tmp/Crease-011 [--commit HEAD]
 // The output parent must exist. Each attempt gets a new directory, even on failure.
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
@@ -36,11 +36,18 @@ export function releasePlan(cwd) {
   const demos = [['crease','Crease-Lab'],['crease/mixed/demo','Crease-008'],['crease/lab/demo','Crease-009']]
   const papers = [['crease/mixed/note.tex','Crease-007',3],['crease/mixed/paper.tex','Crease-008',8],
     ['crease/lab/method.tex','Crease-009',8]]
-  if (entry('crease/frontier') || entry('crease/proof/Frontier.lean') ||
+  const review = entry('crease/review') || entry('crease/proof/Light.lean') ||
+    Object.values(scripts).some(cmd=>cmd.includes('crease/review/'))
+  if (review || entry('crease/frontier') || entry('crease/proof/Frontier.lean') ||
       Object.values(scripts).some(cmd=>cmd.includes('crease/frontier/'))) {
     checks.push('crease/frontier/check.mjs')
     demos.push(['crease/frontier/demo','Crease-010'])
     papers.push(['crease/frontier/paper.tex','Crease-010',6])
+  }
+  if (review) {
+    checks.push('crease/review/check.mjs')
+    demos.push(['crease/review/demo','Crease-011'])
+    papers.push(['crease/review/paper.tex','Crease-011',6])
   }
   const required = [...checks,...demos.flatMap(([base])=>[base+'/export.mjs',base+'/check.mjs']),
     ...papers.map(([path])=>path)]
@@ -105,7 +112,7 @@ function release() {
       node(base+'/check.mjs',html,...(name==='Crease-010' ? ['--full'] : []))
     }
     for (const [source,name,pages] of plan.papers) {
-      // Studies 008 and 010 both use paper.tex. Never share .aux or .pdf files.
+      // Several studies use paper.tex. Never share .aux or .pdf files.
       const dir = join(work,name)
       mkdirSync(dir)
       const base = join(dir,basename(source,'.tex'))

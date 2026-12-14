@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What a fold remembers · Crease 011</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f6f4ed;--ink:#21251f;--dim:#55574e;--line:#c9c9be;--red:#b93414;--green:#c3f5a2;--mono:'Courier New',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.46 Arial,sans-serif}
+main{width:min(1100px,92%);margin:auto}
+header,footer,nav,.row,.brand,.legend{display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{height:74px;border-bottom:1px solid}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+.brand{font-size:27px;font-weight:800;letter-spacing:-1.6px;gap:9px}
+nav{gap:25px;font-weight:bold;font-size:14px}
+nav span{font:12px var(--mono);color:var(--red)}
+h1,h2,h3,p,figure,ol{margin:0}
+h1{font-size:clamp(51px,7.2vw,87px);letter-spacing:-.07em;line-height:.95;margin:18px 0 24px}
+h1 em{color:var(--red);font:italic 1.07em/.8 Georgia,serif;letter-spacing:-.071em}
+h2{font-size:clamp(30px,4vw,46px);letter-spacing:-.06em;line-height:1.06;margin:11px 0 14px;text-wrap:balance}
+h3{font-size:clamp(22px,2.8vw,32px);letter-spacing:-.045em;line-height:1.08}
+p{color:var(--dim);max-width:70ch;text-wrap:pretty}
+small,footer,summary,.eyebrow{font:bold 12px/1.4 var(--mono);letter-spacing:1px;text-transform:uppercase}
+.eyebrow{color:var(--red)}
+.hero,#edit,.routes,#answer{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,36px)}
+.hero{align-items:center;padding:34px 0 28px}
+.hero p{font-size:18px;max-width:41ch}
+svg{display:block}
+#art{width:100%;background:radial-gradient(#d7d5ca .95px,transparent 1px) center/16px 16px}
+button,summary{cursor:pointer;touch-action:manipulation;color:inherit}
+button{border:1px solid #bcbcae;border-radius:8px;font:bold 14px Arial,sans-serif;min-height:44px;background:transparent;padding:8px 14px}
+button:hover{border-color:var(--ink);filter:brightness(.93)}
+:is(a,button,summary):focus-visible{outline:3px solid #5385ff;outline-offset:2px}
+section{border-top:1px solid var(--ink);padding:30px 0 34px}
+#edit{align-items:center}
+#marks{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+#marks>*{display:grid;gap:3px;place-content:center;background:#e7e5da;padding:9px 0;border-color:transparent;border-radius:8px;font:bold 24px var(--mono);text-align:center}
+#marks>div{opacity:.59}
+#marks button{box-shadow:0 3px var(--ink)}
+#marks button:active{transform:translateY(2px);box-shadow:0 1px var(--ink)}
+#marks small{font:14px var(--mono);letter-spacing:0}
+#marks [data-pin=M]{background:#c73713;color:white}
+#marks [data-pin=V]{background:#4742a0;color:white}
+.legend{margin-top:13px;font-size:14px}
+#score{display:flex;gap:15px;align-items:center;margin:23px 0}
+#score b{font-size:19px;letter-spacing:-.04em}
+#score span{font:bold 20px var(--mono);padding:8px 12px;background:#e2e2d4;border-radius:7px;letter-spacing:.08em}
+#score .wins{background:#c6eeaa}
+.routes{gap:18px}.transfer{min-height:3em;margin-bottom:15px}
+article{border-radius:16px;background:var(--ink);color:var(--paper);padding:clamp(15px,2vw,25px)}
+article small{color:var(--accent);display:block;margin-bottom:5px}
+article button{color:var(--paper);border-color:#81857c}
+article button::before{content:"";display:inline-block;border-left:9px solid var(--accent);border-block:5px solid transparent;margin-right:7px}
+article button:hover{border-color:var(--green)}
+article svg{width:100%;margin:15px 0;background:radial-gradient(#41443e .7px,transparent 1px) center/14px 14px}
+article p{color:#dfdfdc}
+article .result{padding-top:15px;border-top:1px solid #53584f;margin-bottom:10px}
+article code{font:bold 26px var(--mono);letter-spacing:.12em;color:var(--accent)}
+article b{font-size:20px;letter-spacing:-.04em}
+article .path{font:bold 17px var(--mono);margin-bottom:9px}
+#route-a{--accent:#ffad82}#route-b{--accent:#ceb5ff}
+details{margin-top:14px}
+summary{padding:14px 0}
+article summary{color:var(--green)}
+ol{padding:0;list-style:none}
+li{font:15px/1.6 var(--mono);padding:6px 0;border-top:1px solid #85877870}
+li span{font-size:13px;margin-right:15px;opacity:.84}
+#answer p+p{margin-top:10px}
+#best{font:bold 18px var(--mono);margin-bottom:12px}
+footer{border-top:1px solid;padding:21px 0;color:var(--dim);font-size:11px}
+@media(max-width:800px){
+.hero p{font-size:16px}
+#edit,#answer{grid-template-columns:1fr}
+#score{gap:10px}
+}
+@media(max-width:700px){
+main{width:91%}header{height:61px}.brand{font-size:24px}nav{gap:15px;font-size:13px}nav span{display:none}
+.hero,.routes{grid-template-columns:1fr}.hero{padding:24px 0 15px;gap:6px}
+h1{font-size:clamp(53px,13.5vw,72px);margin:15px 0 17px}
+#art{max-height:195px}
+section{padding:24px 0}
+#marks{gap:4px}#marks>*{font-size:22px}
+#reset{padding:6px 10px}
+.legend{font-size:13px}
+#score{display:grid;grid-template-columns:1fr 1fr;gap:9px 13px;margin-bottom:17px}
+#score span{text-align:center}
+#score b{grid-column:1/-1;font-size:17px}
+article b{font-size:18px}
+}
+@media(max-width:365px){nav{gap:10px;font-size:12px}.legend{font-size:12px}h1{font-size:47px}article button{padding:6px 10px}li{font-size:13px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand"><svg viewBox="0 0 38 30" width="34" aria-hidden="true"><path fill="#ed481c" d="M0 0h28L10 30z"/><path fill="#8c2611" d="M10 30 16 9h22L23 30z"/><path fill="#ff784a" d="M10 30 16 9h22z"/></svg>Crease</div>
+<nav><a href="#edit"><span>01</span> Marks</a><a href="#compare"><span>02</span> Routes</a><a href="#answer"><span>03</span> Why</a></nav></header>
+<div class="hero">
+<div><div class="eyebrow">Study 011 &nbsp;/&nbsp; Paper algorithms</div>
+<h1>What a fold<br><em>remembers.</em></h1>
+<p>Fold the same strip twice in two different ways. Both routes leave four panels across. Why does one take an extra turn to finish?</p></div>
+<svg id="art" viewBox="0 0 572 326" aria-hidden="true">
+<defs>
+<linearGradient id="lit" x1=".25" y1="0" x2=".68" y2="1"><stop stop-color="#ffba6e"/><stop offset=".62" stop-color="#fc6325"/><stop offset="1" stop-color="#ce3112"/></linearGradient>
+<linearGradient id="dark" x1=".3" y1=".2" x2=".7" y2=".8"><stop stop-color="#e04618"/><stop offset=".7" stop-color="#8b1c0a"/><stop offset="1" stop-color="#5d1206"/></linearGradient>
+<linearGradient id="plum" x1=".3" y1=".1" x2=".8" y2="1"><stop stop-color="#cbb5ff"/><stop offset=".7" stop-color="#8255c9"/><stop offset="1" stop-color="#47237d"/></linearGradient>
+<filter id="blur" x="-30%" width="160%" y="-350%" height="800%"><feGaussianBlur stdDeviation="9"/></filter>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3"/></filter>
+</defs>
+<g transform="rotate(-8 280 160)">
+<ellipse cx="290" cy="246" rx="224" ry="9" fill="#322013" opacity=".32" filter="url(#blur)"/>
+<g id="fan"></g>
+</g>
+</svg>
+</div>
+<section id="edit">
+<div>
+<div class="row"><div class="eyebrow">01 &nbsp;/&nbsp; Eight equal panels</div><button id="reset">Reset</button></div>
+<h2>Change a mark.</h2>
+<p>Try switching mark 7 from M to V. Tap marks 1, 6 or 7 to cycle through the signs. A question mark leaves the bend free.</p></div>
+<div><div id="marks" role="group" aria-label="Seven original crease marks"></div>
+<div class="legend"><span><b>M</b> Mountain</span><span><b>V</b> Valley</span><span><b>?</b> Either way</span></div>
+</div>
+</section>
+<section id="compare">
+<div class="eyebrow">02 &nbsp;/&nbsp; Two routes</div>
+<h2>Follow the moving mark.</h2>
+<p>Read down each strip. Both turns move the shaded right side onto the left. The dark mark at the hinge bends. A mark riding on the moving face lands upside down, so its sign reverses.</p>
+<div id="score" aria-live="polite" aria-atomic="true"><span id="score-a"></span><span id="score-b"></span><b id="gap"></b></div>
+<div class="routes"><article id="route-a"></article><article id="route-b"></article></div>
+</section>
+<section id="answer">
+<div><div class="eyebrow">03 &nbsp;/&nbsp; The last four panels</div>
+<h2>Can we finish in two?</h2>
+<p>A single turn leaves at least half the width. Going from four panels across to one in two turns means folding exactly in half, twice.</p>
+<p>The first half-fold at 2 puts marks 1 and 3 together. They must bend opposite ways. Two matching fixed signs force an extra turn.</p>
+</div>
+<div><h3 id="best"></h3><p id="lesson"></p>
+<details id="plan"><summary>Best route from the start</summary><ol></ol></details>
+<details id="model"><summary>What does the drawing show?</summary>
+<p>Each row shows the surviving straight marks, with their current signs. Right and left name the moving side. All crossing layers bend at once. The numbered steps use original hinge positions and give one valid choice of bend direction at each turn.</p>
+<p>The goal is to bend every crease without unfolding. This model ignores thickness, collisions and final layer order. The traces follow signs between turns and leave the motion of the paper itself out.</p></details>
+</div>
+</section>
+<footer><span>Crease &nbsp;/&nbsp; Study 011</span><a href="#">Back to top ↑</a></footer>
+</main>
+<script type="module" src="./main.mjs"></script>
+</body></html>

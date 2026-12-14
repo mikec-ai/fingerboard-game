@@ -1,0 +1,217 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.93in,bottom=.96in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={What a fold remembers},pdfauthor={Crease research project}]{hyperref}
+\definecolor{ink}{HTML}{162822}
+\definecolor{accent}{HTML}{B43A16}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 011 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Research draft for independent review \quad / \quad What a fold remembers}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\makeatletter\let\inputraw\@@input\makeatother
+\begin{document}\color{ink}\raggedbottom
+
+\pdfbookmark[0]{What a fold remembers}{title}
+\titleline{What a fold remembers}
+\tagline{THREE CLAIMS UNDER REVIEW \quad / \quad AN EXACT MIXED-SIGN EXPERIMENT}
+
+\textbf{Question.} Can two histories leave the same interval and pin counts but require different numbers of turns to finish? Yes. A crease can inherit its direction from a mark on a hidden flap. Optimum cost depends on \emph{where} those inherited directions land. An interval by itself can lose this information.
+
+\head{One strip, two histories}
+Start with eight unit panels. Marks 1 and 7 must bend mountain (M), mark 6 valley (V). Each question mark must bend but has a free direction. Move the right flap at the indicated hinges. Both histories retain the first four panels, with two M requests and one unknown.
+
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.95cm,font=\small]
+\foreach \x/\first/\label/\result in {0/7/A/2,8/6/B/3}{
+ \begin{scope}[shift={(\x,0)}]
+ \node[anchor=west,sea,font=\sffamily\bfseries] at (0,3.59){\label\quad Turn at \first, then 4};
+ \foreach \i/\s in {1/M,2/?,3/?,4/?,5/?,6/V,7/M}{
+  \fill[sea!10] (\i-.91,2.32) rectangle (\i-.09,2.93);
+  \node at (\i-.5,2.63){\s};
+  \node[font=\scriptsize,ink!65] at (\i-.5,3.05){\i};
+ }
+ \foreach \j in {0,1,2}{
+  \fill[sea!15] (\j+2.09,.72) rectangle (\j+2.91,1.33);
+ }
+ \node at (2.5,1.025){M};
+ \ifnum\first=7
+  \draw[accent,thick,->] (5.5,2.29) to[bend left=15] (3.5,1.37);
+  \node[accent] at (3.5,1.025){M}; \node at (4.5,1.025){?};
+ \else
+  \draw[accent,thick,->] (6.5,2.28) -- (5.68,1.91);
+  \node[accent] at (5.45,1.84){V};
+  \draw[accent,thick,->] (5.19,1.74) -- (4.5,1.37);
+  \node[accent] at (4.5,1.025){M}; \node at (3.5,1.025){?};
+ \fi
+ \node[font=\sffamily\bfseries] at (3.5,.31){\result\ turns left};
+ \end{scope}
+}
+\end{tikzpicture}
+\end{center}
+In A, mark 6 makes mark 2 an M. Set mark 3 to V and halve twice. In B, mark 7 makes 5 a V, which makes 3 an M. The two outer marks now agree. A midpoint fold would require opposite signs. Only an end step works, so three more turns are necessary. Each additional step in this example is verified on the original vertices.
+
+\head{What survived the review}
+\begin{itemize}\setlength\itemsep{2pt}
+\item \textbf{Mixed decision.} A direct scan obtains a common schedule with constant extra workspace on writable signs. This simplification makes earlier work especially relevant to the originality question.
+\item \textbf{Fixed signs.} Machine proofs now connect the coordinate and index tests and verify the key reordering argument. A simpler threshold solver wins most measured comparisons.
+\item \textbf{All cuts.} The visibility index pays off on repeated wide price queries. For a single query, fresh computation won every measured comparison.
+\end{itemize}
+The last two pages develop a new search experiment. The reported studies are internal, with independent implementations and no external peer review.
+
+\page{2\quad A scan without a geometry table}{scan}
+\tagline{CLAIM ONE \quad / \quad FEASIBILITY AND A COMMON SCHEDULE}
+
+Number the $N$ panels from 0, with positive widths $g_i$. A cut interval $[l,r]$ retains panels $l$ through $r-1$ and interior marks $l+1$ through $r-1$. Every mark must bend. A turn at a marked position bends all crossing layers by $180^\circ$. Allow no extra crease, splitting of panels, or unfolding. Ignore thickness and final layer order. A pin is a required M or V sign.
+
+\head{A forced section}
+Keep the longer side fixed, choosing either on equality. A moving interior mark must meet a stationary mark with opposite sign. Matching inner gaps must be equal. The moving end panel may be shorter than its partner. These are the reduced tests of \href{https://erikdemaine.org/papers/MapFolding/paper.pdf#page=11}{Arkin et al., \S4}. A successful full assignment restricts to any cut interval. Its optimum cannot increase on restriction. See Study 009 and the proof checks on page 3.
+
+Choose the narrower end panel, say $g_l$, and find the first $j>l$ with $g_j\ge g_l$. The opposite end guarantees existence. On $[l,j+1]$ each interior panel is strictly narrower than either end. The moving end cannot finish against an interior panel. A successful first turn must therefore match both terminal panels and split the panel count evenly.
+
+\begin{center}
+\begin{tabular}{@{}p{.04\linewidth}p{.85\linewidth}@{}}
+\toprule
+1 & Reject an odd panel count. Otherwise set $h=(l+j+1)/2$, $k=h-l$.\\
+2 & For $1\le d<k$ check $g_{h-d}=g_{h+d-1}$. A pin at $h-d$ forces its opposite at $h+d$. Reject conflicts.\\
+3 & Emit the turn at $h$. Use its pin or choose a free sense. Set $l=h$ and repeat. Mirror the rule for a narrower right end. Stop on one panel.\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\claim{Why it works} Fix a feasible complete word. Its restriction forces the tests above. The same turn is legal on the full interval because the moving flap fits inside the section. The survivor is another restriction. Conversely any surviving completion lifts by reflecting its marks back with opposite signs. Only the hinge remains, with two choices if free and one if pinned. Induction gives a geometry-only sequence of hinges and sides for every feasible completion. With $f$ free hinges there are exactly $2^f$ distinct words.\done
+
+Each successful scan examines $2k$ panels and removes $k$. One failing scan costs at most $N$. This is linear time with constant extra space given writable pins and streaming output. The safe wrapper copies the pins and returns the moves, so it uses linear storage. A longer plausible turn can lose completions. On widths $(1,2,2,1,1,2)$ with \code{M???V}, turning left at 2 creates the impossible \code{V?V}. The safe scan starts at 1.
+
+\head{Attribution and evidence}
+\href{https://erikdemaine.org/papers/MixedSimpleFolds_TJM/paper.pdf#page=12}{Akitaya et al., Theorem 3.2 and footnote} describe a quadratic refinement. \href{https://erikdemaine.org/papers/InfiniteSimpleFolds_GC/paper.pdf#page=11}{Earlier work, \S6} conjectured an extension of a linear method. Our short argument uses restriction and Study 010 visibility. Both tie policies matched an independent count on all 1,793,613 inputs with 1--7 panels, widths 1--3 and arbitrary pins. We claim no publication priority.
+
+\page{3\quad Which shortest solver would we use?}{fixed}
+\tagline{CLAIM TWO \quad / \quad FIXED MOUNTAIN AND VALLEY SIGNS}
+
+\head{The common fast path}
+For unit panels with $n=N-1$ fully signed marks the optimum equals $n$ precisely when signs two positions apart always agree. A larger step would overlap at least one such pair, requiring opposite signs. Conversely, if one pair disagrees, peel down to its four-panel window. The last three marks take only two turns. This also explains a discrepancy in \href{https://erikdemaine.org/papers/MapFolding/paper.pdf#page=22}{Arkin et al., \S8}. Under their \S4 rule literal alternating signs force one step per mark. A recursively folded pattern gives the intended gap between short and long schedules.
+
+Before invoking \emph{any} general solver, test that obstruction. Otherwise try repeated halving of the left part, rounding its size down. Accept only a verified plan attaining $\lceil\log_2 N\rceil$. No turn can remove more than half the panels. These two certificates cover 9 of 15 historical timing cases but only 162 of the 8,190 full words through 12 marks.
+
+\head{Fresh paired comparison}
+We froze two seeds and six families at three sizes before running the solvers. The inputs include independent bits, long runs, repeated motifs, mirrored blocks, recursive halvings and single-bit changes to them. The latter two are related. Of 36 cases, six were settled by the shared halving test. The remaining ten per size give the table below. Ratios divide the quadratic reference median by each challenger's median. Ratios below one favor the reference.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+& \multicolumn{2}{c}{Threshold, $O(N^{3/2})$} & \multicolumn{2}{c}{Multiscale, $O(N\log^2 N)$}\\
+Marks & Beats reference & Ratio range & Beats reference & Ratio range\\
+\midrule
+383 & 7/10 & 0.33--3.18 & 0/10 & 0.09--0.64\\
+1,535 & 8/10 & 0.77--12.63 & 1/10 & 0.22--1.04\\
+6,143 & 10/10 & 2.83--75.49 & 9/10 & 0.79--2.46\\
+\bottomrule
+\end{tabular}
+\end{center}
+The threshold solver won 25 of 30, quadratic five, multiscale none. We used seven measured calls per warmed process, one process per method and input. Costs include probes and move construction. All 756 timed plans passed replay. Full samples, spread and process peak memory are in \code{bench/}. Both timing studies ran on Node 24.22.3 on a single host. No population estimate follows.
+
+\head{What's now machine checked?}
+For integer coordinates, Lean checks the passage from a reduced legal turn to gap comparisons including unequal terminal panels. It proves a spacing bound for deep hinges and a normalization lemma. While the interval is wide, small moves can be reordered until a deep hinge or the first crossing of a size threshold. The executable directional limits were compared on 18,095 hinges. These results strengthen Study 009. Multiscale state accounting, the optimized implementation and the runtime proof remain outside Lean.
+
+Arkin et al.\ credit Erickson with a quadratic number of substring states. Our timed reference adapts a two-end method from \href{https://sites.ualberta.ca/~cccg2019/cccg2019_proceedings.pdf#page=165}{Hu et al., \S\S3.1--3.2}. State count alone does not bound transitions. The comparison is local. Establishing priority requires further review.
+
+\page{4\quad How many cuts repay the index?}{cuts}
+\tagline{CLAIM THREE \quad / \quad END-TO-END COST OF A QUERY BATCH}
+
+Study 010 indexes a strip of $N$ panels in $O(N)$ time and space under constant-time comparison, arithmetic and word operations. On any consecutive piece it can report feasibility, an inclusion-minimal obstruction on failure, a count exponent and a minimum additive price with the exponent of its number of optima. Expanding the result and large-integer arithmetic have separate costs. A cheap alternative is to solve each requested piece afresh.
+
+\head{Charge construction to every batch}
+Keep the 1,024-panel input fixed within a batch. Freeze query prefixes of 1, 4, 16, 64, 256 and 1,024 distinct cuts. Local queries cover 2--16 panels, wide ones 256--768. We use three inputs.
+\begin{itemize}\setlength\itemsep{0pt}
+\item Nested widths with a compatible partial assignment.
+\item The same geometry with contradictory pins in two regions.
+\item Independent widths between 1 and 8 with mixed pins.
+\end{itemize}
+Decisions compare to a fresh Study 008 solve and a guarded alternative. Direct solves also allocate a route. The latter can test the parent once if the total queried width warrants it. A feasible parent settles every decision by restriction. Summary queries request both counts and the optimum price together. The reference computes their sign classes afresh. The prefix scan on page 2 was outside this timing protocol.
+
+\begin{center}\small
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+ & & \multicolumn{2}{c}{Decision} & \multicolumn{2}{c}{Price and counts}\\
+Strip & Cuts & First win$^*$ & Ratio & First win$^*$ & Ratio\\
+\midrule
+Nested & Local & --- & 0.21 & 1,024 & 1.02\\
+Nested & Wide & --- & 0.19 & 64 & 13.22\\
+Partly blocked & Local & 1,024 & 1.48 & 1,024 & 1.18\\
+Partly blocked & Wide & 64 & 20.82 & 64 & 18.84\\
+Random & Local & 1,024 & 1.54 & --- & 0.72\\
+Random & Wide & 16 & 39.79 & 64 & 17.73\\
+\bottomrule
+\end{tabular}
+\end{center}
+$^*$First measured batch size where the index beats the fastest measured reference there and at every larger tested size. Ratios at 1,024 queries are reference divided by index, using medians over seven rounds. See \code{workload/} for raw timings and quartiles.
+
+\head{The largest ratio is misleading}
+Every wide random query failed. A post hoc scan for a panel strictly narrower than both neighbors certified all 1,024 failures in just 3,230 triple checks. That odd visible section blocks every signing. The table preserves the original measurements. No speed claim against this new shortcut follows.
+
+The partly blocked wide workload exposed 97 successes and 927 failures. Its price summaries took 26.599 ms fresh against 1.412 ms indexed. The strict-valley shortcut resolved none. Indexing lost every one-query comparison. On the fully feasible nested strip even 1,024 wide decisions favored the guard, 0.086 against 0.462 ms.
+
+\page{5\quad A bound from digital transmission}{walk}
+\tagline{EXPLORATION \quad / \quad THE VERTICAL RANGE OF TWO WALKS}
+
+In \href{https://arxiv.org/pdf/0902.4246v2#page=27}{line coding}, one can constrain a running digital sum. Interpret M as $+1$ and V as $-1$. Form two walks starting at zero, one on odd mark indices and one on even indices. On each parity minimize the range (maximum minus minimum height) over completions of its unknowns. Call the two minima $d_o,d_e$.
+
+\claim{Range bound} Every successful program needs at least $d_o+d_e$ turns. To see why, fix a full completion and reverse a turn. Read the survivor outward from the hinge and extend the walk at that end. Reversing direction negates increments. Every reflected mark has opposite sign and the same parity as its partner. Thus the new arm retraces a prefix of the old walk. The hinge contributes one step on its own parity only. The retraced heights are translated by that step, so only the hinge parity’s range can increase, by at most one. Unfolding the entire history from two empty walks proves the bound.\done
+
+\head{Calculate both minima in linear time}
+For one walk, translate its starting height into a box $[0,B]$. Fix the parities $p,q$ of its initial height and clearance to the ceiling. The reachable heights form a step-two interval $[L,B-U]$ with $L=p,U=q$ initially. At step $i$ starting at 1, set
+\[
+ L\gets\max\{(p+i)\bmod 2,\ L+\delta_L\},\qquad
+ U\gets\max\{(q+i)\bmod 2,\ U+\delta_U\}.
+\]
+Here $\delta_L$ is $+1$ on M and $-1$ otherwise, and $\delta_U$ is $+1$ on V and $-1$ otherwise. A fixed step shifts the interval. The union of the two shifts for a free step fills the new interval. Clipping to the box rounds inward to the displayed parities. Every step is possible iff $B\ge\max_i(L_i+U_i)$ including step zero, for $B$ of parity $p+q$ modulo two. All sums have that parity. Minimize the maximum over the four starting choices.
+
+\head{Halving spends a finite budget}
+Let $n_o,n_e$ count the marks. Each reverse turn at most doubles each count and adds one on its hinge parity. Thus a $t$-turn history distributes distinct weights $1,2,\ldots,2^{t-1}$ (powers of two) between the parities. Each must get weight at least its count and at least $d_p$ weights.
+
+Start at $t=\lceil\log_2 N\rceil$. If $d_o+d_e>t$, use that larger lower bound. Otherwise, when both parities occur, let $H=2^{t-1}$. If odd gets $H$, its other weights cost at least $2^{d_o-1}-1$. That leaves at most $H-2^{d_o-1}$ for even. Test also the reverse choice. If both fail, raise the lower bound by one.
+
+On \code{M???V??} the odd walk needs range two. Four odd and three even marks exhaust weights 4, 2 and 1. Odd must get 4 alone, a contradiction. Four moves suffice. For $2^k$ panels, perfect halving gives classical \href{https://arxiv.org/pdf/2412.17930v2#page=1}{paperfolding words}. See also \href{https://jtnb.centre-mersenne.org/item/10.5802/jtnb.896.pdf#page=11}{Kamiya and Murata, Lemma 3.4}. The projection experiment in \code{explore/} tests this stronger restriction.
+
+\page{6\quad How much history can we discard?}{planner}
+\tagline{EXACT MIXED SEARCH \quad / \quad STATE REDUCTION \quad / \quad TEST BOUNDARIES}
+
+\head{Keep a partial word on the surviving interval}
+At every geometry-compatible opening transfer exactly the pins described on page 2. Reject conflicts and choose the hinge sense from its pin if present. Every compatible completion of the child lifts by reflection. Every successful continuation using that opening must satisfy the transferred pins. Hence the optimum is one plus the minimum over the surviving children, zero for a single panel and infinity if all alternatives fail.
+
+\claim{Symmetry} Matched marks $h-d$ and $h+d$ have the same index parity. All new bends in one turn thus share a parity. Flipping every sign of one parity preserves all feasible geometry scripts. A lone pin on a parity can be forgotten because the sense of its eventual turn can be chosen to match it. Cache by interval and the resulting normalized word. Recover senses by replaying the chosen hinge and side choices from the original pins.
+
+\claim{Dominance} Consider two possible openings on the same end. The deeper child occupies a subinterval of the shallower one. If each deeper pin already follows from the shallower pins there, possibly after flipping a whole parity, restrict an optimum of the shallower child. The resulting cost suffices for the deeper one, so omit the shallower branch. In particular, a deeper turn adding no new pins rules out every shallower turn on that end. This argument compares \emph{children}, after transferring signs.
+
+If the parent has $p$ pins, no child has more. Each incoming pin replaces at most one free mark and leaves the moving side. There are at most $N^2\sum_{j=0}^{p}\binom{N-1}{j}2^j$ states, each with polynomial work. This gives polynomial search for fixed $p$. The bound grows exponentially in general. The recursive prototype is for small problems.
+
+\head{Which reductions helped?}
+We froze 40 unit strips with 10, 14, 18 and 22 marks before running the solver. Each row adds a reduction to the previous one. All variants agreed and all returned plans replayed.
+\begin{center}\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Method & Nonterminal states solved across 40 inputs\\
+\midrule
+Projected pins and width bound & 2,369\\
+Normalize parity and drop singletons & 2,348\\
+Compare same-end children & 1,085\\
+Bound the two walk ranges & 573\\
+Check binary capacity & 535\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are search counts, with no elapsed-time ratio implied. On all 88,573 unit inputs through ten marks, the width bound equaled the optimum 56,801 times, the combined walk bound 75,729 times and capacity 76,329 times. A bound alone cannot establish feasibility. A separate original-vertex audit on 40 unequal geometries covered 63,488 full words, 23,832 mixed cut queries and 7,360 two-pin cases. No discrepancies appeared. Run \code{node crease/review/check.mjs} on the extracted source.
+\label{lastpage}\end{document}

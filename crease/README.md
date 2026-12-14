@@ -14,9 +14,13 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 011 · What a fold remembers
+
+Try the [eight-panel experiment](review/README.md) at `/crease/review/demo/`. Two openings leave the same panels and different costs. The study includes a streaming decision procedure, an exact experimental mixed optimizer and a review of three earlier results. Run `node crease/review/check.mjs` on Node 24 without dependencies. Use `npm run crease:quick` or `npm run crease:check` for Studies 009–011.
+
 ## Study 010 · Which pieces still fold?
 
-The [mixed cut index](frontier/README.md) handles unequal panels and partially assigned marks. It reports feasible sections, minimal obstructions, the number of sign patterns and the cost of repairs. Try the eight-panel puzzle at `/crease/frontier/demo/`. Use `npm run crease:quick` for a short test of both [Study 009](lab/README.md) and Study 010. Use `npm run crease:check` for both full audits.
+The [mixed cut index](frontier/README.md) handles unequal panels and partially assigned marks. It reports feasible sections, minimal obstructions, the number of sign patterns and the cost of repairs. Try the eight-panel puzzle at `/crease/frontier/demo/`. See also [Study 009](lab/README.md) for fixed signs.
 
 ## The boundary between search and evidence
 

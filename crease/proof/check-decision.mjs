@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto'
 import { linear } from '../mixed/linear.ts'
 import { ordinal } from '../mixed/ordinal.ts'
 import { possible, replay } from '../mixed/oracle.mjs'
+import { limits } from '../lab/limits.mjs'
 import { mixedIndex } from '../frontier/mixed.mjs'
 import { fixtures } from './check-modules.mjs'
 
@@ -17,6 +18,11 @@ const lines = fixtures({
   Coarsening: ['Block.included_iff','Block.peak_le'],
   Peak: ['Mixed.script_included','Mixed.minimum_peak','Mixed.covered_le'],
   Trim: ['Mixed.reflect_history','Mixed.trim','Mixed.deeper'],
+  Light: ['Light.delay_right','Light.delay_left','Light.delay_crossing','Light.normalization'],
+  Ordinal: ['Ordinal.paired_indices','Ordinal.left_iff','Ordinal.right_iff','Ordinal.plan_iff',
+    'Ordinal.restricts','Ordinal.normalized','Ordinal.matched_iff','Ordinal.left_gaps',
+    'Ordinal.right_gaps','Ordinal.density'],
+  Directed: ['Ordinal.extent_iff','Ordinal.directed_iff','Ordinal.left_limit','Ordinal.right_limit'],
   Frontier: ['Mixed.feasible_sub','Mixed.active_iff','Mixed.opening_iff','Mixed.sections_iff',
     'Mixed.frontier_iff','Mixed.frontier_mono','Mixed.proper_trim','Mixed.canonical'],
   Visibility: ['Mixed.visible_center','Mixed.visible_local','Mixed.visible_nested','Mixed.visibility_iff'],
@@ -76,7 +82,8 @@ assert.deepEqual(summary, {
 // compare the canonical blocker to the index, then replay both trims.
 const sections = new Set()
 let queries = 0, blocked = 0
-for (const line of lines.slice(row)) {
+while (lines[row]?.startsWith('cuts ')) {
+  const line = lines[row++]
   const [tag,widths,signs,...answers] = line.split(' ')
   assert.equal(tag,'cuts')
   const gaps = Array.from(widths,Number)
@@ -104,3 +111,23 @@ assert.equal(sections.size,2464)
 assert.equal(queries,23556)
 assert.equal(blocked,1701)
 console.log('Lean frontier and blocker checks', {strips:sections.size,queries,blocked})
+
+// Compare every hinge with the verified table of all passing lengths.
+// Include equal-count turns where only the right side fits physically.
+let strips = 0, hinges = 0
+for (const line of lines.slice(row)) {
+  const [tag,widths,signs,...pairs] = line.split(' ')
+  assert.equal(tag,'limits')
+  const gaps = Array.from(widths,Number)
+  const {left,right,radius} = limits({gaps,signs})
+  assert.equal(pairs.length,gaps.length-1)
+  for (let h=1; h<gaps.length; h++) {
+    const [l,r] = pairs[h-1].split(',').map(Number)
+    assert.deepEqual([left[h],right[h],radius[h]],[l,r,Math.max(l,r)],line)
+    hinges++
+  }
+  strips++
+}
+assert.equal(strips,4670)
+assert.equal(hinges,18095)
+console.log('Lean directional limit checks', {strips,hinges})

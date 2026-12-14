@@ -153,7 +153,7 @@ Give each mark a cost for M and V. A forbidden value represents a hard pin. Afte
 
 \page{7\quad Finding every obstruction in linear time}{cuts}
 \tagline{FULLY SIGNED \quad / \quad FEASIBILITY \quad / \quad MINIMAL BLOCKED SECTIONS}
-\claim{Theorem 3} In $O(N)$ time and space one can count all foldable consecutive sections and index every inclusion-minimal impossible one. Given boundaries $l<r$, a feasibility query takes constant time and, on failure, returns an inclusion-minimal impossible section inside $[l,r]$. This is a separate construction. It requires no optimization tables.
+\claim{Theorem 4} In $O(N)$ time and space one can count all foldable consecutive sections and index every inclusion-minimal impossible one. Given boundaries $l<r$, a feasibility query takes constant time and, on failure, returns an inclusion-minimal impossible section inside $[l,r]$. This is a separate construction. It requires no optimization tables.
 
 \head{The witness has no admissible opening}
 By restriction, a foldable section contains only foldable sections. Inside any impossible section choose one minimal under containment. It has at least two panels. An admissible opening would leave a proper subinterval, hence a feasible continuation. This contradicts impossibility. Conversely a section of at least two panels with no admissible opening cannot fold. Keep only those that contain no other obstruction. This is the \href{https://arxiv.org/pdf/1707.04450v3\#page=3}{minimal forbidden factor} criterion applied to occurrences.

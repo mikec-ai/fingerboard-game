@@ -1,4 +1,5 @@
 import Decision
+import Directed
 import Frontier
 import Schedule
 
@@ -26,6 +27,19 @@ private def cutRow (word signs : String) : IO Unit := do
       | none => "-"
       | some (a,b) => s!"{idAt a},{idAt b}"
     row := row ++ s!" {idAt start}/{pair}"
+  IO.println row
+
+-- The independent reference scans every possible radius. Labels in
+-- the input string start at mark 1. Gaps start at panel 0.
+private def limitRow (word signs : String) : IO Unit := do
+  let gaps := (word.toList.map (fun c => c.toNat - '0'.toNat)).toArray
+  let labels := signs.toList.toArray
+  let g := fun i => gaps[i]?.getD 0
+  let s := fun i => labels[i-1]? == some 'M'
+  let mut row := s!"limits {word} {signs}"
+  for h in [1:gaps.size] do
+    let radius := Crease.Ordinal.extent g s gaps.size h
+    row := row ++ s!" {radius true},{radius false}"
   IO.println row
 
 /- Enumerate in lexicographic order, with M < V < ?. One line per
@@ -69,3 +83,18 @@ def main : IO Unit := do
         cutRow widths signs
   for signs in ["M?M????", "M?V????", "???????", "??M???V"] do
     cutRow "31122113" signs
+
+  -- All fixed labels on up to five ternary panels. Force sign conflicts
+  -- across the optimized implementation's 32-bit word boundary as well.
+  for n in [1:6] do
+    for code in [0:3^n] do
+      let widths := String.mk ((List.range n).map fun i =>
+        Char.ofNat (49 + (code / 3^i) % 3))
+      for label in [0:2^(n-1)] do
+        let signs := String.mk ((List.range (n-1)).map fun i =>
+          if label / 2^i % 2 == 0 then 'M' else 'V')
+        limitRow widths signs
+  for d in [0,31,32,33,35] do
+    let signs := String.mk ((List.range 73).map fun i =>
+      if i < 37 || i == 36+d then 'M' else 'V')
+    limitRow (String.mk (List.replicate 74 '1')) signs
