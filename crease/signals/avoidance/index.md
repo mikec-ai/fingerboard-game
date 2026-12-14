@@ -5,6 +5,9 @@
 
 * [A regular Salem measure from one finite mask](analysis.md)
 * [Crease · Independent challenge to pattern avoidance](referee.md)
+* [Crease · Positive-measure neighborhoods of prescribed weights](positive-measure-weights.md) - Candidate higher-arity extension of Liang–Pramanik at every target dimension below one.
+* [Crease · Salem literature triage and gallery corollary](literature-triage.md) - Five non-matches and a candidate Fourier-dimension gap in a Furstenberg gallery.
+* [Crease · Tian–Shang approximate-equation cutoff](tian-shang-cutoff.md) - Candidate threshold, Salem attainment and discrete growth for approximate convex equations.
 * [Cyclic shifts preserve the selected digits](geometry.md)
 * [Prescribed real coefficients and the limits of earlier constructions](priority.md)
 * [Selecting representatives with witnesses on both sides](count.md)

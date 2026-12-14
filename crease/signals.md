@@ -3,10 +3,16 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T20:59:37.613Z'
+  at: '2026-12-14T21:25:15.668Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
+
+## Prescribed averages and unique sums
+
+[New papers, Lean scope and review](signals/weights.md) · [Context](../context-notes/crease-weights-sidon.md)
+
+The proposed maximum Fourier dimension for unique unordered h-sums in dimension d is d/h. Later symbols remember earlier prefixes. The second paper gives a finite projection proof for real weights, a criterion for infinite families, and the applications identified by Dot. These are internally reviewed drafts.
 
 ## Salem sets from finite pattern avoidance
 

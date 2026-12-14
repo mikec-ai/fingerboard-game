@@ -44,3 +44,4 @@
 * [synthesis](synthesis/index.md)
 * [thickness](thickness/index.md)
 * [validation](validation/index.md)
+* [weights](weights/index.md)

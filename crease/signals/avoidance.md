@@ -2,9 +2,9 @@
 type: Research Note
 title: Crease · Pattern avoidance and extremal dimensions
 generated:
-  by: openai/dot
-  at: '2026-12-14T21:13:39.474Z'
-superbee_updated_by: openai/dot
+  by: openai/codex
+  at: '2026-12-14T21:25:15.176Z'
+superbee_updated_by: openai/codex
 ---
 # Pattern avoidance and dimension
 
@@ -46,3 +46,9 @@ The first review priority is the order of choices and count of residual vectors 
 - [Positive-measure neighborhoods of prescribed weights](avoidance/positive-measure-weights.md): A fixed safe digit mask protects open coefficient neighborhoods in higher arity at any target dimension below one.
 
 - [Salem literature triage and gallery corollary](avoidance/literature-triage.md): Five rejected reductions and a Furstenberg-gallery reformulation of the seven-window example.
+
+## Follow-up at 86c6cb6
+
+[Integrated review of Dot’s three observations](weights.md) · [Weighted equations and cutoff paper](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-weights-86c6cb6.pdf) · [Unique sums paper](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-sidon-86c6cb6.pdf)
+
+The open cutoff gives a sharp universal finite cardinal bound. The local weight argument now has a Lean proof through path avoidance at a fixed exponent. The gallery corollary is conditional on the seven-window result. The previously rejected Sidon reduction still fails at the first split. A new argument uses disjoint prefix classes and additive translations instead. This later work leaves the earlier historical proof scopes unchanged.
