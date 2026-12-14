@@ -1,0 +1,9 @@
+sampled n in [581,3000] (every n) and (3000,400000] (step 53): first n with turns<n: 30242; last sampled n with turns>=n: 45665; worst turns/n = 5.04 at n=1558
+  n=580: turns=580
+  n=581: turns=1642
+  n=1000: turns=4108
+  n=10000: turns=24634
+  n=50000: turns=41960
+  n=65536: turns=53271
+  n=131072: turns=56964
+  n=262144: turns=80152

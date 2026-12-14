@@ -1,0 +1,15 @@
+replay range: 3802 ok, 0 failed, of 3802 (n,motif) cases; 3760 cases contain Fibonacci carrier phases; 43268464 turns in 22169244 phases; 23.8s
+replay range: 282 ok, 0 failed, of 282 (n,motif) cases; 280 cases contain Fibonacci carrier phases; 2849622 turns in 1681902 phases; 2.0s
+n=20011 MMMV: ok; turns=65739 phases=19337 carrierPhases=11644 maxBreakpoints=168 bends=490391 t=0.1s
+n=20011 VVVMVM: ok; turns=81811 phases=26120 carrierPhases=15902 maxBreakpoints=56 bends=416212 t=0.2s
+n=20011 MVMMMVMM: ok; turns=87285 phases=31237 carrierPhases=19040 maxBreakpoints=56 bends=344133 t=0.2s
+n=65537 MMMV: ok; turns=120186 phases=29102 carrierPhases=18600 maxBreakpoints=462 bends=1608538 t=0.3s
+n=65537 VVVMVM: ok; turns=157340 phases=41381 carrierPhases=27310 maxBreakpoints=168 bends=1395743 t=0.5s
+n=65537 MVMMMVMM: ok; turns=168344 phases=45653 carrierPhases=28062 maxBreakpoints=168 bends=1505819 t=0.6s
+n=300007 MMMV: ok; turns=221014 phases=42535 carrierPhases=28862 maxBreakpoints=1234 bends=7325661 t=0.8s
+n=300007 VVVMVM: ok; turns=251818 phases=49902 carrierPhases=30712 maxBreakpoints=1234 bends=8699886 t=1.1s
+n=300007 MVMMMVMM: ok; turns=349054 phases=71121 carrierPhases=46650 maxBreakpoints=1234 bends=8995051 t=1.5s
+n=2097157 MMMV: ok; turns=371160 phases=54550 carrierPhases=36516 maxBreakpoints=8560 bends=51914094 t=2.8s
+n=2097157 VVVMVM: ok; turns=448077 phases=70039 carrierPhases=44324 maxBreakpoints=8560 bends=62430711 t=4.5s
+n=2097157 MVMMMVMM: ok; turns=641071 phases=101108 carrierPhases=67942 maxBreakpoints=8560 bends=65201950 t=6.4s
+replay list: 12 ok, 0 failed, of 12 (n,motif) cases; 12 cases contain Fibonacci carrier phases; 2962899 turns in 582085 phases; 6.4s

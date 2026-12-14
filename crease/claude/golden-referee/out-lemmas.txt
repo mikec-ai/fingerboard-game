@@ -1,0 +1,16 @@
+== tip heights, final turn, coverage (explicit height arrays, H=0) ==
+  i=10 m=10 D=199 g=89: radius both=44 lastTurnOnly=89 firstOfPairOnly=110 |R_A|=2 |R_B|=4 setup=7
+  i=10 m=16 D=5655 g=89: radius both=68 lastTurnOnly=157 firstOfPairOnly=309 |R_A|=36 |R_B|=114 setup=233
+  i=10 m=30 D=4870724 g=89: radius both=68 lastTurnOnly=157 firstOfPairOnly=343 |R_A|=30254 |R_B|=97902 setup=207337
+  i=12 m=18 D=14805 g=233: radius both=178 lastTurnOnly=411 firstOfPairOnly=809 |R_A|=36 |R_B|=114 setup=233
+  152 pairs (i,m) with 10<=i<=30: five-height invariant, no tip on any hinge, positive tips >= F(i-2),
+  short turn hits exactly r+-d with right arm rising, arms disjoint, extremes +-D: all hold
+  coverage radius with both endings <= g in all 152; max radius/g = 0.7640, min = 0.4944
+  last-turn-only radius exceeds g in 90 of 152 cases; first few: [(10, 16, 157, 89), (10, 18, 157, 89), (10, 20, 157, 89), (10, 22, 157, 89), (10, 24, 157, 89), (10, 26, 157, 89)]
+== rotation bounds (exact integer arithmetic) ==
+  ||r|| <= phi^3 * phi^-i exactly for all 284804 setup offsets; largest ratio seen 4.235788 (phi^3=4.236068)
+  121962 admissible H (4<=|[H]|phi^i<=49) in [1,40F(i+1)], near 2^31 and near 2^47, for m<=i+4:
+  every setup site and every V arm of both endings is within 56*phi^-i; largest V-arm ratio 46.9787
+== page 5: every wanted site has its translation in the band (exact) ==
+  73832 sites x in W_(i-1)\W_i (i=10..21, four m each): H=x-r-sd lies strictly inside (4,49) with the sign of [x]
+  for the two extreme r of R (hence all r); observed |[H]|phi^i range [4.833,47.833]

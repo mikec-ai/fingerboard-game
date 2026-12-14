@@ -1,0 +1,13 @@
+shift one gap by +1 (all later hinges of that phase move): 63/132 rejected  {"ACCEPTED":69,"wrong-sign":63}
+shift one gap by -2: 73/132 rejected  {"tip-contact":13,"ACCEPTED":59,"wrong-sign":60}
+final short gap +1 (the Golden.html experiment): 52/132 rejected  {"ACCEPTED":80,"wrong-sign":51,"exterior":1}
+translate a whole carrier phase by +1: 65/132 rejected  {"ACCEPTED":67,"wrong-sign":65}
+drop one carrier phase: 0/132 rejected  {"ACCEPTED":132}
+drop one single-fold phase: 19/132 rejected  {"ACCEPTED":113,"wrong-sign":19}
+flip the sense of a final short turn: 55/132 rejected  {"ACCEPTED":77,"wrong-sign":55}
+flip the sense of a single-fold phase: 71/132 rejected  {"wrong-sign":71,"ACCEPTED":61}
+flip the sense of one setup turn (theory: harmless): 0/132 rejected  {"ACCEPTED":132}
+move one carrier phase to the very end: 132/132 rejected  {"wrong-sign":132}
+make one turn move the right side instead: 4/132 rejected  {"ACCEPTED":128,"tip-contact":3,"wrong-sign":1}
+swap the two gaps of the last pair: 23/132 rejected  {"ACCEPTED":109,"tip-contact":23}
+mutation controls: 557 of 1584 mutants rejected (n=1023 M, 2500 MV, 16387 M, 70000 V; baselines accepted)

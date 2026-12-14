@@ -1,0 +1,1 @@
+brute-vs-PL: 20000 random programs (1-7 turns, both sides, hinges in [-20,20]) agree; 76900 crease events; 1791 turns with tip contacts

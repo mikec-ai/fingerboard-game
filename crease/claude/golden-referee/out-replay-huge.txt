@@ -1,0 +1,4 @@
+n=134230073 M: ok; turns=275196 phases=24879 carrierPhases=17250 maxBreakpoints=2763348 bends=4220735517 t=76.8s
+n=268435455 M: ok; turns=293850 phases=26395 carrierPhases=18398 maxBreakpoints=7234592 bends=6984805061 t=208.7s
+n=102334156 M: ok; turns=256758 phases=24598 carrierPhases=17136 maxBreakpoints=2763348 bends=2672783120 t=254.7s
+replay list: 3 ok, 0 failed, of 3 (n,motif) cases; 3 cases contain Fibonacci carrier phases; 825804 turns in 75872 phases; 254.7s

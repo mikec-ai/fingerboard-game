@@ -1,0 +1,105 @@
+files containing 'sorry' or 'axiom ' or 'native_decide':
+  none
+@carrier : ∀ {i m n : Nat} {H : Int},
+  10 ≤ i →
+    ∀ (v : Int → Bool) (w : Bool),
+      1 ≤ H - distance i m - F (i - 8) →
+        H + distance i m + F (i - 8) ≤ ↑n →
+          Output n H (halfGaps i m) (F (i - 8)) v w ∧
+            Output n H (fullGaps i m) (F (i - 8)) v w ∧
+              ∀ (x : Int),
+                H - distance i m ≤ x →
+                  x ≤ H + distance i m →
+                    ∃ y,
+                      x - F (i + 1) ≤ y ∧
+                        y ≤ x + F (i + 1) ∧ (fresh (prep v H (halfGaps i m)) y ∨ fresh (prep v H (fullGaps i m)) y)
+'Crease.Strict.Fib.carrier' depends on axioms: [propext, Classical.choice, Quot.sound]
+@output : ∀ {i m n : Nat} {H : Int} {ds : List Int},
+  10 ≤ i →
+    ∀ (v : Int → Bool) (w : Bool),
+      1 ≤ H - ds.sum - F (i - 8) → H + ds.sum + F (i - 8) ≤ ↑n → ds <+: fullGaps i m → Output n H ds (F (i - 8)) v w
+'Crease.Strict.Fib.output' depends on axioms: [propext, Classical.choice, Quot.sound]
+@carrier_net : ∀ {i : Nat},
+  10 ≤ i →
+    ∀ (v : Int → Bool) (H : Int) (m : Nat) (x : Int),
+      H - distance i m ≤ x ∧ x ≤ H + distance i m →
+        ∃ y,
+          x - F (i + 1) ≤ y ∧
+            y ≤ x + F (i + 1) ∧ (fresh (prep v H (halfGaps i m)) y ∨ fresh (prep v H (fullGaps i m)) y)
+'Crease.Strict.Fib.carrier_net' depends on axioms: [propext, Classical.choice, Quot.sound]
+@no_contact : ∀ {a m : Nat} {d : Int} {ds : List Int},
+  2 ≤ a →
+    0 < d →
+      d < F a →
+        ds <+: Crease.Strict.Fib.gaps a m → ∀ (v : Int → Bool) (H : Int) (w : Bool), Clear flat (stage v H ds d w)
+'Crease.Strict.Fib.no_contact' depends on axioms: [propext, Classical.choice, Quot.sound]
+@exterior : ∀ {d : Int} {a m n : Nat} {ds : List Int},
+  2 ≤ a →
+    0 < d →
+      d < F a →
+        ds <+: Crease.Strict.Fib.gaps a m →
+          ∀ (v : Int → Bool) (H : Int) (w : Bool),
+            Allowed n (stage v H ds d w) ↔ 1 ≤ H - ds.sum - d ∧ H + ds.sum + d ≤ ↑n
+'Crease.Strict.Fib.exterior' depends on axioms: [propext, Classical.choice, Quot.sound]
+@terminal_signs : ∀ {d : Int} {a m : Nat} {ds : List Int},
+  2 ≤ a →
+    0 < d →
+      d < F a →
+        ds <+: Crease.Strict.Fib.gaps a m →
+          ∀ (v : Int → Bool) (H : Int) (w : Bool) (i : Int) (c : Bool),
+            wrote (stage v H ds d w) i c ↔ fresh (prep v H ds) (i - d) ∧ c = w ∨ fresh (prep v H ds) (i + d) ∧ c = !w
+'Crease.Strict.Fib.terminal_signs' depends on axioms: [propext, Classical.choice, Quot.sound]
+@Crease.Strict.strict_growth : ∀ {S : Int} {ts : List Turn} {n : Nat} {goal : Crease.Universal.Goal} {ps pre : Program}
+  {old : Memory},
+  0 < S →
+    ∀ (r : Int),
+      Legal n (pre ++ ts :: ps) →
+        ContactFree (pre ++ ts :: ps) →
+          Crease.Strict.Parity goal →
+            (∀ (i : Int), 1 ≤ i → i ≤ ↑n → play (pre ++ ts :: ps) old i = some (goal i)) →
+              let H := Crease.Strict.support n r S ps;
+              let J := Crease.Strict.support n r S (ts :: ps);
+              S * max 0 (J - 10 * H) * max 0 (J - 10 * H) ≤ 6 * H * (↑n + 1)
+'Crease.Strict.strict_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+structure Crease.Strict.Fib.Output (n : Nat) (H : Int) (ds : List Int) (d : Int) (v : Int → Bool) (w : Bool) : Prop
+number of parameters: 6
+fields:
+  Crease.Strict.Fib.Output.clear : Clear flat (stage v H ds d w)
+  Crease.Strict.Fib.Output.safe : Allowed n (stage v H ds d w)
+  Crease.Strict.Fib.Output.price : (stage v H ds d w).length = ds.length + 2
+  Crease.Strict.Fib.Output.disjoint : ∀ (x : Int), fresh (prep v H ds) (x - d) → ¬fresh (prep v H ds) (x + d)
+  Crease.Strict.Fib.Output.signs : ∀ (x : Int) (c : Bool),
+      wrote (stage v H ds d w) x c ↔ fresh (prep v H ds) (x - d) ∧ c = w ∨ fresh (prep v H ds) (x + d) ∧ c = !w
+constructor:
+  Crease.Strict.Fib.Output.mk {n : Nat} {H : Int} {ds : List Int} {d : Int} {v : Int → Bool} {w : Bool}
+    (clear : Clear flat (stage v H ds d w)) (safe : Allowed n (stage v H ds d w))
+    (price : (stage v H ds d w).length = ds.length + 2)
+    (disjoint : ∀ (x : Int), fresh (prep v H ds) (x - d) → ¬fresh (prep v H ds) (x + d))
+    (signs :
+      ∀ (x : Int) (c : Bool),
+        wrote (stage v H ds d w) x c ↔ fresh (prep v H ds) (x - d) ∧ c = w ∨ fresh (prep v H ds) (x + d) ∧ c = !w) :
+    Output n H ds d v w
+def Crease.Strict.Fib.fresh : List Turn → Int → Prop :=
+fun ts i => ∃ pre t, ts = pre ++ [t] ∧ crosses (phase pre) t i = true
+def Crease.Strict.Fib.wrote : List Turn → Int → Bool → Prop :=
+fun ts i v => fresh ts i ∧ (phase ts).ink i = some v
+def Crease.Transfer.Clear : Frame → List Turn → Prop :=
+fun x x_1 =>
+  List.brecOn (motive := fun x => Frame → Prop) x_1
+    (fun x f x_2 =>
+      (match (motive := Frame → (x : List Turn) → List.below (motive := fun x => Frame → Prop) x → Prop) x_2, x with
+        | x, [] => fun x => True
+        | f, t :: ts => fun x => (∀ (i : Int), f.ink i ≠ none → f.pos i ≠ t.h) ∧ x.1 (turn f t))
+        f)
+    x
+def Crease.Reset.Allowed : Nat → List Turn → Prop :=
+fun n ts => ∀ (x : Int), (phase ts).ink x ≠ none → 1 ≤ x ∧ x ≤ ↑n
+def Crease.Reset.turn : Frame → Turn → Frame :=
+fun f t =>
+  { pos := fun x => bend t (f.pos x),
+    ink := fun x => if crosses f t x = true then some (decide (f.pos (x - 1) < f.pos (x + 1)) == t.sense) else f.ink x }
+def Crease.Reset.crosses : Frame → Turn → Int → Bool :=
+fun f t x => decide (f.pos x = t.h ∧ f.pos (x - 1) ≠ f.pos (x + 1))
+def Crease.Reset.bend : Turn → Int → Int :=
+fun t v => if if t.moveLeft = true then v < t.h else t.h < v then 2 * t.h - v else v
+Lean-evaluated ink equals referee simulator on 48 exported phases, 227872 sites

@@ -1,0 +1,1 @@
+window enumerator equals brute force on 54 (i,band,range) cases, 250374 hits, signs included

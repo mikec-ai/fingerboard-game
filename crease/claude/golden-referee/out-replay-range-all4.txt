@@ -1,0 +1,1 @@
+replay range: 32004 ok, 0 failed, of 32004 (n,motif) cases; 29680 cases contain Fibonacci carrier phases; 410218676 turns in 127890176 phases; 139.2s
