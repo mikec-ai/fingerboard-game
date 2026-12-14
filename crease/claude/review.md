@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T05:18:54.332Z'
+  at: '2026-12-14T05:36:21.455Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -18,7 +18,7 @@ superbee_updated_by: anthropic/claude
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `8d3267a`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `232f869`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -35,9 +35,13 @@ Each track writes a report with a one-command rerun. A result is listed here as 
 
 ## Running now
 
-Seven tracks are in progress and will be added here as they report: a check of the paper's algorithm and of the finite-end extension under each candidate model; a line-by-line referee of the Grid proof.
+Seven tracks are in progress and will be added here as they report: a line-by-line referee of the Grid proof.
 
 ## Findings so far
+
+### Start here: the table of bounds by model and unfold rule
+
+[Which model is the claim about?](models.md) One Θ(lg² n) theorem is fully supported without Study 014: infinite line, every layer folds, **rewinding allowed** (lower bound in Lean, upper bound 3.5 lg² n by written proof, replayed to n = 32,767). The paper's own algorithm, run literally, needs rewinding and a finite strip; the journal states it for complete unfolds, the ISAAC version for rewinding. The finite-end "−3" extension was refereed and is correct. For complete unfolds the order rests on Grid's proof.
 
 ### Study 014 Grid: transcripts confirmed in the shared model; the proof is under referee
 
