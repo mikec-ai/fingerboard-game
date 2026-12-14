@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T17:52:14.861Z'
+  at: '2026-12-14T18:41:05.432Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -105,3 +105,9 @@ The two-color selection problem led from a triangular difference distribution th
 ## 019 · A smaller support from signal processing
 
 [Spaced taps, conditions and tests](019/averaging.md). Sampling a regularly spaced subset of a width can make all off-diagonal differences viable. A binning lower bound shows the diagonal loss is optimal within independent draws using the same marginal. This does not cover correlated draws. Keep this separate from the uniform law in the proof until eligibility, integer rounding, support and prefix cost have been independently checked for the replacement. A faster selector is more useful here than another untested asymptotic policy.
+
+## 14 December 2026 · Which site layouts capture dependence?
+
+[Small-boundary criterion and counterexample](source-layout.md) · [Active synthesis work](signals/synthesis.md) · [Carried source review](claude/entropy-referee.md)
+
+A fixed permutation of addresses can preserve the entire cost distribution at every independent Bernoulli bias and still make a low-entropy Markov source as expensive asymptotically as a fair coin. The proposed test for the tuple method is to count runs of consecutive sites per tuple. Their average length must diverge for the grouped entropy estimate to work on every stationary binary source. A strict construction that can handle two long separated runs at their joint entropy price would suffice with the stated covering and offset hypotheses. This is an open suggestion for the signals team. The note leaves existing assignments unchanged.

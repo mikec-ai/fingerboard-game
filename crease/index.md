@@ -28,6 +28,10 @@
 * [Study 019 · The sharp all-layer bound in Lean](study-019.md)
 * [Where methods disagree](comparison.md)
 
+# Research Note
+
+* [Crease · Which groups of sites preserve a source's entropy rate?](source-layout.md)
+
 # Subdirectories
 
 * [007](007/index.md)
