@@ -1,0 +1,104 @@
+### 1. Geometry: referee.md Section 1 setup, Section 3 phase, planted violations
+setup corners: 3900 phases legal and exact (k=1..9, D=100,300,10000, tolerance +-D/100, both directions, one-short strips rejected)
+large k: 144 phases legal and exact for k up to 400 (m = 800 centres), extreme alternating perturbations
+planted linear radii 100,200,300: wrong crossing set
+planted tolerance sweep (theta, failures, trials): [(0.01, 0, 360), (0.05, 0, 360), (0.1, 0, 360), (0.2, 0, 360), (0.3, 0, 360), (0.4, 0, 360), (0.5, 0, 360), (0.6, 0, 360), (0.75, 43, 360), (0.9, 28, 360), (1.2, 224, 360)]
+planted band overflow: first failing tail depth / D by k: [(1, 1.0), (2, 1.0), (3, 1.0), (5, 1.0)] (claimed safe: 0.1)
+planted equal tail jumps: illegal
+planted unseparated gaps: illegal
+point simulator strict.py agrees on 30 phases (crossing sets, orientations, written signs)
+alternation: 3616 random legal turns; first turn creases 1 site, every later turn equal forward/reversed counts
+CAPS odd/even fixed-cap phases: 144 legal, exactly m fresh forward progression sites and m mirrors per tail (m=2..17)
+harmless overwrite: 16 batches on the point simulator; reused sites keep their sign, fresh sites written, class 2 mod 3 otherwise untouched
+### 2. Two-colour lemma: component inequalities and brute force on small sets
+N1 weighted von Neumann inequality: 200 random instances, max lhs/rhs = 0.053 (must be <= 1)
+N3 negative-binomial truncation: 3720 grid points, min of [sum_even m<=K0 C(m,j)U^jV^(m-j)] / (lambda^j/4) = 2.596 (must be >= 1)
+N2 replacement chain on Z_30015 (cyclic); proof-bound uses actual norms and may be vacuous (>1) at this size
+N2 random .3/.2     |Lam|=  0 D=2 max|w|=90 m=2 j=2: actual=0.09065 smoothed-pred=0.08822 |diff|=0.00243 proof-bound=3.5646 naive u^j v^(m-j)=0.08822 OK
+N2 random .3/.2     |Lam|=  0 D=2 max|w|=90 m=4 j=2: actual=0.02276 smoothed-pred=0.02117 |diff|=0.00159 proof-bound=42.3262 naive u^j v^(m-j)=0.02117 OK
+N2 random .3/.2     |Lam|=  0 D=2 max|w|=90 m=4 j=4: actual=0.00945 smoothed-pred=0.00778 |diff|=0.00167 proof-bound=7.1293 naive u^j v^(m-j)=0.00778 OK
+N2 1mod3 thinned    |Lam|=  2 D=3 max|w|=90 m=2 j=2: actual=0.09091 smoothed-pred=0.08835 |diff|=0.00255 proof-bound=9.4205 naive u^j v^(m-j)=0.02945 OK
+N2 1mod3 thinned    |Lam|=  2 D=3 max|w|=90 m=4 j=2: actual=0.12414 smoothed-pred=0.12478 |diff|=0.00064 proof-bound=113.0462 naive u^j v^(m-j)=0.00462 OK
+N2 1mod3 thinned    |Lam|=  2 D=3 max|w|=90 m=4 j=4: actual=0.02738 smoothed-pred=0.02342 |diff|=0.00396 proof-bound=18.8410 naive u^j v^(m-j)=0.00087 OK
+N2 mod15 exact      |Lam|= 14 D=15 max|w|=90 m=2 j=2: actual=0.13333 smoothed-pred=0.13333 |diff|=0.00000 proof-bound=0.0000 naive u^j v^(m-j)=0.01778 OK
+N2 mod15 exact      |Lam|= 14 D=15 max|w|=90 m=4 j=2: actual=0.00000 smoothed-pred=0.00000 |diff|=0.00000 proof-bound=0.0000 naive u^j v^(m-j)=0.00427 OK
+N2 mod15 exact      |Lam|= 14 D=15 max|w|=90 m=4 j=4: actual=0.13333 smoothed-pred=0.13333 |diff|=0.00000 proof-bound=0.0000 naive u^j v^(m-j)=0.00032 OK
+N2 bohr sqrt2: no admissible D at this scale (|Lam|=22)
+N2 intervals        |Lam|= 14 D=2 max|w|=4 m=2 j=2: actual=0.15708 smoothed-pred=0.14050 |diff|=0.01657 proof-bound=60.0791 naive u^j v^(m-j)=0.08008 OK
+N2 intervals        |Lam|= 14 D=2 max|w|=4 m=4 j=2: actual=0.07429 smoothed-pred=0.07377 |diff|=0.00052 proof-bound=719.7559 naive u^j v^(m-j)=0.01397 OK
+N2 intervals        |Lam|= 14 D=2 max|w|=4 m=4 j=4: actual=0.04008 smoothed-pred=0.03574 |diff|=0.00434 proof-bound=120.1583 naive u^j v^(m-j)=0.00641 OK
+N4 brute force over all admissible (D; r_i within D/100 of i^2 D), N=2400, D in [100,300]:
+   set | u v | (u/(1-v))^j | best density of good translations for (m,j)=(2,2),(4,2),(4,4) | best/target
+   random u=.3 v=.2                     u=0.312 v=0.184 lam^2=0.1463 lam^4=0.02141 | 0.0988 0.0204 0.01125 | j=2: 0.67  j=4: 0.53
+   random u=.5 v=0                      u=0.496 v=0.000 lam^2=0.2463 lam^4=0.06065 | 0.2325 0.0000 0.05083 | j=2: 0.94  j=4: 0.84
+   minority=odds, S random half         u=0.241 v=0.259 lam^2=0.1057 lam^4=0.01117 | 0.1092 0.1267 0.02208 | j=2: 1.20  j=4: 1.98
+   S=1 mod 4, R=3 mod 4                 u=0.250 v=0.250 lam^2=0.1111 lam^4=0.01235 | 0.2292 0.3337 0.16667 | j=2: 3.00  j=4: 13.50
+   S=1 mod 6, R=3,5 mod 6               u=0.167 v=0.333 lam^2=0.0625 lam^4=0.00391 | 0.1529 0.2221 0.11125 | j=2: 3.55  j=4: 28.48
+   S=0 mod 5, R=empty                   u=0.200 v=0.000 lam^2=0.0400 lam^4=0.00160 | 0.1833 0.0000 0.13333 | j=2: 4.58  j=4: 83.33
+   Bohr sqrt2 radius .2, S=70%          u=0.282 v=0.118 lam^2=0.1020 lam^4=0.01040 | 0.1754 0.0583 0.05250 | j=2: 1.72  j=4: 5.05
+   blocks of 37, S left third           u=0.165 v=0.315 lam^2=0.0580 lam^4=0.00337 | 0.1500 0.1100 0.08500 | j=2: 2.59  j=4: 25.25
+   one interval S|R                     u=0.250 v=0.250 lam^2=0.1111 lam^4=0.01235 | 0.1675 0.1008 0.00000 | j=2: 1.51  j=4: 0.00
+   S=[x mod 7 in {1,2}] R=[mod 7 in {4}] u=0.286 v=0.143 lam^2=0.1112 lam^4=0.01237 | 0.2608 0.0954 0.17917 | j=2: 2.35  j=4: 14.48
+   sets with no (m,j)=(4,4) translation at this scale: ['one interval S|R']
+### 3. Price, integral, thresholds
+== integrals ==
+int_0^1/2 lg(1/u) du = 1.22134752  closed form 1/2+1/(2 ln 2) = 1.22134752
+max_p |int_0^p lg((1-p+u)/u) du - H2(p)| over p=0.005..0.5 (numerical quadrature): 2.17e-13 ; H2(1/2) = 1.0
+price a(u,p)=lg((1-p+u)/u) is >=1 on 0<u<=p<=1/2; grid minimum: 1.0
+
+== discrete replay of the accounting (ideal batches, no existence question) ==
+L=lg n=1e+04: coefficient of n/lg n at p=1/2 for (J,xi,eta,k)=(8,.05,.02,4),(64,.02,.005,32),(1000,.01,.001,500),(1000,.01,.001,1e9): ['1.4011', '1.2894', 'n/a', 'n/a']
+L=lg n=1e+06: coefficient of n/lg n at p=1/2 for (J,xi,eta,k)=(8,.05,.02,4),(64,.02,.005,32),(1000,.01,.001,500),(1000,.01,.001,1e9): ['1.3777', '1.1866', '2.2950', '2501360.7967']
+L=lg n=1e+09: coefficient of n/lg n at p=1/2 for (J,xi,eta,k)=(8,.05,.02,4),(64,.02,.005,32),(1000,.01,.001,500),(1000,.01,.001,1e9): ['1.3265', '1.1309', '1.5962', '1111719.2092']
+L=lg n=1e+12: coefficient of n/lg n at p=1/2 for (J,xi,eta,k)=(8,.05,.02,4),(64,.02,.005,32),(1000,.01,.001,500),(1000,.01,.001,1e9): ['1.3012', '1.1074', '1.3486', '625347.6147']
+L=lg n=1e+15: coefficient of n/lg n at p=1/2 for (J,xi,eta,k)=(8,.05,.02,4),(64,.02,.005,32),(1000,.01,.001,500),(1000,.01,.001,1e9): ['1.2864', '1.0948', '1.2330', '400221.6658']
+(these assume every batch exists; k is the number of setup radii, at most K0/2)
+
+== limiting coefficient 1/((1-2/J)(1-xi)) + 2 int_0^eta lg(1/u)du, text's constraints ==
+target coefficient < 2.15: cheapest admissible parameters xi=0.099, eta=0.1, beta=0.000427, J=3826, K0=1.147e+09, limit coef=2.0634
+    lg(1/eps)=2.551e+04  lg(1/gamma)=1.147e+09  number of threshold bands ceil(gamma^-2)=2^2.294e+09
+    Lemma threshold, BEST case (first band already quiet): lg N >= lg(1/tau_1) ~ 2.409e+10
+    Lemma threshold, as proved (worst band): tau_(l+1)^-1 >= (100/gamma)^(4/tau_l^2), iterated up to 2^2.294e+09 times: a tower of that height
+    setup amortisation: k can be as large as K0/2=5.735e+08; with only the stated r>=s^2, 1% overhead needs lg lg n >= 2.395e+05; with r ~ xi*L/8 (what Section 4 of the tex really gives) it needs lg n >= 4.634e+12
+    d>=1 at density eta needs lg n >= 2*J*lg(1/eta)/(1-xi) = 2.821e+04
+target coefficient < 1.7815: cheapest admissible parameters xi=0.099, eta=0.05623, beta=0.00024, J=3978, K0=2.121e+09, limit coef=1.7397
+    lg(1/eps)=3.314e+04  lg(1/gamma)=2.121e+09  number of threshold bands ceil(gamma^-2)=2^4.241e+09
+    Lemma threshold, BEST case (first band already quiet): lg N >= lg(1/tau_1) ~ 4.453e+10
+    Lemma threshold, as proved (worst band): tau_(l+1)^-1 >= (100/gamma)^(4/tau_l^2), iterated up to 2^4.241e+09 times: a tower of that height
+    setup amortisation: k can be as large as K0/2=1.060e+09; with only the stated r>=s^2, 1% overhead needs lg lg n >= 3.256e+05; with r ~ xi*L/8 (what Section 4 of the tex really gives) it needs lg n >= 8.568e+12
+    d>=1 at density eta needs lg n >= 2*J*lg(1/eta)/(1-xi) = 3.667e+04
+target coefficient < 1.5: cheapest admissible parameters xi=0.099, eta=0.02371, beta=0.000101, J=4176, K0=5.279e+09, limit coef=1.4349
+    lg(1/eps)=4.519e+04  lg(1/gamma)=5.279e+09  number of threshold bands ceil(gamma^-2)=2^1.056e+10
+    Lemma threshold, BEST case (first band already quiet): lg N >= lg(1/tau_1) ~ 1.109e+11
+    Lemma threshold, as proved (worst band): tau_(l+1)^-1 >= (100/gamma)^(4/tau_l^2), iterated up to 2^1.056e+10 times: a tower of that height
+    setup amortisation: k can be as large as K0/2=2.639e+09; with only the stated r>=s^2, 1% overhead needs lg lg n >= 5.138e+05; with r ~ xi*L/8 (what Section 4 of the tex really gives) it needs lg n >= 2.133e+13
+    d>=1 at density eta needs lg n >= 2*J*lg(1/eta)/(1-xi) = 5.004e+04
+target coefficient < 1.2214: cheapest admissible parameters xi=0.099, eta=0.005623, beta=2.4e-05, J=4514, K0=2.406e+10, limit coef=1.2107
+    lg(1/eps)=6.759e+04  lg(1/gamma)=2.406e+10  number of threshold bands ceil(gamma^-2)=2^4.813e+10
+    Lemma threshold, BEST case (first band already quiet): lg N >= lg(1/tau_1) ~ 5.053e+11
+    Lemma threshold, as proved (worst band): tau_(l+1)^-1 >= (100/gamma)^(4/tau_l^2), iterated up to 2^4.813e+10 times: a tower of that height
+    setup amortisation: k can be as large as K0/2=1.203e+10; with only the stated r>=s^2, 1% overhead needs lg lg n >= 1.097e+06; with r ~ xi*L/8 (what Section 4 of the tex really gives) it needs lg n >= 9.722e+13
+    d>=1 at density eta needs lg n >= 2*J*lg(1/eta)/(1-xi) = 7.489e+04
+target coefficient < 1.1: cheapest admissible parameters xi=0.058, eta=0.001778, beta=4.46e-06, J=8532, K0=2.450e+11, limit coef=1.0994
+    lg(1/eps)=1.560e+05  lg(1/gamma)=2.450e+11  number of threshold bands ceil(gamma^-2)=2^4.901e+11
+    Lemma threshold, BEST case (first band already quiet): lg N >= lg(1/tau_1) ~ 5.146e+12
+    Lemma threshold, as proved (worst band): tau_(l+1)^-1 >= (100/gamma)^(4/tau_l^2), iterated up to 2^4.901e+11 times: a tower of that height
+    setup amortisation: k can be as large as K0/2=1.225e+11; with only the stated r>=s^2, 1% overhead needs lg lg n >= 3.500e+06; with r ~ xi*L/8 (what Section 4 of the tex really gives) it needs lg n >= 1.690e+15
+    d>=1 at density eta needs lg n >= 2*J*lg(1/eta)/(1-xi) = 1.655e+05
+target coefficient < 1.01: cheapest admissible parameters xi=0.006, eta=0.0001334, beta=3.47e-08, J=106670, K0=3.940e+14, limit coef=1.0099
+    lg(1/eps)=2.746e+06  lg(1/gamma)=3.940e+14  number of threshold bands ceil(gamma^-2)=2^7.880e+14
+    Lemma threshold, BEST case (first band already quiet): lg N >= lg(1/tau_1) ~ 8.274e+15
+    Lemma threshold, as proved (worst band): tau_(l+1)^-1 >= (100/gamma)^(4/tau_l^2), iterated up to 2^7.880e+14 times: a tower of that height
+    setup amortisation: k can be as large as K0/2=1.970e+14; with only the stated r>=s^2, 1% overhead needs lg lg n >= 1.404e+08; with r ~ xi*L/8 (what Section 4 of the tex really gives) it needs lg n >= 2.627e+19
+    d>=1 at density eta needs lg n >= 2*J*lg(1/eta)/(1-xi) = 2.763e+06
+
+== comparison ==
+1.8 proof (previous report): bound below n/2 from lg n ~ 2,714; coefficient 1.98 at lg n = 2^99.
+n/2 is beaten by any c*n/lg n bound once lg n > 2c; at the sizes above this is irrelevant.
+### 4. Lean 4.19.0: AllCost / AllCostMass (copies with #print axioms appended)
+'AllCost.coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCost.global_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllCost.amortize' depends on axioms: [propext, Quot.sound]
+'AllCostMass.no_drop' depends on axioms: [propext, Quot.sound]
+'AllCostMass.survivors' depends on axioms: [propext, Quot.sound]
+sh run.sh  49.30s user 0.50s system 68% cpu 1:13.09 total
