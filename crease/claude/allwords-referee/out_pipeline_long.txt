@@ -1,0 +1,1 @@
+n=24000000 blocks     C= 10 s=1.25 R=3 d=5 tails>=2 lvls=1 pick=max  | STRICT-LEGAL, EXACT, residues ok | turns=19879332 (0.828 n) batches=8 (r2l 1, l2r 7) negative shifts=17 conc=3 max r=5 sites via batches=960 singles=19878966 depth histogram={5: 8} cube-fail=0 tails-fail=0 [26s]

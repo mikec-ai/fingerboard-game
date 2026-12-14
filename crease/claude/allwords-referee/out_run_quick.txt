@@ -1,0 +1,108 @@
+### 1. Codex's compiler replayed on the referee's simulator
+exhaustive n<=11, 5 policies: programs strict-legal and exact: 20470
+  n=30000 uniform base  turns=14771 turns/n=0.492 batches=0 max_depth=0 max_tails=0 singles=0
+  n=30000 uniform fast  turns=13727 turns/n=0.458 batches=440 max_depth=1 max_tails=14 singles=5753
+  n=30000 uniform cube  turns=18333 turns/n=0.611 batches=172 max_depth=1 max_tails=7 singles=14069
+  n=30000 uniform proof turns=18980 turns/n=0.633 batches=0 max_depth=0 max_tails=0 singles=15090
+  n=30000 sparse  base  turns=14913 turns/n=0.497 batches=0 max_depth=0 max_tails=0 singles=0
+  n=30000 sparse  fast  turns=6664 turns/n=0.222 batches=0 max_depth=0 max_tails=0 singles=1704
+  n=30000 sparse  cube  turns=7420 turns/n=0.247 batches=0 max_depth=0 max_tails=0 singles=4170
+  n=30000 sparse  proof turns=7688 turns/n=0.256 batches=0 max_depth=0 max_tails=0 singles=3798
+  n=30000 runs    base  turns=14932 turns/n=0.498 batches=0 max_depth=0 max_tails=0 singles=0
+  n=30000 runs    fast  turns=12801 turns/n=0.427 batches=235 max_depth=1 max_tails=17 singles=5627
+  n=30000 runs    cube  turns=17029 turns/n=0.568 batches=131 max_depth=1 max_tails=6 singles=12908
+  n=30000 runs    proof turns=17704 turns/n=0.590 batches=0 max_depth=0 max_tails=0 singles=13814
+random replays ok
+### 2. Phase lemma (Sections 1-2), planted violations
+random separated packets d<=8, r<=8, tight strip, both directions: lemma exact in 736 cases
+strip shortened by one site at either end: rejected in all 240 cases
+exhaustive d<=2, gaps<=40, r<=3, offsets<=10: 36750 cases; hypotheses hold in 1472, lemma exact in all of them
+   hypothesis violated (sep_only): 7138 cases, lemma conclusion fails in 7138
+   hypothesis violated (tail_only): 3356 cases, lemma conclusion fails in 3356
+   hypothesis violated (both): 24784 cases, lemma conclusion fails in 24784
+   witness both -> ((2,), [1, 2], 'ILLEGAL: old tip(s) [4] on hinge 2')
+   witness sep_only -> ((2,), [1], 'ILLEGAL: old tip(s) [3] on hinge 1')
+   witness tail_only -> ((6,), [1, 2], 'ILLEGAL: old tip(s) [3, 9] on hinge 1')
+planted equal jumps 25,[96,48],[2,8,14]: ILLEGAL: old tip(s) [13, 17, 61, 65, 109] on hinge 1
+random planted equal consecutive jumps: 300 packets x 2 directions, rejected for tip contact in 600
+separation with equality (H_i = later gaps + 2T): 200 cases, lemma fails in 200  (so strict '>' is needed, as stated)
+### 3. Combinatorial lemmas (Sections 3-4)
+one-operation lemma, exhaustive over 77819 sets (M<=15): pairing found in 58830, no cube (too few points) in 18989, concentration steps 35656; all asserted inequalities held
+random/structured sets: 96 runs; cubes found 81; min over runs of lg|A| - refined lower bound = 0.46 (>=0 expected whenever all M>=C^2: violations among those = 0); runs with concentrations: 9
+fan lemma: 65521 exhaustive + 400 random sets; offsets always strictly-increasing jumps; min ratio (offsets found)/(1+ceil(ceil(lg|A|/2)/3)) = 1.50
+### 4. Referee's re-implementation of the tex, scaled parameters, end to end
+n=  120000 bern       C= 64 s=3 R=9 d=1 tails>=2 lvls=2 pick=max  | STRICT-LEGAL, EXACT, residues ok | turns=78529 (0.654 n) batches=2932 (r2l 718, l2r 2214) negative shifts=1027 conc=16 max r=9 sites via batches=27976 singles=58362 depth histogram={1: 2932} cube-fail=6 tails-fail=0 [7s]
+n=  120000 bern       C= 64 s=3 R=9 d=1 tails>=2 lvls=2 pick=neg  | STRICT-LEGAL, EXACT, residues ok | turns=85863 (0.716 n) batches=332 (r2l 132, l2r 200) negative shifts=286 conc=24 max r=8 sites via batches=3238 singles=83265 depth histogram={1: 332} cube-fail=2 tails-fail=4 [1s]
+n=  120000 rightheavy C= 64 s=3 R=9 d=1 tails>=2 lvls=2 pick=near | STRICT-LEGAL, EXACT, residues ok | turns=70172 (0.585 n) batches=188 (r2l 11, l2r 177) negative shifts=2 conc=198 max r=3 sites via batches=908 singles=69027 depth histogram={1: 188} cube-fail=2 tails-fail=4 [0s]
+n=  120000 clusters   C= 64 s=3 R=9 d=1 tails>=2 lvls=2 pick=rand | STRICT-LEGAL, EXACT, residues ok | turns=54539 (0.454 n) batches=3 (r2l 0, l2r 3) negative shifts=0 conc=15 max r=5 sites via batches=24 singles=54206 depth histogram={1: 3} cube-fail=5 tails-fail=1 [0s]
+n=  120000 edges      C= 64 s=3 R=9 d=1 tails>=2 lvls=2 pick=rand | STRICT-LEGAL, EXACT, residues ok | turns=55817 (0.465 n) batches=0 (r2l 0, l2r 0) negative shifts=0 conc=18 max r=0 sites via batches=0 singles=55502 depth histogram={} cube-fail=6 tails-fail=0 [0s]
+n=  600000 blocks     C= 10 s=1.25 R=3 d=3 tails>=3 lvls=1 pick=max  | STRICT-LEGAL, EXACT, residues ok | turns=493459 (0.822 n) batches=133 (r2l 8, l2r 125) negative shifts=150 conc=82 max r=7 sites via batches=4912 singles=492152 depth histogram={3: 133} cube-fail=0 tails-fail=2 [2s]
+n=  600000 blocks     C= 10 s=1.25 R=3 d=3 tails>=3 lvls=1 pick=neg  | STRICT-LEGAL, EXACT, residues ok | turns=497185 (0.829 n) batches=0 (r2l 0, l2r 0) negative shifts=2 conc=6 max r=0 sites via batches=0 singles=497024 depth histogram={} cube-fail=2 tails-fail=0 [1s]
+(run 'sh run.sh long' for the depth-5, n=24,000,000 case)
+### 5. Finite-n arithmetic of the proved bound
+== coefficient of the integral (Section 5/6) ==
+sup_z G = 1.781494 at z=1.00000; min = 1.751971 at z=1.48152
+   P=200: midpoint-rule integral=1.75273  closed form z/2+sum g(2^j z)=1.75274
+   P=1366: midpoint-rule integral=1.75459  closed form z/2+sum g(2^j z)=1.75460
+   P=5000: midpoint-rule integral=1.76033  closed form z/2+sum g(2^j z)=1.76034
+
+== when can the code's proof policy select a batch at all (necessary conditions) ==
+   any word (sparsest eligible lane): first L = 31 (n = 2^31), depth d=1, s=5, P=16, cells L^4=923521
+   lane with minority density 1/2: first L = 197 (n = 2^197), depth d=6, s=8, P=99, cells L^4=1506138481
+
+== proved worst-case bound, B(n)/n and B(n) lg n / n ==
+      L=lg n   s  q    P/L   b0 | literal B/n   B lg n/n  lvls | refined B/n   B lg n/n  lvls | if no fallback: B lg n/n
+          16   5  2  0.500   14 |   8.500e+01   1360.028  0/14 |   8.500e+01   1360.028  0/14 |                 1356.521
+          20   5  2  0.500   15 |   1.606e+01    321.273  0/15 |   1.606e+01    321.273  0/15 |                  315.697
+          30   5  2  0.500   17 |   6.272e-01     18.817  0/17 |   6.272e-01     18.817  0/17 |                    8.249
+          64   7  2  0.500   21 |   5.001e-01     32.006  0/21 |   5.001e-01     32.006  0/21 |                    4.172
+         128   8  2  0.500   24 |   5.000e-01     64.004  0/24 |   5.000e-01     64.004  0/24 |                    4.079
+         256   9  3  0.668   28 |   5.000e-01    128.002  0/28 |   5.000e-01    128.002  0/28 |                    2.958
+         300   9  3  0.667   29 |   5.000e-01    150.001  0/29 |   5.000e-01    150.001  0/29 |                    2.959
+         512  10  3  0.668   31 |   5.000e-01    256.001  0/31 |   5.000e-01    256.001  0/31 |                    2.919
+        1024  11  3  0.667   35 |   5.000e-01    512.000  0/35 |   5.000e-01    512.000  0/35 |                    2.893
+        1536  11  3  0.667   37 |   5.000e-01    768.000  0/37 |   5.000e-01    768.000  0/37 |                    2.938
+        2048  12  3  0.667   38 |   5.000e-01   1024.000  0/38 |   5.000e-01   1024.000  0/38 |                    2.869
+        3000  12  3  0.667   40 |   4.259e-01   1277.742  0/40 |   3.502e-01   1050.572  0/40 |                    2.906
+        4096  13  3  0.667   42 |   5.000e-01   2048.000  0/42 |   4.556e-01   1866.171  0/42 |                    2.850
+        6000  13  3  0.667   43 |   3.073e-01   1843.737  0/43 |   4.810e-04      2.886 43/43 |                    2.886
+        8192  14  3  0.667   45 |   4.326e-01   3543.472  0/45 |   3.459e-04      2.833 45/45 |                    2.833
+       12000  14  3  0.667   47 |   2.391e-04      2.869 47/47 |   2.391e-04      2.869 47/47 |                    2.869
+       16384  15  3  0.667   48 |   1.721e-04      2.819 48/48 |   1.721e-04      2.819 48/48 |                    2.819
+       32767  15  3  0.667   52 |   8.604e-05      2.819 52/52 |   8.604e-05      2.819 52/52 |                    2.819
+       32768  16  4  0.750   52 |   7.610e-05      2.494 38/52 |   7.603e-05      2.491 52/52 |                    2.491
+       65536  17  4  0.750   55 |   3.787e-05      2.482 55/55 |   3.787e-05      2.482 55/55 |                    2.482
+      262144  19  4  0.750   62 |   9.405e-06      2.465 62/62 |   9.405e-06      2.465 62/62 |                    2.465
+     1048576  21  4  0.750   69 |   2.339e-06      2.453 69/69 |   2.339e-06      2.453 69/69 |                    2.453
+        2^24  25  5  0.800   83 |   1.361e-07      2.283 83/83 |   1.361e-07      2.283 83/83 |                    2.283
+        2^30  31  5  0.800  103 |   2.109e-09      2.265 103/103|   2.109e-09      2.265 103/103|                    2.265
+        2^35  36  6  0.833  120 |   6.308e-11      2.167 120/120|   6.308e-11      2.167 120/120|                    2.167
+        2^40  41  6  0.833  137 |   1.964e-12      2.160 137/137|   1.964e-12      2.160 137/137|                    2.160
+        2^48  49  7  0.857  165 |   7.439e-15      2.094 165/165|   7.439e-15      2.094 165/165|                    2.094
+        2^63  64  8  0.875  216 |   2.216e-19      2.044 216/216|   2.216e-19      2.044 216/216|                    2.044
+        2^80  81  9  0.889  274 |   1.660e-24      2.007 274/274|   1.660e-24      2.007 274/274|                    2.007
+        2^99 100 10  0.900  339 |   3.123e-30      1.979 339/339|   3.123e-30      1.979 339/339|                    1.979
+       2^120 121 11  0.909  411 |   1.473e-36      1.957 411/411|   1.473e-36      1.957 411/411|                    1.957
+
+   literal: first L (scan step 0.5%) with B < 0.4999 n: L=2714; B < 0.45 n: L=2903; B < 0.25 n: L=10934; B lg n/n < 4: L=11097
+   literal: last scanned L < 2^17 with B >= 0.4999 n: L=43885; B lg n/n >= 4: L=45214
+   refined: first L (scan step 0.5%) with B < 0.4999 n: L=2466; B < 0.45 n: L=2623; B < 0.25 n: L=5382; B lg n/n < 4: L=5462
+   refined: last scanned L < 2^17 with B >= 0.4999 n: L=6173; B lg n/n >= 4: L=6327
+### 6. Lean
+'AllPacket.packet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllPacket.build' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllPacket.tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllPacket.grow' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllPacket.cube_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'AllPacket.mirror_turn' depends on axioms: [propext, Quot.sound]
+'AllPacket.mirror_strict' depends on axioms: [propext, Quot.sound]
+'AllPacket.mirror_cross' depends on axioms: [propext, Quot.sound]
+@AllPacket.packet : ∀ {r : Int} (h : Int) (ds ts : List Int),
+  0 ≤ r →
+    AllPacket.separated r ds →
+      AllPacket.increasing r 0 0 ts →
+        AllPacket.strict id h ∧
+          AllPacket.setupStrict (AllPacket.turn id h) h ds ∧
+            AllPacket.delivered (AllPacket.setup (AllPacket.turn id h) h ds) (AllPacket.cube (h - ds.sum) ds)
+              (h - ds.sum) ts
+sh run.sh quick  55.63s user 0.45s system 97% cpu 57.441 total
