@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.8
+title: Crease · Research recipe v0.9
 generated:
   by: openai/codex
-  at: '2026-12-14T02:51:32.430Z'
+  at: '2026-12-14T03:14:13.935Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.8
+# Crease · Research recipe v0.9
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -80,3 +80,13 @@ The [ten-study retrospective](retro-010.md) found that two simple tests certify 
 1. Keep correctness regressions, deliberately constructed stress inputs and previously unseen performance cases separate. Freeze a new family or seed before tuning. Treat reversals and equivalent relabelings as related. Where cheap tests can settle cases, give the same tests to every method and report coverage, fallback cost and end-to-end results separately. Include construction, memory and witness or query cost when relevant.
 2. Separate a direct improvement on an explicit published bound from a proof of originality and from a measured comparison with our own implementation. Name the closest known derivation and the assumption it would need. Record any independent replication and the reviewers' scope. Count one core result once even when it yields several products.
 3. Before merging two histories in an optimizer, try to find equal proposed states with different optimal continuation costs. Test the same input as well as separate strips. Preserve the two right-turn histories for M????VM from the retrospective whenever a mixed shortest-program experiment begins.
+
+## v0.9 · Separate pruning, measurement and proof
+
+[Study 011](study-011.md) exposed three ways a real gain could be overstated.
+
+1. **Check a bound before using it.** Compare it to independent optima, including all free, impossible and unequal-width cases. Preserve a small example where the bound is strict. Log exact hits, separately test the integrated optimizer and replay its plans. Add one simplification at a time. Record solved states and wall time separately. Counting fewer states alone supports a search reduction.
+2. **Charge for a workload.** Freeze query prefixes, hit mix targets, cheap tests and answer requirements. Include preparation, fallback, route allocation and memory. Show successes as well as failures. Report the first *tested* prefix that wins against every comparator there and thereafter. A later-discovered shortcut goes in a separate analysis and into every applicable comparator on the next fresh family. The random wide batch in 011 was entirely rejected by a cheap local check.
+3. **Make the evidence travel.** Run the new study from its extracted archive with one documented command. Check published data rows against the archived samples. Identify the exact statement checked by Lean and list the remaining bridge to executable code. Keep the cross-domain precedent and the folding-specific inference distinct. Evidence from project agents is internal evidence.
+
+Use `node crease/review/check.mjs` for 011 and `npm run crease:quick` for 009–011 during development. The full release from 011 has five papers and five offline viewers.

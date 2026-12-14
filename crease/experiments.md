@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T02:51:32.955Z'
+  at: '2026-12-14T03:15:31.653Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -108,3 +108,25 @@ Release from the committed archive passed all 28 stages and 11 checksums. Source
 [Assessment](retro-010.md) · [Recipe v0.8](project.md). Source be934d9, original board charter d6778a1, results through 97ad84a. The release checksums, quick suite and 8,190-word census passed from the archive. The separate diagnostic attempts two certificates on the 15 existing Study 009 timing rows. Equal and alternating signs force single-panel steps. The paperfold inputs meet the halving lower bound by repeatedly folding the left half onto the right, rounding down. All nine certified costs match each of the three archived methods. The tests abstained on the other six. On the small census, all 162 certified optima matched independent vertex search. This is a post hoc benchmark coverage check. No new speed ratio or population estimate follows.
 
 For eight unit panels and pins M????VM, enumerate all 16 full words. Replay a right fold at either 7 or 6 followed by a right fold at 4, then enumerate every legal retained-side continuation over the four remaining panels. The possible residual words are {MMM, MMV} in the first case and {MMM, MVM} in the second, with best remaining lengths two versus three. Same boundaries, depth and sign totals cannot justify caching one cost. The accompanying review kit contains the Node script and expected output, outside the frozen release. No new solver or outside review is claimed.
+
+## Study 011 · Adversarial replication and exact mixed search · 14 December 2026
+
+[Milestone](study-011.md) · [Recipe v0.9](project.md) · [Code](https://github.com/mikec-ai/fingerboard-game/commit/836be7d032011d99bb89b96d7086fc2b5f69b53d) · [Review](011/review.md)
+
+- [Original-vertex challenge](011/oracle.md). Forty geometries at 8–12 marks, 63,488 fully signed parents including 26,592 feasible, 356 partial or fixed patterns and 23,832 cuts. No discrepancy. The extra pair-of-pins diagnostic covered 7,360 queries. On 190 mixed parents a better route existed than the common schedule. The new scan agreed with independent counts under both tie choices on all 1,793,613 small width and pin cases, including 397,782 feasible and 344,739 where scripts differed.
+- [Fixed signs](011/benchmark.md). Seven calls per method and case. All 756 returned plans passed replay. Shared probes settled six of 36 cases. Threshold beat quadratic on 7, 8 and 10 of the remaining ten at 383, 1,535 and 6,143 marks. Multiscale beat quadratic on 0, 1 and 9, and never won overall. The [proof](011/proof.md) closes the directional coordinate and normalization gaps for assigned integer strips. Reference limit checks covered 4,670 strips and 18,095 hinges.
+- [Repeated cuts](011/workload.md). Recorded seven rounds per method and batch size. The three wide summary batches reached a sustained win at the tested 64-query prefix. At 1,024 queries the ratios of fresh to indexed time were 13.22, 18.84 and 17.73. The last is weak evidence because a post hoc strict-valley test rejects every query on that input. No one-query win. Guarded decisions on the feasible parent remained cheaper, even at 1,024 wide queries.
+- [Mixed optimizer](011/exploration.md). Independent exact costs on 9,841 ternary unit cases and 22,143 width and pin cases through five panels. The groups overlap. The separate lower-bound experiment covers 88,573 unit words. Forty preset strips at 10, 14, 18 and 22 marks went from 2,369 solved states to 535, a 77.4% reduction. The pin-count cache fails on two continuations of `M????VM`. The [viewer](011/demo.md) checks 27 variations with 81 displayed plans at each of four viewport sizes in Chromium. Touch input was emulated.
+
+### Release evidence
+
+The [research branch](https://github.com/mikec-ai/fingerboard-game/tree/crease/research-lab) and clean build both used 836be7d032011d99bb89b96d7086fc2b5f69b53d. The release passed all 34 steps in 185.1 seconds on Node 24.22.3 with Lean 4.19.0. All 108 research tests passed across the five suites. The additional Lean, oracle, archive and offline Chromium checks ran separately within that release. The existing game suite passed 148 tests independently. Five papers and five portable viewers built. The Study 008 PDF retains an underfull box warning. The six-page 011 PDF has none. All 13 release checksums matched.
+
+The kit contains the release and an extracted source copy. Unzip into a new directory and run `cd Crease && node crease/review/check.mjs`. The repeat passed without dependencies, all three paper tables matched and the extracted tree agreed with the source ZIP. SHA-256 digests for this build follow.
+
+```text
+2319934acdeddc52f9de02689656a76baa42bcdd3247b3730a8fb94073236c58  Crease-011-bundle.zip
+bc82e2bf5b83c9590680c2eb595b8de78812930a9eded596ba8ff0beea8be645  Crease-source.zip
+db4c11776def134554bf26ad992d53f1f66c9ccbb2ceef8eed4630ae17acba02  Crease-011.html
+d955e21f8f8d4650f5ea280d037cceb2a5c4f49eafcad25adbb40ea7bd270214  Crease-011.pdf
+```

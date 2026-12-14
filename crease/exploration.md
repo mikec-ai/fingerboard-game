@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T02:39:52.384Z'
+  at: '2026-12-14T03:14:15.531Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -43,3 +43,13 @@ The largest challenge reused work across every sign word of one geometry. A coor
 [Experiment](010/exploration.md) · [Attribution](010/review.md) · [Index](study-010.md)
 
 The left and right widths of every forced overlap strictly exceed the interior widths on its visible section. Noncrossing of the corresponding horizontal visibility edges implies nesting of the marks. Reflecting whole sign classes across these blocks removed repeated scans and the dynamic graph. The negative control in the viewer is a pair of opposing requests coupled by an unknown mark. The earlier delayed-rejection idea now has a more specific target. For each failing span, recover a chain of forced oppositions with locally checkable visibility proofs and a bound on the explanation length. Equations forced only by a chosen opening should be labeled separately in shortest-program experiments.
+
+## 011 · What line codes tell us about folding
+
+[Experiment and sources](011/exploration.md) · [Study](study-011.md) · [Attribution](011/review.md)
+
+The dedicated explorer borrowed the range of a running digital sum from constrained transmission codes. Split M and V into ±1 walks on odd and even mark indices. A reflected extension retraces heights, with a possible one-step translation only on the hinge parity. A valid program therefore has enough turns of each parity to cover its minimum possible range. Each reverse turn can at most double the old counts and add a single mark of its own parity. Allocating powers of two yields a stronger test.
+
+On all 88,573 ternary unit words through ten marks, the width lower bound matched 56,801 minima. Adding the walk bound raised this to 75,729 and binary capacity to 76,329. The separate singleton test reached 77,725 but still gave five when `MMMM?MV` needed six. These are bound tests, with separate exhaustive tests of the integrated optimizer. Perfect-halving patterns are classical. See the sources before attributing novelty.
+
+Only capacity was selected as the default. In the 40-strip search ablation it improved 573 states to 535 after applying the walk bound. The larger change came from comparing projected children and then using the walks. Next look for a limit on effective pin positions that survives deleting a flap. Any new promise must respect unequal widths and the eight-panel counterexample. Measure the cost of evaluating it separately.

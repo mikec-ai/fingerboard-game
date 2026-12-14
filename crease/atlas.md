@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T02:41:19.237Z'
+  at: '2026-12-14T03:14:15.041Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -63,7 +63,7 @@ A single strip supports multiple queries. For fully signed strips, restriction m
 
 The second Study 009 question has a linear answer. A visible pair of panels forces a midpoint fold on its own substrip. The spans of affected marks nest or are disjoint. A cut keeps exactly the spans with both terminal panels present. Pair reflected sign classes once per join. The resulting static index supports all mixed-sign cut decisions, minimal failures, completion exponents, additive repair and optimal tie counts. See the result for cost assumptions and scope. Treat this as a single advance pending external review.
 
-### Current priorities
+### Priorities at the close of Study 010
 
 1. **Shortest program with unknown signs.** Use the same pins M???V?? from the puzzle but set all eight widths to 1. Every completion folds. Three turns require three exact halvings. The first equates mark 1 with the opposite of 7, the second equates 7 with the opposite of 5. Hence 1 and 5 must agree. A test that forgets this promise accepts three turns. The exact optimum is four. Complete to MMMMVVM and turn left onto right at 1, 4, 6 and 7 with senses M, M, V, M. The independent A1 vertex search confirms 20 completions of optimum four, eight of five and four of six. Determine which additional constraints a chosen opening introduces beyond those forced by visibility. Try to compress only those unresolved promises.
 2. **Formal and independent review.** Check whether known folding algorithms imply the visibility theorem and sign-class reduction. The [review](010/review.md) lists uncovered sources. Finish the gap-to-coordinate bridge and prove the class and range-minimum arguments. Track the shortest-program priority question in parallel with that work.
@@ -92,3 +92,15 @@ for (let k=3; k<=18; k++) {
   }
 }
 ```
+
+## Study 011 · How much history must a shortest program remember?
+
+[Decision and release](study-011.md) · [Independent challenge](011/oracle.md) · [Formal scope](011/proof.md) · [Exploration](011/exploration.md) · [Review](011/review.md)
+
+A projected word suffices to describe what remains after a mixed turn. Counts alone fail on `M????VM`. Reversal of a program exposes two walks with limited growth. Their ranges restrict the number of turns of each parity, while doubling limits the number of marks those turns can hide. The resulting solver is exact in the strip model with an exponential general state bound. For N panels and p initial pins there are at most N² times the sum of C(N−1,j)2^j for j from 0 through p states. Projection never multiplies a pin. This gives polynomial growth for each fixed p with degree depending on p.
+
+### Current priorities
+
+1. **Attack dependence on pin count.** Can one achieve f(p) times a fixed polynomial in N, or exhibit a large family of distinguishable histories? Try equal endpoints, equal parity ranges, equal counts, then compare residual costs and admissible suffixes. Start from the 010 family above and the 011 collision. An optimum-preserving merge needs an argument that also covers unequal widths.
+2. **Seek a genuinely independent challenge for 009 and 010.** The directed limit equivalence is now proved. Optimized tables, range operations and visibility-class merging remain. Check the gaps listed in the literature review before claiming originality. No external reviewer has been engaged.
+3. **Compare fairly on new workloads.** A measured threshold baseline beats multiscale on the current suite. Benchmark the direct decision scan against the guarded and indexed versions, give all methods the valley shortcut and separate successes, easy rejections and deep obstructions. Include the cost of returning a path only where it is required. Keep the existing archive as a regression suite.

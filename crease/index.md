@@ -8,7 +8,7 @@
 * [Crease · Experiment log](experiments.md)
 * [Crease · Keeping parallel studies coherent](grooming.md)
 * [Crease · Primary sources examined](literature.md)
-* [Crease · Research recipe v0.8](project.md)
+* [Crease · Research recipe v0.9](project.md)
 * [Crease · Retrospective after ten studies](retro-010.md)
 * [Crease · Study 007 · Mixed strips](study-007.md)
 * [Foundation milestone](foundation.md)
@@ -16,6 +16,7 @@
 * [Study 008 · Publication review](study-008.md)
 * [Study 009 · From decisions to provable optima](study-009.md)
 * [Study 010 · Which cuts can still fold?](study-010.md)
+* [Study 011 · What survives a stronger challenge?](study-011.md)
 * [Where methods disagree](comparison.md)
 
 # Subdirectories
@@ -24,5 +25,6 @@
 * [008](008/index.md)
 * [009](009/index.md)
 * [010](010/index.md)
+* [011](011/index.md)
 * [code](code/index.md)
 * [papers](papers/index.md)

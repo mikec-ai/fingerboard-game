@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T02:39:52.781Z'
+  at: '2026-12-14T03:14:15.994Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -42,3 +42,13 @@ Tested against source based on `b0244b6` with `npm run test:crease`. Type checki
 - `lab/vertex-masks.mjs` batches complete words at original vertices across both test suites. It imports no planner, geometry or price logic. `frontier/challenge.mjs` automatically trims failures and preserves the type of discrepancy.
 - `frontier/mixed.mjs` owns the visibility scan and merging. `frontier/rank.mjs` adds optional counts, costs and ties with one shared minimizing gap from `frontier/rmq.mjs`. Keep the fast default free of pricing allocations. Reusing the whole-strip parity forest after cutting would preserve invalid relations. The preflight note gives a counterexample.
 - A selected revision with Study 010 supplies four viewers and four papers. The driver distinguishes missing files from a historical checkout. Separate TeX output paths protect the two sources called paper.tex. The 2,187-state editor audit is part of a full release. The older 15-row timing preflight was superseded by 18 inputs and three methods.
+
+## 011 · One model, distinct solver and verifier responsibilities
+
+[Milestone](study-011.md) · [Protocol](011/benchmark.md) · [Oracle](011/oracle.md) · [Review](011/review.md)
+
+- Reuse the validated ordered strip and the original hinge, side and sense move format. The public decision wrapper copies pins. The mutable scan accepts a streaming callback and may emit an incomplete prefix before failure. It only compares gaps. The shortest optimizer reuses the existing precomputed geometry for repeated branches.
+- `review/mixed.mjs` separates projection, normalization, same-end comparisons and memoized search. Keep a best next hinge per interval and normalized residual word. Reconstruct senses from the actual input. Sharing the decision schedule with the optimizer would exclude cheaper programs. Sharing one cached program between canonical sign choices could give an invalid witness. Rejected a key containing just interval and pin totals, with a permanent negative test.
+- `review/explore/span.mjs` supplies optional admissible bounds. Width, span and capacity are selectable. The singleton check stays isolated until the added pruning pays its cost. `review/oracle/vertex.mjs` imports nothing and does its own geometry. The portable interaction check uses it to verify the planner's displayed results.
+- Timed solver variants share certificates in `review/bench/methods.mjs`. Complete fresh queries are priced separately in `review/workload/`. The archived protocols retain raw samples and per-workload costs. `review/paper-check.mjs` checks all three printed summary tables against the measurements and deterministic state counts. No timing process runs in the release.
+- `crease:quick` exercises 009–011 including the bad cache. `crease:check` runs all three audits and `crease:review` runs 011 in isolation. The 011 release has five portable viewers and five papers, with the existing historical checkout tests. New work should keep independent checks runnable on the extracted source without Git.
