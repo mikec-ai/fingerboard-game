@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T19:52:36.118Z'
+  at: '2026-12-14T21:59:03.669Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -205,3 +205,9 @@ For every stationary ergodic binary source the minimum number of turns in the ca
 ### Current decision
 
 Probe the strict upper bound for dependent sources. A two-state source that rarely changes sign is a strong diagnostic. Coordinate with [the signals team](signals/synthesis.md) before duplicating work. Maintain separate tracks for physical inclusion, practical size, and literature review. Author contact requires the user’s permission.
+
+## Study 021 · From cyclic shifts to Fourier decay
+
+[Theorem and handoff](study-021.md) · [Independent review](021/review.md) · [Sparse sampling](021/exploration.md)
+
+The two avoidance manuscripts share a choice problem. Lean proves that a single sequence of cyclic translations controls every frequency at every level and that the limiting coefficients decay under an explicit population growth condition. One exponential potential and one summable estimate replace the random choice argument for existence. The highest-value next proof identifies the limiting coefficients with the transform of a measure supported on the desired set. Preserve this revision for review as work continues.

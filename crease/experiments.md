@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T19:59:21.212Z'
+  at: '2026-12-14T21:59:03.019Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -232,3 +232,11 @@ Witness.html passed controls at widths 320, 390 and 1,250. Seven real turns cove
 The 95-module standard library build and the 108-module release agreed on every common source digest and on the finite replay totals. The full run replayed 3,286 distinct safe declarations and 2,512 distinct theorems. The theorem on each prefix uses the minimum number of turns from blank with no exterior marks. The independent formulation expands the primitive signed motion and the probability sum. Every audited theorem depends only on standard axioms. A changed equation proof and a missing replayed theorem each produced a rejection in separate scratch experiments.
 
 The independent Python controls passed 19,200 prices, 2,040 carried phases and guard tests, 12,264 periodic code checks, 67,452 subadditivity tests, 639 dictionary mass tests and 1,704 expected charges. Invalid shortcuts include deleting the spare pricing bit, reducing the protected margin by one column and treating a single alignment as a stationary average. The alternating source gives zero cost on the normalized scale even though each single site is a fair bit. These controls address specific finite implications. The convergence result rests on the proof.
+
+## 021 · Simultaneous Fourier cancellation · 14 December 2026
+
+[Theorem and scope](study-021.md) · [Quantifier controls](021/review.md) · [Sampling](021/exploration.md) · [Replay](https://github.com/mikec-ai/fingerboard-game/blob/3992127a3a63e7a245d1e9b67f36c08a1bfa5802/crease/balance/README.md)
+
+A clean Lean 4.19 build and fresh kernel replay passed for 109 safe declarations including 68 theorems in eight modules. One sequence of shifts works at all levels and frequencies. The coefficient limit decays with every exponent t below half the eventual population exponent comparing Nₙ to the next grid. The passage to a measure remains outside the theorem. All 21 lab tests, the frozen census and the 8,190-mask cross-check passed.
+
+All six numerical selections passed direct replay. On the 64-cell grid with 16 occupied parents and digits {0,2} in base four, the largest absolute component on the 4,096-point mesh was 0.341548 for local selection and 1 for shared zero. At 512 parents a separate exact resonance defeats every shared shift for the signed mesh bound. A 192-sample experiment understated its dense replay peak, so sparse sampling still needs an interpolation argument.
