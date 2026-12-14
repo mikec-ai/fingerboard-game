@@ -1,0 +1,658 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.04in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{tikz}
+\usepackage[colorlinks=true,allcolors=MidnightBlue,pdftitle={Extremal Salem sets avoiding approximate progressions}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\FF}{\dim_{\mathrm F}}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\rad}{\rho}
+\setlength{\emergencystretch}{1em}
+\title{\bfseries Extremal Salem sets avoiding\\ approximate progressions}
+\author{}\date{}
+\begin{document}
+\maketitle
+\vspace{-3.2em}
+\begin{abstract}
+For each fixed length and tolerance, a compact Salem set attains the largest
+Hausdorff dimension possible under uniform avoidance of approximate
+arithmetic progressions. This gives an affirmative answer to a question of
+Fraser, Shmerkin and Yavicoli. The argument applies to any finite pattern
+on the real line. At a finite scale we retain representatives with points
+on both sides. These neighboring points protect avoidance under rounding,
+independent random translations and even a small increase in tolerance.
+We also obtain sharp growth up to constant factors for the corresponding
+packing numbers and continuity in the tolerance. For triples with
+$(\sqrt5-2)/2\le\eps<1/2$ we evaluate the dimension explicitly and
+determine the order of the corresponding coloring threshold.
+Near the tolerance where the dimension vanishes, we find different
+asymptotics for even and odd lengths.
+\end{abstract}
+
+\section{The extremal question}
+Let $P\subset\R$ be finite with at least three points, let $D=\diam P$,
+and take $0<\eps<D/2$. A set $E\subset\R$ \emph{$\eps$-avoids} $P$ if
+\begin{equation}\label{avoid}
+ \max_{p\in P}\dist(a+\lambda p,E)\ \ge\ \eps\lambda
+ \qquad(a\in\R,\ \lambda>0).
+\end{equation}
+Thus a violation means every open interval of radius $\eps\lambda$ about
+the indicated targets meets $E$. A single point may witness several hits.
+Write $d_P(\eps)$ for the supremum of $\HH E$ over such $E\subset[0,1]$.
+One obtains the same value on the whole line by countable stability and
+invariance under translation and positive scaling. Closure preserves
+\eqref{avoid}.
+
+For a Borel set $E$ let $\FF E$ be the supremum of $s\in[0,1]$ such that
+some probability measure giving $E$ full mass satisfies
+$|\widehat\mu(\xi)|\lesssim (1+|\xi|)^{-s/2}$ for real $\xi$, with
+$\widehat\mu(\xi)=\int e^{-2\pi i x\xi}\,d\mu(x)$. The standard Fourier
+energy identity implies $\FF E\le\HH E$ \cite[Ch.~12]{Mattila}.
+Equality defines a Salem set.
+
+\begin{theorem}\label{main}
+There is a compact Salem set $F\subset[0,1]$ of dimension $d_P(\eps)$
+for which the inequality in \eqref{avoid} is strict at every $a,\lambda$.
+In particular,
+\[
+ \sup\{\FF E:E\subset\R\text{ Borel and $\eps$-avoiding }P\}
+   =d_P(\eps).
+\]
+\end{theorem}
+
+For $P=\{0,\ldots,k-1\}$ this answers \cite[Question~4.2]{FSY} for
+the full range $k\ge3$, $0<\eps<1$. The strict conclusion concerns each
+copy separately. It gives no uniform improvement in $\eps$ for the
+extremizer.
+
+\paragraph{Prior work and method.}
+Fraser, Shmerkin and Yavicoli proved attainment for Hausdorff dimension
+and equality of several extremal dimensions \cite[Corollary~2.6]{FSY}.
+They also used random cyclic translations of discrete progression-free
+sets for a Fourier lower bound \cite[Proposition~3.2]{FSY}, following
+Shmerkin \cite{Sh}. Saito \cite{Saito} obtained related bounds for
+multidimensional progressions. Our argument stays in one dimension.
+The issue here is to randomize a set already close to the extremal
+dimension at a \emph{fixed} tolerance.
+
+A direct rounding argument can lose the tolerance. For example
+$\{0,1,3\}$ just avoids $\{0,1,2\}$ at $\eps=1/6$.
+Indeed, the windows are disjoint. The last two require $\lambda>2/(1+2\eps)=3/2$, whereas the
+first two require $\lambda<1/(1-2\eps)=3/2$.
+Moving the middle point slightly right gives a violation with
+$a=-1/4+h$, $\lambda=3/2$, for a displacement $2h$ with $0<h<1/4$.
+We instead extract points with two-sided neighbors, so that long open
+intervals reaching the rounded points must already reach the original set.
+This permits the use of \cite[Theorem~2.1]{Sh} without a loss in dimension.
+
+\section{Two clusters and a stable choice of digits}
+
+Define the covering radius for two centers by
+\[
+ \rho=\min_{u,v\in\R}\max_{p\in P}\min(|p-u|,|p-v|).
+\]
+The minimum exists by restricting both centers to the hull of $P$.
+One has $0<\rho<D/2$ since $P$ has at least three points and the two
+halves of the hull can each be covered with radius $D/4$.
+For $k$ consecutive integers, splitting them into two consecutive groups
+of sizes as equal as possible gives $\rho=(\lceil k/2\rceil-1)/2$.
+This is optimal since one interval must cover at least $\lceil k/2\rceil$
+integers.
+
+\begin{lemma}\label{cut}
+If $\eps\ge\rho$, any set satisfying \eqref{avoid} is countable and a
+singleton attains Theorem~\ref{main}. If $\eps<\rho$, then $d_P(\eps)>0$.
+\end{lemma}
+\begin{proof}
+For an uncountable $E$, choose two distinct points of $E$ approached
+from both sides by other points of $E$. Indeed, the points lacking
+neighbors arbitrarily close on the right admit pairwise disjoint open
+intervals immediately to their right missing $E$, so are countable.
+Use the same argument on the left. As $\eps<D/2$, two centers covering
+$P$ at radius $\eps$ are distinct. Send them in order to the two chosen
+points by $t\mapsto a+\lambda t$. Every closed target interval now
+contains one of those points. Its interior therefore meets $E$ as well,
+contradicting \eqref{avoid}. For a singleton the left side is at least
+$D\lambda/2$.
+
+If $\eps<\rho$, retain the two end intervals of relative length $b<1/2$
+in every parent, where
+\[
+ \eps+b(D+2\eps)/(1-2b)<\rho.
+\]
+If a violation occurs, take the last common parent of its chosen hits
+and rescale it to $[0,1]$. Such a parent exists since $D>2\eps$ forces
+distinct hits. The rescaled gap satisfies
+$\lambda\ge(1-2b)/(D+2\eps)$. Using one point in each child to replace
+the hits gives a cover of $P$ by two intervals of radius at most
+$\eps+b/\lambda$, a contradiction. The resulting Cantor set has positive
+dimension $\log 2/\log(1/b)$ by the separated self-similar set formula.
+\end{proof}
+
+Suppose henceforth $g=\rho-\eps>0$. Set $T=D+2\eps+g$ and fix integers
+\[
+ K\ge 3+T/\eps,\qquad A\ge 4+4T/g.
+\]
+For an integer $M\ge2$, call a nonempty digit set
+$X\subset\{0,\ldots,M-1\}$ \emph{admissible at tolerance $e$} if for
+each cyclic shift $j$ the following holds. Whenever
+\[
+ y_p\in [b_p,b_p+1],\qquad b_p\in X+j\bmod M,\qquad
+ |y_p-(a+\lambda p)|<e\lambda\quad (p\in P)
+\]
+for some real $a$ and positive $\lambda$, all $b_p$ must coincide.
+These intervals are closed. At each step divide them by $M$ to obtain
+the children of the unit interval.
+
+\begin{lemma}[Two-sided witnesses]\label{guard}
+Let $E\subset[0,1]$ satisfy \eqref{avoid}, $0<\delta\le1$ with
+$R=4/\delta$ integral, and $H\ge1$. Suppose a nonempty finite
+$S\subset E$ has mutual distances at least $(K-1)H\delta$ and for each
+$x\in S$ there are $x^-,x^+\in E$ with
+\[
+  \delta\le x-x^-\le H\delta,\qquad
+  \delta\le x^+-x\le H\delta .
+\]
+Then $M=AR$ and $X=\{\lfloor Rx\rfloor:x\in S\}$ give $|S|$ distinct
+digits admissible at $e=\eps+g\delta/8$.
+\end{lemma}
+\begin{proof}
+Separation gives distinct, nonadjacent digits. Take a shift
+$0\le j<M$ and proposed hits using at least two children.
+Before the shift all child intervals are contained in $[0,2R]$.
+If some shifted digits wrap around $M$ and others do not, the hits
+lie in two clusters each of diameter at most $2R$, with total span at
+least $M-2R$. As $D+2e\le T$, this forces $\lambda\ge(M-2R)/T$.
+Choose a point in each cluster and apply the inverse affine map to
+those two points. This gives two centers covering $P$ at radius
+\[
+ e+2R/\lambda\ \le\ \eps+g/8+2T/(A-2)\ <\ \rho,
+\]
+which is impossible.
+
+Otherwise undo the common translation and divide by $R$, transforming
+$a,\lambda$ accordingly. Write $y_p$ again for the transformed hits,
+each now in $[0,2]$ and within $\delta/4$ of its representative $x$.
+The span of the hits is at least $(K-2)H\delta$ and at most $2$.
+Consequently
+\[
+ \lambda\ge (K-2)H\delta/T>H\delta/\eps,\qquad
+ \lambda\le 2/(D-2e)\le 2/g,
+\]
+where $D\ge2\rho$. For each target $t=a+\lambda p$ this gives
+\[
+ |t-x|<e\lambda+\delta/4\le\eps\lambda+\delta/2.
+\]
+For $t\ge x$ use $x^+$, and otherwise use $x^-$. If the witness lies
+between $x$ and $t$, its distance to $t$ is less than $\eps\lambda$
+by the lower bound $\delta$ on its displacement. If it overshoots $t$,
+the distance is at most $H\delta<\eps\lambda$. Thus $E$ itself violates
+\eqref{avoid}.
+\end{proof}
+
+\paragraph{Iteration.}
+Choose admissible digits at each level, possibly with different bases
+and tolerances $e>\eps$. In every parent retain the corresponding
+closed children with an arbitrary cyclic shift, which may differ
+between parents. Intersect these nested unions over all levels.
+This compact set strictly avoids at $\eps$. Indeed, if the distances in
+\eqref{avoid} were all at most $\eps\lambda$, compactness would supply
+hits in the limit set. They cannot all coincide. Follow an address for
+each hit until the first level where the addresses differ. Rescaling
+the common parent gives a violation of admissibility at that level.
+In particular, repeating a single digit set with no shifts and
+nonadjacent digits gives
+\begin{equation}\label{finite}
+   \log|X|/\log M \le d_P(\eps)
+\end{equation}
+by the separated self-similar set formula. For $e<D/2$ the same bound with
+$d_P(e)$ holds since a violation at $e$ uses strict hits at every target.
+\section{Attaining the extremal dimension}
+
+Put $d=d_P(\eps)>0$, and choose an integer $B$ with $B^d>8$.
+Let $Q_n$ be the largest size of a $B^{-n}$-separated set in $[0,1]$
+satisfying \eqref{avoid}, where separated means distances at least
+$B^{-n}$. This maximum exists because the possible sizes are bounded
+integers. For all $n\ge1$,
+\begin{equation}\label{low}
+ Q_n\ge B^{nd}/2.
+\end{equation}
+Indeed, among the $B^n$ equal subintervals of $[0,1]$ at most $2Q_n$
+can meet an avoiding set. Pick a point from each occupied interval of
+one index parity to see this. Repeat inside every occupied interval
+after rescaling. The resulting covers bound the Hausdorff dimension
+by $\log(2Q_n)/(n\log B)$.
+
+Call a level $n\ge1$ rich if $Q_n\ge8Q_{n-1}$. Infinitely many levels
+are rich by \eqref{low}. At such a level, partition a maximizing set
+into parents of length $B^{1-n}$, assigning any shared endpoint to
+just one parent. At most $2Q_{n-1}$ parents occur, by the same parity
+argument. Hence at most $4Q_{n-1}\le Q_n/2$ points lie in parents
+with at most two points. Every parent contains at most $B+1$ points.
+From the parents with at least three points choose one residue class
+of parent indices modulo $K$ containing the most such parents.
+Pick one point other than the two extremes in each of them.
+Lemma~\ref{guard}, with $\delta=B^{-n}$ and $H=B$, gives digits with
+\begin{equation}\label{rich}
+ M=4AB^n,\qquad
+ L=|X|\ge Q_n/(2K(B+1))\ge B^{nd}/(4K(B+1)).
+\end{equation}
+In particular $\log L/\log M\to d$ along the rich levels, by
+\eqref{finite}.
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Lemma~\ref{cut} handles the zero-dimensional case. Otherwise list
+these digit sets in increasing order of rich level. Repeat each set
+finitely many times before moving to the next. Write $M_i,L_i$ for
+the resulting bases and counts. When using the $j$th distinct level,
+continue until the cumulative log of the bases is at least $j$ times
+the log of the next distinct base. This ensures
+\begin{equation}\label{slow}
+ \lim_{i\to\infty}\frac{\log M_{i+1}}{\sum_{h=1}^i\log M_h}=0,
+ \qquad
+ \lim_{i\to\infty}\frac{\sum_{h=1}^i\log L_h}{\sum_{h=1}^i\log M_h}=d .
+\end{equation}
+Indeed the first ratio at a transition is at most $1/j$ and then
+decreases while the base is repeated. The second is a weighted average
+of terms tending to $d$.
+
+At each node of the full tree independently choose a uniform cyclic
+shift of the specified digit set. The number of retained children at
+level $i$ is $L_i$, and each digit has inclusion probability $L_i/M_i$.
+These are exactly conditions (X1) and (X2) of \cite[\S2.1]{Sh}.
+The measure $\mu$ dividing mass equally among retained children is
+supported on the compact limit set $F$, and is non-atomic since
+$\prod_{h=1}^i L_h\to\infty$. Closed versus half-open endpoints
+therefore do not affect the measure. By \eqref{slow} and
+\cite[Theorem~2.1]{Sh}, almost surely
+\[
+ |\widehat\mu(m)|\le C_s(1+|m|)^{-s/2}\qquad(m\in\Z)
+\]
+simultaneously for a countable sequence $0<s\uparrow d$.
+
+To pass to real frequencies, choose $0\le\phi\in C_c^\infty(0,1)$
+with $\int\phi\,d\mu>0$. For $\xi=m+u$, $m\in\Z$, $0\le u<1$,
+the periodic extension of $\phi(x)e^{-2\pi iux}$ has Fourier
+coefficients $c_\ell(u)$ bounded by $C(1+|\ell|)^{-3}$ uniformly
+in $u$, by integration by parts. Thus
+\[
+ |\widehat{\phi\mu}(\xi)|
+ \le \sum_{\ell\in\Z}|c_\ell(u)|\,|\widehat\mu(m-\ell)|
+ \lesssim_s (1+|\xi|)^{-s/2}.
+\]
+Here $1+|\xi|\le 2(1+|m-\ell|)(1+|\ell|)$. Normalizing gives a
+probability measure on $F$ and $\FF F\ge d$. The deterministic
+iteration gives strict avoidance, whence $\FF F\le\HH F\le d$.
+\end{proof}
+
+\section{Packing numbers and continuity}
+The same extraction yields a quantitative comparison independent of
+the random construction.
+
+\begin{proposition}\label{packing}
+For fixed $P$ and $0<\eps<\rho$, the largest cardinality of an
+$r$-separated $\eps$-avoiding subset of $[0,1]$ is comparable to
+$r^{-d_P(\eps)}$ for $0<r<1$, with constants depending on $P,\eps$.
+\end{proposition}
+\begin{proof}
+At rich levels, \eqref{finite} and \eqref{rich} give
+$Q_n\le C B^{nd}$ with $C=2K(B+1)(4A)^d$. At all other levels
+$Q_n<8 Q_{n-1}$, so the same bound follows by induction from
+$Q_0\le2$ and $B^d>8$. Use \eqref{low} for the lower bound and
+monotonicity between consecutive powers of $B^{-1}$.
+\end{proof}
+
+\begin{corollary}
+The function $d_P$ is continuous on $(0,D/2)$. Uniformly for
+$\eps,\eps+\tau$ in any compact subinterval of $(0,\rho)$,
+\[
+ 0\le d_P(\eps)-d_P(\eps+\tau)
+   \lesssim \frac{1}{\log(1/\tau)}\qquad(\tau\downarrow0).
+\]
+\end{corollary}
+\begin{proof}
+On an interval $[u,v]\subset(0,\rho)$ choose common $A,K$ using
+$g\ge g_0=\rho-v$, $\eps\ge u$ and $T\le D+v+\rho$.
+Choose $B$ with $B^{d_P(v)}>8$. Monotonicity makes this choice valid
+throughout the interval. In Proposition~\ref{packing} replace $C$
+by the uniform $C_*=8AK(B+1)$. Take a fixed integer $h\ge1$ satisfying
+$B^{h d_P(v)}\ge16 C_*$. Then $Q_n\ge8 Q_{n-h}$ for every $n\ge h$
+by the two packing bounds. Apply the rich-level argument using parents
+of length $B^{h-n}$, so $H=B^h$ in Lemma~\ref{guard}. This produces
+at least $B^{nd}/(4K(B^h+1))$ digits admissible at
+$\eps+g_0B^{-n}/8$. Take the largest $n$ with $\tau\le g_0B^{-n}/8$.
+For small $\tau$ this is at least $h$, and \eqref{finite} at the
+increased tolerance yields
+\[
+ d_P(\eps+\tau)
+ \ge\frac{nd\log B-\log(4K(B^h+1))}{n\log B+\log(4A)}.
+\]
+This proves the claimed estimate.
+
+Proposition~\ref{upper} in the appendix gives convergence to zero
+at $\rho$ from below. Lemma~\ref{cut} covers the remaining tolerances.
+\end{proof}
+
+\begin{corollary}[Integer sets]\label{integer}
+Let $k\ge3$, $P=\{0,\ldots,k-1\}$ and $0<\eps<1/2$. The maximal
+size $r_k(\eps,N)$ of a subset of $\{1,\ldots,N\}$ containing no
+approximation to a real $k$-term progression with each error at most
+$\eps$ times its gap satisfies
+\[
+   r_k(\eps,N)\asymp_{k,\eps} N^{d_P(\eps)}.
+\]
+The same estimate holds with strict error bounds.
+\end{corollary}
+\begin{proof}
+Here $\eps<\rho$ and the closed windows are disjoint. Scaling an
+avoiding integer set by $1/N$ gives the upper bound by
+Proposition~\ref{packing}. For the lower bound take the digits just
+constructed using $h$ grouped levels and the largest $n$ with
+$4AB^n\le N$ for sufficiently large $N$. They number at least a constant times $N^{d_P(\eps)}$.
+Even closed hits at $\eps$ would give strict hits at the increased
+tolerance, using distinct unshifted digits, contrary to admissibility.
+Translate the digits by one.
+\end{proof}
+
+This addresses the discrete question in \cite[\S6, pp.~7--8 of the
+preprint]{FSY0}. In particular the logarithmic growth exponent has a
+limit, given here by a variational quantity. The constants may depend on the tolerance. The next two sections
+give an algorithm for the exponent and a closed formula in a special case.
+
+\section{Computing the exponent and coloring the integers}
+For rational data one can in principle compute the exponent to arbitrary
+precision. In the positive-dimensional regime choose rational $b$ as in
+Lemma~\ref{cut} and an integer $B>b^{-4}$. Thus $B^d>8$. The bounds
+in Proposition~\ref{packing} imply, with $C_*=8AK(B+1)$,
+\[
+ \frac{\log Q_n-\log C_*}{n\log B}
+ \ \le\ d\ \le\ \frac{\log(2Q_n)}{n\log B}.
+\]
+The two-center radius is computable by testing all consecutive splits
+of the sorted pattern and minimizing half the larger diameter. To
+compute $Q_n$, test each cardinality at most $B^n+1$ by quantifying
+ordered real coordinates with the required separation. For every
+assignment of targets to coordinates, exclude the existence of $a$
+and $\lambda>0$ satisfying all the strict hit inequalities. These are
+finite Boolean combinations of rational linear inequalities with real
+quantifiers. Elimination of one variable compares all its lower bounds
+to all its upper bounds, keeping track of strict endpoints. Negation
+handles universal quantifiers. This is a terminating procedure, with no
+efficiency claim.
+
+For progressions let $\chi(N)$ be the fewest colors on $[N]=\{1,\ldots,N\}$
+that avoid a monochromatic approximate progression. We consider both
+open and closed windows for fixed $k\ge3$, $0<\eps<1/2$. For the open
+convention the inverse threshold is the number $W_\eps(k,c)$ of
+R\"odl and Sales~\cite[p.~2 of the preprint]{RS}, the first $N$ with
+$\chi(N)>c$. Their Theorem~1.3 treats fixed color count and growing
+length. We fix length and tolerance and let the color count increase.
+
+\begin{corollary}\label{colors}
+Put $d=d_{\{0,\ldots,k-1\}}(\eps)$. The fractional chromatic number
+has order $N^{1-d}$. For the ordinary and list chromatic numbers
+\[
+  N^{1-d}\ \lesssim\ \chi(N)\ \le\ \chi_{\rm list}(N)
+  \ \lesssim\ N^{1-d}\log(2N).
+\]
+In particular $\lim_{c\to\infty}\log W_\eps(k,c)/\log c=1/(1-d)$.
+\end{corollary}
+\begin{proof}
+We have $d<1$ since an avoiding set in any interval of length $l$
+misses at least one of $J$ equal cells when $J$ is sufficiently large.
+Indeed, put $k$ equally spaced targets in the middle half of the interval,
+including the two endpoints of that half, and take $1/J<\eps/(2(k-1))$.
+Iterating gives $d\le\log(J-1)/\log J$.
+
+The hyperedges are the approximating $k$-sets. Take a largest
+edge-free set $A\subset[N]$, of size $m\asymp N^d$ by
+Corollary~\ref{integer}. Fractional coloring assigns nonnegative
+weights to edge-free sets so each vertex receives total weight at
+least one. Summing forces weight at least $N/m$. The translates
+$(A+j)\cap[N]$ for $1-N\le j\le N-1$ each with weight $1/m$
+suffice since every vertex belongs to precisely $m$ of them.
+
+For lists of $t$ colors at each vertex, independently assign one
+uniformly random translate to each color in the union of the lists.
+The probability any vertex has no listed color whose translate contains
+it is at most $N\exp(-tm/(2N-1))$. Choosing $t$ just above
+$(2N-1)\log(2N)/m$ suffices. Each vertex may take any such color.
+Inverting the power bounds with the logarithmic loss gives the limit.
+\end{proof}
+
+\section{An exact exponent for triples}
+Here the variational answer can be evaluated on a full interval.
+Write
+\[
+  \eps_*=(\sqrt5-2)/2,\qquad
+  r=\frac{1-2\eps}{1+2\eps},\qquad q=2+1/r .
+\]
+\begin{theorem}\label{triple}
+For $\eps_*\le\eps<1/2$ and three-term progressions,
+\[
+ d=d_{\{0,1,2\}}(\eps)=\frac{\log2}{\log q},
+ \qquad \chi(N)\asymp_\eps N^{1-d},
+ \qquad W_\eps(3,c)\asymp_\eps c^{1/(1-d)} .
+\]
+The ordinary coloring estimate holds for either window convention.
+At $\eps=1/6$ the dimension is exactly $1/2$, the largest avoiding
+integer sets have order $\sqrt N$ and the coloring threshold is quadratic.
+\end{theorem}
+
+\begin{proof}
+A triple with consecutive gaps $u,v>0$ hits open windows exactly
+when $\min(u,v)>r\max(u,v)$. Necessity follows since each gap lies
+strictly between $(1-2\eps)\lambda$ and $(1+2\eps)\lambda$.
+Conversely normalize the triple to $0,y,1$. The gap condition becomes
+$|y-1/2|<\eps$. Take $\lambda=1/2$ and $a=(y-1/2)/2$.
+Weak inequalities give the closed-window criterion.
+
+For the upper bound assume first $\eps>\eps_*$. Normalize the hull
+of any nontrivial compact avoiding set to $[0,1]$. Testing against
+both endpoints leaves only two end intervals of length
+$\alpha=1/2-\eps$. Let $L,R$ be the diameters of the actual pieces
+and $G=1-L-R$ the gap. Since
+\[
+ G\ge1-2\alpha>r\alpha,\qquad r=\alpha/(1-\alpha),
+\]
+the triple with gaps $L,G$ forces $L\le rG$ whenever $L>0$.
+Likewise $R\le rG$. Thus $L+R\le2/q$. For $s=\log2/\log q$,
+concavity gives $L^s+R^s\le2q^{-s}=1$. Repeat on the two pieces,
+terminating singletons. Each child has diameter at most the factor
+$\alpha<1$ times the parent diameter and the sum of their $s$-powers never
+increases. This proves the upper bound, including for arbitrary
+avoiding sets by closure. Continuity extends it to $\eps_*$.
+
+Retaining the two end intervals of relative length $1/q$ at every
+stage gives dimension $s$. At the first split of any three points,
+one gap is at most $1/q$ times the parent length, and the other is
+at least $1-2/q$ times that length. Their ratio is at most $r$,
+as required for open windows.
+
+\paragraph{A partition without the logarithmic loss.}
+Set $S_0=0$. For $j=0,1,\ldots$ let $w_j$ be the smallest positive
+odd multiple of $2^j$ strictly greater than $(q-1)S_j$ and put
+$S_{j+1}=S_j+w_j$. Then $S_{j+1}\le qS_j+2^{j+1}$, so
+$S_m=O_\eps(q^m)$ since $q>2$. The set
+\[
+ A_m=\left\{\sum_{j=0}^{m-1} b_j w_j : b_j\in\{0,1\}\right\}
+\]
+avoids even closed windows. At the largest differing index $j$
+of a triple, two points share a digit, hence differ by at most $S_j$.
+The other point lies at distance at least $w_j-S_j>S_j/r$ from
+both. This proves strict separation of the gaps.
+
+At the \emph{smallest} differing index $i$ of two digit strings,
+their sums differ by an odd multiple of $2^i$. Thus $A_m$ represents
+each residue modulo $2^m$ exactly once. The translates by multiples
+of $2^m$ partition $\Z$. At most $1+(N+S_m)/2^m$ of them meet $[N]$.
+Take $m=\lfloor\log_q N\rfloor$ and use a different color on each.
+This gives the matching upper bound on $\chi(N)$. The lower bound
+and the inverse estimate follow from Corollary~\ref{colors}.
+\end{proof}
+
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.72cm,y=.74cm,thick]
+\definecolor{tide}{HTML}{006C70}
+\definecolor{copper}{HTML}{AA4518}
+\foreach \a/\b in {0/4,12/16}{
+  \draw[tide,line width=4pt] (\a,2.3)--(\b,2.3);
+}
+\draw[tide!55,densely dotted] (0,2.3)--(0,1.3) (4,2.3)--(4,1.3)
+   (12,2.3)--(12,1.3) (16,2.3)--(16,1.3);
+\foreach \a/\b in {0/1,3/4,12/13,15/16}{
+  \draw[tide,line width=4pt] (\a,1.3)--(\b,1.3);
+}
+\node[tide,above] at(2,2.4){$1/4$};
+\node[above] at(8,2.4){gap $1/2$};
+\node[tide,above] at(14,2.4){$1/4$};
+\draw[black!40,thin] (0,.15)--(16,.15);
+\foreach \i in {0,...,15}{
+ \node[below,font=\footnotesize] at(\i+.5,-.05){\i};
+ \fill[black!28] (\i+.5,.15)circle(1.65pt);
+}
+\foreach \i in {0,1,6,7}{
+  \fill[copper] (\i+.5,.15)circle(3pt);
+  \fill[tide] (\i+4.5,.15)circle(3pt);
+}
+\end{tikzpicture}
+\caption{Three-term avoidance at $\eps=1/6$. Above, the first two stages
+of the construction with contraction $1/4$. Below, the weights $1,6$
+give the four integers $0,1,6,7$ in one color and their translate by
+four in a second color. All gray sites belong to further translates.
+The two constructions give the same exponent.}
+\end{figure}
+
+The two uses of digit order are independent. The largest differing
+digit controls distances and the smallest guarantees a partition.
+Below $\eps_*$ the same coloring construction works, but the argument
+forcing both hull pieces to be short can fail. For instance, $\{0,2,3,5\}$ avoids open windows
+at $\eps=1/10$ but its gap of length one separates two pieces of
+diameter two. We make no assertion
+that this is the maximal interval of validity of the formula.
+
+\appendix
+\section{The approach to the two-center threshold}
+Here we use only the window definition and finite covers. All logarithms
+are natural. The tolerance is allowed to exceed $1/2$, so a hit may be
+shared between target windows. No distinct-hit condition is imposed.
+
+\begin{proposition}\label{upper}
+For any fixed finite pattern as above, writing $g=\rho-\eps\downarrow0$,
+\[
+ d_P(\eps)\le(1+o(1))\frac{\log\log(1/g)}{\log(1/g)} .
+\]
+\end{proposition}
+\begin{proof}
+Fix two optimal centers at distance $w>0$, and suppose $\eps>\rho/2$.
+Consider an avoiding set in $[0,1]$ separated at scale $r=2g/w$.
+Inside any interval of length $l\le1$ partition into $J$ equal cells
+with boundary points assigned only once, where $J$ is a fixed integer
+larger than $2(2+2w/\rho)$. Call a cell large if it has at least three
+points. If two large cells have indices differing by more than
+$1+2w/\rho$, map the two optimal centers in increasing order to points
+strictly between the extremes of the respective cells. Choose these
+points from the given set. Then
+\[
+  \eps\lambda>l/J,\qquad g\lambda\le g/w=r/2 .
+\]
+Every target lies within $\rho\lambda\le\eps\lambda+r/2$ of one chosen
+point. As in Lemma~\ref{guard}, using a neighbor in that cell toward
+the target gives strict hits, a contradiction.
+
+Thus all large cells together lie in one interval of length at most
+$(2+2w/\rho)l/J<l/2$. Discard at most $2J$ points in the other cells
+and continue inside this single interval, stopping when it is shorter
+than $r$. This leaves at most one point after $O_P(\log(1/g))$ steps.
+The original cardinality is therefore $O_P(\log(1/g))$.
+Take $B=\lfloor 1/r\rfloor$ and $n=1$ in \eqref{low}, which holds
+for every integer $B\ge2$. Taking logarithms proves the estimate.
+\end{proof}
+
+\begin{theorem}
+For $P=\{0,\ldots,k-1\}$ and $g=\rho-\eps\downarrow0$,
+\[
+ d_P(\eps)\sim
+ \begin{cases}
+ \log 2/\log(1/g),& k\text{ odd},\\
+ \log\log(1/g)/\log(1/g),& k\text{ even}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+If $k=2m+1$, then $\rho=m/2$. Three points $0,y,1$ with
+$3g<y\le 1/2$ suffice to violate avoidance for $0<g<1/8$.
+Take $\lambda=1/(m+1/2)$ and $a=(-m/2+2g)\lambda$.
+The point $0$ hits indices $0,\ldots,m-1$, since the errors in units
+of $\lambda$ are at most $\max\{m/2-2g,\,m/2-1+2g\}<\eps$.
+The point $y$ hits index $m$ since $3g<y/\lambda\le m/2+1/4<m+g$.
+Finally $1$ hits indices $m+1,\ldots,2m$ with errors at most
+$(m-1)/2+2g<\eps$ in the same units. Reflection handles the other half.
+Taking the hull of a compact avoiding set, the two end intervals of
+relative length $3g$ thus cover it. Recursing on each part bounds the
+dimension by $\log 2/\log(1/(3g))$. Lemma~\ref{cut} supplies the
+matching asymptotic lower bound with $b=g/(4(D+2\rho))$ for small $g$.
+
+For $k=2m$, $m\ge2$, one has $2\rho=m-1$. Proposition~\ref{upper}
+gives the upper estimate. Fix $q>8(D+2\rho)$, set $U=\log(1/g)$,
+$L=\lfloor U/( \log U\log q)\rfloor$ and $b=g q^{-L}/(4(D+2\rho))$.
+For sufficiently small $g$, retain $L$ children in each rescaled parent,
+the disjoint intervals $[q^{-j},q^{-j}+b]$, $1\le j\le L$.
+In a putative violation rescale the last common parent to $[0,1]$.
+The rightmost occupied child starts at $x=q^{-j}$. Hits outside this child lie
+in $[0,x/q+b]$, so $\lambda\ge x/(2(D+2\rho))$ by the total span.
+Since $x\ge q^{-L}$, the rightmost child has length $b<2g\lambda$.
+It cannot hit $m$ targets, whose extremes would require a span greater
+than $(m-1-2\eps)\lambda=2g\lambda$. The remaining children would
+then have to hit at least $m+1$ targets. Their span is at most
+$x/q+b<\lambda$, whereas these targets require a span greater than
+$(m-2\eps)\lambda>\lambda$. This rules out a violation.
+The resulting dimension $\log L/\log(1/b)$ is asymptotic to
+$\log U/U$, since $\log L\sim\log U$ and $L\log q=o(U)$.
+\end{proof}
+
+\begin{thebibliography}{9}
+\bibitem{FSY0}
+J.~M. Fraser, K. Saito and H. Yu,
+\href{https://arxiv.org/pdf/1705.03335\#page=8}{Dimensions of sets which
+uniformly avoid arithmetic progressions},
+\emph{Int. Math. Res. Not.} \textbf{2019} (2019), \href{https://doi.org/10.1093/imrn/rnx261}{4419--4430}.
+\bibitem{FSY}
+J.~M. Fraser, P. Shmerkin and A. Yavicoli,
+\href{https://doi.org/10.1007/s00041-020-09807-w}{Improved bounds on the
+dimensions of sets that avoid approximate arithmetic progressions},
+\emph{J. Fourier Anal. Appl.} \textbf{27} (2021), Paper No.~4.
+\href{https://arxiv.org/pdf/1910.10074\#page=12}{Preprint, Question~4.2}.
+\bibitem{Mattila}
+P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces},
+Cambridge University Press, 1995.
+\bibitem{RS}
+V. R\"odl and M. Sales,
+\href{https://doi.org/10.1017/S0963548321000535}{A blurred view of
+Van der Waerden type theorems}.
+\href{https://arxiv.org/pdf/2102.04651\#page=2}{Preprint, p.~2}.
+\bibitem{Saito}
+K. Saito,
+\href{https://arxiv.org/abs/1910.13071}{New bounds for dimensions
+of a set uniformly avoiding multi-dimensional arithmetic progressions},
+arXiv:1910.13071.
+\bibitem{Sh}
+P. Shmerkin,
+\href{https://doi.org/10.1093/imrn/rnw097}{Salem sets with no arithmetic
+progressions}, \emph{Int. Math. Res. Not.} \textbf{2017} (2017),
+1929--1941. \href{https://arxiv.org/pdf/1510.07596\#page=5}{Preprint,
+Theorem~2.1}.
+\end{thebibliography}
+\end{document}

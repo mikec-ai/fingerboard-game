@@ -1,0 +1,9 @@
+# Scope of the Lean checks
+
+Run `sh check.sh /absolute/path/to/mathlib4` with Lean 4.19.0 on PATH and a built, clean Mathlib checkout at c44e0c8ee63ca166450922a373c7409c5d26b00b. These files use imports from the Study 020 dependency set. Each runs in a separate process. The script checks the seven named axiom reports. No project library is imported.
+
+* [Mask.lean](Mask.lean) works over real coordinates, with targets indexed by an arbitrary type. The source avoids open windows. A single wrapping class gives source hits if representatives have two neighbors in the source and the new points have enough spread. The other case precludes a cover by two clusters. The proof then excludes even closed hits at the original tolerance for any tuple with the split and shrinking certificates. For the [paper](../problem/StudyFSY.tex) substitute $b=H\delta$ in the first case. The separation follows from $K-2>T/\varepsilon$. In the second case it follows from $g(M-2R)\ge4RT$. The split data include a common positive affine change of variables. The proof does not assume that each target has a different witness.
+* [Gaps.lean](Gaps.lean) proves the open-window three-point criterion by constructing a real translation and scale. It also proves the elementary hull implication with the required strict separation. Equality of the fractal and coloring exponents and the boundary argument via continuity are on paper.
+* [Face.lean](Face.lean) proves the three-vector inequality for any finite sum. Applying it to counted faces, passing between scales, and the dependent-generator reduction are in [Cubes.md](../referee/Cubes.md).
+
+The Lean inputs do not prove that the digit construction provides the certificates, the extremal packing theorem, Fourier decay, or either complete geometric theorem. The project treats the cited random-measure theorem as a published result. This directory does not formalize probability.

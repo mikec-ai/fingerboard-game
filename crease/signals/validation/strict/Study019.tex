@@ -1,0 +1,323 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=.99in,bottom=1.01in,left=1.02in,right=1.02in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,booktabs,microtype,xcolor,fancyhdr,tikz}
+\usepackage[scaled=.91]{helvet}
+\usepackage{courier}
+\definecolor{ink}{HTML}{152E34}
+\definecolor{sea}{HTML}{066858}
+\definecolor{rust}{HTML}{A33A18}
+\usepackage[colorlinks,linkcolor=sea,citecolor=sea,urlcolor=sea,
+ pdftitle={The sharp cost of all-layer folding with complete resets}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{sea} STRICT FOLDS}
+\fancyhead[R]{\small\sffamily\color{ink} ALL-LAYER FOLDING WITH COMPLETE RESETS}
+\fancyfoot[L]{\small\itshape All-layer folding with complete resets}
+\fancyfoot[R]{\small\sffamily\thepage\quad/\quad\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{.3pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus .8pt}
+\setlength{\abovedisplayskip}{7pt plus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 2pt}
+\newcommand{\sect}[2]{\clearpage\phantomsection\pdfbookmark[1]{#1. #2}{sec#1}%
+{\color{sea}\sffamily\bfseries\small SECTION #1\par}\nobreak
+{\fontsize{21}{24}\selectfont#2\par}\nobreak\vspace{1pt}}
+\newcommand{\subh}[1]{\par\addvspace{6pt}{\large\bfseries\color{sea}#1\par}\nobreak}
+\newcommand{\cl}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prb}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\qed}{\hfill$\square$}
+\newcommand{\modthree}{\pmod 3}
+\newcommand{\lab}[2]{\texttt{#2}}
+\begin{document}\color{ink}\raggedbottom
+\phantomsection\pdfbookmark[1]{Main result}{abstract}
+{\fontsize{28}{32}\selectfont The sharp cost of all-layer folding\\with complete resets\par}
+{\color{rust}\sffamily\small\bfseries COMPUTATIONAL GEOMETRY \quad / \quad COMBINATORICS ON WORDS\par}
+\medskip
+
+\cl{Abstract}Given $n$ consecutive sites on an infinite strip, prescribe a mountain or a valley at each. We prove that the worst-case and typical minimum numbers of all-layer folds are both asymptotic to $n/\lg n$ in a strict integer model. Each fold moves a whole side. No existing tip may touch the axis, and the only free move is a complete reset. The construction exploits previously corrected sites to create many usable symmetric pairs. A change of probability measure supplies one set of radii for many centers. The resulting cost telescopes to the logarithm of a binomial coefficient. We give a quantitative error term. A separate Lean~4 development proves the leading constant by deterministic selection.
+
+\subh{The question}
+Cardinal et al.~\cite{cardinal} allow a fold to act on selected layers and permit partial rewinding. Their Theorem~4 gives an upper bound with leading coefficient four. Immediately afterward they ask whether the same bound can be achieved by folding all layers. Our strict construction gives coefficient one and uses only complete unfoldings. Section~1 explains why each turn is an ideal all-layers simple fold.
+
+Write $\lg=\log_2$. Let $T(w)$ be the least number of turns producing the word $w$ from blank under the strict rules of Section~1. For a uniformly random length-$n$ word $W_n$ we obtain
+\[
+\boxed{\quad
+\max_{|w|=n}T(w)=(1+o(1))\,\frac{n}{\lg n},
+\qquad \frac{T(W_n)\lg n}{n}\xrightarrow{\Prb}1 .
+\quad}
+\]
+\cl{Theorem 1 (finite form)}For every integer $e\ge2$ there is an explicit $n_0(e)$ such that for all $n\ge n_0(e)$, with $L=\fl{\lg n}$,
+\begin{align*}
+ eL\,T(w)&\le(e+1)n &&\text{for every }w,\\
+ eL\,T(w)&\ge(e-1)n &&\text{for some }w,\\
+ n\cdot\#\{w:eL\,T(w)\le(e-1)n\}&<2^{n+1}. &&
+\end{align*}
+Section~9 identifies the exact kernel statements. Taking $e$ arbitrarily large yields the displayed limits. The following hand proof uses a different selection argument to explain the upper bound.
+
+\subh{Why reuse matters}
+Initialize a class of sites to its majority sign. If $q$ of its $N$ sites need repair, at a stage with $i$ still pending we can use the other $q-i$ again. This changes the relevant price from $\lg(N/i)$ to $\lg((N-q+i)/i)$. The sum of these new prices is precisely $\lg\binom Nq\le N$.
+
+\sect{1}{The strip, the moves and the information bound}
+The strip starts at the identity map $f:\mathbb R\to\mathbb R$. Each integer material label $x$ has blank, mountain or valley memory. A paid turn chooses an integer world axis $a$, a side, and a sign. Reflect the chosen open half-line about $a$ while fixing its complement, composing this map with $f$. A right-side turn thus replaces $f$ by $a-|f-a|$. A left-side turn uses $a+|f-a|$.
+
+Unit material intervals remain affine with slopes $\pm1$ and integral endpoints. At the moment before a turn, the preimage of $a$ must be nonempty and entirely in $\{1,\ldots,n\}$. Each preimage $x$ must be a straight crossing, meaning $f(x-1)\ne f(x+1)$. Thus no old tip is allowed at the axis. Write the chosen sign when $f(x-1)<f(x+1)$ and its opposite otherwise. All other memory persists. A free reset restores $f$ to the identity while retaining memory. A \emph{phase} consists of turns between resets. We require the prescribed sign at every site at the end.
+
+\subh{Why these are all-layer moves}
+The model of Cardinal et al.~\cite[pp.~2--3 of the linked manuscript]{cardinal} uses ideal zero-thickness paper, last-fold signs and no exterior creases. Under the simultaneous simple fold of Arkin et al.~\cite[\S2, Fig.~5]{arkin}, every joint at a strict axis passes through it. In particular the entire stack on one world side can turn as a unit. During the open part of the swing, off-axis points of the moving half lie strictly on one side of the stationary plane. At landing, put the moving stack in reverse order above or below the stationary stack according to the chosen sense.
+
+To check consistency, take orientations in order from the top. On each occupied open unit interval after the first turn the list of layer orientations alternates, has even length and starts with the same orientation throughout. The first turn gives two opposite layers. Reversing an even alternating list and flipping every entry preserves that list. Concatenation preserves the property, also where one stack is empty. At a strict hinge the two incident stacks are joined straight across in order. At a through joint the up-facing side is determined by the slope on its two arms. The same swing therefore assigns opposite signs to opposite slopes. Reversing the angular direction at fixed moving side interchanges the signs. Either prescribed sense is available. Undoing the entire swing sequence in reverse order implements a reset. This is a geometric inclusion argument outside Lean. It gives no thickness or collision guarantee for real stock.
+
+\subh{Counting transcripts}
+Encode each turn by one material crossing label, side, sign and whether to reset first. Its axis follows from the preceding history. The number of words with cost at most $t$ is bounded by $\sum_{i=0}^{t}(8n)^i$. For $t=\fl{(n-\sqrt n)/(\lg n+3)}$ this is at most $2^{n+1-\sqrt n}$. This proves the asymptotic lower bound and also implies both finite lower assertions for sufficiently large $n$ at each fixed $e$.
+
+\cl{Rewinds}The same leading lower bound holds if one allows a last-in, first-out stack of partial undos with signs preserved. Append undos to empty the stack. For $i$ paid turns there are at most $4^i$ push/pop strings, and at most $(4n)^i$ lists of crossing labels, sides and signs. Replace $8n$ by $16n$ above. This hand observation specializes the counting idea of \cite[Theorem~3]{cardinal}. It does not cover arbitrary changes of folding history.
+
+\sect{2}{How a phase writes a family of translates}
+A fold at $H$ towards the left makes the occupied ray end at $H$. Depth $z$ from this end is initially $|x-H|$. A turn at depth $a$ updates depth to $a+|z-a|$. Call a material point mapping to the current end a \emph{peak}. A band of width $U$ is regular if at each positive depth $v\le U$ below that end the only preimages are the left and right arms $y-v,y+v$ of its peaks $y$, with respective world slopes $+1,-1$.
+
+\cl{Lemma 2 (regular band)}Take positive even radii $R_1,\ldots,R_k$ with $R_{i+1}\ge8R_i$, or an empty list. Let $E=\{\pm R_i\}$, using $E=\{0\}$ when $k=0$. Let $G_1,\ldots,G_d$ be positive even integers, with sum $D$, and take offsets $0=t_0<t_1<\cdots<t_h=T$ whose successive differences strictly increase. Require
+\[
+G_i>\sum_{\ell>i}G_\ell+2T,\qquad
+U=D/2+T,\qquad U<R_1\quad\text{if }k>0 .
+\]
+Then $1+k+d$ setup turns produce a regular band of width $T$ around peaks
+\[
+                H+e+\sum_{i=1}^d \sigma_iG_i/2,\qquad
+                     e\in E,\quad \sigma_i\in\{-1,1\}.
+\]
+A further $h$ turns hit exactly the arms of these peaks at the respective offsets. All turns are strict. Exterior safety is checked in Section~3.
+
+\cl{Proof}After the first fold at $H$, when $k>0$ turn at depths $C_i=(R_i+R_{i+1})/2$ for $1\le i<k$, then at $R_k$, measured from $H$. After a turn at depth $a$ in this increasing sequence, all changes lie at depths at most $2a$ and deeper material is untouched. Each midpoint exceeds twice the preceding midpoint, so has exactly two straight crossings.
+
+Before midpoint $i$ (or the last turn at $R_k$), the levels $R_i+v$, $|v|\le U$, have one straight preimage at distance $|v|$ from each $H\pm R_j$ for $j\le i$. Initially this follows from $U<R_1$. Inverting the turn at $C_i$ for level $R_{i+1}+v$ gives $R_i-v$ and $R_{i+1}+v$ on opposite sides of $C_i$. The latter is deeper than twice the preceding midpoint and contributes just two fresh outer preimages. This proves the claim inductively. Turning at $R_k$ makes the stated symmetric centers peaks with a regular band of width $U$. With no radii the initial peak already suffices.
+
+Next descend by $G_i/2$ from the current end at step $i$. A peak $y$ splits into $y\pm G_i/2$. The two inverse levels for a positive new depth $v$ are $G_i/2\pm v$. For $v\le T+\sum_{\ell>i}G_\ell/2$ both lie strictly inside the positive half-line and in the old band. At the new hinge there is just one predecessor level of straight arms. Finally turn at the $t_j$ measured from the last setup end. A jump of size $b$ sends the moved material at most $b$ below the new end. The next, larger jump clears it, so no earlier tip is hit. Conjugating each turn by reflection about $H$ exchanges the arms and keeps the slope at each corresponding label.\qed
+
+\sect{3}{Reserving space for the opposite signs}
+Work in local coordinates $1,\ldots,m$. First finish sites congruent to $2\bmod3$. Split them into two lanes of stride six,
+\[
+       X(i)=f+6i,\qquad f\in\{2,5\},\qquad
+       i=0,\ldots,N-1,\qquad X(i)+4\le m .
+\]
+Handle omitted sites singly. Later solve the two other progressions $3i-2$ and $3i$, $i\ge1$, from flat, each in its own coordinates. Scale and translate all axes by the same embedding. Conjugation carries the folds to these new coordinates. A reflection about a progression point never sends an off-progression point onto the progression. The scaled phase therefore writes only in that progression.
+
+\subh{A prescription for a batch}
+In lane units choose bases $b=b_1,b_2,\ldots,b_h$ going outwards in one direction with strictly increasing jumps. Choose positive integer gaps $g_i$ and optional radii $r_\ell$. Write $A$ for all subset sums of the gaps and $E'$ for the signed radii, or $\{0\}$ in their absence. Our intended sites are
+\[
+                         X(b_j+a+e),\qquad a\in A,\quad e\in E'.
+\]
+Set $G_i=6g_i$, $R_\ell=6r_\ell$. Use $z=2$ for decreasing bases, $z=-1$ for increasing bases. In the latter case mirror the construction. With $D=\sum_iG_i$, set
+\[
+            H=X(b)+z+D/2,\qquad t_j=|z|+6|b_j-b| .
+\]
+The first jump is at most two, and later jumps are positive multiples of six. Under Lemma~2 the peaks are exactly $X(b)+z+6(a+e)$, so the desired labels are forward crossings. Every setup axis is $1\bmod3$. Its preimages also have this residue, since all previous axes do. For a tail turn the reversed crossing is the reflection of the desired label about a peak, hence is $0\bmod3$. Thus no other finished site can be damaged.
+
+\begin{center}
+\begin{tikzpicture}[x=.65cm,y=.58cm]
+\draw[ink!45](-.4,0)--(12.4,0);
+\foreach \i in {0,...,12}{
+  \pgfmathtruncatemacro{\r}{mod(\i+1,3)}
+  \node[below,font=\scriptsize,text=ink!75] at (\i,-.2){\r};
+  \fill[ink!42](\i,0) circle(1.7pt);}
+\fill[sea](4,0)circle(3.4pt);\fill[sea](10,0)circle(3.4pt);
+\fill[rust](8,0)circle(3.4pt);
+\draw[ink,line width=1pt](4,.28)--(6,1.5)--(8,.28);
+\node[above,font=\small] at(6,1.48){peak};
+\node[anchor=east,text=sea,font=\small] at(4,.75){desired};
+\node[anchor=west,text=rust,font=\small] at(8,.75){deferred};
+\draw[sea!85,thin](4,-1)--(4,-1.27)--(10,-1.27)--(10,-1);
+\node[below,font=\scriptsize] at(7,-1.27){one lane step};
+\end{tikzpicture}
+\end{center}
+{\small\itshape Residues modulo three, with the first offset two. The left arm takes the chosen sign, the right arm its opposite. The next green site belongs to the same lane.}
+
+\subh{Boundaries and initialization}
+All setup labels lie between the extreme refined peaks, by the inversions in Lemma~2. Each peak lies within two sites of its first requested label. Thus a margin of $T+2$ at both ends suffices. To initialize the lane to its majority sign, split it into consecutive dyadic blocks from the binary expansion of $N$. For a block of $2^a$ sites choose gaps $2^{a-1},\ldots,1$ (none if $a=0$), no radii, pivot at the first index, $z=2$ and only $t_1=2$. Physical separation has slack since six exceeds four. All bends lie from the first site through four beyond the last. The total cost is $O((1+\lg N)^2)$ for nonempty lanes.
+
+\sect{4}{Extracting a family of subset sums}
+We now work solely with lane indices. The next lemma turns a set of possible centers into the bases and gaps required in Section~3. Width counts integer positions. For the proof let $C\ge64$ be integral and $\alpha=1-37/C$.
+
+\cl{Lemma 3 (pairing)}Suppose $m$ points occupy an interval of width $M$, with density $\rho=m/M$. If
+\[
+                  B_d=M(\alpha\rho)^{2^d}/C^d>C^2,
+\]
+we can find $d$ positive gaps and at least $B_d$ final points, each translating all subset sums into the original set. The resulting translates are disjoint. At step $i$ the new points fit in an interval of width $w_i\le\ce{M_i/C}$, where $M_i$ is the incoming width, and $g_i\ge8w_i$. The sum of later gaps plus the final span is at most $w_i-1$.
+
+\cl{Proof}With $m\ge C$ and $M\ge C^2$, take the shortest interval containing $q=\ce{m/C}$ points. Its width $w$ is at most $\ce{M/C}$ by partition. Any interval of width $w$ contains at most $q$ points, since otherwise deleting its first position leaves at least $q$ in a shorter interval.
+
+Pair each chosen point with all points outside the interval expanded by $8w$ positions on each side. At least $q(m-17q)$ ordered pairs remain. Their signed differences take at most $M+w$ values, as one member comes from an interval of width $w$. Choose the most frequent signed difference. Its magnitude $g$ is at least $8w$. The $m'$ lower endpoints lie in one width-$w$ interval, a translate of the chosen one for a negative difference. Each comes with its mate at distance $g$ and the two intervals are disjoint. Since $q\le2m/C$ and $w/M\le(1+1/C)/C$,
+\[
+ m'\ge\frac{q(m-17q)}{M+w}\ge\frac{\alpha m\rho}{C},
+ \qquad \rho'=\frac{m'}w\ge\alpha\rho^2 .
+\]
+Indeed the respective loss factors are at least $(1-34/C)/(1+2/C)$ and this factor divided by $1+1/C$.
+
+Writing $B_r$ for the same expression with $r$ steps left, we have $B_r\le m$ and
+\[
+ B'_{r-1}=\alpha m'(\alpha\rho')^{2^{r-1}-1}/C^{r-1}
+             \ge B_r.
+\]
+Hence the size assumptions hold at every step. All later subset sums and final points, combined, lie in the lower interval from this step. Its width gives the claimed span bound. Distinct choices of the first differing gap use disjoint intervals, so all resulting translations are distinct.\qed
+
+\cl{Lemma 4 (increasing jumps)}From $m'$ final points we can select at least $(\lg m')/2$ bases in one direction with strictly increasing jumps. Bisect their span at its midpoint, keep a half with at least half the points and record the discarded extreme. Repeat until a single pivot remains. This takes at least $\lg m'$ steps. At least half the recorded extremes lie on one side. Read those outwards from the pivot. Their distances at least double, because retaining the opposite half cuts the distance on that side by at least half. Consecutive jumps strictly increase except possibly at the second distance, in which case omit the second point after the pivot. Including the pivot compensates for that loss.\qed
+
+\sect{5}{A short proof of shared symmetric selection}
+In a lane of length $N$ let $S$ be pending minority sites and $R$ reusable minority sites, of densities $u,v$ with $u+v\le1/2$. Fix a sufficiently large integer $J$ and assume $u\ge1/J$. Put
+\[
+ t=128J^5,\qquad K=8J^2,\qquad \tau=(1-v+1/J)/u\in[2,2J].
+\]
+\cl{Lemma 5}For $J\le j<2J$ and all sufficiently large $N$ depending on $J$, some $k\le K$ positive radii, with successive ratios at least eight and minimum $\Omega_J(N)$, work at a fraction at least $1/(256J^6\tau^j)$ of the $N$ centers $c$. At each such $c$, all $2k$ endpoints $c\pm r_i$ lie in $S\cup R$ and at least $j$ lie in $S$.
+
+\cl{Proof}On the integers give sites in $S$ weight $\tau$, those in $R$ weight one and the others zero. Write $f$ for this function. In each independent draw choose $\ell$ uniformly from $1,\ldots,t$, put $W=\fl{N/t^{2\ell}}$, choose $A,B$ independently uniform in $0,\ldots,W-1$, and take $r=|A-B|$. Write $F_c=f(c-r)f(c+r)$ and $Z(c)=\E F_c$. By substituting $c=y+A+B$ and using Cauchy--Schwarz,
+\[
+ \sum_c\E[F_c\mid\ell]=\sum_y\left(W^{-1}\sum_{a=0}^{W-1} f(y+2a)\right)^2
+ \ \ge\ \frac{N^2(1+1/J)^2}{N+2W}.
+\]
+There are at most $N+2W$ terms and only in-lane centers contribute to the left side, since they are averages of two in-lane labels. Thus the mean of $Z$ is at least $(1+1/J)^2/(1+2/t^2)\ge1+2/J$. Since $Z\le4J^2$, at least $N/(4J^3)$ centers have $Z\ge1+1/J$.
+
+\cl{Change of measure}Fix one such center. At each step forbid repeated scales and $r<W/t$. Conditional on any admissible past, these exclusions have original probability at most $(K+3)/t$ since $W\ge t$ for large $N$. Thus the allowed mass $Z'=\E[F_c\mathbf1_{\rm allowed}]$ satisfies
+\[
+             Z'\ge1+1/J-4J^2(K+3)/t\ \ge\ 1+1/(2J).
+\]
+Multiply the original one-step probabilities by $F_c\mathbf1_{\rm allowed}/Z'$. Under this new law every endpoint is valid. The chance of zero pending endpoints is at most $1/Z'$, since such an allowed pair has weight one. The expected increment of the pending count is therefore at least $1/(3J)$.
+
+Stop upon reaching $j$ pending endpoints or taking $K$ steps. The final count is at most $j+1\le2J$. Summing conditional increments over steps actually taken gives $\E_{\rm new}[\text{steps}]\le6J^2$. Hence the chance of success is at least $1/4$. On each successful stopped prefix the likelihood ratio is at most $\tau^{j+1}$ by multiplication. In the \emph{original common law}, draw $K$ times independently. A forbidden or invalid draw before success counts as failure. Successful stopped prefixes describe disjoint events, so this center succeeds with probability at least $1/(4\tau^{j+1})$.
+
+By linearity of expectation some common draw sequence succeeds for at least $N/(16J^3\tau^{j+1})$ centers. Keep the largest group with the same first success time $k\le K$. This gives the claimed fraction. Sort its shared prefix by radius. On successive scales $W_{\ell+1}\le W_\ell/t^2$, so distinct allowed radii have ratio at least $t$. The minimum radius is at least $\fl{N/t^{2t}}/t$.\qed
+
+\sect{6}{Turning the density estimate into real sites}
+Use $L=\fl{\lg n}$, $C=L^4$ and $P=(1-\eta)L$ for fixed $0<\eta<1/2$. We work on lanes of length $N$ satisfying $\lg N=L-O(\lg L)$. Section~7 checks this uniformly. Exclude $2\ce{N/C}+1$ sites at each end of each lane from batching, repairing any minority signs there singly. For the interior let $q$ be the initial minority count and $p=q/N\le1/2$. Initially all $q$ are pending. At every step the repaired interior minority sites are reusable, so $v=p-u$.
+
+\cl{Dense case}If $u\ge 1/J$, put $B=\lg(512J^6)$ and $A_0=\lg\tau$. Choose $d$ maximal with $2^d(B+JA_0)\le P$, then $j$ maximal in $[J,2J)$ with
+\[
+                          2^d(B+jA_0)\le P .
+\]
+Apply Lemma~5 with this $j$. Partition the lane into at most $C$ cells of width $M=\ce{N/C}$, padding the last. The cell holding the most successful centers has density $\rho$ at least the global density divided by $1+C/N$, hence $2^d\lg(1/\rho)\le P$.
+
+\cl{Sparse case}If $L^{-2}\le u<1/J$, omit the radii. Use $S$ itself with $M=N$ and $\rho=u$, and choose $d$ maximal with $2^d\lg(1/u)\le P$. Below the cutoff $L^{-2}$ finish singly.
+
+\subh{Room for the pairings}
+In either case, for sufficiently large $n$ we have $d\ge1$, $d=O(\lg L)$ and $2^d=O(L)$. With $\alpha=1-37/C$ the reserve from Lemma~3 satisfies
+\begin{align*}
+ \lg B_d
+ &=\lg M-2^d\lg(1/\rho)+2^d\lg\alpha-d\lg C\\
+ &\ge \eta L-O((\lg L)^2)-O(L/C).
+\end{align*}
+In particular $B_d>C^2$. Lemmas~3 and 4 give $h\ge\eta L/4$ bases and $2^d$ distinct translations per base into the chosen set. In the dense case the $2k$ signed shifts of the chosen cell are disjoint since their minimum separation is $\Omega_J(N)$ and $M=o(N)$. Every endpoint used for progress is thus counted once.
+
+\subh{Checking the geometric hypotheses}
+At pairing $i$, $G_i\ge48w_i$ while $\sum_{\ell>i}G_\ell\le6(w_i-1)$ and $T\le6(w_i-1)+2$. Hence $G_i>\sum_{\ell>i}G_\ell+2T$. In the dense case $D/2+T\le9(M-1)+2<6r_1$ for sufficiently large $n$. Also $w_1\le\ce{N/C}$ in both cases. The first intended site at each peak is interior, and $T+2$ is covered by the excluded margins. Lemma~2 and Section~3 therefore give a strict phase with cost $1+k+d+h$ repairing at least $hj2^d$ pending sites in the dense case or $h2^d$ in the sparse case. Every other touch to a minority site preserves its sign. Transfer each newly repaired site from $S$ to $R$.
+
+\sect{7}{Why the leading constant is one}
+\subh{Price per newly corrected site}
+With $J,\eta$ fixed, the phase price is $(1+o(1))h$ uniformly, because $k\le8J^2$, $d=O(\lg L)$ and $h\ge\eta L/4$. In the dense case put
+\[
+ a(u)=\lg\frac{1-p+u}{u}\ge1,\qquad A_0=a(u)+O(1/J).
+\]
+The error bound is uniform since $1-p+u\ge1/2$. By maximality of $j$, if $j<2J-1$ then $P/2^d<B+(j+1)A_0$. At $j=2J-1$, maximality of $d$ instead gives $P/2^d<2(B+JA_0)$. Dividing by $j$ in either case and using $B=O(\lg J)$ gives
+\[
+        \frac{1}{j2^d}\le\bigl(1+O(\lg J/J)\bigr)\frac{a(u)}{P}.
+\]
+In the sparse case, $1/2^d<2\lg(1/u)/P$. Consequently an upper price per newly corrected site, valid in both cases, is
+\[
+ \frac{1+O(\lg J/J)+o(1)}{P}
+     \left(a(u)+2\mathbf1_{\{u<1/J\}}\lg(1/u)\right).
+\]
+
+\subh{Summing without double counting}
+Both contributions are nondecreasing as $u$ falls. If a batch drops the pending count from $m$ to $m-b$, assign it ranks $m,m-1,\ldots,m-b+1$. At each such rank $i$, the price at $u=i/N$ dominates the starting price. This handles jumps across the cutoff. Summing over all $q$ ranks only increases the bound. The principal term is
+\[
+ \sum_{i=1}^q\lg\frac{N-q+i}{i}
+       =\lg\frac{N!}{(N-q)!\,q!}=\lg\binom Nq\le N.
+\]
+For $l=\fl{N/J}$, the surcharge is at most $2\lg(N^l/l!)\le2l\lg(\mathrm eN/l)=O(N\lg J/J)$, using the integral of $\ln x$. At $l=0$ the surcharge is zero.
+
+\subh{Recursing on the other two residue classes}
+Stop at the least $b$ with $(2/3)^b\le L^{-2}$, finishing every remaining site singly. The depth is $O(\lg L)$ and the number of nodes is polynomial in $L$. Each progression length at level $i$ is $n/3^i+O(1)$, so every processed lane has $\lg N=L-O(\lg L)$. The lane lengths sum to at most $n$. Leaves, margins, sparse leftovers, omitted endpoints and dyadic initialization together cost $O(n/L^2+n/C+2^bL^2)=o(n/L)$.
+
+Thus $\limsup_{n\to\infty}(\max_w T(w))L/n\le(1+O(\lg J/J))/(1-\eta)$. Letting $J$ increase and $\eta$ decrease proves the sharp upper bound. The count in Section~1 completes the proof.\qed
+
+\sect{8}{A quantitative refinement}
+\cl{Theorem 6}As $L=\fl{\lg n}\to\infty$, every binary word $w$ of length $n$ satisfies
+\[
+ T(w)\ \le\ \frac nL\left(1+O\left(\frac{(\lg L)^{7/6}}{L^{1/6}}\right)\right).
+\]
+The implicit constant is absolute. This rate follows from the change of measure. The formal finite theorem in Section~9 has a different threshold.
+
+\subh{The cost of separating the scales}
+The schedule $C=L^4$ in Section~6 suffices for fixed $J$. For growing $J$ we instead reserve enough room for the smallest radius in Lemma~5. Take
+\[
+ J=\fl{(L/\lg L)^{1/6}},\quad t=128J^5,\quad C=t^{4t},
+ \qquad \eta=\frac{20(1+\lg L)\lg C}{L}.
+\]
+Here $\lg C=\Theta(J^5\lg J)=\Theta(L/J)$, so $\eta=\Theta((\lg L)/J)$ and eventually $0<\eta<1/2$. The same recursion gives $\lg N=L-O(\lg L)$ in every processed lane. In particular $N/C$ tends to infinity uniformly and
+\[
+ W_{\min}=\fl{N/t^{2t}}\ge t,\qquad
+ \frac{W_{\min}}{t}\ \Big/\ \ce{N/C}\longrightarrow\infty .
+\]
+These are the size conditions used in Lemma~5 and in separating its translates. In the exclusion estimate $4J^2(K+3)/t\le 1/(2J)$, so even the last allowed step has the asserted drift. The smallest scale and this exclusion estimate account for the dependence on $J$.
+
+\subh{The reserve for harvesting bases}
+In either regime the cost per translation in the choice of $d$ is at most $O(J\lg J+\lg L)=o(L)$ at entry and at least one. Thus $1\le d\le\lg L$ for large $n$. For the dense regime the cell density loses at most the factor $1+C/N<2$ already budgeted in $B$. For both regimes, using $2^d\le L$,
+\begin{align*}
+ \lg B_d
+ &\ge \eta L-(1+d)\lg C-O(\lg L)-O(L/C)\\
+ &\ge \tfrac12\eta L .
+\end{align*}
+In particular $B_d>C^2$ and $h\ge\eta L/4$. The inequalities for gaps and margins in Section~6 continue to hold. The setup cost per base is now
+\[
+ O\big((1+J^2+\lg L)/(\eta L)\big)=O(1/J).
+\]
+The rank estimate of Section~7 costs a relative $O(\lg J/J)$ beyond its principal term. The factor $L/P=1+O(\eta)$ dominates that loss, and the costs outside batching contribute only $O(1/L)$ in relative terms. Substitution gives Theorem~6.\qed
+
+The counting argument gives $T(w)\ge(n/L)(1-O(1/L))$ outside a fraction at most $2^{1-\sqrt n}$. The upper and lower errors still differ in order. These estimates are asymptotic and do not supply a useful implementation threshold.
+
+\sect{9}{What the machine checked}
+\cl{Exact statement}Using Lean~4.19.0 and its standard library, \lab{Sharp}{Crease.Credits.sharp} proves the three integer statements on page~1 for certified programs that succeed from every incoming memory. The predicate \texttt{Certified} includes strict contact via \texttt{AllPacket.strict}, which itself requires a nonempty preimage. \lab{Blank}{Blank.lean} proves the equivalence with blank starts, and \texttt{sharp\_blank} states both worst-case inequalities directly for blank starts. The explicit threshold \texttt{sufficient} is too large for direct evaluation.
+
+\begin{center}\small
+\begin{tabular}{@{}p{.37\linewidth}p{.575\linewidth}@{}}
+\toprule
+\textbf{Proof obligation} & \textbf{Lean entry points in the supplement}\\
+\midrule
+Strict phases and output & \lab{Script}{Script}, \lab{ResetBridge}{ResetBridge}, \lab{Blank}{Blank}\\
+Symmetric selection & \lab{Averaging}{Averaging}, \lab{Drift}{Drift}, \lab{Lane}{Lane}, \lab{Selector}{Selector}\\
+Subset sums and increasing jumps & \lab{Pairing}{Pairing}, \lab{Harvest}{Harvest}, \lab{Fan}{Fan}, \lab{Dense}{Dense}\\
+Geometry and repair & \lab{PeaksLane}{PeaksLane}, \lab{FanPhase}{FanPhase}, \lab{Correction}{Correction}\\
+Global cost and threshold & \lab{Run}{Run}, \lab{Price}{Price}, \lab{Whole}{Whole}, \lab{Strip}{Strip}, \lab{Limits}{Limits}\\
+Lower count and final bounds & \lab{PriceReset}{PriceReset}, \lab{PriceHard}{PriceHard}, \lab{Sharp}{Sharp}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\cl{Different selection proofs}The formal proof replaces Section~5's probability tilt with deterministic maximization of an aggregate credit. A center's credit freezes on first reaching $j$ pending endpoints. The retained centers share one such time. Lean uses explicit integer schedules and product inequalities. The paper uses adjustable constants and logarithms. Only the integer conclusions and formal model are certified by the kernel. The geometric inclusion, the rewind count, the change of measure and Theorem~6 are hand arguments.
+
+\cl{A seven-turn check}Fold the left side at $4993$, $5113$, $6073$, $6937$, $6938$, $6944$ and $6956$, starting flat. The last three turns give the following forward crossings on $12{,}288$ sites.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+\textbf{Axis}&\multicolumn{6}{c}{\textbf{Material labels}}\\\midrule
+6938 & 3050 & 4778 & 4970 & 5018 & 5210 & 6938\\
+6944 & 3056 & 4784 & 4976 & 5024 & 5216 & 6944\\
+6956 & 3068 & 4796 & 4988 & 5036 & 5228 & 6956\\
+\bottomrule
+\end{tabular}
+\end{center}
+An axis at $6950$ instead of $6956$ hits twelve tips. The theorem \lab{PeaksMirror}{collision} certifies contact at label $6938$. This example tests local legality. It cannot predict typical finite input cost.
+
+\begingroup
+\renewcommand\refname{\large\color{sea}References}
+\small
+\begin{thebibliography}{2}
+\bibitem{cardinal} J. Cardinal, E. D. Demaine, M. L. Demaine, S. Imahori, T. Ito, M. Kiyomi, S. Langerman, R. Uehara and T. Uno.
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf}{Algorithmic folding complexity}. \emph{Graphs and Combinatorics} 27 (2011), 341--351. \href{https://doi.org/10.1007/s00373-011-1019-0}{doi:10.1007/s00373-011-1019-0}.
+\bibitem{arkin} E. M. Arkin, M. A. Bender, E. D. Demaine, M. L. Demaine, J. S. B. Mitchell, S. Sethia and S. S. Skiena.
+\href{https://erikdemaine.org/papers/MapFolding/paper.pdf}{When can you fold a map?}
+\emph{Computational Geometry} 29 (2004), 23--46. \href{https://doi.org/10.1016/j.comgeo.2004.03.012}{doi:10.1016/j.comgeo.2004.03.012}.
+\end{thebibliography}
+\endgroup
+\label{lastpage}\end{document}

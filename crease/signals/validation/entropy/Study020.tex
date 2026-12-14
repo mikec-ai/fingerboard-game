@@ -1,0 +1,651 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1in,headheight=14pt,headsep=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,booktabs,fancyhdr,xcolor}
+\usepackage[scaled=.91]{helvet}
+\definecolor{deep}{HTML}{066858}
+\definecolor{ink}{HTML}{152E34}
+\usepackage[colorlinks=true,linkcolor=deep,citecolor=deep,urlcolor=deep,
+ pdftitle={Entropy and the cost of folding a binary word},pdfauthor={}]{hyperref}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newcommand{\lgx}{\log_2}
+\newcommand{\fl}[1]{\lfloor #1\rfloor}
+\newcommand{\ce}[1]{\lceil #1\rceil}
+\newcommand{\E}{\mathbb E}
+\newcommand{\bits}{\{0,1\}}
+\newcommand{\cost}{\mathcal F}
+\newcommand{\Hhat}{\widehat H}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{deep}CARRIED TIPS}
+\fancyhead[R]{\small\sffamily\color{ink}ENTROPY AND THE COST OF FOLDING A BINARY WORD}
+\fancyfoot[L]{\small\itshape Entropy and the cost of folding a binary word}
+\fancyfoot[R]{\small\sffamily\thepage\quad/\quad\pageref*{lastpage}}
+\renewcommand{\headrulewidth}{0.3pt}
+\setlength{\emergencystretch}{1em}
+\clubpenalty=6000\widowpenalty=6000
+\raggedbottom
+\begin{document}
+\color{ink}
+\begin{center}
+{\LARGE\bfseries Entropy and the cost of folding a binary word\par}
+\end{center}
+\begin{abstract}
+A turn of a folded strip can write many signs at once, but every straight
+crossing of its hinge must participate. We prove that the minimum number of
+turns for the first $n$ symbols of a stationary ergodic binary process is
+$(h+o(1))n/\log_2 n$ almost surely, where $h$ is the entropy rate in bits.
+The strip may be flattened for free. A tip already at the hinge keeps its sign.
+A deterministic upper bound uses the empirical entropy of disjoint blocks.
+The proof selects many translates of the same block by combining symmetric
+pairs with a family of subset sums. As a limitation of any converse based
+only on frequencies, we construct a normal binary sequence all of whose
+prefixes take $O(\log^3 n)$ turns, even when tip contact is forbidden.
+Another computable normal sequence attains the maximal limiting cost.
+\end{abstract}
+
+\section{A source law for folds}
+A fair coin tossed at each site and a single fair coin followed by alternation
+give the same one-site distribution. The former requires asymptotically
+$n/\lgx n$ turns on almost every path. For the latter, both paths need
+$o(n/\lgx n)$. We will see why the dependence between signs gives exactly
+this distinction, and why even all limiting block frequencies can fail to
+predict the cost of an individual sequence.
+
+\paragraph{The integer model.}
+A strip extends indefinitely in both directions. Its material sites are the
+integers. Their world positions $f(z)$ start at $z$ and adjacent positions differ
+by one in absolute value. Each site has separate memory, initially blank.
+One paid turn chooses an integer hinge $a$, a bit $s$ and a side. Turning
+the right side left replaces $f$ by $a-|f-a|$. The other choice gives
+$a+|f-a|$. Before this update, every site with
+$f(z-1)<a<f(z+1)$ records $s$, and every site with the reverse inequalities
+records $1-s$. These are exactly the straight crossings. Every other site
+retains its memory, including an old tip with both neighbors on the same
+side of the hinge. We call this the \emph{carried-tip rule}.
+
+At least one crossing is required. Every crossing must lie in $[1,n]$,
+even at intermediate turns. A free reset restores $f$ to the identity,
+preserving memory. A phase is a sequence of turns between resets.
+All sites $1,\ldots,n$ must finally display the requested word $w$.
+Write $T(w)$ for the minimum cost and $\cost(w)=T(w)\lgx n/n$ for $n=|w|\ge1$.
+Individual one-turn phases give $T(w)\le n$.
+
+\begin{thm}\label{main}
+Let $X$ be a stationary ergodic binary process with entropy rate
+$h=\lim_{k\to\infty} H(X_1,\ldots,X_k)/k$. Then
+$\cost(X_1\cdots X_n)\to h$ almost surely.
+\end{thm}
+
+Here and below $H(p)=-\sum p_i\lgx p_i$, with $0\log 0=0$.
+Stationarity and subadditivity give the entropy limit as an infimum.
+The theorem requires neither independence nor a finite memory length.
+
+\paragraph{Relation to earlier work.}
+Cardinal et al.~\cite[Theorems 3 and 4]{cardinal} counted fold descriptions
+and obtained the order $n/\lgx n$ for the worst case with some-layer turns
+and reverse unfolding. They also asked about all-layer constructions.
+We study a precisely specified action on positions and signs. The rule for
+old tips matters. For example, turning right sides left at 3 and then 2
+sends sites $0,\ldots,6$ to $0,1,2,1,2,1,0$. At hinge 1 the next turn
+writes opposite signs at 1 and 5. Site 3 retains its sign. A strict rule
+forbidding all old tips on the hinge would reject this turn. Our converse
+survives that restriction. The upper construction for general sources
+uses the carried-tip rule. Questions of layer order, thickness and
+continuous motion lie outside the model.
+
+The proof builds on the symmetric selection and peak splitting used for
+the strict worst-case bound in the companion manuscript~\cite{strict}. We give the entire
+argument needed here. The key simplification for entropy rates is that we
+can afford a bounded extra cost in bits per long block. Thus every pair
+selected below can have \emph{both} endpoints still awaiting correction.
+
+\section{Individual words and entropy}
+Fix $k\ge1$ and an offset $0\le o<k$. Split $w$ after its first $o$ symbols
+into complete blocks of $k$ signs and a possible final remainder. Write
+$\Hhat_{k,o}(w)$ for the entropy of the empirical distribution of its complete
+blocks. Empty lists have entropy zero.
+\begin{thm}\label{empirical}
+For fixed $k$ and all length-$n$ words, uniformly in the offset,
+\begin{equation}\label{eq:individual}
+   \cost(w)\le \frac{\Hhat_{k,o}(w)}{k}+o_k(1)
+   \qquad(n\to\infty).
+\end{equation}
+The same bound holds with the empirical distribution of \emph{all}
+length-$k$ windows fully contained in $w$.
+\end{thm}
+We prove this in Sections~\ref{sec:geometry}--\ref{sec:total}. First we
+deduce the source law and a limitation of comparisons to compression.
+
+\begin{proof}[Proof of Theorem~\ref{main} assuming Theorem~\ref{empirical}]
+By the pointwise ergodic theorem, the empirical frequencies of overlapping
+$k$-blocks converge to their probabilities, simultaneously for all $k$.
+Using continuity of entropy and then taking the infimum over $k$ gives
+$\limsup\cost\le h$. The use of overlapping windows avoids assuming
+ergodicity of the shift by $k$. For the alternating source the one-place
+shift interchanges the two paths, while the two-place shift fixes each.
+
+For the reverse inequality, specify each turn by one crossing's material
+index, a side, a bit and a reset flag. The earlier turns determine the
+hinge from this index. Thus at most $\sum_{i=0}^t(8n)^i\le2(8n)^t$
+length-$n$ words can have cost at most $t$. For $0\le b<c<d<h$, at most
+$2^{cn}$ words satisfy $\cost(w)\le b$ for large $n$.
+Their total probability among words of probability at most $2^{-dn}$
+is at most $2^{-(d-c)n}$. By Shannon--McMillan--Breiman
+\cite[Ch.~3]{gray} almost every sampled prefix eventually satisfies that
+probability bound. Summability excludes $\cost\le b$ infinitely often.
+Take rational $b$ increasing to $h$. For $h=0$ nonnegativity suffices.
+\end{proof}
+
+By ergodic decomposition \cite[\S1.8]{gray}, the same argument applied
+componentwise gives an almost-sure, possibly random limit for every
+stationary binary law. It is the entropy rate of the sampled component.
+For instance, mix the two sources of the introduction equally. The limit
+then takes the values 0 and 1 with equal probabilities.
+
+\begin{cor}\label{dimension}
+For every infinite binary sequence, the liminf and limsup of $\cost$ on
+prefixes are bounded above by its finite-state dimension and finite-state
+strong dimension, respectively.
+\end{cor}
+\begin{proof}
+For each $k$ take prefixes of lengths divisible by $k$ and $o=0$ in
+\eqref{eq:individual}. For the limsup the same bound holds on all lengths,
+since ignoring an incomplete block leaves the same empirical distribution.
+Take the infimum in $k$ and use the block-entropy characterizations of
+Bourke, Hitchcock and Vinodchandran~\cite[\S5]{bhv}.
+\end{proof}
+Section~\ref{sec:normal} exhibits a maximal gap in both bounds.
+
+\section{Writing the same block at many rows}\label{sec:geometry}
+All turns for the upper bound move the right side left. When the maximum
+position is $H$, call its material preimages \emph{peaks}. Say there is a
+regular band of width $U$ if for $1\le v\le U$ the only preimages at depth
+$v$ below $H$ are $y-v,y+v$ from each peak $y$, with straight slopes
+$+1,-1$ respectively. A turn at depth $a$ measured from a fixed reference
+height replaces depth $z$ by $a+|z-a|$. A first turn on a flat strip gives
+one peak with a band of arbitrary width.
+
+\begin{lem}\label{split}
+Suppose a band has width at least $r_s+U$, with positive even radii
+$r_1<\cdots<r_s$ satisfying $r_1>U$ and $r_{i+1}\ge8r_i$.
+In $s$ turns one can replace each peak $y$ by all $y\pm r_i$ and
+retain a regular band of width $U$. The setup marks lie at
+$y\pm(r_i+r_{i+1})/2$ and $y\pm r_i$.
+\end{lem}
+\begin{proof}
+Turn at depths $(r_i+r_{i+1})/2$ in increasing order and finally at
+$r_s$, all measured from the original maximum. Earlier midpoint turns
+affect only depths at most twice the preceding midpoint. Hence each new
+midpoint sees just the two original arms per peak. Before midpoint $i$,
+the levels $r_i+v$, $|v|\le U$, consist of one straight segment around
+each $y\pm r_j$ with $j\le i$, parametrized at unit speed. This is true
+initially. Inverting the midpoint turn at $r_{i+1}+v$ gives $r_i-v$
+and $r_{i+1}+v$. The latter is untouched and supplies the new outer
+segments. They remain straight through the endpoint depths because the
+separations are strict. The final turn creates the asserted peaks and
+band, with all setup turns at straight crossings.
+\end{proof}
+
+The single-radius case also works for an odd integer radius. In particular
+successive splits at depths $G_i/2$ measured from the \emph{current}
+maximum produce the shifts $\sum_i\pm G_i/2$. Starting width
+$\sum_iG_i/2+U$ suffices for final width $U$ provided
+\begin{equation}\label{sep}
+ G_i>\sum_{j>i}G_j+2U.
+\end{equation}
+A final band of width $k$ writes $k$ arbitrary signs on every right arm.
+Turn at depths $1,\ldots,k$ from the last setup maximum with senses
+opposite the desired bits. At step $j$ the sites originally at depth
+at least $j$ are still in place and their neighboring positions are
+unchanged up to the hinge. Sites originally at depths $0,\ldots,j-1$
+have already been at a maximum, so their neighbors coincide and remain
+equal under every subsequent position map. Thus only the two original
+arms at depth $j$ receive ink. This is where tip contact is used.
+
+\paragraph{The layout.}
+Let $A\ge 3k$, $D=6A$, and fix an integer $a$. Row $i$, $0\le i<N$,
+requests the block at $a+Di+1,\ldots,a+Di+k$.
+A phase may leave arbitrary other marks only in
+\begin{equation}\label{spill}
+ \bigcup_{v\in\mathbb Z}[a+3Av-5k,\ a+3Av].
+\end{equation}
+We describe a particular set of rows $Y$ that can receive the same block.
+Take integer bases $b=b_1,b_2,\ldots,b_h$ on one side of $b$ with
+nonzero distances growing by factors at least 16. Let $F=1+\max|b_j-b|$.
+Take gaps $g_1,\ldots,g_d$ with
+$g_i>\sum_{\ell>i}g_\ell+2F$. Write $Q$ for all their subset sums.
+Take positive integer radii $r_1,\ldots,r_s$ of either parity,
+$r_{i+1}\ge8r_i$, $r_1>\sum g_i/2+F$, or omit them.
+The physical radii $Dr_i$ are even. Write $E=\{\pm r_i\}$ or
+$E=\{0\}$ in the latter case. The requested rows are
+\[
+                  Y=\{b_j+u+e:1\le j\le h,\ u\in Q,\ e\in E\}.
+\]
+
+\begin{lem}\label{writer}
+If all these rows lie in $[F,N-1-F]$, then $1+s+d+h+k$ turns write
+a prescribed block on $Y$, with other marks only in \eqref{spill}.
+Every mark lies between $a-5k$ and $a+D(N-1)+k$.
+\end{lem}
+\begin{proof}
+Start flat and turn at $a-2k+D(b+\sum g_i/2)$. Apply
+Lemma~\ref{split} at radii $Dr_i$ when present, then use the $d$
+single splits \eqref{sep} at gaps $Dg_i$ to retain width $DF$.
+The peaks are now
+\[
+                     y=a-2k+D(b+u+e).
+\]
+All setup marks so far are congruent to $a-2k$ modulo $3A$, since
+root, midpoint and split distances use multiples of $D/2$.
+They lie between the outermost current peaks.
+
+Apply Lemma~\ref{split} again with $h$ radii
+$|D(b_j-b)+2k|$. The first is $2k$, the rest grow by factors at least
+eight since $D\ge18k$ and the nonzero base distances grow by factors
+at least 16. Their maximum plus $k$ fits inside $DF$. One new peak
+per pair is $a+D(b_j+u+e)$, the other is congruent to $a-4k$ modulo
+$3A$. The midpoint offsets are congruent to $0$ or $\pm2k$ modulo
+$3A$, so the setup marks are in \eqref{spill}. Roll through $k$ signs.
+Only the right arms on desired peaks are outside \eqref{spill}.
+For the exterior bound each old peak has anchor row $b+u+e$ at least
+$F$ rows from either end. All new marks lie within $DF$ of such a
+peak. This also checks that no temporary setup mark leaves the strip
+once the stated endpoints fit.
+\end{proof}
+
+\section{Finding a large batch of rows}\label{sec:selection}
+We now choose the bases, gaps and radii. Let $L=\fl{\lgx n}$,
+$C=L^4$, and suppose $\lgx N=L-O(\lgx L)$.
+Reserve $2\ce{N/C}+2$ rows at either end of the lane of $N$ rows.
+The set $S$ consists of unprocessed interior rows requesting one
+particular block. Write $p=|S|/N$. All estimates will be uniform in $S$.
+
+\begin{lem}[Common radii]\label{jensen}
+Fix a sufficiently large integer $J$. For $p\ge1/J$ and
+$J\le s<2J$, there exist $s$ integer radii with successive ratios
+at least eight and minimum $\Omega_J(N)$ for which at least
+$Np^{2s}/2$ centers $c$ have $c\pm r_i\in S$ for every $i$.
+\end{lem}
+\begin{proof}
+Choose a large integer $t=t(J)$. Select $\ell$ uniformly from
+$1,\ldots,t$, put $W=\fl{N/t^{2\ell}}$, and draw $A_1,A_2$ independently
+uniformly from $0,\ldots,W-1$. Set $r=|A_1-A_2|$.
+With $f=\mathbf1_S$ extended by zero, the sum over centers of the
+conditional success probabilities is
+\[
+ \sum_c\E[f(c-r)f(c+r)\mid\ell]
+ =\sum_y\left(W^{-1}\sum_{v=0}^{W-1} f(y+2v)\right)^2
+ \ge\frac{(Np)^2}{N+2W}.
+\]
+The identity substitutes $c=y+A_1+A_2$, and the inequality is
+Cauchy--Schwarz. Successful centers are in the lane.
+Draw $s$ radii independently from this mixture. By Jensen's inequality,
+the expected fraction of common successful centers is at least
+$p^{2s}(1+2/t^2)^{-s}$.
+Discard the entire draw if any two scales coincide or any $r<W/t$.
+For large $N$ all $W\ge t$, so the discarded probability is at most
+$(\binom{s}{2}+3s)/t$. Choose $t$ large enough to make it at most
+$J^{-4J}/4$ and the preceding factor $(1+2/t^2)^{-s}$ at least $3/4$.
+The surviving expectation proves the count. Scales are separated by
+a factor of at least $t^2$ in $W$, so the radii have ratio at least
+$t$ after sorting and are all at least $\fl{N/t^{2t}}/t$.
+\end{proof}
+
+\begin{lem}[Subset sums]\label{cube}
+Let $m$ distinct integer points lie in an interval of $M$ positions,
+with density $\rho=m/M$. For $C\ge64$ set $\alpha=1-37/C$. If
+\[
+        B_d=M(\alpha\rho)^{2^d}/C^d>C^2,
+\]
+there are $d$ positive gaps and at least $B_d$ final points such that
+adding all subset sums of the gaps to all final points gives distinct
+members of the original set. At step $i$ the surviving points lie in
+an interval of width $w_i$, with $g_i\ge8w_i$,
+$w_1\le\ce{M/C}$, and the final span plus the sum of later gaps at
+most $w_i-1$.
+\end{lem}
+\begin{proof}
+Take a shortest interval of width $w$ containing $q=\ce{m/C}$
+points. Partitioning shows $w\le\ce{M/C}$, and no such interval
+contains more than $q$ points by minimality. Pair each of the $q$ with
+all points outside its extension by $8w$ on each side. There are at
+least $q(m-17q)$ pairs and at most $M+w$ signed differences.
+For the most frequent difference, take its absolute value $g$ and
+keep the lower endpoints. These lie in one interval of width $w$.
+Their translates by $g\ge8w$ occupy a disjoint interval.
+
+The new size $m'$ and density $\rho'$ satisfy
+\[
+ m'\ge q(m-17q)/(M+w)\ge\alpha m\rho/C,\qquad
+ \rho'=m'/w\ge\alpha\rho^2.
+\]
+Indeed $q\le2m/C$ and $w/M\le(1+1/C)/C$ since $m,M>C^2$.
+With $r\ge1$ steps left, $B_r\le m$ and the new
+$B'_{r-1}=\alpha m'(\alpha\rho')^{2^{r-1}-1}/C^{r-1}\ge B_r$.
+This maintains the size conditions. Reversing the steps gives
+disjoint translates. All points obtained from later steps still
+lie in this step's lower interval, proving the span bound.
+\end{proof}
+
+From $m'$ final points we can retain $\Omega(\lgx m')$ bases with
+the prescribed growth. Bisect their current span, keep the half
+with at least half the points (break ties arbitrarily), and record
+the discarded extreme. Continue to a
+single pivot $b$. There are at least $\lgx m'$ records and at least
+half lie on the same side of the pivot. Reading these outward,
+distances at least double. Indeed, if $R$ was discarded from
+$[l,R]$ on the right, every later right record $R'$ satisfies
+$2(R'-b)\le l+R-2b\le R-b$. The left case follows by reflection.
+Keep every fourth record on that side and include $b$.
+
+\paragraph{Tuning the batch.}
+Fix $0<\eta<1/2$, put $P=(1-\eta)L$, and initially assume
+$1/J\le p\le1/2$. Write $a_p=\lgx(1/p)$. Choose $d$ maximal with
+$2^d(2+2Ja_p)\le P$, then choose $s$ maximal in $[J,2J)$ with
+$2^d(2+2sa_p)\le P$. Use Lemma~\ref{jensen} and partition the lane
+into $C$ cells of width $M=\ce{N/C}$, padding at the end. The
+densest cell of successful centers has $\rho\ge p^{2s}/4$.
+In the sparse case $L^{-2}\le p<1/J$ use no radii, take $M=N$,
+$\rho=p$, and choose $d$ maximal with $2^d a_p\le P$.
+
+In both cases $d\ge1$ for large $n$, $2^d=O(L)$ and
+$2^d\lgx(1/\rho)\le P$. Consequently
+\[
+ \lgx B_d\ge\eta L-O((\lgx L)^2)-O(L/C).
+\]
+Lemma~\ref{cube} and the bisections therefore supply $h=\Omega_\eta(L)$
+bases. Here $F\le w_i$ for every $i$, so the gap inequalities in
+Lemma~\ref{writer} hold with room to spare. In the dense case
+$\sum g_i/2+F=O(M)=o(N)$ lies below the minimum radius.
+The signed translates of the cell are disjoint by the same separation.
+All rows $Y$ lie in $S$, hence in the required margins since
+$F\le w_1\le\ce{N/C}$. We can thus write $2s\,2^dh$ distinct
+blocks in the dense case and $2^dh$ in the sparse case. Each phase
+costs $h(1+o(1))$, since $k,J,\eta$ are fixed.
+
+The cost per newly written block in the dense case is at most
+\[
+ \frac{1+o(1)}{2s\,2^d}
+ \le\frac{(1+O(1/J)+o(1))a_p}{P}.
+\]
+Indeed $P/2^d<2+2(s+1)a_p$ if $s<2J-1$, and otherwise
+$P/2^d<2(2+2Ja_p)$. In the sparse case the cost per block is
+at most $(2+o(1))a_p/P$ by maximality of $d$.
+
+\section{Paying for all the columns}\label{sec:total}
+In one lane let $P_N$ be the empirical distribution of its $N$ blocks.
+Divide the rows of each block label into at most two groups, each
+of size at most $N/2$, splitting a large group as evenly as possible.
+We take $N$ even below. If a group starts with $m$ rows, ignore reserved
+rows temporarily and repeatedly use the selection procedure until fewer
+than $N/L^2$ pending rows remain. These and the reserved rows can be
+finished individually. When a phase reduces $i$ pending rows to $i-b$,
+charge its price to ranks $i,i-1,\ldots,i-b+1$. The logarithmic price
+increases as the rank falls. The main charge in units of $1/P$ is
+bounded, up to the factor $1+O(1/J)+o(1)$, by
+\[
+  \sum_{i=1}^m\lgx(N/i)=\lgx(N^m/m!)
+       \le m\lgx(N/m)+m\lgx\mathrm e.
+\]
+An additional charge at the sparse ranks is at most
+$O(N\lgx J/J)$ per group, by the same factorial estimate with
+$m=\fl{N/J}$. There are at most $2^{k+1}$ groups. Splitting increases
+the entropy by at most one bit by the chain rule. Thus the lane
+cost, including $O_k(N/L^2+1)$ literal repairs, satisfies
+\begin{equation}\label{eq:lane}
+ \frac{L}{N}\,\mathrm{cost}
+ \le\frac{(1+O(1/J)+o(1))(H(P_N)+1+\lgx\mathrm e)
+               +O_k(\lgx J/J)}{1-\eta}+o(1).
+\end{equation}
+
+Use the given offset $o$. Set $A=kL^2$ and choose $N$ to be the largest
+even integer at most $(n-o)/(6A)$. Place the complete $k$-blocks into
+$2N$ rows of $3L^2$ columns each, leaving fewer than $12A$ signs at the
+end. Process the columns $c=3L^2-1,\ldots,6$ in descending order.
+For each $c$ use two lanes, with $a=o+kc+3Au$ for $u=0,1$.
+Their rows correspond to the two parities of the array rows.
+The exterior bounds in Lemma~\ref{writer} fit because $c\ge6$ and
+all rows are complete. The spill intervals \eqref{spill} occupy
+only earlier columns. Indeed, relative to the beginning of an array
+row they range from $kc-5k$ through $kc$, inclusive, with the first
+site numbered one. The two lanes therefore preserve each other and
+every column to their right. The first six columns, initial offset
+and suffix cost $O_k(n/L^2+L^2)$ literal turns.
+
+Concavity bounds the weighted sum of the lane entropies by the
+number of complete blocks times $\Hhat_{k,o}(w)$, adding the
+omitted blocks as another group. Sum \eqref{eq:lane} and let $n$
+grow, then $J$ grow and $\eta$ decrease to zero. The estimates are
+uniform in the word and $L/\lgx n\to1$, giving
+\begin{equation}\label{eq:coarse}
+ \cost(w)\le\frac{\Hhat_{k,o}(w)+1+\lgx\mathrm e}{k}+o_k(1).
+\end{equation}
+
+\begin{proof}[Completion of Theorem~\ref{empirical}]
+Apply \eqref{eq:coarse} at width $rk$ with the same offset, for fixed
+$r$. The empirical entropy of the larger blocks is at most the sum of
+the $r$ coordinate entropies of their $k$-block constituents. By
+concavity this is at most $r$ times the pooled entropy. Pooling omits
+at most $r-1$ complete $k$-blocks, changing entropy by $o_{k,r}(1)$
+uniformly by continuity on a fixed simplex. The excess in
+\eqref{eq:coarse} is now $(1+\lgx\mathrm e)/(rk)$.
+Let $n$ grow before sending $r$ to infinity. Finally the overlapping
+distribution is the mixture of the $k$ offset distributions weighted
+by their numbers of blocks. Concavity bounds its entropy below by
+the least of theirs, proving the last assertion.
+\end{proof}
+
+\section{A normal sequence with short strict programs}\label{sec:normal}
+Call a turn \emph{strict} if every site on its hinge is a straight
+crossing. Call a binary sequence \emph{normal} if each word of length $r$
+has limiting overlapping frequency $2^{-r}$ for every $r$. Normality
+is equivalent to finite-state dimension one \cite[Theorem~6.1]{bhv}.
+
+\begin{thm}\label{cheap}
+There exists an explicit normal sequence for which every prefix of
+length $n\ge2$ is writable in $O(\log^3 n)$ strict turns.
+\end{thm}
+\begin{proof}
+Write $b_j(i)=\fl{i/2^j}\bmod2$ and let $\nu_2(i)$ denote the exponent
+of 2 dividing a positive integer $i$. Define
+\[
+       g(0)=1,\qquad g(i)=1-b_{\nu_2(i)+1}(i)\quad(i>0).
+\]
+For each $m=2,3,\ldots$, concatenate rows indexed by $0\le i<2^m$
+in increasing order. Row $i$ has length $B=m+2$ and contents
+\begin{equation}\label{row}
+     \underbrace{1-b_0(i),\quad g(i)}_{\text{two guards}},\quad
+             b_0(i),\quad b_1(i),\ \ldots,\ b_{m-1}(i).
+\end{equation}
+Concatenate these stages in order. For $m=2$ the four rows are
+$1100$, $0110$, $1101$, $0011$.
+
+\paragraph{Normality, including incomplete stages.}
+Fix a word of length $r$. Consider the first $M$ complete rows of a
+stage. When $M\ge 2^m/m$, a start at $b_j$ with
+$j+r\le m-2\ce{\lgx m}$ samples the word with exact frequency $2^{-r}$
+over each period of $2^{j+r}$ rows. The unfinished period changes this
+by at most $1/m$. All remaining starts, including cross-row starts,
+occupy $O((r+\log m)/m)$ of the positions. For smaller $M$ the stage
+fragment has length $O(2^m)$, negligible compared with the preceding
+stage of length $(m+1)2^{m-1}$. A partial row adds at most $B$ sites.
+Thus the full stages converge in frequency, and the weighted average
+through any prefix converges to the same value.
+
+\paragraph{A dyadic interval of rows.}
+Fix a run $[u,u+2^q)$ with $2\le q\le m$ and $2^q\mid u$.
+Number the stage sites starting at one. Work on body columns
+$j=m-1,\ldots,0$ in this order. In column $j$, partition the run by
+row parity and desired bit $b_j(i)$, omitting empty classes. In a
+class the indices are
+\[
+                 i_0+\sum_{\ell=1}^d\epsilon_\ell p_\ell,
+ \qquad \epsilon_\ell\in\bits,
+\]
+where $p_\ell$ are the descending free powers of two among
+$2^0,\ldots,2^{q-1}$. They are all even since parity is fixed.
+The predecessors of the desired sites are $Bi+2+j$. Set up peaks
+precisely there by a first turn at the midpoint of the extreme
+predecessors, then successive splits with gaps $G_\ell=Bp_\ell$.
+The separation \eqref{sep} holds for width one since
+$p_\ell-\sum_{l>\ell}p_l\ge2$. From the single-radius construction,
+all setup contacts are strict. All setup sites lie between the
+extremes and are congruent to $2+j$ modulo $B$ since the half-gaps
+are multiples of $B$.
+
+Give every setup turn sense one. A final turn at depth one with
+sense $1-b_j(i_0)$ writes the desired bit at $Bi+3+j$ and its
+complement at $Bi+1+j$. Each phase stays inside the chosen run.
+Setup and left-arm contacts occur only in earlier columns, so no
+previously finished body column is disturbed.
+
+\paragraph{Why the second guard uses a valuation.}
+For $j=0$ process the even class first and the odd class last.
+The left arms set the first guard of every row correctly. The
+setup for the odd class touches the second guard in every row
+strictly between the initial row $u$ and the end $u+2^q$.
+Indeed it starts at row $u+2^{q-1}$. Successive splits from each
+current peak give children at row offsets
+$\pm2^{q-2},\pm2^{q-3},\ldots,\pm1$, one scale per turn.
+At the step with offset $2^s$ the new rows are exactly the rows
+of valuation $s$ in the run. A parent is an odd multiple of $2^{s+1}$.
+Its left child therefore has bit $s+1$ equal to zero, and its right
+child has that bit equal to one. The left slope records one and the
+right slope records zero, exactly $g(i)$. Since a row occurs at only
+one depth, these signs persist. Repair the second guard at the initial
+row and at the root separately by one-turn phases.
+
+\paragraph{All lengths.}
+There are at most four classes per column, at most $q+1$ turns per
+class, and two guard repairs. A full stage costs $O(m^2)$. In an
+incomplete stage decompose the complete rows from the left into
+aligned dyadic runs by the binary expansion of their number, largest
+first. At most $m$ runs need processing, with at most three more rows
+and one partial row written directly. Earlier stages and the partial
+stage together cost $O(m^3)$. Because the preceding stage alone has
+length $(m+1)2^{m-1}$ for $m>2$, this is $O(\log^3 n)$.
+\end{proof}
+
+The construction is computable and has limiting frequencies identical
+to those of a typical fair-coin path. Consequently there is no
+pointwise lower bound matching Theorem~\ref{main} that uses only those
+frequencies. The distinction persists under strict contact.
+
+\section{A computable sequence at the opposite extreme}
+The lower counterpart to Corollary~\ref{dimension} uses constructive
+dimension. For an infinite binary string $x$, abbreviate its first $n$
+bits by $x|n$. If $K$ is prefix-free Kolmogorov complexity, the lower
+and upper limits of $K(x|n)/n$ give the constructive dimension and the
+constructive strong dimension, respectively
+\cite[Eq.~(6.1) and Corollary~6.2]{ahlm}. For any $n$-bit word $w$
+the transcript encoding in Section~2 gives
+\[
+ K(w)\le T(w)(\ce{\lgx n}+3)+O(\log n).
+\]
+Indeed $n$ and $T(w)\le n$ can be given in self-delimiting form,
+after which the rest of the description has known length. Since
+Theorem~\ref{empirical} gives $T(w)=O(n/\log n)$ uniformly, this elementary encoding and
+Corollary~\ref{dimension} together give
+\begin{equation}\label{bounds}
+\begin{aligned}
+  \dim(x)&\le\liminf_{n\to\infty}\cost(x|n)\le\dim_{\mathrm{FS}}(x),\\
+  \operatorname{Dim}(x)&\le\limsup_{n\to\infty}\cost(x|n)
+                         \le\operatorname{Dim}_{\mathrm{FS}}(x).
+\end{aligned}
+\end{equation}
+Lowercase and capital letters denote ordinary and strong dimensions.
+Theorem~\ref{cheap} gives a maximal gap at both right inequalities.
+An elementary counting argument gives a maximal gap at both left ones.
+
+\begin{thm}
+Some computable binary sequence $x$ satisfies $\cost(x|n)\to 1$.
+\end{thm}
+\begin{proof}
+For $n\ge N$ forbid all prefixes of length $n$ whose turn count is at most
+\[
+                  t_n=\fl{\frac{n-\fl{\sqrt n}}{\ce{\lgx n}+3}} .
+\]
+This finite set is computable by enumerating the transcripts of
+Section~2. For completeness, to test exterior crossings keep the
+positions on $[0,n+1]$ and describe each remaining ray as finitely many
+affine pieces of slope $\pm1$, ending in an infinite piece. A turn adds
+at most one breakpoint per piece. Each piece has at most one preimage
+of the hinge, and the two neighboring positions decide if it is a
+crossing. Reject invalid transcripts and keep only complete outputs.
+
+Under fair independent bits the forbidden event has probability at most
+$2^{1-\fl{\sqrt n}}$. The tail is effectively summable by grouping
+lengths $j^2\le n<(j+1)^2$, giving at most $(2j+1)2^{1-j}$ per group.
+Choose $N$ so the sum is below one. The set of paths avoiding every
+forbidden prefix has positive measure. Within any cylinder this measure
+can be approximated from below by excluding forbidden prefixes through
+length $M$ and subtracting the tail bound beyond $M$.
+Starting from the empty prefix, test its two children in parallel,
+increasing $M$ until one child's lower bound is positive. Choose that
+child, breaking ties in favor of zero, and repeat. Each step terminates,
+and every selected prefix admits an avoiding continuation. Hence the
+constructed computable sequence avoids all forbidden prefixes. This
+yields $\liminf\cost\ge1$. The uniform upper bound gives equality and
+convergence.
+\end{proof}
+
+Here $K(x|n)=O(\log n)$ because a single algorithm takes $n$ as input.
+The construction can require exhaustive search. It gives no efficient
+method for generating hard words. By Corollary~\ref{dimension}, this
+sequence has finite-state dimension one and is therefore normal.
+Thus two computable normal sequences attain opposite limiting costs.
+\section{Scope of the formal verification}
+The supplement proves Theorem~\ref{main} in Lean~4.19.0.
+See \texttt{source\_law} in \texttt{Statement20.lean} for the
+minimum over all programs. A second formulation in
+\texttt{Referee20.lean} uses the straddling test of Section~1,
+proves agreement of two interpreters on every program and invokes
+the same limit proof in \texttt{Referee.expanded}. Allowing turns with no crossings
+does not lower the minimum. Such a turn acts on the occupied interval
+as an identity or a global reflection. A reflection can be absorbed
+by transporting subsequent axes, sides and signs up to the next reset.
+
+The formal proof takes a different route. For any fixed integer code
+lengths $\ell$ on $\bits^k$ with $\sum_w2^{-\ell(w)}\le1$, fixed integer
+$d\ge2$ and sufficiently large $n$, its deterministic theorem
+\texttt{sliding} gives, on every infinite input $x$,
+\[
+ d\fl{\lgx n}\,k\,T(x_1\cdots x_n)
+ \le (d+5)\left(\sum_{i=1}^n\ell(x_i\cdots x_{i+k-1})+4n\right).
+\]
+The cost estimate sees $k-1$ extra symbols. Every mark stays inside
+the prefix. This proof uses deterministic selection, prices reusable
+rows explicitly, and applies the one-step ergodic theorem to sliding
+lengths. In the converse, a variable-length dictionary of cheap prefixes
+replaces the appeal to Shannon--McMillan--Breiman. The empirical bound,
+finite-state comparison, constructive dimension comparison, stationary mixture extension and both normal
+sequences here are separate mathematical arguments. The accompanying
+script \texttt{normal.py} checks finite instances of the construction in Section~6
+and a changed split sense. The asymptotic conclusion uses the proof above.
+
+\begin{thebibliography}{9}
+\bibitem{ahlm}
+K. B. Athreya, J. M. Hitchcock, J. H. Lutz and E. Mayordomo.
+\href{https://arxiv.org/abs/cs/0211025}{Effective strong dimension,
+algorithmic information, and computational complexity}.
+Preprint, arXiv:cs/0211025.
+\bibitem{bhv}
+C. Bourke, J. M. Hitchcock and N. V. Vinodchandran.
+\href{https://cse.unl.edu/~cbourke/pubs/erfsd.pdf}{Entropy rates and finite-state dimension}.
+\emph{Theoretical Computer Science} 349 (2005), 392--406.
+\bibitem{cardinal}
+J. Cardinal, E. D. Demaine, M. L. Demaine, S. Imahori, T. Ito,
+M. Kiyomi, S. Langerman, R. Uehara and T. Uno.
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf}{Algorithmic folding complexity}.
+\emph{Graphs and Combinatorics} 27 (2011), 341--351.
+\bibitem{gray}
+R. M. Gray.
+\href{https://ee.stanford.edu/~gray/it1_corrected_6-23.pdf}{\emph{Entropy and Information Theory}}.
+Springer, 1990. Corrected online edition, 2023.
+\bibitem{strict}
+\emph{The sharp cost of all-layer folding with complete resets}.
+Companion manuscript, supplied separately for review.
+\end{thebibliography}
+\label{lastpage}\end{document}
