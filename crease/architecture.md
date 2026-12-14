@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T17:52:14.365Z'
+  at: '2026-12-14T19:52:37.761Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -109,3 +109,11 @@ The new proof implementation composes three operations. Choose centers with a gu
 [Selection and integration](019/selector.md) · [Module map](https://github.com/mikec-ai/fingerboard-game/blob/0db6b73/crease/credits/README.md)
 
 Share the same radius law and finite set bound. Use a triangular histogram and least common denominator for exact eligibility without allocating the repeated probability space. Preserve the independently derived rational scorer. Dense and sparse choices share Harvest, then produce the same Writes interface with exact labels and length. The common Plan compiler targets the earlier reset machine. A stride-three lift uses only unit edges, avoiding a dependency on an unrelated transfer study. Keep first-hit chronology until hinge sorting is justified. Counting cost against a hypothetical tree is now linked to a generated tree and a program with the very same cost.
+
+## 020 · Separate finite geometry, averaging and auditing
+
+[Proof](study-020.md) · [Verifier and deletion test](020/architecture.md)
+
+The finite sliding price takes integer lengths satisfying Kraft’s inequality. It has no probability parameters and imports only the standard library and earlier project proofs. This lets a different source model replace the time-average argument without touching the writer. Conversely a new writer with the same deterministic bound can reuse the source theorem argument. The no-contact case must supply a replacement for the carried ending and reestablish the finite bound before invoking that reuse.
+
+Kernel replay starts once with Init and Std alone and once from external imports read from the Lean headers. Check that no local modules are present in the latter base. Compare the final replay against the separate declaration inventory used to collect axioms. The deliberately different site simulator in the referee file stays independent of the planner. It gives a second model encoding and uses the first limit proof.

@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T18:41:05.432Z'
+  at: '2026-12-14T19:52:39.136Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -111,3 +111,11 @@ The two-color selection problem led from a triangular difference distribution th
 [Small-boundary criterion and counterexample](source-layout.md) · [Active synthesis work](signals/synthesis.md) · [Carried source review](claude/entropy-referee.md)
 
 A fixed permutation of addresses can preserve the entire cost distribution at every independent Bernoulli bias and still make a low-entropy Markov source as expensive asymptotically as a fair coin. The proposed test for the tuple method is to count runs of consecutive sites per tuple. Their average length must diverge for the grouped entropy estimate to work on every stationary binary source. A strict construction that can handle two long separated runs at their joint entropy price would suffice with the stated covering and offset hypotheses. This is an open suggestion for the signals team. The note leaves existing assignments unchanged.
+
+## 020 · A variable-length dictionary for a geometric lower bound
+
+[Converse and controls](020/converse.md) · [Source theorem](study-020.md)
+
+A counting bound on cheap prefixes alone leaves a dependence problem. A parser may choose the next starting position based on the past. Instead of estimating costs at those chosen starts, pay an extra log 4 nats at *every* starting position where none of the retained words fits. This has finite Kraft mass even for overlapping dictionaries. Stationarity controls its expected cost. The verified argument needs neither independence of the starts nor the full pointwise equipartition theorem.
+
+A reusable test for another length-indexed cost is to bound its low-cost dictionary size, then check whether prepending any fixed finite prefix changes its normalized cost by o(1). Without the latter bridge, positive probability does not automatically give the full-measure dictionary hypothesis. A deterministic and fair source mixed together also shows why exponential counting alone cannot replace ergodicity in the source law.

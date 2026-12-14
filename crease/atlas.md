@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T17:52:13.104Z'
+  at: '2026-12-14T19:52:36.118Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -192,6 +192,16 @@ Independently attack the weighted selection and its connection to geometric cove
 
 The hard-word and almost-every-word coefficient one is now machine-checked for integer strict all-layer folds with complete resets. Both directions concern certified programs, using the same turn semantics and no exterior bends. The alternate [Claude referee report](claude/sharp-referee.md) addresses the earlier signals hand proof. The Study 019 proof avoids the Fourier lemma entirely.
 
-### Current decision
+### Decision after Study 019
 
 Prioritize independent audit of the ideal-paper inclusion and the exact published statement. Track efficient schedules and smaller sufficient lengths separately from correctness. Author contact still needs explicit permission.
+
+## Study 020 · Entropy and folding
+
+[Study and limits](study-020.md) · [Independent formulation](020/review.md) · [Reproduction](020/architecture.md) · [Handoff](../context-notes/crease-after-020.md)
+
+For every stationary ergodic binary source the minimum number of turns in the carried-tip, whole-side model with free complete resets, times log₂(n)/n, converges almost surely to its Shannon entropy rate in bits. Lean verifies this for the actual minimum and for an independently written description of the motion. The same lower bound applies with strict contact prohibition. The upper proof uses carried tips. An alternating source of random phase and a fair independent source have identical one-site distributions but coefficients zero and one.
+
+### Current decision
+
+Probe the strict upper bound for dependent sources. A two-state source that rarely changes sign is a strong diagnostic. Coordinate with [the signals team](signals/synthesis.md) before duplicating work. Maintain separate tracks for physical inclusion, practical size, and literature review. Author contact requires the user’s permission.

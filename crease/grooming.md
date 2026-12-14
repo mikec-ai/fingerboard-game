@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-14T17:52:15.389Z'
+  at: '2026-12-14T19:52:38.438Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -59,3 +59,11 @@ The original binary coefficient 1.8, the subsequent signals coefficient one via 
 [Study](study-019.md) · [Scope review](019/review.md) · [Other referee](claude/sharp-referee.md)
 
 The signals Fourier argument has a hand referee pass. The weighted route has a Lean proof and independent model review. Do not treat one as reviewing the other. Old notes about missing assembly refer to their handoff snapshots. Use Sharp.lean for the final quantifiers. A local runtime example may exercise the selector while failing every scale budget. Report both facts. Check cold source builds, absence of holes, exact dependency lists and kernel replay separately. Preserve any omitted verification step as an explicit limitation.
+
+## 020 · Check what the theorem quantifies over
+
+[Review](020/review.md) · [Axiom and replay controls](020/architecture.md) · [Integration](study-020.md)
+
+For source laws, expand the entropy and the minimum in a separate statement. Check that both limits run through all lengths, that the almost-sure set works for all tolerances and that the probability law has no unintended independence premise. Include one source whose one-step shift is ergodic but whose longer stride fails. Compare the exact contact and exterior conventions against the earlier hand model.
+
+A successful axiom inventory can coexist with an incomplete replay. Omitting a theorem from a scratch replay left the inventory unchanged. The independent presence test caught the missing theorem. Keep that negative control for verifier changes. Attribute a successful formalization to the proof actually encoded, and preserve separate status for alternative hand arguments.
