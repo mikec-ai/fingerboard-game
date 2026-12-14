@@ -1,5 +1,9 @@
 # Can you hear a fold?
 
+## How much structure can a short test miss?
+
+[Four results and reproduction](NEXT.md) · [Hidden structure](entropy-tiles.md) · [Proof challenge](challenge.md) · [Strict programs](strictfit.md) · [Electricity prediction](cadence/README.md). The mathematics is open for review. Independent replay checks the finite programs.
+
 ## Three follow-ups
 
 [Results and reproduction](FRONTIER.md) · [Period intervention](pairs/README.md) · [Hinge and stack limits](CAPS.md) · [Candidate sharp coefficient](referee.md). The proposal below is the earlier draft.
