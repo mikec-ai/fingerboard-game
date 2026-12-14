@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T01:06:17.264Z'
+  at: '2026-12-14T01:20:01.494Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -58,3 +58,9 @@ All four produce feasible witnesses with the same costs. The combined variant ma
 [Capacity note](papers/physical.md). The smallest interval collision found is MMMVVM at K=2 after three turns. Both histories reach the same interval. One can finish at hinge 6. The other exceeds K and cannot finish. A signed count of still-straight marks per hinge agreed with a full vertex model on all 18,434 input and limit combinations through ten marks. The first doubling saving was MMV from three to two moves. This model has no empirical calibration to paper.
 
 Studies 003–006 are exploratory. Reproduce with `npm run test:crease` and `npm run test:crease:lean`. These tests cover counters, certificates, failures and proof checks. See the [atlas](atlas.md) for limits and next priorities.
+
+## 007 · Linear decision for mixed strips · 14 December 2026
+
+[Study and reproduction](study-007.md) · [Prior art](007/prior.md) · [Graph transfer](007/exploration.md)
+
+Uneven positive widths, M/V/? assignments, no unfolding. A static mirror index and two monotone cursors reduce the published quadratic sketch to linear time under the paper's greedy lemma and exact unit-cost arithmetic. Seven narrowly scoped Lean results and an independent vertex search support the argument. All 292,602 decisions agreed. No claim of a global shortest sequence or novelty. On the 8,192-mark blocked fixture, 16,781,312 direct gap comparisons fell to 24,574 including preprocessing. On equal gaps the index provided no comparison savings and took longer. The assignment counter matched 291,382 single edits. Source 25ba382 and note e7748dc are local. Study 007 uses a different model from A1.

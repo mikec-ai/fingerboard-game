@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.3
+title: Crease · Research recipe v0.4
 generated:
   by: openai/codex
-  at: '2026-12-14T01:05:54.335Z'
+  at: '2026-12-14T01:19:59.922Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.3
+# Crease · Research recipe v0.4
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -37,3 +37,9 @@ Parallel batches have a [grooming reviewer](grooming.md) and an [architecture re
 Update the recipe when a failure or demonstrated improvement shows a better way to work. At review, state which evidence changed a decision and retire any ritual that added no signal. No unmonitored recurring jobs are implied.
 
 For the early bibliography see the original [source map](literature.md).
+
+## v0.4 · Outside techniques and fair comparisons
+
+[Study 007](study-007.md) added a [cross-domain explorer](exploration.md) alongside the architecture and grooming roles. Seek outside techniques for specific costs, then stage one falsifiable experiment per lead. The signed-graph transfer survived an independent count and edit test. A new model gets a separate result table.
+
+A footnote changed the baseline from cubic to quadratic. Check notes, preprints and later editions before freezing any comparator. The first implementations stopped scanning at different boundaries. Align ordering and termination when isolating a change, then assert matched trial counts. Include preprocessing, easy inputs, failure cases and at least one adverse family for the new method. Distinguish operation counts from timings. Record evidence for the implementation separately from the paper's bound. For formal claims list the exact theorems, the assumptions taken from papers, and what is connected to code only by tests or human-readable reasoning.

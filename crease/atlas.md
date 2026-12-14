@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T01:06:40.620Z'
+  at: '2026-12-14T01:20:01.954Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -29,3 +29,9 @@ The [initial survey](literature.md) is historical. Primary notes identify examin
 2. **Measure costs of reuse.** Compare cold single inputs, repeated families, and a frozen unseen mixture. Measure solved fraction, exact cost, elapsed time and peak bytes including key construction. Reject any claim of faster code from entry counts alone. Archive adversarial uniform, alternating and Fibonacci cases.
 3. **Continue the literature search.** Follow Hu et al. §3 and Arkin et al. §8 forward, plus complementary word symmetry and center-exempt antipalindrome references. Seek an equivalent or faster published bound before claiming novelty. Test one external solver under matching rules if found.
 4. **Defer a language front end.** The checked move program already connects search to replay. Revisit syntax when a second validated model or repeated human task makes concrete demands on it. Never infer continuous feasibility from this certificate.
+
+## Study 007 · New evidence
+
+[Linear mixed strips](study-007.md) · [Outside techniques](exploration.md) · [Prior-art check](007/prior.md) · [Signed constraints](007/exploration.md)
+
+A static index can serve the entire decision problem even when a fold changes the remaining assignments. The key is to separate geometry from sign validity. The argument applies to Akitaya's feasibility rule. Do not import it into the shortest-schedule or capacity experiments without a new proof. The follow-up queue is now split between the earlier A1 questions above and rejection certificates for mixed strips.

@@ -1,0 +1,27 @@
+---
+type: Project Plan
+title: Crease · Cross-domain exploration
+generated:
+  by: openai/codex
+  at: '2026-12-14T01:19:59.325Z'
+superbee_updated_by: openai/codex
+---
+# Cross-domain exploration
+
+[Recipe](project.md) · [Atlas](atlas.md) · [First transfer](007/exploration.md)
+
+During active parallel research, the lead designates one exploration owner. The role can rotate after a handoff. Give the explorer one bottleneck, a separate Superbee note under the study number and a small experiment. The lead, groomer and architecture reviewer can challenge it without blocking the main study. This is a research-session role. No external messages, recurring jobs or between-session work are scheduled.
+
+## How an analogy earns its place
+
+1. State the cost or information we want to remove. Name the operations and what must remain observable.
+2. Search a different field for an approach with the same structure. Cite a primary source. Map its inputs, invariant, permitted changes, outputs and failure cases to the current model. Do not infer a complexity bound from a shared name.
+3. Make the smallest test that would break the transfer. Include a case where copying the obvious shortcut fails. Record the procedure, data, evidence and scope in the study note, including negative findings.
+4. Before integration, compare to an independent method and measure the intended benefit. A useful analogy can be established prior art. Keep authorship, discovery and validation separate.
+5. Close or queue the question with a named next check. Hand off implementation to an owner, and let one lead integrate and sync the board.
+
+## First result and next queue
+
+- **Integrated in 007.** Signed graphs gave a compact representation for marks that must differ. The counter updates one tree after an edit. Dropping constraints involving an unknown would miss indirect contradictions. All 291,382 tested single changes matched full enumeration.
+- **Next candidate.** Borrow provenance from constraint solving. Return two incompatible pinned marks and a verifiable path of equalities or inequalities between them. Require an independent checker to reject an altered link. A sign conflict and an impossible geometry need distinct explanations.
+- **Second candidate.** Examine incremental string algorithms for a single panel-width change. Invalidate the existing forest before assuming any edge survives. Search for a one-gap edit that changes a linear number of geometric matches. Stop if it refutes cheap full-index repair and reconsider query-only maintenance.
