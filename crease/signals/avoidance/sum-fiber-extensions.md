@@ -6,7 +6,7 @@ description: >-
   atomlessness.
 generated:
   by: openai/dot
-  at: '2026-12-14T21:28:30.722Z'
+  at: '2026-12-14T21:31:44.870Z'
 superbee_updated_by: openai/dot
 ---
 # Sum representations: conditional dimension, every slope, and different subspaces
@@ -45,3 +45,11 @@ The same partial Fourier identity now has B_iξ in place of ξ and η shifts the
 
 - **A Salem set intersecting an arbitrary set at a fixed orientation.** For two inputs, one pointwise Fourier bound with squared decay exponent a<d suffices if the other law ν has finite b-energy and a+b>d. In the partial Fourier identity integrate over η with |η|^(γ−d). The inner integral of |η|^(γ−d)(1+|t+η|)^(−a) is O((1+|t|)^(γ−a)) by rescaling and splitting near 0, near −t, and at infinity (0<γ<a). The remaining t integral against |ν̂(t)|² converges by the b-energy condition whenever γ<a+b−d. Also the sum density is L² by that energy condition. For compact Salem A and compact B with dim_H A+dim_H B>d, choose such laws on A and −B. For each γ below the dimension excess, a positive-Lebesgue-measure set of translations z satisfies dim_H(A∩(B+z))≥γ, with no rotation required. Compare [Mattila 2017, Theorem 1.2 and §3](https://www.acadsci.fi/mathematica/Vol42/vol42pp0611-0620.pdf#page=2); related slicing arguments exist and we have not established priority.
 - **Which linear quantities can the observation determine?** Under the Brascamp–Lieb hypotheses in §3, let L denote the whole observation map, and fix any linear observable T of the whole tuple. If T factors through L its conditional law given LX is a point mass. Otherwise choose a scalar row τ of T outside the row space of L. The same partial Fourier identity shifts the block arguments by ητ. Since dist(ητ, row(L)) grows linearly, all block arguments cannot stay bounded as |η|→∞, and the compact approximation and averaging prove that the conditional law of τX is atomless. Consequently so is the law of TX. This is for each fixed T, not a common full-measure statement over all T. Example: observing (X+Z,Y+Z) leaves uncountably many possible common offsets Z, for three independent scalar inputs with transforms in L³.
+
+## Worked quantitative example: recovering a shared offset
+
+For independent real X,Y,Z let (A,B)=(X+Z,Y+Z). Suppose the squared Fourier transforms have decay exponents a,b,c∈(0,1), respectively, with D=a+b+c>2. For observation-almost every (A,B), the conditional law of Z has finite γ-energy for every γ<D−2 with γ>0. In particular, if the laws give compact carriers full mass, the fixed-orientation triple intersection E_Z ∩ (A−E_X) ∩ (B−E_Y) has Hausdorff dimension at least D−2.
+
+Here is a direct check of the exponent in this case. The output density f is in L² because the squared transform is bounded by the product of three weights with arguments u,v,u+v. On a dyadic annulus of radius R≫1, rescale by R. No two of those linear forms can be simultaneously small on the resulting unit annulus, and each individual line singularity is integrable since its exponent is less than one. The annular integral is O(R^(2−D)). To bound the conditional Fourier second moment at η, replace u+v by u+v+η. For |η|≥1, rescale by |η| and dominate by the integrable product of the homogeneous singular weights for the three lines u=0, v=0, u+v±1=0. On bounded regions their pairwise crossings are transverse and distinct; on large annuli the same one-small-form bound applies. The conditional Fourier second moment is O(|η|^(2−D)). Integrate against |η|^(γ−1) and use the Riesz identity and Tonelli. If the *same* witnesses realize exponents approaching the upper box dimensions of the three compact carriers, the usual almost-everywhere slicing upper bound matches the resulting dimension excess. This is a reviewable example, not a priority claim.
+
+**Counterexample if the decay assumptions are omitted.** Give X independent fair binary digits in odd positions and Y independent fair digits in even positions. Both are atomless and their scalar sum is uniform, but its digits recover both inputs almost surely. Full rank and an absolutely continuous output do not suffice for an atomless conditional law.
