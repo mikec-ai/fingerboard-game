@@ -1,19 +1,12 @@
 import { fits, radii } from './linear.ts'
-import { validateShape, type Answer, type Move, type OrderedStrip } from './model.ts'
+import { validateOrdered, type Answer, type Move, type OrderedStrip } from './model.ts'
 
 // Widths are used only for equality and order, never summed. Positive
 // ranks preserving all ties work too. Computing ranks is the caller's cost.
 // The bound counts comparisons, not the bit cost of comparing big integers.
 export function ordinal(strip: OrderedStrip): Answer {
-  validateShape(strip)
+  validateOrdered(strip)
   const { gaps, signs } = strip
-  // A mixed 1 and 1n would fail the strict equality test in radii().
-  const kind = typeof gaps[0]
-  for (const g of gaps) {
-    if (typeof g !== kind || (typeof g !== 'bigint' && !Number.isSafeInteger(g)) || g <= 0)
-      throw new RangeError('Expected positive widths, all safe integers or all bigints')
-  }
-
   const radius = radii(gaps)
   const marks = ['?', ...signs]
   const moves: Move[] = []

@@ -15,7 +15,7 @@ try{
     assert.equal(await read('cost1'),'4 folds')
     const evidence = await page.locator('footer').textContent()
     for (const key of ['cases','greedyLoss','largestLoss']) assert.ok(evidence.includes(total(key)))
-    await page.screenshot({path:'/tmp/crease-'+width+'.png',fullPage:true})
+    await page.screenshot({path:(process.env.TMPDIR || '/tmp')+'/crease-'+width+'.png',fullPage:true})
     for(let i=0;i<4;i++)await page.tap('#next')
     assert.equal(await read('made1'),'Complete ✓')
     assert.notEqual(await read('made0'),'Complete ✓')

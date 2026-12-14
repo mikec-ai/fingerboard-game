@@ -22,3 +22,14 @@ export function validate(strip: Strip): void {
     if (!Number.isSafeInteger(length)) throw new RangeError('Strip length exceeds safe integers')
   }
 }
+
+export function validateOrdered(strip: OrderedStrip): void {
+  validateShape(strip)
+  const { gaps } = strip
+  // A mixed 1 and 1n would fail the strict equality test in radii().
+  const kind = typeof gaps[0]
+  for (const g of gaps) {
+    if (typeof g !== kind || (typeof g !== 'bigint' && !Number.isSafeInteger(g)) || g <= 0)
+      throw new RangeError('Expected positive widths, all safe integers or all bigints')
+  }
+}

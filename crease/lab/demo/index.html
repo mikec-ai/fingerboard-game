@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Every fold counts · Crease 009</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#21221f;--paper:#f6f4ed;--gray:#56584e;--line:#d7d5ca;--red:#c73715;--mint:#bffc97;--mono:'Courier New',monospace}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Arial,sans-serif}
+main{width:min(1120px,92%);margin:auto}
+header,footer,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:14px}
+header{height:78px;border-bottom:1px solid var(--ink)}
+header a{color:inherit;text-decoration:none}
+header a:hover{text-decoration:underline}
+.logo{display:flex;gap:9px;align-items:center;font-size:27px;font-weight:800;letter-spacing:-1.5px}
+nav{gap:24px;font-size:14px;font-weight:bold}
+nav span{font:12px var(--mono);color:var(--red)}
+.hero{position:relative;display:grid;grid-template-columns:43% 57%;align-items:center;margin:36px 0 48px}
+.eyebrow,footer,summary,.legend,.mini{font:bold 12px/1.4 var(--mono);letter-spacing:1.2px;text-transform:uppercase}
+.eyebrow{color:var(--red)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(52px,8.6vw,106px);letter-spacing:-.069em;line-height:.86;margin:22px 0 25px}
+h1 em{font-family:Georgia,'Times New Roman',serif;letter-spacing:-.056em;font-size:1.09em;font-weight:400}
+h2{font-size:clamp(29px,4vw,46px);line-height:1.05;letter-spacing:-.06em;margin:10px 0 14px}
+h3{font-size:22px;letter-spacing:-.04em;line-height:1.2}
+p{color:var(--gray);max-width:68ch}
+.hero p{max-width:365px;font-size:18px;line-height:1.42}
+#art{display:block;width:100%;overflow:visible;background:radial-gradient(#d8d5c8 .8px,transparent .9px) 0 0/16px 16px;mask-image:linear-gradient(90deg,transparent,#000 2%,#000 97%,transparent)}
+h2{ text-wrap:balance }
+section{padding:34px 0 40px;border-top:1px solid var(--ink)}
+.layout{display:grid;grid-template-columns:1.08fr 1fr;gap:30px;align-items:stretch;margin-top:26px}
+button,summary{cursor:pointer;touch-action:manipulation;color:inherit}
+button{font:inherit;border:none;background:transparent;padding:0;min-height:44px;border-radius:7px}
+button:hover{filter:brightness(.95)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #497add;outline-offset:2px}
+table{border-collapse:separate;border-spacing:5px;width:calc(100% + 10px);margin:-5px;font: bold 14px var(--mono);font-variant-numeric:tabular-nums}
+th{text-align:left}
+thead th{height:35px;text-align:center;color:var(--gray);font-size:13px}
+thead th:first-child{text-align:left}
+td{width:24%;padding:0}
+tbody th{font:bold 15px Arial,sans-serif;letter-spacing:-.3px}
+td button{width:100%;overflow:hidden;display:grid;gap:1px;border:1px solid #0001}
+td span{display:block;padding:6px 0;background:#ddead5;color:#23533b;letter-spacing:-.3px}
+.loss{background:#ffdfd2;color:#a5280e}
+td [aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+td [aria-pressed=true] span{background:#232723;color:var(--mint)}
+td [aria-pressed=true] .loss{color:#ff9978}
+.legend{font-size:11px;letter-spacing:0;display:flex;gap:14px;flex-wrap:wrap;margin:12px 0}
+.legend b{color:#23533b}.legend b+b{color:var(--red)}
+.note,details{font-size:14px}
+.note{line-height:1.45;margin-top:12px}
+.console{background:#202420;color:white;border-radius:16px;padding:clamp(18px,2.5vw,32px);display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.console .mini{color:var(--mint)}
+.console p{color:#dbddd7}
+.segment{display:flex;gap:3px;background:#353a35;border-radius:9px;padding:3px}
+.segment button{flex:1;font-weight:600;font-size:14px}
+.segment [aria-pressed=true]{background:var(--paper);color:var(--ink)}
+#bars{display:grid;gap:13px}
+#bars .row{font-size:15px}
+#bars strong{font: bold 16px var(--mono)}
+.track{height:8px;background:#454943;border-radius:5px;margin-top:4px}
+.track div{height:100%;min-width:1px;background:#ece9df;border-radius:inherit;transition:width .35s ease}
+#bars article:nth-child(2) .track div{background:var(--mint)}
+#bars article:nth-child(3) .track div{background:#b7acff}
+#detail{border-top:1px solid #454943;padding-top:14px;font-size:14px}
+details{margin-top:20px}
+summary{padding:14px 0}
+details p{margin-bottom:10px;max-width:85ch}
+.workshop{background:#eae7dc;padding:24px;border-radius:16px;display:flex;flex-direction:column;justify-content:center}
+#strip{width:100%;display:block}
+#strip text{font:bold 16px var(--mono);text-anchor:middle}
+#strip .label{font-size:12px}
+#strip .panel{fill:#fffdf8;stroke:#888677;stroke-width:.7}
+.controls{display:grid;gap:15px;align-content:center}
+.controls button{border:1px solid #b1afa1;font-size:15px;font-weight:bold}
+.controls .row button{flex:1}
+.controls [aria-pressed=true]{color:white;background:var(--ink);border-color:var(--ink)}
+.controls .row{gap:6px}
+#reset{padding:0 14px}
+#optimal{font-weight:bold;letter-spacing:-1px;font-size:clamp(21px,2.8vw,30px)}
+#repair-note{min-height:3em;font-size:15px}
+footer{border-top:1px solid var(--ink);padding:22px 0;color:var(--gray);font-size:11px}
+footer a{color:inherit}
+@media(max-width:840px){
+.layout{grid-template-columns:1fr;gap:22px}
+.hero p{font-size:16px}
+.console{gap:20px}
+}
+@media(max-width:650px){
+main{width:91%}header{height:62px}.logo{font-size:23px}nav{gap:14px;font-size:13px}nav span{display:none}
+.hero{grid-template-columns:1fr;margin:30px 0 12px}
+h1{font-size:clamp(62px,16vw,80px);margin:16px 0 20px}
+.hero p{max-width:40ch}
+#art{width:100%;margin:0 auto;max-width:420px}
+section{padding:25px 0}
+.layout{margin-top:18px}
+tbody th,thead th{font-size:12px}
+table{font-size:13px}
+td span{padding:7px 0}
+.workshop{padding:16px}
+#strip{width:calc(100% + 16px);margin-left:-8px}
+.controls button{font-size:14px}
+}
+@media(max-width:365px){table{font-size:11px}tbody th,thead th{font-size:11px}.legend{gap:7px;font-size:10px}.controls button{font-size:12px}.console h3{font-size:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+#piece text{font:bold 14px var(--mono);text-anchor:middle}
+#piece{width:100%;display:block}
+#cuts .workshop{background:#222620;color:#f6f4ed}
+#cuts .workshop p{color:#dfded5}
+#steps{min-height:3em}
+#cut-cost{font-size:26px;letter-spacing:-1px;color:var(--mint)}
+.edge{display:grid;grid-template-columns:1fr 50px 44px 50px;align-items:center;text-align:center;font-weight:bold}
+.edge span{text-align:left}
+.edge button{font:22px var(--mono)}
+button:disabled{opacity:.35;cursor:default}
+#whole{background:var(--ink);color:white}
+</style>
+</head>
+<body><main>
+<header>
+<div class="logo"><svg viewBox="0 0 38 30" width="34" aria-hidden="true"><path fill="#ed481c" d="M0 0h28L10 30z"/><path fill="#8c2611" d="M10 30 16 9h22L23 30z"/><path fill="#ff784a" d="M10 30 16 9h22z"/></svg>Crease</div>
+<nav><a href="#race"><span>01</span> Results</a><a href="#repair"><span>02</span> Repair</a><a href="#cuts"><span>03</span> Cut</a></nav>
+</header>
+<div class="hero">
+<div><div class="eyebrow">Study 009 &nbsp;/&nbsp; Paper algorithms</div>
+<h1>Every fold<br><em>counts.</em></h1>
+<p>One strip of paper. Thousands of creases. How quickly can a computer find the shortest way to fold them all?</p></div>
+<svg id="art" viewBox="0 0 580 335" aria-hidden="true"></svg>
+</div>
+<section id="race">
+<div class="eyebrow">01 &nbsp;/&nbsp; Recorded results</div>
+<h2>Three solvers, one answer.</h2>
+<p>Each turn folds all layers at one crease. All three solvers agreed on the fewest turns in every test. Tap a cell to compare their time, work and memory.</p>
+<div class="layout">
+<div>
+<p class="note"><strong>Sparse</strong> is on top in each cell. <strong>Dyadic</strong> is underneath.</p>
+<div class="legend"><span>Speed vs. Quadratic</span> <b>↑ faster</b><b>↓ slower</b></div>
+<table aria-label="Speed factors against Quadratic, Sparse first and Dyadic second"><thead><tr id="heads"><th scope="col">Creases →</th></tr></thead><tbody id="grid"></tbody></table>
+
+</div>
+<div class="console">
+<div><div class="mini" id="turns"></div><h3 id="selected"></h3></div>
+<div class="segment" role="group" aria-label="Measure"><button data-measure="median">Time</button><button data-measure="states">States</button><button data-measure="peakKiB">Memory</button></div>
+<div id="bars" aria-live="polite"></div>
+<p id="detail"></p>
+</div>
+</div>
+<details><summary>What was measured?</summary>
+<p>These are archived measurements. The solvers each received the same strip of equal panels, with every crease labeled mountain or valley. They may fold from either end and never unfold. Each solution was replayed to check the moves.</p>
+<p>Quadratic records every interval. Sparse keeps short intervals and selected longer ones. Dyadic groups widths by powers of two. Fewer stored states can still take longer to compute.</p>
+<p>The five patterns use seeded random signs, identical signs, alternating signs, a paperfold sequence and a construction based on Fibonacci lengths.</p>
+<p id="hardware"></p><p id="samples"></p>
+</details>
+</section>
+<section id="repair">
+<div class="eyebrow">02 &nbsp;/&nbsp; Live experiment</div>
+<h2>Can one crease outvote two?</h2>
+<p>Now the panels have different widths. Three marks request a mountain fold (M). The geometry forces marks 3 and 7 to bend the opposite way from mark 1. Someone must switch to a valley (V).</p>
+<div class="layout">
+<div class="workshop">
+<div class="mini" id="strip-label">One cheapest pattern</div>
+<svg id="strip" viewBox="0 0 360 130" role="img"></svg>
+<div aria-live="polite"><div id="optimal"></div><p id="repair-note"></p></div>
+</div>
+<div class="controls">
+<h3>What does a change cost?</h3>
+<p>Switching mark 3 or 7 costs one point each. Set the price of switching mark 1.</p>
+<div class="row" id="price" role="group" aria-label="Cost to switch mark 1"><button>1</button><button>2</button><button>3</button><button>4</button></div>
+<p>Lock any request to make it mandatory. Try locking marks 1 and 3 together.</p>
+<div class="row" id="pins" role="group" aria-label="Lock to mountain"><button>Lock 1</button><button>Lock 3</button><button>Lock 7</button><button id="reset">Reset</button></div>
+</div>
+</div>
+</section>
+<section id="cuts">
+<div class="eyebrow">03 &nbsp;/&nbsp; Live experiment</div>
+<h2>What if you cut here?</h2>
+<p>Take a fresh strip with the same widths and fixed directions. The full strip can’t fold. Move the right edge from 8 to 7 to remove one panel. How many turns does it take now?</p>
+<div class="layout">
+<div class="workshop">
+<div class="mini" id="range"></div>
+<svg id="piece" viewBox="0 0 360 125" role="img"></svg>
+<div aria-live="polite"><h3 id="cut-cost"></h3><p id="steps"></p></div>
+</div>
+<div class="controls">
+<h3>Choose two edges</h3>
+<p>Keep the paper between the numbered lines. Each move names the side you lift and the crease you fold it over.</p>
+<div class="edge"><span>Left edge</span><button id="left-minus" aria-label="Move left edge left">−</button><output id="left"></output><button id="left-plus" aria-label="Move left edge right">+</button></div>
+<div class="edge"><span>Right edge</span><button id="right-minus" aria-label="Move right edge left">−</button><output id="right"></output><button id="right-plus" aria-label="Move right edge right">+</button></div>
+<button id="whole">Restore full strip</button>
+<p class="note">One index serves all 36 possible sections. Moving an edge looks up a new answer without rebuilding the index.</p>
+</div>
+</div>
+</section>
+<footer><span>Crease &nbsp;/&nbsp; Study 009</span><a href="#">Back to top ↑</a></footer>
+</main><script type="module" src="./main.mjs"></script></body>
+</html>

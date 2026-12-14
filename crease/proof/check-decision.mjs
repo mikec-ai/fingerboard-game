@@ -13,6 +13,9 @@ const lines = fixtures({
   Reduction: ['Mixed.reduce'],
   Decision: ['Mixed.decision_iff'],
   Schedule: ['Mixed.universal'],
+  Coarsening: ['Block.included_iff','Block.peak_le'],
+  Peak: ['Mixed.script_included','Mixed.minimum_peak','Mixed.covered_le'],
+  Trim: ['Mixed.reflect_history','Mixed.trim','Mixed.deeper'],
 }, 'DecisionFixtures')
 
 function* words(alphabet, length) {

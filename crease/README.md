@@ -49,3 +49,9 @@ A new planner implements `(pattern: string) => Program`. Check a saved witness w
 [Manuscript](mixed/paper.tex) · [Proof and reproduction guide](mixed/README.md) · [Interactive example](mixed/demo/index.html#routes)
 
 The comparison-only solver avoids coordinate sums. Lean now verifies an executable decision and a common schedule in the reduced interval model. The counting and longest-route results follow by a separate forest argument. For the dependency-free Node 24 checks run `node crease/mixed/reproduction/run.mjs` at the root.
+
+## Study 009 · Shortest all-layer folding by scale
+
+[Methods, APIs and reproduction](lab/README.md) · [Research note](lab/method.tex) · [Interactive experiments](lab/demo/index.html)
+
+Use `npm run crease:quick` for the fast differential check and `npm run crease:check` for the solver audit. The new lab covers exact shortest programs on assigned strips, an index for repeated cuts, and minimum peak load and repair on mixed strips.

@@ -1,0 +1,180 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,left=.95in,right=.95in,top=.93in,bottom=.96in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Shortest all-layer folding by scale},pdfauthor={Crease research project}]{hyperref}
+\definecolor{ink}{HTML}{162822}
+\definecolor{accent}{HTML}{B43A16}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 009 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Research draft for independent review \quad / \quad Shortest all-layer folding}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\done}{\hfill$\square$}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\pdfstringdefDisableCommands{\def\quad{ }}
+\makeatletter\let\inputraw\@@input\makeatother
+\begin{document}\color{ink}\raggedbottom
+\pdfbookmark[0]{Shortest all-layer folding by scale}{title}
+\titleline{Shortest all-layer folding by scale}
+\tagline{ASSIGNED STRIPS \quad / \quad UNEQUAL PANELS \quad / \quad NO UNFOLDING}
+
+\textbf{Abstract.} We consider the minimum number of turns required to bend every marked point of a one-dimensional strip, with all mountain and valley signs given. Each turn acts on all crossing layers. We give an $O(N\log^2 N)$ time, $O(N\log N)$ space algorithm for $N$ panels under unit-cost comparison and word indexing. It returns a shortest program or reports impossibility. A persistent variant uses $O(N\log^2 N)$ preparation time and space to answer the same question on any consecutive substrip in $O(\log N)$ time plus the number of moves reported. The arguments apply to positive unequal widths. A related result for partially signed strips optimizes simultaneous bend load.
+
+\head{Why the interval table can shrink}
+An interval is the portion of the strip still carrying unbent marks. Storing a minimum cost for every possible pair of boundaries uses a quadratic table. Most intervals can be omitted. On a wide strip, a series of short end folds can be reordered up to the first exceptional hinge. The possible locations of those exceptional hinges are sparse. The remaining transitions reduce to ancestor queries in two trees.
+
+\begin{center}
+\begin{tikzpicture}[x=.71cm,y=.86cm,font=\small]
+\foreach \y/\name/\a/\b in {3/Initial/0/14,2/Left one/1/14,1/Left two/3/14,0/Right two/3/12}{
+ \node[anchor=east] at (-.5,\y+.18){\name};
+ \draw[draw=ink!18] (0,\y) rectangle (14,\y+.37);
+ \fill[sea!18] (\a,\y) rectangle (\b,\y+.37);
+ \draw[sea] (\a,\y) rectangle (\b,\y+.37);
+ \foreach \i in {1,...,13}{\draw[ink!35] (\i,\y)--(\i,\y+.37);}
+}
+\foreach \x/\y in {1/3,3/2,12/1}{\draw[accent,line width=2pt] (\x,\y-.08)--(\x,\y+.45);}
+\end{tikzpicture}
+\end{center}
+\textit{Figure 1.} Each orange hinge changes one boundary of the surviving interval. The one-panel and two-panel left moves can trade places with the right move as a pair. There is room for all three, provided the required local sign tests pass. Page 3 specifies the room condition.
+
+\head{Evidence and priority}
+Our fastest implementation on the measured large unit strips uses a simpler single threshold with an $O(N^{3/2})$ worst-case bound. The multiscale algorithm gives the stronger bound. Both are compared to a quadratic implementation of the interval recurrence, including cases where the reference wins. Research agents checked the proofs and programs independently. The new runtime arguments are mathematical. Only identified structural lemmas have machine proofs. External peer review and priority assessment remain open.
+
+\page{2\quad From physical widths to two radii}{limits}
+\tagline{MODEL \quad / \quad FEASIBILITY \quad / \quad DOMINANCE}
+There are $N\ge1$ panels of positive widths $g_0,\ldots,g_{N-1}$. Mark $h$, between panels $h-1$ and $h$, has fixed sign $s_h\in\{\mathrm M,\mathrm V\}$. Every mark must bend. A turn folds all crossing layers $180^\circ$ at one marked position, with one world sense. No extra crease, splitting, unfolding or selective layer motion is allowed. An edge at the hinge does not cross it. Keep the physically longer side fixed, allowing either on a tie. Moving the opposite side instead mirrors the result and adjusts future world senses. There is no final width or stack-order requirement.
+
+Use the reduced strip model of [1,2]. Reflection superposes interior marks in opposite orientations. An unmatched mark strictly inside a panel could never bend, and paired signs must be opposite. Conversely these conditions suffice to carry out any successful continuation of the survivor, since the overlaid flap imposes the same world bends. The projection argument assumes zero thickness. Study 008 gives a detailed account of the model.
+
+\head{The directed test}
+Write $[l,r]$ in original boundary indices, with width $w=r-l$ in panels. A left turn of length $k=h-l$ is admissible for the recurrence exactly when $2k\le w$ and
+\[
+ g_{h-j}=g_{h+j-1},\quad s_{h-j}\ne s_{h+j}\quad(1\le j<k),
+ \qquad g_{h-k}\le g_{h+k-1}.
+\]
+For a right turn use $k=r-h$ and reverse the final inequality. These tests pair the first $k-1$ interior marks. The moving end can stop inside the last opposing panel. With equal panel counts the two physical lengths can still differ. For $(3,1,1,2)$ and VVM the middle hinge permits only a right turn.
+
+For each center $h$ store the maximum passing lengths $L_h,U_h$ from left and right, bounded by $\min(h,N-h)$, before applying the current room test. In either direction all smaller positive lengths pass. Put $R_h=\max(L_h,U_h)$. The two limits differ by at most one, because the first unequal gap pair ends expansion. The algorithm uses only comparisons of widths.
+
+\head{Two structural facts}
+\claim{Restriction} Write $F(l,r)$ for minimum turns, zero on one panel and infinity if impossible. Any subinterval costs at most $F(l,r)$. Induct on a successful history. A subinterval on the surviving side skips the first turn. A subinterval on the discarded side reflects to a surviving subinterval with signs complemented, preserving costs. If the hinge lies inside, keep the turn and recompute its shorter side. Either possible remainder is covered by the preceding argument. Therefore one can take a deepest admissible hinge on the chosen side of an optimum. Its child is a subset of any shallower child on that side. Both sides must still be considered.
+
+\claim{Density} Three centers $a<b<c$ with $R\ge t$ must satisfy $c-a\ge t$. Otherwise the three marks $a+b-c,a+c-b,b+c-a$ must have pairwise opposite signs by reflection about $a,b,c$. This is impossible for two signs. Thus each block of $t$ consecutive positions holds at most two such centers. Summing over $t$ gives $\sum_h R_h=O(N\log N)$, also bounding direct radius expansion.
+
+\page{3\quad Which turns can trade places?}{normal}
+\tagline{THE NORMAL FORM \quad / \quad A SINGLE THRESHOLD}
+Fix an integer $b\ge1$. A center is \emph{heavy} if $R_h>b$, even when a particular turn there would be short. Other centers are light. An interval is wide at width $w\ge2b$. In any wide interval a light left turn depends only on the left boundary $x$. Its deepest target is
+\[
+  g_L(x)=\max\{h:x<h,\ R_h\le b,\ h-x\le L_h\}.
+\]
+Define $g_R$ symmetrically using a minimum and $U_h$. If the set is empty there is no jump. The two maps define forests by pointing each boundary to its next target. They can be built in linear time. For the left map visit light centers in decreasing order, assigning the part of $[h-L_h,h)$ that no larger center covers. Earlier turns in the scan end beyond $h$, so only the smallest earlier start is needed to clip this interval. The assigned pieces are disjoint. Reverse for the other direction.
+
+\claim{Normalization lemma} From a wide solvable interval some optimal program starts in one of two ways.
+\begin{enumerate}\setlength{\itemsep}{2pt}\setlength{\topsep}{2pt}
+\item Light jumps from one end followed by a heavy turn from that same end, still starting wide, with unrestricted continuation.
+\item Light jumps reaching width in $[b,2b)$, with unrestricted continuation.
+\end{enumerate}
+\emph{Proof.} Choose an optimum deepest on its chosen end at each step by restriction. Until leaving the wide regime, any light turn in it follows the corresponding map. If a heavy turn comes first, suppose it moves the left. Delay every preceding right turn until just after it. The earlier left moves gain room. The heavy move keeps the same local tests and gains room too. Each delayed right turn of length $d\le b$ leaves width at least the original width immediately after the heavy turn, which was at least $b$. Its starting width is thus at least $2d$. All delayed turns are legal and the interval reached is identical. Replace the suffix after the heavy turn by an optimum. The right case is symmetric.
+
+Otherwise the first crossing below $2b$ uses a light jump and leaves width at least $b$. All preceding jumps through that crossing can be grouped by end in either order. Every reordered turn still leaves width at least $b$, so is legal. Stop at the first crossing and optimize the remainder.\done
+
+\head{A practical intermediate algorithm}
+Choose $b$ near $\sqrt N$. Solve widths below $2b$ by the two-end recurrence. At width $w$, each end's best legal hinge persists from width $w-1$ with that end fixed. Only an even-width midpoint can improve it. Test both directions separately.
+
+For wide states keep one directional row per fixed heavy or original end. With the right end fixed, allow a left light jump within the row, a deepest admissible left heavy turn then unrestricted cost, or only right light jumps until reaching the narrow table. Use the mirrored row as well. Take the smaller row value when both ends are heavy or original. These are exactly the alternatives from the lemma. The terminal left-then-right order covers the second case. Implementation details and resource bounds follow on page 4.
+
+\page{4\quad A linear number of states at each scale}{states}
+\tagline{DENSITY \quad / \quad FIRST CROSSINGS \quad / \quad ACTIVE DESTINATIONS}
+For the single threshold, process rows by increasing width. A heavy center at distance $u$ from the fixed right end is eligible exactly for $u<w\le u+\min(u,L_h)$. Visit centers by increasing $u$, permanently skipping expired ones. The first active center leaves the smallest survivor. The opposite light prefix needed to enter the narrow table grows by at most one jump per unit width or becomes impossible. Thus each row costs $O(N)$. Density gives $O(N/b)$ heavy ends, hence $O(Nb+N^2/b)$ time and space for $b\le N$. The code minimizes $2b+4H_b$ over $1\le b\le\lceil\sqrt N\rceil$, where $H_b$ counts heavy centers. The last candidate alone guarantees $O(N^{3/2})$. This implementation targets unit panels.
+
+\head{Doubling the threshold}
+For the stronger algorithm take $b=1,2,4,\ldots$ in order. Each level solves selected intervals of width $2b\le w<4b$. The preceding level contains selected widths $b$ through $2b-1$. Initialize all width-one intervals with cost zero. Store the full input at its level and the following intervals.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item Any interval with a heavy endpoint at the current threshold.
+\item For each destination $h$ of either light map at the \emph{next} threshold $2b$, intervals with endpoint $h$ and $w\ge4b-R_h$.
+\end{enumerate}
+
+\claim{Closure} A first heavy turn from a wide source leaves width at least $b$, strictly smaller than the source. Its child has a heavy endpoint at this scale and at the preceding scale. A light jump of length $k$ crossing below $2b$ lands at a destination $h$ with final width at least $2b-k\ge2b-R_h$. The preceding level's second rule includes it. Therefore all continuations required by normalization are available if the current level processes widths in increasing order.
+
+\claim{Size} The first rule costs $O(N)$ per level by density. For the second, consider all destinations of the left map at any one threshold. Their intervals $[h-L_h,h)$ have strictly increasing starts when sorted by $h$. Otherwise a later center would dominate an earlier one at every possible predecessor.
+
+Group the first remaining destination $x$ with all following destinations whose starts lie strictly before $x$, then repeat. Each group shares the position $x-1$. In the bin $t\le L_h<2t$ the centers lie in $[x,x+2t)$ and have $R_h\ge t$. Density gives at most four. Sum over powers of two through the span of the group, from its first start to last center. This bounds the sum of directed lengths by $16$ times that span. Nonadjacent spans are disjoint, since the next group starts at or beyond $x$ and its first center exceeds the previous last center. Thus the total span is at most $2N$. On active destinations $R_h\le L_h+1\le2L_h$. The same argument works on the right. The second rule therefore also allocates $O(N)$ slots per level, even counting both orientations.
+
+\page{5\quad Evaluating a state in logarithmic time}{queries}
+\tagline{TWO ANCESTOR PATHS \quad / \quad ONE RECTANGLE QUERY}
+Consider a requested interval $[l,r]$ of width in $[2b,4b)$. Take the minimum over the two cases below. Ignore infeasible children. If no candidate remains, return infinity.
+
+\head{Case 1 \enspace A heavy turn}
+By density the interval contains at most eight heavy centers. For each $h$, try moving the left. Follow the left light path from $l$ to its first vertex $x$ satisfying
+\[
+ x\ge\max(h-L_h,\,2h-r).
+\]
+Require $x<h$ and $r-x\ge2b$. These are exactly the reach, room, interior and wide-source conditions. The earliest qualifying vertex minimizes the prefix length for the \emph{same} child $[h,r]$. If this vertex fails either upper bound, no later one can pass. Add the number of light steps, one heavy step and $F(h,r)$. On the right seek the first $y\le\min(h+U_h,2h-l)$ with $y>h$ and $y-l\ge2b$. Precomputing ancestors at powers of two gives $O(\log N)$ time per search by testing jumps in decreasing powers. Missing light jumps terminate paths.
+
+\head{Case 2 \enspace A light path to the preceding level}
+Let $D_L,D_R$ be depths to the respective forest roots. A finite preceding-level interval $[x,y]$ can be reached by the two paths if $x$ is an ancestor of $l$ and $y$ of $r$, allowing equality. All these jumps are legal in any interleaving because the final width is at least $b$. This includes valid paths that crossed the threshold earlier. Their candidate cost is
+\[
+ D_L(l)+D_R(r)+\underbrace{F(x,y)-D_L(x)-D_R(y)}_{\text{weight of the terminal pair}}.
+\]
+In each forest a depth-first traversal makes every subtree contiguous. Each terminal pair supplies a rectangle in the two traversal orders. Query the minimum weight covering the point for $(l,r)$, keeping the minimizing pair. This is the weighted rectangle stabbing problem [4].
+
+During traversal of the left forest, insert each entering node's terminal intervals as range minima in a segment tree on the right traversal. Save overwritten entries and restore them when exiting the node. Each insertion touches $O(\log N)$ canonical intervals. A point query takes the minimum along one root-to-leaf path. Thus all terminal queries are answered before processing the current heavy transitions.
+
+\claim{Theorem 1} A shortest all-layer program for a fully signed strip, or a decision of infeasibility, takes $O(N\log^2 N)$ time and $O(N\log N)$ space on a word RAM with unit-cost width comparisons.
+
+\emph{Proof.} Every candidate is legal and normalization supplies an optimum when one exists. Closure gives induction by width. There are $O(N)$ states per scale, each taking $O(\log N)$ time including the amortized tree work. Ancestor tables and the rollback log use $O(N\log N)$ working space at one level. Keep constant-size decisions for each saved state at all levels. Rebuild the light maps once per descending level and follow the stored jumps to emit at most $N-1$ turns.\done
+
+\page{6\quad Reusing a strip for different questions}{reuse}
+\tagline{SUBSTRIP QUERIES \quad / \quad BEND LOAD \quad / \quad REPAIR}
+\claim{Theorem 2} After $O(N\log^2 N)$ preprocessing time and space, any consecutive substrip of a fixed fully signed strip has a minimum-turn query in $O(\log N)$ time. A witness takes an additional $O(k)$ time for $k$ reported turns.
+
+\emph{Proof.} The two cases on page 5 work for any source of the given width. Only its children need stored entries. Instead of undoing range updates, let each left node inherit its parent's segment tree and copy only the paths changed by its updates. An interval update creates $O(\log N)$ nodes. Keep all versions, the ancestor tables and light maps. A query selects the scale by width and consults one tree version and a constant number of heavy centers. After this first decision all further decisions are stored. Following each light edge costs constant time and reconstruction descends at most logarithmically many levels.\done
+
+\head{A different objective permits free signs}
+The optimization above requires a full signing. If some marks have unknown signs, a turn may force new signs in the survivor. A static interval table no longer captures those obligations. Instead, for the next two questions use the common schedule from Study 008, extending the exchange argument of [2]. If feasible, this single sequence of hinges and moving sides admits every feasible complete sign word. Its world senses may vary. Mark each original crease with the turn on which it bends and its orientation on that turn.
+
+\claim{Theorem 3} Given any nonnegative weight per original mark, the common schedule minimizes the maximum total weight of newly bent marks in one turn. It does this simultaneously for all such weightings, also minimizing each sum of the largest $j$ turn loads, padded by zeros.
+
+\emph{Proof.} First remove pins. On any successful schedule each turn's world sense can vary independently. Within one common-schedule group the relative signs are fixed over all feasible words. No other schedule can split such a group, since flipping just one of those two turns would change that relation. Thus a competing schedule merges whole groups. Reapply compatible pins. Each set of $j$ common groups is covered by at most $j$ competitor groups with at least the same weight. Choose the heaviest $j$ groups and use nonnegativity.\done
+
+A feasibility cap on this load can therefore be checked in linear time. The claim concerns new bends. It gives no estimate of pressure, thickness or minimum length subject to a cap.
+
+\head{Repair by two prices per group}
+Give each mark a cost for M and V. A forbidden value represents a hard pin. After adjusting by orientation, each group has two possible totals. Sum the cheaper allowed totals and count groups tied for best. With $f$ ties there are $2^f$ cheapest words. Two counters of forbidden choices per group allow constant arithmetic work per edit, including undoing conflicts. This is repeated-bit decoding [5]. The common schedule realizes any cheapest word at minimum peak load. The time to list that word is linear. These deductions share a partition and do not constitute independent claims of novelty.
+
+\page{7\quad Measurements and boundaries}{data}
+\tagline{UNIT PANELS \quad / \quad FULLY SIGNED \quad / \quad FIVE MEASURED CALLS PER CELL}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+& & & \multicolumn{3}{c}{Median ms per call} & \multicolumn{2}{c}{Reference / method}\\
+Family & Marks & Turns & Reference & Sparse & Dyadic & Sparse & Dyadic\\
+\midrule
+\inputraw crease/lab/table.tex
+\bottomrule
+\end{tabular}
+\end{center}
+Reference uses a triangular table with both deepest end choices. Sparse uses the single threshold. Dyadic uses Theorem 1. Ratios below one favor the reference. Each cell uses a fresh Node 24.22.3 process on AMD EPYC 9V74, with warmup on smaller inputs and garbage collection requested before each measured call. Times include preprocessing and witness construction. All outputs passed separate replay and cost comparison. Each family is a fixed word per size. These are engineering measurements, with no sampling claim about typical strips. The query index and uneven widths are outside the timing table.
+
+The solver tests cover all 8,190 nonempty unit sign words through twelve marks. A second vertex search checks all 167,961 full assignments through six marks with gaps 1--3, including 135,736 impossible inputs. A coordinate recurrence trying every hinge checks 1,575,408 substrip costs on 144 larger examples. Lean 4.19.0 verifies restriction and same-side dominance for integer coordinates, and the common-schedule peak and covered-weight statements. The top-$j$ consequence, gap reduction, compressed recurrences, time bounds and JavaScript correspondence rely on the arguments above and tests.
+
+\head{Priority and sources}
+Arkin et al.\ credit Erickson with the quadratic-state formulation [1]. Hu et al.\ use a two-end quadratic method for a related fold-and-cut problem [3]. We adapt it as our comparator. We did not locate a matched faster published algorithm. This search is incomplete. The results warrant independent review before attribution or a state-of-the-art claim.
+
+{\small
+[1] E.~M.~Arkin et al. \href{https://erikdemaine.org/papers/MapFolding/paper.pdf}{When Can You Fold a Map?} Computational Geometry 29 (2004), \S\S4, 8.\\
+{}[2] H.~Akitaya et al. \href{https://thaijmath.com/index.php/thaijmath/article/download/1563/1523\#page=10}{Complexity of Simple Folding of Mixed Orthogonal Crease Patterns}. Thai Journal of Mathematics 21 (2023), \S3, Lemma 3.1.\\
+{}[3] G.~Hu et al. \href{https://sites.ualberta.ca/~cccg2019/cccg2019_proceedings.pdf\#page=165}{Simple Fold and Cut Problem for Line Segments}. CCCG 2019, \S3.\\
+{}[4] Y.~Nekrich. \href{https://arxiv.org/abs/1109.3890}{A Dynamic Stabbing-Max Data Structure with Sub-Logarithmic Query Time}, \S1.\\
+{}[5] G.~Sarkis et al. \href{https://arxiv.org/abs/1307.7154}{Fast Polar Decoders}, \S{}IV.B, Eq.~19. See also \href{https://arxiv.org/abs/1601.02727}{Hull, Theorem 3.4} on sign counts.
+}
+\label{lastpage}\end{document}

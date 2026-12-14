@@ -12,7 +12,7 @@ try {
     const read = id=>page.locator('#'+id).textContent()
     assert.equal(await read('solutions'),'1 possible M/V labeling')
     assert.match(await read('why'), /mark 3 must be V/)
-    await page.screenshot({path:`/tmp/mirror-${width}.png`, fullPage:true})
+    await page.screenshot({path:`${process.env.TMPDIR || '/tmp'}/mirror-${width}.png`, fullPage:true})
     await page.tap('#next')
     assert.match(await read('drawing'), /V/)
     await page.tap('#prev')
