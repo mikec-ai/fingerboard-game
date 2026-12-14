@@ -1,4 +1,5 @@
 import {shortestIndex} from '../assigned.mjs'
+import {cutIndex} from '../cuts.mjs'
 import archive from '../timings.json'
 import {repair} from '../../mixed/repair.ts'
 
@@ -145,9 +146,12 @@ pins.forEach((b,i)=>b.onclick=()=>{
   update()
 })
 byId('reset').onclick=()=>{locked.clear(); price=3; update()}
-// Keep one fixed index for any number of independent boundary queries.
+// Compile the fixed strip once for both planning and obstruction queries.
 const signs = 'MVVMMMM'
-const index = shortestIndex({gaps,signs})
+const strip = {gaps,signs}
+const index = shortestIndex(strip)
+const report = cutIndex(strip)
+write('coverage',`${report.count} of ${gaps.length*(gaps.length+1)/2} sections can fold.`)
 const edges = [12]
 for (const gap of gaps) edges.push(edges.at(-1)+gap*24)
 let left = 0, right = gaps.length
@@ -155,26 +159,37 @@ let left = 0, right = gaps.length
 function cut() {
   const cost = index.cost(left,right)
   const plan = index.plan(left,right)
+  const block = report.blocker(left,right)
+  const isolated = block && left===block.l && right===block.r
+  const span = block ? `${block.l}–${block.r}` : ''
+  write('isolate',!block?'No blocker':isolated?'Isolated '+span:'Isolate '+span)
+  byId('isolate').disabled = !block || isolated
+  byId('isolate').onclick = block ? () => {left=block.l; right=block.r; cut()} : null
   write('left',left)
   write('right',right)
   byId('left-minus').disabled = left===0
   byId('right-plus').disabled = right===gaps.length
   byId('left-plus').disabled = byId('right-minus').disabled = right-left===1
   write('range',`Edges ${left} to ${right} · ${right-left} panel${right-left===1?'':'s'}`)
-  byId('piece').setAttribute('aria-label','Remaining creases '+(signs.slice(left,right-1)||'none'))
+  byId('piece').setAttribute('aria-label','Remaining creases '+(signs.slice(left,right-1)||'none')+
+    (block ? '. Blocked from edge '+block.l+' to '+block.r : ''))
+  const highlight = block ? `<defs><pattern id="stripes" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+      <rect width="9" height="9" fill="#ffb595"/><rect width="3" height="9" fill="#ff8c60"/></pattern></defs>
+    <rect id="blocker" x="${edges[block.l]}" y="42" width="${edges[block.r]-edges[block.l]}" height="42" fill="url(#stripes)"/>` : ''
   byId('piece').innerHTML = `<rect x="12" y="42" width="336" height="42" fill="#464941"/>
-    <rect x="${edges[left]}" y="42" width="${edges[right]-edges[left]}" height="42" fill="#f6f4ed"/>`+
+    <rect x="${edges[left]}" y="42" width="${edges[right]-edges[left]}" height="42" fill="#f6f4ed"/>`+highlight+
     edges.map((x,i)=>{
       const endpoint = left===i || right===i
       const active = i>left && i<right
-      const color = endpoint?'#bffc97':active?'#f6f4ed':'#a9aba6'
+      const striped = block && i>=block.l && i<=block.r
+      const color = endpoint?'#bffc97':striped?'#ffae87':active?'#f6f4ed':'#a9aba6'
       return `<g transform="translate(${x})" fill="${color}">
         <text y="26">${i}</text>
-        <path d="M0 35v56" stroke="${endpoint?color:'#999b92'}" stroke-width="${endpoint?3:1}" stroke-dasharray="${endpoint?'none':'3 3'}"/>
+        <path d="M0 35v56" stroke="${endpoint?color:striped?'#873719':'#999b92'}" stroke-width="${endpoint?3:1}" stroke-dasharray="${endpoint?'none':'3 3'}"/>
         <text y="110">${active?signs[i-1]:''}</text></g>`
     }).join('')
   write('cut-cost',!plan?'Impossible':cost===0?'Already done':`${cost} turn${cost===1?'':'s'} minimum`)
-  write('steps',!plan?'No legal sequence bends all the remaining marks. Try a different cut.':
+  write('steps',block?`Edges ${span} enclose a section that can’t fold. Every shorter section within it can.`:
     !cost?'A single panel has no creases left to fold.':
     plan.moves.map(m=>(m.left?'Left':'Right')+' at '+m.at+' ('+m.sense+')').join(' → '))
 }

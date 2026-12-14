@@ -108,13 +108,19 @@ td span{padding:7px 0}
 #piece{width:100%;display:block}
 #cuts .workshop{background:#222620;color:#f6f4ed}
 #cuts .workshop p{color:#dfded5}
-#steps{min-height:3em}
+#steps{min-height:4.5em}
 #cut-cost{font-size:26px;letter-spacing:-1px;color:var(--mint)}
 .edge{display:grid;grid-template-columns:1fr 50px 44px 50px;align-items:center;text-align:center;font-weight:bold}
 .edge span{text-align:left}
 .edge button{font:22px var(--mono)}
 button:disabled{opacity:.35;cursor:default}
 #whole{background:var(--ink);color:white}
+#isolate{background:#ffdbcc;color:#85250b;border-color:#df987c}
+#cut-actions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+#cut-actions button{padding:3px 6px}
+#cuts .workshop:has(#blocker) #cut-cost{color:#ff9873}
+#cuts .note{margin-top:0}
+#coverage{color:var(--ink)}
 </style>
 </head>
 <body><main>
@@ -175,7 +181,7 @@ button:disabled{opacity:.35;cursor:default}
 <section id="cuts">
 <div class="eyebrow">03 &nbsp;/&nbsp; Live experiment</div>
 <h2>What if you cut here?</h2>
-<p>Take a fresh strip with the same widths and fixed directions. The full strip can’t fold. Move the right edge from 8 to 7 to remove one panel. How many turns does it take now?</p>
+<p>Take a fresh strip with the same widths and fixed directions. A small stretch of paper stops the entire strip from folding. Isolate the striped section, then trim a panel from either end.</p>
 <div class="layout">
 <div class="workshop">
 <div class="mini" id="range"></div>
@@ -184,11 +190,11 @@ button:disabled{opacity:.35;cursor:default}
 </div>
 <div class="controls">
 <h3>Choose two edges</h3>
-<p>Keep the paper between the numbered lines. Each move names the side you lift and the crease you fold it over.</p>
+<p>Keep the paper between the green lines. Each move names the side you lift and the crease you fold it over.</p>
 <div class="edge"><span>Left edge</span><button id="left-minus" aria-label="Move left edge left">−</button><output id="left"></output><button id="left-plus" aria-label="Move left edge right">+</button></div>
 <div class="edge"><span>Right edge</span><button id="right-minus" aria-label="Move right edge left">−</button><output id="right"></output><button id="right-plus" aria-label="Move right edge right">+</button></div>
-<button id="whole">Restore full strip</button>
-<p class="note">One index serves all 36 possible sections. Moving an edge looks up a new answer without rebuilding the index.</p>
+<div id="cut-actions"><button id="isolate">Isolate blocker</button><button id="whole">Restore full strip</button></div>
+<p class="note"><strong id="coverage"></strong> Every cut uses the same precomputed data.</p>
 </div>
 </div>
 </section>

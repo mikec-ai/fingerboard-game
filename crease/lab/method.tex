@@ -27,7 +27,7 @@
 \titleline{Shortest all-layer folding by scale}
 \tagline{ASSIGNED STRIPS \quad / \quad UNEQUAL PANELS \quad / \quad NO UNFOLDING}
 
-\textbf{Abstract.} We consider the minimum number of turns required to bend every marked point of a one-dimensional strip, with all mountain and valley signs given. Each turn acts on all crossing layers. We give an $O(N\log^2 N)$ time, $O(N\log N)$ space algorithm for $N$ panels under unit-cost comparison and word indexing. It returns a shortest program or reports impossibility. A persistent variant uses $O(N\log^2 N)$ preparation time and space to answer the same question on any consecutive substrip in $O(\log N)$ time plus the number of moves reported. The arguments apply to positive unequal widths. A related result for partially signed strips optimizes simultaneous bend load.
+\textbf{Abstract.} We consider the minimum number of turns required to bend every marked point of a one-dimensional strip, with all mountain and valley signs given. Each turn acts on all crossing layers. We give an $O(N\log^2 N)$ time, $O(N\log N)$ space algorithm for $N$ panels under unit-cost comparison and word indexing. It returns a shortest program or reports impossibility. A persistent variant uses $O(N\log^2 N)$ preparation time and space to answer the same question on any consecutive substrip in $O(\log N)$ time plus the number of moves reported. The arguments apply to positive unequal widths. A separate linear scan indexes all minimal obstructions for constant-time feasibility queries. A related result for partially signed strips optimizes simultaneous bend load.
 
 \head{Why the interval table can shrink}
 An interval is the portion of the strip still carrying unbent marks. Storing a minimum cost for every possible pair of boundaries uses a quadratic table. Most intervals can be omitted. On a wide strip, a series of short end folds can be reordered up to the first exceptional hinge. The possible locations of those exceptional hinges are sparse. The remaining transitions reduce to ancestor queries in two trees.
@@ -151,7 +151,30 @@ A feasibility cap on this load can therefore be checked in linear time. The clai
 \head{Repair by two prices per group}
 Give each mark a cost for M and V. A forbidden value represents a hard pin. After adjusting by orientation, each group has two possible totals. Sum the cheaper allowed totals and count groups tied for best. With $f$ ties there are $2^f$ cheapest words. Two counters of forbidden choices per group allow constant arithmetic work per edit, including undoing conflicts. This is repeated-bit decoding [5]. The common schedule realizes any cheapest word at minimum peak load. The time to list that word is linear. These deductions share a partition and do not constitute independent claims of novelty.
 
-\page{7\quad Measurements and boundaries}{data}
+\page{7\quad Finding every obstruction in linear time}{cuts}
+\tagline{FULLY SIGNED \quad / \quad FEASIBILITY \quad / \quad MINIMAL BLOCKED SECTIONS}
+\claim{Theorem 3} In $O(N)$ time and space one can count all foldable consecutive sections and index every inclusion-minimal impossible one. Given boundaries $l<r$, a feasibility query takes constant time and, on failure, returns an inclusion-minimal impossible section inside $[l,r]$. This is a separate construction. It requires no optimization tables.
+
+\head{The witness has no admissible opening}
+By restriction, a foldable section contains only foldable sections. Inside any impossible section choose one minimal under containment. It has at least two panels. An admissible opening would leave a proper subinterval, hence a feasible continuation. This contradicts impossibility. Conversely a section of at least two panels with no admissible opening cannot fold. Keep only those that contain no other obstruction. This is the \href{https://arxiv.org/pdf/1707.04450v3\#page=3}{minimal forbidden factor} criterion applied to occurrences.
+
+\head{Three stack scans}
+Let $A[l]$ be the earliest right boundary that permits a left opening from $l$. Find the nearest $h>l$ with $h-l\le L_h$. Its room condition gives $A[l]=2h-l$. Use $N+1$ if absent. Symmetrically $B[r]=2h-r$ for the nearest $h<r$ with $r-h\le U_h$, or $-1$ if absent. A section with at least two panels has no opening precisely when
+\[
+                      r<A[l]\qquad\text{and}\qquad l>B[r].
+\]
+Scan $l$ downwards, pushing the newly interior center $l+1$ if present. Pop while the top fails the reach test. Those centers can never reach any subsequent $l$. The new top is the nearest eligible center. Reverse this scan for $B$.
+
+Now process $r=2,\ldots,N$ in increasing order. Push $r-2$ as a possible left boundary. Pop while $A[\mathrm{top}]\le r$, permanently removing starts that allow a left opening. If the remaining top exceeds $B[r]$, it is the largest start of an obstruction ending here. Otherwise none ends here.
+
+Store the prefix maximum $P[r]$ of these starts, initially $-1$, together with the \emph{first} end at which that value was attained. Strict increases give exactly the minimal obstructions. A contained obstruction would have a later start or the same start with an earlier end. Conversely any record omitted by this rule contains a retained obstruction. Thus $[l,r]$ folds iff $l>P[r]$. Otherwise return the saved pair. The count is $\sum_{r=1}^N (r-1-P[r])$. Each stack entry is pushed once and popped at most once.
+
+\head{Computing the radii in linear time}
+Even palindrome radii of the gaps use Manacher's algorithm with equality tests. Compare the first unequal pair separately. For signs, store both directions of every binary window of $w=\max(1,\lfloor\log_2 N\rfloor)$ bits by rolling shifts. Compare opposite arms in chunks by XOR, excluding the center and stopping at the gap limit. A table of $2^w$ entries finds the first equal pair in a chunk. Page 2 bounds the total arm length by $O(N\log N)$, hence $O(N)$ chunks. We use 32-bit windows and a \href{https://arxiv.org/pdf/1612.01748v1\#page=5}{bit scan}. A suffix tree on signs and their reversed complement also works [1, \S4.1].\done
+
+The vertex search checks 34,707,585 intervals, including 9,600,416 failures with exact witness endpoints. On one million panels of alternating widths $2,1$ and all M, only singles, pairs and triples starting with $1$ work. Every longer section contains $2,1,2$. The index counts 2,499,998 successes among 500,000,500,000 sections.
+
+\page{8\quad Measurements and boundaries}{data}
 \tagline{UNIT PANELS \quad / \quad FULLY SIGNED \quad / \quad FIVE MEASURED CALLS PER CELL}
 \begin{center}\small
 \begin{tabular}{@{}lrrrrrrr@{}}
@@ -165,7 +188,7 @@ Family & Marks & Turns & Reference & Sparse & Dyadic & Sparse & Dyadic\\
 \end{center}
 Reference uses a triangular table with both deepest end choices. Sparse uses the single threshold. Dyadic uses Theorem 1. Ratios below one favor the reference. Each cell uses a fresh Node 24.22.3 process on AMD EPYC 9V74, with warmup on smaller inputs and garbage collection requested before each measured call. Times include preprocessing and witness construction. All outputs passed separate replay and cost comparison. Each family is a fixed word per size. These are engineering measurements, with no sampling claim about typical strips. The query index and uneven widths are outside the timing table.
 
-The solver tests cover all 8,190 nonempty unit sign words through twelve marks. A second vertex search checks all 167,961 full assignments through six marks with gaps 1--3, including 135,736 impossible inputs. A coordinate recurrence trying every hinge checks 1,575,408 substrip costs on 144 larger examples. Lean 4.19.0 verifies restriction and same-side dominance for integer coordinates, and the common-schedule peak and covered-weight statements. The top-$j$ consequence, gap reduction, compressed recurrences, time bounds and JavaScript correspondence rely on the arguments above and tests.
+The solver tests cover all 8,190 nonempty unit sign words through twelve marks. A second vertex search checks all 167,961 full assignments through six marks with gaps 1--3, including 135,736 impossible inputs. A coordinate recurrence trying every hinge checks 1,575,408 substrip costs on 144 larger examples. Lean 4.19.0 verifies restriction and same-side dominance for integer coordinates, and the common-schedule peak and covered-weight statements. The top-$j$ consequence, gap reduction, obstruction index, compressed recurrences, time bounds and JavaScript correspondence rely on the arguments above and tests.
 
 \head{Priority and sources}
 Arkin et al.\ credit Erickson with the quadratic-state formulation [1]. Hu et al.\ use a two-end quadratic method for a related fold-and-cut problem [3]. We adapt it as our comparator. We did not locate a matched faster published algorithm. This search is incomplete. The results warrant independent review before attribution or a state-of-the-art claim.

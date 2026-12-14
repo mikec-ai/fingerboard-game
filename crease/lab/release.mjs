@@ -80,7 +80,7 @@ function release() {
       node(base+'/export.mjs',html)
       node(base+'/check.mjs',html)
     }
-    for (const [base,name,pages] of [['note','Crease-007',3],['paper','Crease-008',8],['method','Crease-009',7]]) {
+    for (const [base,name,pages] of [['note','Crease-007',3],['paper','Crease-008',8],['method','Crease-009',8]]) {
       for (let pass=1; pass<=2; pass++)
         run('pdflatex',['-halt-on-error','-interaction=nonstopmode','-output-directory='+work,
           (base==='method' ? 'crease/lab/' : 'crease/mixed/')+base+'.tex'])

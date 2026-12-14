@@ -26,7 +26,10 @@ execFileSync(process.execPath,['--test',...tests],{cwd:dir,stdio:'inherit'})
 
 // Recompute deterministic fields and verify the raw measurements. Fresh
 // timing runs are separate. Runtime noise cannot fail a correct solver.
-const archive=JSON.parse(readFileSync(dir+'timings.json','utf8'))
+const raw=readFileSync(dir+'timings.json','utf8').replaceAll('\r\n','\n')
+assert.equal(createHash('sha256').update(raw).digest('hex'),
+  '44f2434c419d45d7231f3d4672a6e17d4bd2c615c27ce9bab528070e9c862253', 'Study 009 archive changed')
+const archive=JSON.parse(raw)
 assert.equal(readFileSync(dir+'table.tex','utf8').replaceAll('\r\n','\n'),table(archive),'Rebuild table.tex from the measurements')
 const hash=createHash('sha256')
 let rowIndex=0

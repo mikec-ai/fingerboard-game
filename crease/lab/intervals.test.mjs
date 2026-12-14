@@ -1,4 +1,5 @@
 import {shortestIndex,shortestAssigned} from './assigned.mjs'
+import {cutIndex} from './cuts.mjs'
 import {replay} from '../mixed/oracle.mjs'
 import {createHash} from 'node:crypto'
 import assert from 'node:assert/strict'
@@ -29,6 +30,7 @@ test('online queries match every direct interval cost on both sides of scale bou
     }
     strips++
     const index=shortestIndex({gaps,signs})
+    const cuts=cutIndex({gaps,signs})
     const x=[0]
     for(const g of gaps)x.push(x.at(-1)+g)
     const F=Array.from({length:n+1},()=>new Float64Array(n+1))
@@ -48,6 +50,7 @@ test('online queries match every direct interval cost on both sides of scale bou
         if(b<=a)opt=Math.min(opt,1+F[l][h])
       }
       F[l][r]=opt
+      assert.equal(cuts.possible(l,r),Number.isFinite(opt))
       if(opt!==index.cost(l,r))throw Error('cost '+[n,t,l,r,opt,index.cost(l,r)])
       H.update(String(opt)+'\n')
       if(Number.isFinite(opt))feasible++
