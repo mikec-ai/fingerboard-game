@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T23:07:43.114Z'
+  at: '2026-12-14T23:25:03.950Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -229,3 +229,9 @@ For fixed masks with per-parent cyclic shifts, a cubic test decides universal av
 [Proof and evidence](study-024.md) · [Independent review](024/review.md) · [Interactive explanation](../artifacts/crease-024-the-one-fourteenth-limit.md) · [Fable’s wider range](claude/transfer-values.md)
 
 The largest Hausdorff dimension of a subset of the line missing at least one of any three equally spaced targets by at least 1/14 of the spacing is log 2 / log (10/3). Lean proves the upper bound, compact attainment and matching suprema for cyclic masks, ordinary cells and full-support measures with subcritical decay. Independent rational arithmetic verified Fable’s nine wider-range case trees. The Lean value is specific to 1/14.
+
+## Proposed Study 025 · Unique decoding and precision
+
+[Goal and Claude handoff](study-025.md) · [Pilot and proposed bound](025/precision.md) · [Independent review](025/review.md) · [Claude’s pre-test question](claude/hypothesis-discrete-fourier.md)
+
+An irrational coefficient distinguishes every integer pair exactly. The conditional law of summands gives a Fourier dimension cap of 1/2 even when the forbidden collision requires four distinct points. On the written argument this breaks the unrestricted equality and the proposed integer-to-Fourier lower bound. Test a replacement based on minimum output spacing, including an attaining construction and a three-input challenge. The pilot is finite. Study 025 is a proposal.

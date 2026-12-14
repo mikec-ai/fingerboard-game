@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T23:07:42.385Z'
+  at: '2026-12-14T23:25:04.773Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -264,3 +264,9 @@ A clean Lean replay checked 416 safe declarations including 319 theorems in 45 m
 At tolerance 1/14 the two searches gave the same maximum digit count for every base from 2 through 256. No dimension above 1/2 in that range. A recursive family reaches log 64 / log 4073 at depth six and approaches log 2 / log (10/3). A two- or four-interval cover proves the latter is the maximum even for arbitrary subsets of the real line. A separate gluing argument attains it on one compact set. The Fourier measures approach it.
 
 Clean replay of 72 modules with 690 safe declarations including 569 theorems. All 33,208 Lean executable probes and 8,177 small-mask controls passed. At revision e695a869 of Fable’s work, nine trees spanning [1/20, 3/25] passed the independent certificate replay, with 324 leaves, 1,179 tangent checks and four negative controls. The broad parameter result is separate from the 1/14 Lean proof. Recipe v0.20 records the discrepancy between a finite plateau and an asymptotic optimum.
+
+## 025 pilot · A receiver with unit resolution · 14 December 2026
+
+[Proposed goal](study-025.md) · [Reproduction and witness](025/precision.md) · [Rotations](025/architecture.md) · [Rational codes](025/exploration.md) · [Pell controls](025/review.md)
+
+For x+√2 y on a shared alphabet from 1 to 100, exact decoding permits all 100 symbols. At minimum output gap one, an integer search returned an optimum of 10 in 325,932 calls. A separate traversal returned 10 in 317,566 visits. The best evenly spaced alphabet has size 7. At the proposed two-symbol spacing, 49,152 rotated comparisons passed. Reducing the spacing to 5 broke 200 of 1,200 comparisons. Seven modular examples passed 73,992 difference checks and 20 rational approximations turned near collisions into exact ones. These are design checks. The asymptotic claims have separate proof obligations.
