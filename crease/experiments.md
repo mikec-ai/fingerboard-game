@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T01:20:01.494Z'
+  at: '2026-12-14T01:40:35.799Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -64,3 +64,11 @@ Studies 003–006 are exploratory. Reproduce with `npm run test:crease` and `npm
 [Study and reproduction](study-007.md) · [Prior art](007/prior.md) · [Graph transfer](007/exploration.md)
 
 Uneven positive widths, M/V/? assignments, no unfolding. A static mirror index and two monotone cursors reduce the published quadratic sketch to linear time under the paper's greedy lemma and exact unit-cost arithmetic. Seven narrowly scoped Lean results and an independent vertex search support the argument. All 292,602 decisions agreed. No claim of a global shortest sequence or novelty. On the 8,192-mark blocked fixture, 16,781,312 direct gap comparisons fell to 24,574 including preprocessing. On equal gaps the index provided no comparison savings and took longer. The assignment counter matched 291,382 single edits. Source 25ba382 and note e7748dc are local. Study 007 uses a different model from A1.
+
+## 008 · Universal schedules for mixed strips · 14 December 2026
+
+[Study and release](study-008.md) · [Adversarial reading](008/review.md) · [Prior work](008/priority.md) · [Index proofs](008/radii.md) · [Counting and forcing](008/exploration.md) · [Reproduction](008/architecture.md)
+
+Removing the global distance comparison preserved all 292,602 decisions while changing 89,811 answer objects. Either extreme on its own half works. The comparison-only implementation needs no width sums, so it supports exact integer widths even beyond machine word size. This is a linear comparison bound. Lean checked the full reduced decision and a geometry script common to every feasible complete labeling, separately from the radius-index proof. The TypeScript refinement and forest consequences are outside that formal theorem.
+
+The common route is longest. Its groups recover a minimum forcing set for any feasible target. All 9,754 longest histories in a separate census had the claimed coverage and partition within each geometry. The 1,756,068 forcing checks passed. An arbitrary schedule can lose words, and pins can make unrelated marks appear coupled. Independent reviewers flagged both the earlier linear conjecture and the possibility of a short prior-work corollary. No claim of priority or peer review. Source 2686b6f is local. [Recipe v0.5](project.md) now distinguishes common solution sets, exact traces and verified predicates.

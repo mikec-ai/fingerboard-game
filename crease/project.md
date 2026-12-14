@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.4
+title: Crease · Research recipe v0.5
 generated:
   by: openai/codex
-  at: '2026-12-14T01:19:59.922Z'
+  at: '2026-12-14T01:40:04.591Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.4
+# Crease · Research recipe v0.5
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -43,3 +43,12 @@ For the early bibliography see the original [source map](literature.md).
 [Study 007](study-007.md) added a [cross-domain explorer](exploration.md) alongside the architecture and grooming roles. Seek outside techniques for specific costs, then stage one falsifiable experiment per lead. The signed-graph transfer survived an independent count and edit test. A new model gets a separate result table.
 
 A footnote changed the baseline from cubic to quadratic. Check notes, preprints and later editions before freezing any comparator. The first implementations stopped scanning at different boundaries. Align ordering and termination when isolating a change, then assert matched trial counts. Include preprocessing, easy inputs, failure cases and at least one adverse family for the new method. Distinguish operation counts from timings. Record evidence for the implementation separately from the paper's bound. For formal claims list the exact theorems, the assumptions taken from papers, and what is connected to code only by tests or human-readable reasoning.
+
+## v0.5 · Verify the choice, then test the implementation
+
+[Study 008](study-008.md) exposed two ways a successful comparison can mislead. Matching prefixes would reject a valid change of hinge priority. Equating a proof of the reference algorithm with a proof of optimized code would overstate verification. Select the comparison according to the claim.
+
+- For a decision rule, write a specification that permits all candidate choices. Check positive **and** negative answers against it. Give an executable reference and inspect proof dependencies in an empty build directory. Document each gap between mathematics, reference model, optimized code and the real material.
+- For a claim about every solution, try to disprove it with sets of solutions, including cases with several histories. Test the universal claim before adding fixed choices. Then vary the pins. A single witness cannot establish a count or an extremum.
+- Compare identical traces only under identical policies. Otherwise verify both witnesses, isolate the claimed invariant and try changing the representation. Reversals, width ranks and changed sign pins require different predictions.
+- Verify the published edition and ask a separate reader to argue that the contribution is already implied. Include their strongest objection. Rerun the exact archive from a clean directory, verify the manuscript against raw numbers and retain the case where the new idea loses.

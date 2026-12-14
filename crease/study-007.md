@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Study 007 · Mixed strips
 generated:
   by: openai/codex
-  at: '2026-12-14T01:20:00.394Z'
+  at: '2026-12-14T01:40:04.132Z'
 superbee_updated_by: openai/codex
 ---
 # Study 007 · Can we test mixed strip foldability in linear time?
@@ -32,7 +32,7 @@ The static geometric index and two advancing cursors refine the stated quadratic
 
 | Family | Marks | Direct comparisons | Indexed comparisons | Direct median ms | Indexed median ms |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Blocked | 8,192 | 16,781,312 | 24,574 | 22.557 | 0.234 |
+| Blocked | 8,192 | 16,781,312 | 24,574 | 22.557 | 0.235 |
 | Feasible midpoint | 8,191 | 16,781,311 | 24,571 | 21.946 | 0.308 |
 | Equal widths | 8,192 | 8,192 | 8,192 | 0.254 | 0.285 |
 
@@ -41,3 +41,5 @@ Nine alternating rounds on Node 24.22.3, AMD EPYC 9V74. Complete planner constru
 **Cross-domain result.** [Signed-graph experiment](007/exploration.md) compiled fixed geometry to opposite-label trees. After setup one mark edit updates the conflict flag and exponent of the completion count in O(1). This does not cover producing all digits, replaying a route or redrawing the studio. The viewer includes a live count and a separate comparison of both planners. Try the delayed conflict and switch the benchmark to equal widths.
 
 **Reproduction.** Source commit 25ba382 on the local crease/research-lab branch and note e7748dc. Run `npm run test:crease:mixed`, `npm run test:crease:mixed:lean`, `npm run test:crease:mixed:ui` and `node crease/mixed/bench.mjs`. See `crease/mixed/timings.json` and `crease/mixed/note.tex`. A clean export passed 18 mixed, 21 A1 and 148 game unit tests, both censuses, both proof checks and both browser checks. No public game deployment. Next, challenge the [prior-art screen](007/prior.md) and give a machine-checkable explanation for a rejected labeling.
+
+**Study 008 correction.** The archived indexed blocked median 0.23450400000001537 ms rounds to 0.235 ms at three decimals. The earlier table truncated it. No raw samples changed. [Study 008](study-008.md) checks the final journal edition, proves the decision rule, and tests a comparison-only variant.

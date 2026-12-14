@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T01:20:01.954Z'
+  at: '2026-12-14T01:40:03.192Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -35,3 +35,11 @@ The [initial survey](literature.md) is historical. Primary notes identify examin
 [Linear mixed strips](study-007.md) · [Outside techniques](exploration.md) · [Prior-art check](007/prior.md) · [Signed constraints](007/exploration.md)
 
 A static index can serve the entire decision problem even when a fold changes the remaining assignments. The key is to separate geometry from sign validity. The argument applies to Akitaya's feasibility rule. Do not import it into the shortest-schedule or capacity experiments without a new proof. The follow-up queue is now split between the earlier A1 questions above and rejection certificates for mixed strips.
+
+## Study 008 · One schedule for every completion
+
+[Decision and schedule](study-008.md) · [Priority objection](008/priority.md) · [Extreme proof](008/review.md) · [Longest history](008/exploration.md)
+
+One can exhaust the left end and then the right. No sums of widths are needed. Each new root is a free sign before pins. A common geometry schedule maximizes the number of turns and supports a linear-time minimum forcing set. Lean proves the reduced decision and common schedule. The forest deductions, connection to layers and full optimized runtime use separate arguments.
+
+The live implementation is in the local research branch. The next bridge to formalize is from the gap test to the coordinate model, including contact exactly at the outer edge, followed by the equivalence of both directional sweeps to the specification. For human-facing explanations keep the rejection-certificate experiment in the [exploration queue](exploration.md).

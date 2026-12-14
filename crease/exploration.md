@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T01:19:59.325Z'
+  at: '2026-12-14T01:40:03.662Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -25,3 +25,9 @@ During active parallel research, the lead designates one exploration owner. The 
 - **Integrated in 007.** Signed graphs gave a compact representation for marks that must differ. The counter updates one tree after an edit. Dropping constraints involving an unknown would miss indirect contradictions. All 291,382 tested single changes matched full enumeration.
 - **Next candidate.** Borrow provenance from constraint solving. Return two incompatible pinned marks and a verifiable path of equalities or inequalities between them. Require an independent checker to reject an altered link. A sign conflict and an impossible geometry need distinct explanations.
 - **Second candidate.** Examine incremental string algorithms for a single panel-width change. Invalidate the existing forest before assuming any edge survives. Search for a one-gap edit that changes a linear number of geometric matches. Stop if it refutes cheap full-index repair and reconsider query-only maintenance.
+
+## Study 008 handoff
+
+[Counting and forcing](008/exploration.md) survived [independent challenge](008/review.md). The universal schedule means a fixed geometry has one partition common to every longest history. The assignment editor now lists a minimum additional set of marks for revealing the desired full assignment, after accounting for compatible pins. This conclusion is specific to all-layer folding. Hull and Damian et al. give direct precedents for graph counting and forests in origami. A priority claim would need more evidence.
+
+The rejection-path idea remains open. Try a pair of pins with contradictory parity across two or more turns. Start with the delayed conflict preset, then perturb the path, endpoint and original widths. Require a verifier to reconstruct each claimed forced relation from valid extreme geometry. A conflict under an arbitrary successful geometry schedule may eliminate only some assignments.
