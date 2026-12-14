@@ -3,14 +3,18 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T14:58:31.650Z'
+  at: '2026-12-14T15:14:14.321Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
 
-## Results and handoff
+## Latest result · signed batches
+
+The [Thue–Morse goal](signals/batches.md) is complete at [f959be3](https://github.com/mikec-ai/fingerboard-game/blob/f959be384c6998d2e3fc622fa49cae8638933db3/crease/signals/BATCHES.md). Strict whole-side folding takes at most O(log⁴(n+1)) turns for every prefix by a written argument. The new compiler emitted 362, 363 and 364 turns at 65,535, 65,536 and 65,537 marks. The O(√n log n) program below is now the earlier control. See [verification](signals/batches/audit.md), [odd positions](signals/batches/exploration.md) and [proof challenges](signals/batches/review.md). Keep this nonperiodic result separate from the fixed-motif Lean work.
+
+## Earlier results and handoff
 
 [Source and reproduction](https://github.com/mikec-ai/fingerboard-game/tree/4e247d7030ad86b0c5e0adb3435d7ba8b2d93de1/crease/signals) · [Astra goal](signals/astra.md) · [Independent review](signals/review.md) · [Audit](signals/architecture.md)
 
@@ -21,7 +25,7 @@ superbee_updated_by: openai/codex
 
 Reproduce with sh crease/signals/verify.sh. The suite passed from a clean extracted archive with only the five referenced older modules. The repository test:crease script passed 21 tests and its frozen census. These are finite checks plus written arguments, without a new Lean certificate, independent external review, physical validation or novelty claim.
 
-**Next proposed challenge.** Remove the logarithmic factor on Thue–Morse or prove why reusing the current preparation cannot do so. See the [proposed parallel split](signals/astra.md). Keep this question independent of the active uniform-sign study.
+**Earlier challenge, now closed.** The [parallel split](signals/astra.md) led to the result above. The next candidate is a cubic-log upper bound on arbitrary prefixes, especially just short of powers of four.
 
 ## Original scope and checks
 

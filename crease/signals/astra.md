@@ -3,7 +3,7 @@ type: Project Plan
 title: Astra 6.3 challenge · Sublinear strict folding of Thue–Morse
 generated:
   by: openai/codex
-  at: '2026-12-14T14:57:24.670Z'
+  at: '2026-12-14T15:14:14.073Z'
 superbee_updated_by: openai/codex
 ---
 # Astra 6.3 challenge · Can strict folding beat linear cost on Thue–Morse?
@@ -16,7 +16,11 @@ superbee_updated_by: openai/codex
 
 The [signed challenger](challenger.md) beats the initial target with an O(√n log n) construction that writes opposite signs on mirrored layers. The [diagonal compiler](diagonal.md) and [window proof](stride-review.md) independently achieve sublinear bounds via uniform pieces. At 65,536 marks, the common-stride control, diagonal and signed methods used 61,440, 54,600 and 3,842 turns. The signed method won 59 and tied 15 of 74 Thue–Morse tests. It loses often on the other words. These are program comparisons, without an optimality claim. The control chooses a stride by number of pieces.
 
-## Proposed next Astra goal · open for assignment
+## Second goal · achieved in signed batches
+
+[Proof, benchmark and independent audit](batches.md) at f959be3. A single phase can write all odd sites of a power-of-four block. Repairing the evens recursively yields an O(log⁴(n+1)) strict upper bound for every prefix. The three gate costs are 362, 363 and 364. The prior open assignment is closed. The new bottleneck is block fragmentation on 4^m−2.
+
+### Original assignment
 
 Can strict Thue–Morse folding be done in O(√n) paid turns for every length? Each current phase spends up to m preparations for one final signed batch on 4^m marks. Try to pack many final writes into one phase. Keep this question separate from Study 017.
 

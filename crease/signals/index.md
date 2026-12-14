@@ -16,3 +16,7 @@
 * [Information · Counting outputs within two turns of the minimum](information.md)
 * [Review · Tight budgets, spectral edits and a failed shortcut](review.md)
 * [Signal design · Spectral ambiguity and complementary codes](design.md)
+
+# Subdirectories
+
+* [batches](batches/index.md)
