@@ -1,0 +1,67 @@
+E1 dictionary D1-D6: {'programs': 1500, 'phases': 4518, 'strict_legal': 3016, 'carried_only': 1502, 'sites': np.int64(30527)} all assertions passed
+E2 ok: for m = 1..12, {m abs units, linear readout} = interpolant of x^2 on [0,2^m]: 2^m - 1 kinks, all +2 (convex)
+E3 minimal number k of abs units (single trunk, linear readout from all layers); "-" = more than 5
+ n  lower  convex-exact convex-sign sawtooth-exact sawtooth-sign   #trunks tried
+ 1    1          1           1            1             1            1
+ 2    2          -           -            -             -            0
+ 3    2          2           2            2             2            1
+ 4    3          -           -            -             -            0
+ 5    3          3           3            3             3            1
+ 6    3          -           -            -             -            2
+ 7    3          3           3            3             3            5
+ 8    4          -           -            -             -            2
+ 9    4          4           4            4             4            6
+10    4          -           -            -             -           12
+11    4          4           4            4             4           20
+12    4          -           -            -             -           42
+13    4          4           4            4             4           50
+14    4          -           -            -             -          112
+15    4          4           4            4             4          105
+E4  minimum number of units for the all-up word M^n under three readouts
+    F = overwrite by phase (fold model) ; F_P = every unit has its own priority ; F_W = arbitrary real weights
+ n    F   F_P   F_W   seconds
+ 1    1     1     1      0.0
+ 2    2     2     2      0.0
+ 3    3     3     3      0.0
+ 4    4     4     4      0.0
+ 5    5     5     5      0.0
+ 6    6     6     6      0.0
+ 7    6     6     6      0.0
+ 8    7     7     7      0.0
+ 9    8     8     8      0.1
+10    9     8     8      0.7
+11    9     9     9      1.2
+12   10     9     9     11.9
+13   10    10    10     22.0
+witness n=10, 8 units (verified on the independent trunk simulator):
+    branch c=4 hinges c+[2, 3] weights [7.0, -1.0, -2.0]
+    branch c=7 hinges c+[2, 3] weights [7.0, 1.0, 2.0]
+    single unit at 3 weight 7.0
+    single unit at 8 weight 7.0
+witness n=12, 9 units (verified on the independent trunk simulator):
+    branch c=6 hinges c+[4, 5] weights [10.0, 2.0, -2.0]
+    branch c=7 hinges c+[2, 4, 5] weights [10.0, -1.0, 3.0, 1.0]
+    single unit at 2 weight 10.0
+    single unit at 3 weight 10.0
+E4b  all words: how often do the readouts differ?  (words up to complement)
+ n   words   F_P<F   F_W<F   F_W<F_P   first example (word, F, F_P, F_W)
+ 2       2       0       0         0     
+ 3       4       0       0         0     
+ 4       8       0       0         0     
+ 5      16       0       0         0     
+ 6      32       0       0         0     
+ 7      64       0       0         0     
+ 8     128       0       0         0     
+ 9     256       0       0         0     
+E5a  n = 2^m - 1:  trivial log2(n+1)   Theorem P   fold model m(m+1)/2   m^2/(4 log2 m)
+   m=    8        8           6           36              5
+   m=   16       16          14          136             16
+   m=   32       32          44          528             51
+   m=   64       64         150         2080            171
+   m=  128      128         536         8256            585
+   m=  256      256        1938        32896           2048
+   m= 1024     1024       25764       524800          26214
+   m= 4096     4096      348248      8390656         349525
+E5b  chain / split / count verified on 1800 (configuration, L) pairs; largest n / bound seen = 5.0e-04
+E6a ok: k fold units + 1 tap give the alternating jump pattern on sites 1..2^k, k = 1..14
+E6b ok: mass identity on 2000 random weighted ensembles

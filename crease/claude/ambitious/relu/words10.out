@@ -1,0 +1,1 @@
+n=10 words=512 F_P<F: 18  F_W<F: 18  F_W<F_P: 0  first F_P<F example (word,F,F_P,F_W): ('MMMMMMMMMM', 9, 8, 8)  first F_W<F_P example: None
