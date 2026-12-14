@@ -18,7 +18,7 @@ const steps = [
 if (process.argv.includes('--complexity')) steps.push(['complexity.mjs', true]);
 if (process.argv.includes('--controls')) steps.push(['controls.mjs', false]);
 fs.mkdirSync(path.join(here, 'out'), { recursive: true });
-const log = path.join(here, 'out', LONG ? 'run-long.txt' : 'run-quick.txt');
+const log = path.join(here, 'out', (LONG ? 'run-long' : 'run-quick') + (process.argv.includes('--controls') ? '-controls' : '') + '.txt');
 fs.writeFileSync(log, '');
 let failed = 0;
 for (const [script, takesLong] of steps) {

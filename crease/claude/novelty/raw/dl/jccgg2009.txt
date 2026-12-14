@@ -1,0 +1,126 @@
+                             Algorithmic Folding Complexity
+         Jean Cardinal∗             Erik D. Demaine†                  Martin L. Demaine??          Shinji Imahori‡
+                                   Stefan Langerman?§                      Ryuhei Uehara¶
+
+
+Abstract. How do we most quickly fold a pa-
+per strip (modeled as a line) to obtain a de-
+sired mountain-valley pattern of equidistant creases
+(viewed as a binary string)? Define the folding com-
+plexity of a mountain-valley string as the minimum                                (a) How fast can we fold this?
+number of simple folds required to construct it. We
+show that the folding complexity of a length-n uni-
+form string (all mountains or all valleys), and hence
+of a length-n pleat (alternating mountain/valley), is
+polylogarithmic in n. We also show that the max-
+imum possible folding complexity of any string of
+length n is O(n/ lg n), meeting a previously known
+lower bound.
+
+1. Introduction. What is the best way to fold an
+origami model? Origamists around the world strug-
+gle with this problem daily, searching for clever,
+more accurate, or faster folding sequences and tech-
+niques. Many advanced origami models require sub-
+stantial precreasing of a prescribed mountain–valley
+pattern (getting each crease folded slightly in the
+correct direction), and then folding all the creases
+at once. For example, in his instructional video
+for folding the MIT seal Mens et Manus in “three
+easy steps” [3], Brian Chan spends about three hours
+precreasing, then three hours folding those creases,                (b) An origami angel with many pleats, folded by
+and then four hours of artistic folding. The precreas-              Takashi Hojyo (reproduced with his kind permis-
+ing component is particularly tedious, leading us to                sion).
+a natural algorithmic problem of optimal precreas-
+ing: what is the fastest way to precrease a given                                Figure 1: Pleats.
+mountain–valley pattern? Although the standard
+method of “fold one crease, unfold, repeat” is usu-
+                                                              thereby precrease them all at once.
+ally the most accurate, it might be possible to fold
+the paper along some of the desired creases to bring             We focus here on a simple kind of one-
+several other desired creases into alignment, and             dimensional   precreasing, where the piece of paper is
+                                                              a long rectangular strip, which can be abstracted into
+   ∗ Département    d’Informatique,   Université Libre de a line segment, and the creases uniformly subdivide
+Bruxelles (ULB), CP 212, B-1050 Brussels, Belgium, the strip. A mountain-valley pattern is then simply
+{jcardin,stefan.langerman}@ulb.ac.be.
+   † Computer Science and Artificial Intelligence Laboratory, a binary string over the alphabet {M, V } (M for
+Massachusetts Institute of Technology, Cambridge, MA 02139, mountain, V for valley), which we call a mountain-
+USA. {edemaine,mdemaine}@mit.edu                              valley string. Of particular interest in origami is the
+   ‡ Graduate School of Information Science and Technology,
+                                                              pleat, which alternates M V M V M V · · · ; see Fig-
+University of Tokyo, Tokyo 113-8656, Japan. imahori@mist.i.u-
+                                                              ure 1.
+tokyo.ac.jp
+   § Maı̂tre de recherches du F.R.S.-FNRS
+   ¶ School of Information Science, Japan Advanced Institute of
+
+Science and Technology (JAIST), Ishikawa 923-1292, Japan. ue-         2. Our Results. In this paper, we develop sur-
+hara@jaist.ac.jp                                                      prisingly efficient algorithms for precreasing a
+
+
+                                                                  1
+mountain-valley string, especially the pleat.                Ito, Kiyomi, Imahori, and Uehara [7] formalized
+   First, we show how to fold a uniform mountain–            the problem and made some partial progress. On
+valley string M√  M M · · · of n mountain creases us-        the positive side, they showed how to fold any
+ing just O(lg  1+ 2
+                     n) simple fold operations. These        mountain–valley string using bn/2c + dlg(n + 1)e
+operations fold only along desired creases, and the          folds, a bound we improve on by a logarithmic fac-
+last direction that each crease gets folded is moun-         tor; and they showed how to fold the uniform string
+tain. By combining two executions of this algo-              and hence a pleat using O(nε ) folds, for any ε > 0.1
+rithm, we obtain the same bound for pleats. This             On the negative side, they showed that almost every
+folding is exponentially faster than both the stan-          mountain–valley string requires Ω(n/ lg n) folds us-
+dard folding and the best known folding of O(nε )            ing an information-theoretic argument. We tighten
+folds [7]. From a complexity-theoretic perspective,          this lower bound to prove that a lead constant fac-
+this is the first polynomial-time algorithm for pleat        tor of 1 suffices, reasonably close to our asymptot-
+folding, because the only input is the number n.             ically matching upper bound which has a lead con-
+   Second, we show how to fold an arbitrary                  stant factor of 4 + ε, for any ε > 0.
+mountain–valley string of n creases using just                  About n different mountain–valley strings of
+O(n/ lg n) folds. This algorithm is the first to beat        length n can be folded using the absolute minimum
+the straightforward n − 1 upper bound by more than           number of folds, dlg(n + 1)e. These strings are
+a constant factor, and is asymptotically optimal [7].        called paper folding sequences and have been stud-
+We effectively exploit that every string has some re-        ied much earlier [8, 4, 1].
+dundancy in it, similar to how Lempel-Ziv can com-
+press any string into O(n/ lg n) block pointers.             Acknowledgments. This work was initiated at the
+   Unfortunately, our algorithms are not about to            WAFOL’09 workshop in Brussels. We thank all the
+revolutionize pleat folding or other practical pa-           other participants, as well as Guy Louchard, for use-
+per precreasing, because they assume ideal zero-             ful discussions.
+thickness paper. In reality, folding more than a
+few layers of paper leads to some inaccuracy in              References.
+the creases, called creep in origami circles, and            [1] Jean-Paul Allouche. Sur la complexité des suites in-
+                                                                 finies. Bull. Belg. Math. Soc., 1:133–143, 1994.
+our algorithms require folding through Θ(n) layers.
+                                                             [2] Esther M. Arkin, Michael A. Bender, Erik D. De-
+Nonetheless, our results lead the way for the devel-             maine, Martin L. Demaine, Joseph S. B. Mitchell,
+opment of practical algorithms that limit the num-               Saurabh Sethia, and Steven S. Skiena. When can you
+ber k of layers that can be folded through simulta-              fold a map? Comput. Geom. Theory Appl., 29(1):23–
+neously, with speed increasing as k grows.                       46, 2004.
+   From an information-theory perspective, paper             [3] Brian Chan. The making of Mens et Manus (in
+folding offers an intriguing new definition of the al-           origami), vol. 1. http://techtv.mit.edu/
+gorithmic complexity of a binary string. The fold-               collections/chosetec/videos/,                  March
+ing complexity [7] of a mountain–valley string is                2007.
+                                                             [4] Michel Dekking, Michel Mendès France, Alf van der
+the minimum number of folds needed to construct                  Poorten. Folds! Math. Intell., 4:130–138, 173–181,
+it. Similar to how Kolmogorov complexity com-                    190–195, 1982.
+presses a string down to instructions for a Turing           [5] Erik D. Demaine and Joseph O’Rourke. Geomet-
+machine, folding complexity compresses a string                  ric Folding Algorithms. Cambridge University Press,
+down to instructions for an origamist. Unlike Kol-               2007.
+mogorov complexity, however, folding complexity              [6] Erik D. Demaine and Joseph O’Rourke. Open prob-
+is computable, though its exact computational com-               lems from CCCG 2008. In Proc. 21st Canadian Con-
+plexity (between P and EXPTIME) remains open.                    ference on Computational Geometry (CCCG’09), to
+                                                                 appear, 2009.
+We lack a specific (deterministic) string whose fold-
+                                                             [7] Tsuyoshi Ito, Masashi Kiyomi, Shinji Imahori, and
+ing complexity is asymptotically the maximum pos-                Ryuhei Uehara. Complexity of pleat folding. In
+sible. (The pleat was an early candidate, now known              Proc. 25th Workshop on Computational Geometry
+to be far from the worst case.) Nonetheless, our re-             (EuroCG’09), 53–56, 2009.
+sults shed some light on the structure of this new           [8] M. Mendès France and A. J. van der Poorten. Arith-
+measure.                                                         metic and analytic properties of paper folding se-
+                                                                 quences. Bull. Austr. Math. Soc., 24:123–131, 1981.
+
+3. Related Work. Uehara [6] posed the problem                    1 A somewhat more careful analysis shows that the same algo-
+                                                                           √
+we tackle here in August 2008. In March 2009,                rithm uses 2O( lg n lg lg n) folds.
+
+
+                                                         2
+

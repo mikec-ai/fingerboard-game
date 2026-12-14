@@ -88,5 +88,26 @@ for (let t = 0; t < (LONG ? 5000 : 1000); t++) {
   for (let h = 1; h <= n; h++) { let k = 1; while (h - k >= 1 && h + k <= n && w[h - k - 1] !== w[h + k - 1]) k++; if (got[h] !== k) { rep.fail('mirrorLimits wrong', { w, h }); break; } }
   rep.tick('mirrorLimits words');
 }
+// strip/shared.ts batch (parity-normalised memo, deepest prefix/suffix only) on 13..64 marks,
+// and strip/search.ts under its restricted policies (must be legal, and never beat the optimum)
+{
+  const { batch } = await import(ROOT + '/strip/shared.ts');
+  const { search } = await import(ROOT + '/strip/search.ts');
+  const { leftmostLargest, largest } = await import(ROOT + '/strip/policies.ts');
+  const { unitCubic, replayPlan } = await import('./lib.mjs');
+  const bat = batch();
+  for (let t = 0; t < (LONG ? 6000 : 1200); t++) {
+    const n = 13 + Math.floor(R() * 52);
+    const w = t % 3 === 0 ? unfoldStrip(R, n + 1, { unit: true }).signs : t % 3 === 1 ? randWord(R, n) : randWord(R, 4).repeat(17).slice(0, n);
+    const opt = unitCubic(w).cost(), gaps = Array(n + 1).fill(1);
+    const a = tryCall('batch', w, () => bat.solve(w).moves);
+    if (a && (a.length !== opt || !replayPlan(gaps, w, a).ok)) rep.fail('batch wrong', { w, got: a.length, want: opt });
+    for (const [name, pol] of [['leftmostLargest', leftmostLargest], ['largest', largest]]) {
+      const m = tryCall('search/' + name, w, () => search(w, pol).program().moves);
+      if (m && (m.length < opt || !replayPlan(gaps, w, m).ok)) rep.fail('restricted search illegal or below the optimum', { policy: name, w, got: m.length, opt });
+    }
+    rep.tick('batch / policy words (13..64 marks)');
+  }
+}
 const fails = rep.done();
 process.exitCode = fails.length ? 1 : 0;

@@ -1,0 +1,123 @@
+<HTML>
+<HEAD>
+  <TITLE> Jean Cardinal, Erik D. Demaine, Martin L. Demaine, Shinji Imahori, Stefan Langerman, and Ryuhei Uehara: Algorithmic Folding Complexity </TITLE>
+  <META NAME="keywords" CONTENT="Erik Demaine, paper, papers, publication, publications, research" charset="UTF-8">
+  <STYLE>BODY { font-family: 'Gentium Book Basic', Cambria, Georgia, serif; margin: 20px; }
+H1 { font-variant: small-caps; font-size: 250%; text-shadow: 2px 2px 2px #aaa; text-align: center; }
+H1 + H2 { text-align: center; }
+H1 + H2.section { text-align: left; }
+/*#663399, #6600cc*/
+A:link { color: #440099; text-decoration: none; }
+A:visited { color: #440099; text-decoration: none; }
+A:hover { background-color: #440099; color: #dacceb; }
+A:active { background-color: black; color: #dddddd; }
+.purplebox, .section { background-color: #440099; color: white;
+  padding: 1ex 1em; font-weight: bold; clear: both; }
+.purplebox { font-size: large; }
+.purplebox A:link, .section A:link { color: yellow; }
+.purplebox A:visited, .section A:visited { color: yellow; }
+.purplebox A:hover, .section A:hover { background-color: yellow; color: #440099; }
+.section { text-transform: uppercase; padding: 0.5ex 0.5em; }
+  /* border: solid; */
+  /* border-top: solid; border-bottom: solid; */
+  /* color: #663399; */
+  /* background-color: #dddddd; } */
+.small { font-size: smaller; text-transform: none; }
+.preview { margin-bottom: 1ex; clear: right; }
+.description { padding-left: 2em; }
+.stackpreview { display: inline-block; margin: 3ex 1em; padding: 4px;
+  clear: both; text-align: center; background-color: #dacceb;
+  vertical-align: top; }
+  /* margin: 2ex 0.5em; padding: 0.4ex 0.5em; */
+.stackpreview P { margin-top: 0em; }
+.stackpreview P + P, .stackpreview DIV + P { margin-bottom: 0.5em; }
+.image A IMG, .image A TABLE { border: #440099 solid 4px; position: relative; left: -4px; top: -4px; }
+.image A:hover IMG, .image A:hover TABLE { border-color: #dacceb; opacity: 0.5; }
+.image A:hover { background-color: inherit; }
+.heading { font-size: x-large; font-weight: bold; }
+.caption { font-style: italic; }
+.float { float: right; margin: 1.5ex 0em 1.5ex 1.5em; text-align: center; }
+/* rotate.js */
+.rotate-container { position: relative; }
+.rotate-me { display: none; }
+SUMMARY { cursor: pointer; }
+</STYLE>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-573ZMQW3L9"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-573ZMQW3L9');
+</script>
+
+</HEAD>
+<BODY>
+<H1> Paper by Erik D. Demaine </H1>
+<DL>
+<DT><B>Reference</B>:</DT>
+<DD> <A HREF="http://www.ulb.ac.be/di/algo/jcardin/">Jean Cardinal</A>, <A HREF="http://erikdemaine.org/">Erik D. Demaine</A>, <A HREF="http://martindemaine.org/">Martin L. Demaine</A>, <A HREF="http://www.simplex.t.u-tokyo.ac.jp/~imahori/">Shinji Imahori</A>, <A HREF="https://algo.ulb.be/sl/">Stefan Langerman</A>, and <A HREF="http://www.jaist.ac.jp/~uehara/index-e.html">Ryuhei Uehara</A>, &ldquo;Algorithmic Folding Complexity&rdquo;, in <I>Proceedings of the 20th Annual International Symposium on Algorithms and Computation (<A HREF="http://theory.utdallas.edu/ISAAC2009/">ISAAC 2009</A>)</I>, <A HREF="http://www.springer.de/comp/lncs/">Lecture Notes in Computer Science</A>, volume 5878, Hawaii, USA, December 16&ndash;18, 2009, pages 452&ndash;461. 
+<details><summary>BibTeX</summary><pre>@InProceedings{PleatFolding_ISAAC2009,
+  AUTHOR        = {Jean Cardinal and Erik D. Demaine and Martin L. Demaine and
+                   Shinji Imahori and Stefan Langerman and Ryuhei Uehara},
+  TITLE         = {Algorithmic Folding Complexity},
+  BOOKTITLE     = {Proceedings of the 20th Annual International Symposium on
+                   Algorithms and Computation (ISAAC 2009)},
+  bookurl       = {http://theory.utdallas.edu/ISAAC2009/},
+  SERIES        = {Lecture Notes in Computer Science},
+  seriesurl     = {http://www.springer.de/comp/lncs/},
+  VOLUME        = 5878,
+  ADDRESS       = {Hawaii, USA},
+  MONTH         = {December 16--18},
+  YEAR          = 2009,
+  PAGES         = {452--461},
+
+  doi           = {https://dx.doi.org/10.1007/978-3-642-10631-6_47},
+  dblp          = {https://dblp.org/rec/conf/isaac/CardinalDDILU09},
+  comments      = {This paper is also available from &lt;A HREF=&quot;http://dx.doi.org/10.1007/978-3-642-10631-6_47&quot;&gt;SpringerLink&lt;/A&gt;.},
+  replaces      = {PleatFolding_JCCGG2009},
+  papers        = {PleatFolding_GC; PleatFolding_JCCGG2009},
+}
+</pre></details>
+</DD> <P>
+<DT><B>Abstract</B>:</DT> <DD>
+How do we most quickly fold a paper strip (modeled as a line) to obtain a
+desired mountain-valley pattern of equidistant creases (viewed as a binary
+string)?  Define the <I>folding complexity</I> of a mountain-valley string as
+the minimum number of simple folds required to construct it.  We show that the
+folding complexity of a length-<I>n</I> <I>uniform</I> string (all mountains
+or all valleys), and hence of a length-<I>n</I> <I>pleat</I> (alternating
+mountain/valley), is polylogarithmic in&nbsp;<I>n</I>.  We also show that the
+maximum possible folding complexity of any string of length <I>n</I> is
+<I>O</I>(<I>n</I>/lg&nbsp;<I>n</I>), meeting a previously known lower bound.
+</DD> <P>
+<DT><B>Comments</B>:</DT>
+<DD> This paper is also available from <A HREF="http://dx.doi.org/10.1007/978-3-642-10631-6_47">SpringerLink</A>. </DD> <P>
+<DT><B>Availability</B>:
+<DD> The paper is available in <A HREF="paper.pdf">PDF</A>&nbsp;(441k).</DD>
+<DD> See <a href="../../formats.html">information on file formats</a>.</DD>
+<DD>[<A HREF="http://scholar.google.com/scholar?q=allintitle%3A%22Algorithmic+Folding+Complexity%22+author%3ACardinal+author%3ADemaine+author%3ADemaine+author%3AImahori+author%3ALangerman+author%3AUehara&ie=UTF-8&oe=UTF-8&hl=en&btnG=Search">Google Scholar search</A>]</DD>
+<P>
+<DT><B>Related papers</B>:</DT>
+<DD> <A HREF="../../papers/PleatFolding_GC">PleatFolding_GC</A> (Algorithmic Folding Complexity) </DD>
+<DD> <A HREF="../../papers/PleatFolding_JCCGG2009">PleatFolding_JCCGG2009</A> (Algorithmic Folding Complexity) </DD>
+<P>
+</DL>
+<HR>
+See also other <A HREF="../../papers/">papers</A> by <A HREF="../../">Erik Demaine</A>.
+<HR>
+
+<I>
+These pages are generated automagically from a
+<A HREF="../edemaine.bib">BibTeX</A> file.
+<BR>
+
+
+Last updated November 16, 2026 by
+<A HREF="../../">Erik Demaine</A>.
+<!--You are the-->
+<!--config errmsg="<I>n</I>th visitor for some <I>n</I>." -->
+<!--include virtual="/cgi-bin/cgiwrap/~eddemain/ecounter.cgi"-->
+
+</BODY>
+</HTML>

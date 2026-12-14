@@ -1,0 +1,8 @@
+ok   selftest.mjs               0.8s  
+ok   claims.mjs                 0.4s  
+ok   lemma-spacing.mjs         18.8s  
+ok   diff-fixed.mjs           343.3s  
+ok   diff-mixed.mjs            67.9s  
+ok   diff-cuts.mjs             82.9s  
+ok   diff-repair.mjs            2.7s  
+ok   diff-shortmixed.mjs      145.1s  

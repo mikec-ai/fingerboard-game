@@ -1,0 +1,606 @@
+     Title         じゃばら折りの一般化とその複雑さの研究
+
+
+
+
+   Author(s)       上原, 隆平
+
+
+
+  Description      ERATOセミナ2010 : No.10. 2010年8月4日
+
+
+
+    Relation       2010年度科学技術振興機構ERATO湊離散構造処理系プロジェクト講究録. p.67-73.
+
+
+
+
+   Issue Date      2011-06
+
+
+
+    Doc URL        https://hdl.handle.net/2115/48475
+
+
+
+      Type         conference presentation
+
+
+
+
+File Information   10_all.pdf
+
+
+
+
+                   Hokkaido University Collection of Scholarly and Academic Papers : HUSCAP
+            ERATO セミナ 2010 - No. 10
+じゃばら折りの一般化とその複雑さの研究
+
+                        上原隆平
+            北陸先端科学技術大学院大学 准教授
+
+                        2010/8/4
+
+                          概要
+
+ 日本での折紙の研究は，数学的な観点からの研究が先行してきた．しかし Lang，
+Domain，O’Rourke といった研究者の活躍により，最近 computational origami とい
+う言葉が市民権を得つつある．しかし理論計算機科学としての枠組みは，まだまだ
+未整備である．折紙を計算機科学の対象としたときの単純なモデルとは何だろうか．
+ここではごく単純な折紙モデルとして，次のものを考える．入力として与えられる
+のは，長さ n+1 の紙と，長さ n の M,V 上の文字列である．ここで M は山折り，V
+は谷折りを意味している．つまり長さ n+1 の紙の上に，等間隔に山/谷が指定されて
+いる．この文字列にしたがって紙を折る問題を考える．まず時間計算量に対しては，
+折りの回数が自然に対応すると考えることができる．この観点から，じゃばら折り
+とその一般化に対して，講演者らは，ほぼ最適な折りアルゴリズムを設計した．では
+領域計算量に対応する概念は何だろうか．これに対してはみんなが合意する概念は
+存在しない．講演者は，折り目に挟まる紙の枚数を基準として提案し，これに関する
+最適化問題を研究している．部分的な解は得られているものの，まだ残された研究
+課題の方が多いのが実状である．
+
+
+
+
+                           67
+                                                2010年度 ERATO湊離散構造処理系プロジェクト講究録
+
+
+
+
+                                                                                          Belgium                          JAIST
+
+
+
+                                                                                                                                                           Waterloo
+
+
+                                                                                                                                                      MIT
+                                                                                    Nagoya
+                                                                                                                                      NII
+
+
+
+                                                         Ryuhei Uehara                                                                       Ryuhei Uehara
+                                                                  JAIST          • Ryuhei Uehara: On Stretch Minimization Problem on Unit Strip Paper,
+                                                     uehara@jaist.ac.jp            22nd Canadian Conference on   Computational Geometry (CCCG 2010) ,
+                                                                                                                      p
+                                                                                   Canada, 2010/8/9-11.
+                                         http://www.jaist.ac.jp/~uehara
+                                                                                 • Ryuhei Uehara: Stretch Minimization Problem of a Strip Paper, 5th
+                                   or, ask        with “uehara origami”            International Conference on Origami in Science, Mathematics and
+                                                                                                                  g
+                                                                                   Education (5OSME), Singapore, 2010/7/13-17.
+                                                                                 • Jean Cardinal, Erik D. Demaine, Martin L. Demaine, Shinji Imahori,
+                                                                                   Tsuyoshi Ito, Masashi Kiyomi, Stefan Langerman, Ryuhei Uehara, and
+                                                                                   Takeaki Uno: Algorithmic Folding Complexity, Graphs and Combinatorics,
+                                                                                   accepted, 2010. (ISAAC 2009)
+                                                                   1/33                                                                                         2/33
+
+
+
+
+                  http://www.jaist.ac.jp/~uehara/etc/origami/                                         http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+Background story…
+   k                                                                              • Pleat folding = 1D Origami
+                                                                 Kawasaki
+ At 4th Japan Meeting on O i
+                           rigami in S i
+                                      cience,                       Rose                                                          Alternating foldings of
+  Mathematics, and Education, 2008/6/22,                                                                                             Mountain and Valley
+       Toshikazu Kawasaki, a mathematician and                                                                                   Basic tool of O i
+                                                                                                                                                  rigami
+        designer of Kawasaki rose, said that                                                                                      Many applications
+         “For a mathematician, it is OK if solution i
+                                                   exists.”                                                                      ¾   E t
+                                                                                                                                       xtension to General
+                                                                                                                                     Patterns and consider
+       A computer scientist, or I, cannot agree;
+                                                                                                                                     its complexity…
+            how to find the solution
+            the cost to find/construct the solution
+                  Goodness … good algorithm
+                  Hardness … computational complexity
+                                                                                                                Quite
+   Is there any good problem just about                                                                        p
+                                                                                                              Important!!
+      computational cost??                                                                                                                      Tokyo
+                                                                                                                                                              JAIST Bus
+                                                                                                   Erik Demaine@5OSME                           Monorail
+                                                                   3/33                                                                                         4/33
+
+
+
+
+                  http://www.jaist.ac.jp/~uehara/etc/origami/                                         http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+• Complexity of f ld
+                 olding(?)                                                        • Complexity of f ld
+                                                                                                   olding(?)
+From the viewpoint of Computer Science                                              From the viewpoint of Computer Science
+ Two resources of a computation model;                                              Two resources of Origami model?
+   1.       time: the number of steps of operations                                       1.   time…the number of foldings (operations)
+   2.       space: the number of memory cells required                                             J. Cardinal, E. D. Demaine, M. L. Demaine, S. Imahori, T.
+                                                                                                    Ito, M. Kiyomi, S. Langerman, R. Uehara, and T. Uno:
+            to compute                                                                              Algorithmic Folding Complexity, Graphs and Combinatorics,
+                                                                                                    2010.
+                                                                                          2.   space…minimization of “stretch” that is
+                                                                                               the number of papers between two hinged papers
+                                                                                               •    R. Uehara: On Stretch Minimization Problem on Unit Strip
+                                                                                                    Paper, CCCG 2010, Canada, 2010/8/9-11.
+                                                                                      ?
+                                                                                               •    R. Uehara: Stretch Minimization Problem of a Strip Paper,
+                                                                                                    5OSME, Singapore, 2010/7/13-17.
+
+                                                                   5/33                                                                                         6/33
+
+
+
+
+                                                                            68
+           http://www.jaist.ac.jp/~uehara/etc/origami/                                http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+New open problem                                                           New open problem
+      Least stretch folding problem                                             Simple non-trivial example
+       Input: Paper of length n+1 and sЩ{M, V}n                                   Input: MMVMMVMVVVV
+                                                                                              M       M       V       M       M       V       M       V       V        V        V
+       Output: folded paper according to s
+                                                                                          1       2       3       4       5       6       7       8       9       10       11       12
+       Goal: Find a good folded state with few stretch                            The number of feasible folded states䋺100
+         At each crease, the number of papers                                    Goal: Find a good folded state with few stretch
+          between the papers hinged at the crease is
+                                                                                     The unique solution having min. max. value 3
+          stretch.
+                                                                                      [5|4|3|6|7|1|2|8|10|12|11|9]
+         Two minimization problems;
+                                                                                                                                                                                         total=13
+           minimize maximum
+           minimize total (=average)                                                The unique solution having min. total value 11
+                                                                                      [ | | | | | |
+                                                                                       5|4|3|1|2|6|7|8|10|12|11|9]
+           It seems simple,                  No!!
+              … so easy??
+                                                              7/33                                                                                                                           8/33
+
+
+
+
+           http://www.jaist.ac.jp/~uehara/etc/origami/                                http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+New open problem                                                           Least stretch f ld
+                                                                                          olding problem
+      Least stretch folding problem                                          Open problem䋺
+       Input: Paper of length n+1 and sЩ{M, V}n                                   Tractable/Intractable?
+       Output: folded paper according to s                                           &(-hard?
+                                                                                    Poly-time solvable by Dynamic Programming?
+       Goal: Find a good folded state with few stretch
+                                                                                  … up to now, I have no answer to this question ;-)
+          Two minimization problems; max/total(average)
+          A few facts;
+                                                                                     Then, exhaust search technique, that produces all
+              a pattern has a unique folded state iff it is pleats
+                                                                                      possible f ldi
+                                                                                                olding ways, works?
+              solutions of {min max} and {min total} are
+                                                                                                                                                                  average?
+               different depending on a crease pattern.
+              there is a pattern having exponential
+                            tt                                              exponential
+                                                                                                                                                                                    pleats
+               combinations                                                 pattern
+           MV MV MV MV MV                V MV MV MV MV M
+                                                                                                              No!!
+                                                              9/33                                                                                                                           10/33
+
+
+
+
+           http://www.jaist.ac.jp/~uehara/etc/origami/                                http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+Least stretch f ld
+               olding problem                                              Least stretch f ld
+                                                                                          olding problem
+      Partial answers;                                                      1.   Average number of folding ways for a
+  1.    The number of folding ways for a random                                   random pattern = f(n)/2n, where
+        pattern                                                                   f(n) = # of folding ways (or folded states) of a paper of
+          (1.65n) by experiments                                                    length n+1 (summation for all possible patterns)
+          (1.53n) and O(2n) by theoretical
+             (                               lower/upper bounds
+                                                  /
+           … so a naïve program runs veeeerrrrrry slow.
+                                                                                   I give some bounds of f(n):
+       [Note]                                                                         “The On-Line Encyclopedia of Integer Sequences”
+       These results are based on enumeration & rough
+                                                                                      tells us up to n=28 (by enumeration);
+           counting, described hereafter…                                             f( )
+                                                                                        n)䌾(3.3n).
+                                                                                      I have upper/lower bounds;
+                                                                                         upper bound: f( )
+                                                                                          pp            n)=O(4n)
+                                                                                         lower bound: f(n)=(3.07n)
+                                                              11/33                                                                                                                          12/33
+
+
+
+
+                                                                      69
+           http://www.jaist.ac.jp/~uehara/etc/origami/                                          http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+Least stretch f ld
+               olding problem                                                       Least stretch f ld
+                                                                                                   olding problem
+   Upper bound f(n)=O(4n) comes from                                                Lower bound f(n)=(3.07n).
+    the Catalan number.                                                               [Proof] We consider “folding of the last k+1 unit papers”;
+                                                                                                                                        k+1
+  [Proof] If the paper of length n+1 is folded,
+            the crease points should be nested.
+
+                  No way!!
+                                                         Combination of n/2            We let
+                                                         pairs of ()䋽
+                             Nest       䋨䋨䋩䋨䋩䋩䋨䋨䋩䋨䋨䋩䋩䋩
+                                                         Catalan Number Cn/2           • f(n): the number of folding ways of length n+1
+                                                                                       • g(k): the number of folding ways of length k+1 s.t.
+                                                                㬍
+                                                         Combination of n/2                    the leftmost endpoint is not covered
+                                                                                                                        n
+                             Nest       䍃䋨䋨䋩䋨䋩䋨䋩䋩䋨䋨䍃䋩䋩   pairs of ()䋽                  Then, we have f (n) t ( g (k )) k 1 g (k )1/( k 1) n
+                                                         Catalan Number Cn/2
+
+                                                                       13/33                                                                           14/33
+
+
+
+
+           http://www.jaist.ac.jp/~uehara/etc/origami/                                          http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+Least stretch f ld
+               olding problem                                                       Open problem and Future work
+                                                                                       Least stretch folding problem䋺
+ Lower bound f(n)=(3.07n).
+                                                                                           Tractable/Intractable?                   Hiro Ito gives hardness
+  [Proof] We consider “folding of the last k+1 unit papers”;                                   &(-hard?                               proof?
+
+   g(k): the number of folding ways of length k+1 s.t.                                         Poly-time solvable by Dynamic Programming?
+                                                                                               Fixed parameter tractable for “stretch҇k”?
+         the leftmost    endpoint is not covered
+                             p
+      = “the number of ways a semi-infinite directed curve                                 What is the most complex   pattern of M/V that
+                                                                                                                         tt
+                                                                                            has the most feasible folded states?
+          can cross a straight line k times”,
+   A000682 in “The On-Line E                 nteger Sequences”.
+                             ncyclopedia of I t
+                                 l                                                        Extension to…
+   From that site, we have g(43)=830776205506531894760.                                    non-unit length (operation-restricted linkage)
+   Thus, by            n
+                                  n                                                        2D (a kind of map folding)
+                                             1/( k 1)
+               f (n) t ( g (k )) k 1   g (k )
+                                                                                          What “space complexity” of Origami is?
+   we have the lower bound.
+                                                          also obtained                    area for folding?
+                                                         by enumeration
+                                                                       15/33                                                                           16/33
+
+
+
+
+           http://www.jaist.ac.jp/~uehara/etc/origami/                                          http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+Open problem and Future work                                                        Universal h
+                                                                                             theorem:
+   Ext. of Least stretch folding problem䋺                                            Universal theorem of unit length folding in
+      non-unit length                                                                 a simple folding model;
+          First of all, there is a pattern that cannot be folded;                      Input: a folded state of a paper strip of length
+                                                                                         n+1 to unit length
+                                                                                        Question: Is it foldable on a suitable set of
+                                                                                         operations?
+      revisit unit length paper…                                                                                                       (a)
+                                                                                        Simple folding model
+          For any pattern, can it be folded?
+              “Yes”; by repeating “end-fold”                                                                                                             (b)
+          For any “folded state” of length 1, can it be folded?
+                                                                                           1.   (from flat state)
+              If you ll
+                       allow any f ldi
+                                  olding, it is “Yes” by
+                                                                                           2.   pick up a point                                           (c)
+                   unlocked linkage in 2D … reverse of bloom
+                                                                                           3.   valley fold most inner
+                   universal theorem … adding many creases                                     layers
+              Is it “Yes” under simpler/reasonable model????                              4.   to flat state                                             (d)
+                                                                       17/33                                                                           18/33
+
+
+
+
+                                                                               70
+                 http://www.jaist.ac.jp/~uehara/etc/origami/                                        http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+  Universal h
+           theorem of l k
+                       inkage…                                                             Universal h
+                                                                                                    theorem of l k
+                                                                                                                inkage…
+     Universal theorem of unit length folding in a                                         [Theorem] For a strip of paper, any unit-length flat
+        simple folding model;                                                                 folded state can be made by a sequence of
+         Any flat folded state of unit length can be made by a                                simple foldings
+          sequence of simple foldings of length at most 2n.                                 [Proof]
+     Related results;                                                                        Key idea 1: P can be folded from a strip paper iff
+           Any M/V pattern can be flat folded by repeating                                   P can be unfolded to flat strip paper by reversing.
+            “end-folding”                                                                     So we show that any folded state P can be
+           If the creases are not                                                            unfolded to flat by at most 2n simple unfoldings.
+            unit-length, some folded state                                                    [Phase 1] unveil the endpoint
+            cannot be f ld
+                        olded by i simple f ldi
+                                           oldings:                                             unveil the covered endpoint and make it appear
+                                                                                                                       d
+           If “any folding” is allowed, “Yes” even in non-unit                               [Phase 2] peal the paper from the endpoint
+            length                                                                             unfold and extend the last flat part
+               comes from “no locked linkage in 2D”!!
+                                                                            19/33                                                                             20/33
+
+
+
+
+                 http://www.jaist.ac.jp/~uehara/etc/origami/                                        http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+  Universal h
+           theorem of l k
+                       inkage…                                                             Universal h
+                                                                                                    theorem of l k
+                                                                                                                inkage…
+    [Proof]                                                                                 Open:
+        [Phase 1] unveil the covered endpoint
+                                                                                             The number of unfolding can be n?
+         while we cannot see the  endpoint, unfold the paper to
+                                       p
+           expose the covered paper close to the endpoint.
+         after at most n unfoldings, we can see the endpoint.
+                                                                                             Characterization of “non-unfoldable”
+        [Phase 2] peal the paper from the endpoint                                            (non-unit length) origami by simple
+         unfold and extend the last flat part that contains the                              ( )
+                                                                                               un)folding.
+           endpoint.
+         after at most n unfoldings, we obtain the flat paper.
+                                                                                             In simple folding model, no locked flat
+        [Note] At Phase 1, some new creases can be made by an                                 tree in 2D if edges are unit length?
+          “unfolding”. Hence the total number of “unfolding”
+          cannot be bounded by n.
+                                                                            21/33                                                                             22/33
+
+
+
+
+                 http://www.jaist.ac.jp/~uehara/etc/origami/                                        http://www.jaist.ac.jp/~uehara/etc/origami/
+  Let’s turn to                                                                                                                           Repeating o
+                                                                                                                                            epeat     “folding in
+  the folding complexity of pleat folding                                                  Pleat f ld
+                                                                                            l     olding                                  half” is the best way
+                                                                                                                                         to make many creases.
+                                         Repeating of mountain                             Pleat folding (in 1D)
+                                          and valley foldings
+                                         Basic operation in some
+                                          origami                                                  • Naïve algorithm: n time folding is a trivial solution
+                                         Many applications                                        • We have to fold at least log n times to make n creases
+
+                                                                                                   • More efficient ways…?
+                                                                                                                      y
+                                                                                                   • General Mountain/Valley pattern?
+
+                                                                                                                    • proposed at Open Problem Session
+                                                                                                                      on CCCG 2008 by R. Uehara.
+                                                                                                                    • T. Ito, M. Kiyomi, S. Imahori, and
+     Fold and…                                                                                                        R. Uehara: “Complexity of pleats folding”,
+                     steam                                                                                            EuroCG 2009…
+                                                      Tokyo Monorail   Bus to JAIST
+http://km-sewing.seesaa.net/article/60694279.html                           23/33                                                                             24/33
+
+
+
+
+                                                                                      71
+               http://www.jaist.ac.jp/~uehara/etc/origami/                                   http://www.jaist.ac.jp/~uehara/etc/origami/
+
+                                                     Model䋺
+• Complexity of l
+               Pleat ld
+                    Folding
+                        Paper has 0 thickness
+                                                                              • Complexity of l
+                                                                                             Pleat ld
+                                                                                                  Folding
+[Main Motivation] Do we have to make n foldings                               [Next Motivation] What about general pleat folding
+to make a pleat folding with n creases??                                      problem for a given M/V pattern of length n?
+
+1.    The answer is “No”!                                                            Any pattern can be made by «¬n/2»¼  ª«lognº» foldings
+                                   «n/2»¼  ª«lognº» foldings
+       Any pattern can be made by ¬                                          1.    Upper bound:
+                                                                                                                                 n    § n ·
+                                                                                    Any M/V pattern can be folded by (4H)          o¨    ¸ foldings
+2.    Can we make a pleat folding in o(n) foldings?                                                                                logn     © logn ¹
+         Yes!! …it can be folded in O(log2 n) foldings.
+                                                                              2.    Lower bound:
+                                                                                                                                             n
+                                                                                    Almost all mountain/valley patterns q
+                                                                                                                       require                    foldings
+ 3.   Lower bound; log n                                                                                                                   3logn
+         (log2 n/loglog n) lower bound for pleat folding!!
+                                                                              [Note] Ordinary pleat folding is exceptionally easy pattern!
+
+
+                                                                 25/33                                                                                     26/33
+
+
+
+
+               http://www.jaist.ac.jp/~uehara/etc/origami/                                   http://www.jaist.ac.jp/~uehara/etc/origami/
+
+          Difficulty/Interest come from two kinds of Parities:
+          • “Face/back” d t
+• Def: Unit ld
+           Folding Problemetermined by layers
+          • Stackable points having the same parity                           • Upper bound of Unit FP (1)
+      Input: Paper of length n+1 and a string s in {M, V}n                            Any pattern can be made by «¬n/2»¼  ª«lognº» foldings
+      Output: Well-creased paper according to s at regular                          1. M/V fold at center point according to the assignment
+         intervals.
+                                                                                    2. Check the center point of the folded paper, and count the
+      Basic operations
+         1. Flat {mountain/valley} fold {  all/some} p p
+                                              /       apers at an
+                                                                                       number of Ms and Vs (we have to take care that odd depth
+             integer point (= simple folding)                                          papers are reversed)
+         2. Unfold {all/rewind/any} crease points (= reverse of                     3. M/V fold at center point taking majority
+            simple foldings)                                                        4. Repeat steps 2 and 3
+      Rules
+                                                                                    5. Unfold all (cf. on any model)
+         1. Each crease point remembers the last folded direction
+         2. Paper is rigid except those crease points                               6. Fix all incorrect crease points one by one
+
+      Goal: Minimize the number of folding operations                              Steps 1~4 require log n and step 6 requires n/2 foldings
+      Note: We ignore the cost of unfoldings
+                                                                 27/33                                                                                     28/33
+
+
+
+
+               http://www.jaist.ac.jp/~uehara/etc/origami/                                   http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+Upper bound of Pleat F ldi
+                      olding(1)                                               Mountain folding in log2 n foldings
+                                                                               Step 1;
+ [Observation]
+                                                                                     1.   Fold in half until it becomes of length [vvv] (log n-2 foldings)
+  If f(n) foldings achieve n mountain foldings,                                      2.   Mountain fold 3 times and btobtain [MMM]
+  n pleat foldings can be achieved by 2 f(n/2) foldings.                             3.   Unfold; vMMMvvvvvMMMvvvvvMMMvvvvvMMMvvvvv…
+                                                                               Step 2;                                                                 [MvvvvvM]
+                                                                                     1.   Fold in half until all “vvvvv”s are piled up (log n-3 foldings)
+      The following strategy works;
+                                                                                     2.   Mountain fold 5 times [MMMMMMM], and unfold
+       Make f(n/2) mountain foldings at odd points;                                 3.   vMvMMMMMMMvMvvvvvMvMMMMMMMvMvvvvvMvM
+       Reverse the paper;                                                     Step 3; Repeat step 2 until just one “vvvvv” remains
+       Make f(n/2) mountain foldings at even points.                                     vMvMMMvMMMvMMMMMMMvMMMvMMMvMvvvvvMvM
+                                                                               Step 4; Mountain fold all irregular vs step by step.
+                             We will consider the
+                                                                                      • #iterations of Steps 2~3; log n
+                         “mountain folding problem”                                                                          #f ldi        otal~ (log n)2
+                                                                                                                               oldings in t t
+                                                                                      • #valleys at step 4; log n
+
+                                                                 29/33                                                                                     30/33
+
+
+
+
+                                                                         72
+              http://www.jaist.ac.jp/~uehara/etc/origami/                                                http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+• Lower bound of Unit FP                                                                    Any pattern can be folded in cn/log n foldings
+                                                                                                                Select u
+                                                                                                                      suitable b
+[Thm] Almost all patterns but o(2n) exceptions require                                                          depending on n.
+    (n/log n) foldings.                                                                     Prelim.                                                      b     b    b        b
+                                             {surface/reverse}㬍{front/back}
+                                                                                             •    Split into chunks of size b;
+[Proof] A simple counting argument:                                                                                                      want to fold “       “s
+                                                                                                 1.   Each chunk is small and
+     # patterns with n creases > 2n/4 = 2n-2                                                         easy to fold                                            pile            s
+     # patterns after k foldings <                                                              2.   #kinds of different bs are
+                                                                                                      not so big
+       (2㬍n)㬍(n+1)㬍(2㬍n)㬍(n+1)㬍…㬍(n+1)㬍(2㬍n)                                                                                             OK            NOK               OK
+ M/V
+                                                           <(2n(n+1))k
+                                                             ( (                             Main alg.
+          Position
+           os               Possible u o
+                             oss      nfoldings
+                                                                                             •    For each possible b                          Half chunks are done!
+     We cannot fold most patterns after at most k foldings if
+                                      k                                                          1.   pile the chunks of pattern
+                                     ¦ (2n(n  1)) d (2n(n  1)  1)  2
+                                                   i                  k       n2                     b and mountain fold them            Fold NOK        s again
+        Letting                      i 0                                                        2.   fix the reverse chunks
+                                                                                                                                        Repeat for all chunks
+                             § n ·                                                               3.   fix the boundaries
+                 n t 2, k            ¸ we have (2n(n  1)  1)       o(2n )
+                                                               k
+                            O¨
+                             © log n ¹                                                                                                        Analysis is omitted
+
+                                                                               31/33                                                                                     32/33
+
+
+
+
+              http://www.jaist.ac.jp/~uehara/etc/origami/
+
+
+
+• Open Problems
+          bl
+    Pleat f ldi
+            oldings
+        Make upper bound O(log2 n) and lower bound (log2 n /loglog n)
+         closer
+    “Almost all patterns are difficult”, but…
+        No explicit M/V pattern that requires (cn/log n) foldings
+    When “unfolding cost” is counted in…
+        Minimize #foldings + #unfoldings
+
+
+
+
+                                                                               33/33
+
+
+
+
+                                                                                       73
+

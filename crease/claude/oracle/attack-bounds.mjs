@@ -66,5 +66,18 @@ for (let t = 0; t < (LONG ? 2000000 : 200000); t++) {
   checkWord(w, T, R);
   rep.tick('random unfoldings, T 3..11');
 }
+// Monotonicity: freeing a pin must never raise a lower bound (if it did, soundness on
+// fixed words would not carry over to mixed words). Random single-pin releases.
+for (let t = 0; t < (LONG ? 3000000 : 300000); t++) {
+  const n = 1 + Math.floor(R() * (t % 5 === 0 ? 300 : 40));
+  let w = '';
+  const alpha = ['MV', 'MV?', 'MMMV?', 'MV????'][t % 4];
+  for (let i = 0; i < n; i++) w += alpha[Math.floor(R() * alpha.length)];
+  const i = Math.floor(R() * n);
+  if (w[i] === '?') continue;
+  const q = w.slice(0, i) + '?' + w.slice(i + 1);
+  for (const [name, f] of Object.entries(bounds)) if (f(q) > f(w)) rep.fail('bound rises when a pin is freed', { bound: name, pinned: w, freed: q, before: f(w), after: f(q) });
+  rep.tick('pin releases (bound monotonicity)');
+}
 const fails = rep.done();
 process.exitCode = fails.length ? 1 : 0;

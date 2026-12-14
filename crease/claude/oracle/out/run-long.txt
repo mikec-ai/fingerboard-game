@@ -1,0 +1,89 @@
+### selftest.mjs  (0.8s, exit 0)
+selftest ok: 24 hand-worked, 3536 unit words, 22143 width words, 3000 random
+
+### claims.mjs  (0.4s, exit 0)
+claims ok: 18 README statements reproduced by the independent oracle
+
+### lemma-spacing.mjs --long  (18.8s, exit 0)
+n=2: max total radius 2 (1.00 n, 1.00 n log2 n)
+n=3: max total radius 4 (1.33 n, 0.84 n log2 n)
+n=4: max total radius 6 (1.50 n, 0.75 n log2 n)
+n=5: max total radius 8 (1.60 n, 0.69 n log2 n)
+n=6: max total radius 10 (1.67 n, 0.64 n log2 n)
+n=7: max total radius 13 (1.86 n, 0.66 n log2 n)
+n=8: max total radius 16 (2.00 n, 0.67 n log2 n)
+n=9: max total radius 19 (2.11 n, 0.67 n log2 n)
+n=10: max total radius 22 (2.20 n, 0.66 n log2 n)
+n=11: max total radius 25 (2.27 n, 0.66 n log2 n)
+n=12: max total radius 28 (2.33 n, 0.65 n log2 n)
+n=13: max total radius 31 (2.38 n, 0.64 n log2 n)
+n=14: max total radius 34 (2.43 n, 0.64 n log2 n)
+n=15: max total radius 38 (2.53 n, 0.65 n log2 n)
+n=16: max total radius 41 (2.56 n, 0.64 n log2 n)
+n=17: max total radius 45 (2.65 n, 0.65 n log2 n)
+n=18: max total radius 49 (2.72 n, 0.65 n log2 n)
+n=19: max total radius 53 (2.79 n, 0.66 n log2 n)
+n=20: max total radius 56 (2.80 n, 0.65 n log2 n)
+n=21: max total radius 60 (2.86 n, 0.65 n log2 n)
+n=22: max total radius 64 (2.91 n, 0.65 n log2 n)
+n=23: max total radius 68 (2.96 n, 0.65 n log2 n)
+n=24: max total radius 72 (3.00 n, 0.65 n log2 n)
+most centres with radius > b in any window of b marks: 2 (claim: at most 2)
+
+### diff-fixed.mjs --long  (343.3s, exit 0)
+== fixed-sign shortest program (long)
+   reference DP validated, unit words: 65534
+   reference DP validated, width strips: 68950
+   unit solver runs: 1841042
+   exhaustive unit words (1..17 marks; all sparse thresholds through 12): 262142
+   search openings words: 8190
+   long unit words vs cubic DP (15..2049 marks): 22074
+   random-length unit words vs cubic DP (14..133 marks): 6000
+   shortestAssigned strips: 208445
+   shortestIndex cuts: 2265587
+   exhaustive width strips vs vertex oracle (N<=8; widths 1..3 through 7 panels, 1..2 at 8): 200729
+   random width strips vs interval DP (N 2..121): 6000
+   bigint / near-2^53 twins: 858
+
+### diff-mixed.mjs --long  (67.9s, exit 0)
+== mixed decision / schedule / exponent (long)
+   solver runs: 37212830
+   common-schedule replays: 3981222
+   exhaustive strips (plan [[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,2],[9,2],[5,5],[6,4]]): 6961170
+   exhaustive unit mixed words: 797160
+   minimumPins targets: 15845
+   assignment edits: 58920
+   medium strips (N 9..88, <=10 free marks) vs enumerated interval DP: 2500
+   long-strip replays: 750
+   long pinned strips vs interval DP: 24
+   long strips cross-compared: 150
+
+### diff-cuts.mjs --long  (82.9s, exit 0)
+== cut indices (long)
+   cut queries: 199448076
+   fixed strips through cutIndex: 414569
+   exhaustive strips through mixedIndex (plan [[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,2],[9,2],[5,5],[6,4]]): 4441746
+   priced cut queries: 14779983
+   exhaustive unit mixed words: 265719
+   medium strips (N 11..129, <=7 free marks): 400
+   pinned strips (N 2..301) through both indices: 300
+
+### diff-repair.mjs --long  (2.7s, exit 0)
+== repair and peak load (long)
+   repair states checked: 166009
+   repair geometries: 4049
+   peak strips checked: 40332
+
+### diff-shortmixed.mjs --long  (145.1s, exit 0)
+   [info] capacityBound tight on 12663731 of 21523359 unit words
+== shortest mixed program and lower bounds (long)
+   unit words: quotient invariance + projection recurrence (1..12 marks): 797160
+   width strips: quotient invariance + projection recurrence: 1793610
+   unit words with all bounds checked (1..15 marks): 21523359
+   shortestMixed runs: 14389765
+   unit mixed words (all 12 option sets through 11 marks, defaults through 13): 2391483
+   width strips (plan [[1,3],[2,3],[3,3],[4,3],[5,3],[6,3],[7,3],[8,2],[9,2],[5,5]]): 1672554
+   random strips, 9..16 marks, vs vertex oracle: 6000
+   strips with 17..40 marks: twelve option sets cross-checked: 19990
+   skipped as too slow for the plain search: 10
+

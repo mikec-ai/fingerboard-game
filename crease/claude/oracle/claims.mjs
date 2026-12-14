@@ -47,4 +47,37 @@ let n = 0; const ok = (c, msg) => { assert.ok(c, msg); n++; };
 }
 // lab/README: greedy counterexample MMMMVVM has optimum 4
 ok(solve(U(8), 'MMMMVVM').turns === 4, 'MMMMVVM optimum 4');
+// review/README + paper: on all 88,573 unit words through ten marks the bounds equal the optimum
+// width 56,801, combined walk 75,729, capacity 76,329, singleton 77,725 times
+{
+  const { tables, untern } = await import('./tables.mjs');
+  const { spanBound, capacityBound, singletonBound } = await import('../../review/explore/span.mjs');
+  let total = 1, width = 1, span = 1, cap = 1, single = 1; // the empty word
+  for (let m = 1; m <= 10; m++) {
+    const T = tables(U(m + 1));
+    for (let t = 0; t < 3 ** m; t++) {
+      const w = untern(t, m), opt = T.turns[t], wb = Math.ceil(Math.log2(m + 1));
+      total++; if (wb === opt) width++; if (Math.max(wb, spanBound(w)) === opt) span++; if (capacityBound(w) === opt) cap++; if (singletonBound(w) === opt) single++;
+    }
+  }
+  ok(total === 88573 && width === 56801 && span === 75729 && cap === 76329 && single === 77725, `bound tightness counts ${[total, width, span, cap, single]}`);
+}
+// mixed/longest.mjs census (2..7 panels, widths 1..3): 3276 strips, 973 feasible, 18870 complete
+// histories, 9754 of maximal length, 732 geometries with histories of different lengths, 32222 foldable words
+{
+  const { programs, longest } = await import('./oracle.mjs');
+  const { widthVecs } = await import('./lib.mjs');
+  let strips = 0, feasible = 0, routes = 0, longestRoutes = 0, different = 0, words = 0;
+  for (let N = 2; N <= 7; N++) for (const g of widthVecs(N, 3)) {
+    strips++;
+    const q = '?'.repeat(N - 1), c = countCompletions(g, q);
+    words += c;
+    if (!c) continue;
+    feasible++;
+    const L = longest(g, q); let shorter = false;
+    for (const p of programs(g, q)) { routes++; if (p.length === L) longestRoutes++; else shorter = true; }
+    if (shorter) different++;
+  }
+  ok(strips === 3276 && feasible === 973 && routes === 18870 && longestRoutes === 9754 && different === 732 && words === 32222, `census ${[strips, feasible, routes, longestRoutes, different, words]}`);
+}
 console.log(`claims ok: ${n} README statements reproduced by the independent oracle`);

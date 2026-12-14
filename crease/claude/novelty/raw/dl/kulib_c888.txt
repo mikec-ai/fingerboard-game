@@ -1,0 +1,624 @@
+数理解析研究所講究録
+第 1649 巻 2009 年 66-72                                                                                                                 66
+
+
+     2008 年度冬の LA シンポジウム [11]
+
+
+                                                 Complexity of pleat folding
+                 Tsuyoshi Ito*                   Masashi Kiyomi\dagger   Shinji Imahori\ddagger       Ryuhei Uehara\S
+
+
+
+
+     Abstract                                                            trivial upper bounds: (a) any mountain-
+                                                                         valley assignment can be made by                             $\lfloor\frac{n}{2}\rfloor+$
+
+
+
+
+                                                                         $\lceil\log(n+1)\rceil$ foldings, and (b) a pleat fold-
+     We introduce a new origami problem
+     about pleat foldings. For a given assign-                           ing can be made by                    foldings for any
+                                                                                                      $O(n^{\epsilon})$
+
+
+
+
+     ment of      creases of mountains and val-
+                   $n$                                                             . Next, we also give a nontrivial lower
+                                                                         $\epsilon>0$
+
+
+
+     leys, we make a strip of paper well-creased                         bound: (c) almost all mountain-valley as-
+     according to the assignment at regular in-                          signments require                       foldings. The
+                                                                                                  $\Omega(\frac{n}{\log n})$
+
+
+
+     tervals. We use simple folding as a ba-                             results (b) and (c) imply that a pleat fold-
+     sic operation. More precisely, we assume                            ing is easy in the unit folding problem.
+     that (1) paper has thickness and some $0$
+
+
+
+     layers beneath a crease can be folded si-
+     multaneously, (2) each folded state is flat,                        1        lntroduction
+     and (3) the paper is rigid except at the
+     $n$ given creases. We also assume that                              Origami has recently attracted much at-
+     each crease remembers its last folded state                         tention as mathematics and as theoreti-
+     made at the crease. Wc aim to find ef-                              cal computer science [3]. In the computa-
+     ficient ways of folding a given mountain-                           tional origami, the best studied problem is
+     valley assignment in this model. We call                            the characterization of flat foldable crease
+     this problem unit folding problem for gen-                          patterns. When the paper and crease pat-
+     eral patterns, and pleat folding problem                            tem are orthogonal, the problem is called
+     when the mountain-valley assignment is                              the map folding problem, and the problem
+       MVMVMV              ”
+                              The complexity is
+                               $\cdots.$
+                                                                         has been well studied by Arkin et al. [2].
+     measured by the number of foldings and                              Roughly speaking, (1) the problem in lD
+     the cost of unfoldings is ignored. Tlrivially,                      can be solved in linear time; it can be de-
+     we have an upper bound            and a lower $n$
+                                                                         termined in $O(n)$ time whether or not a
+     bound   $\log(n+1)$ . We first give some non-                       given strip of paper with creases is flat        $n$
+
+
+                                                                         foldable, and (2) the problem in $2D$ is NP-
+           School of Computer Science, McGill Univer-
+           $*$
+
+
+                                                                         complete; to determine whether or not a
+     sity, tsuyoshiOcs. mcgill. ca
+         \dagger School of Information Science, Japan Ad-                given zig-zag form paper with creases is               $n$
+
+
+
+     vanced Institute of Science and Technology                          flat foldable is NP-complete (see [2] for the
+     (JAIST), mkiyomioj aist. ac. jp                                     details).
+         \ddagger Graduate School of Information Science                    In th\’is paper, we deal with a simpler
+     and Technology, The University of Tokyo,                            problem. The input of our problem is a
+     imahor $i0mi$ st. . u-t okyo. ac. jp
+                         $i$
+
+
+
+         \S School of Information Science, Japan Ad-                     strip of paper of length $n+1$ with de-                         $n$
+
+
+     vanced Institute of Science and Technology                          sired creases, and we assume that these
+     (JAIST), ueharaOj aist. ac. jp                                      creases are placed at regular intervals on
+                                                                                                                           67
+
+                                                   (see also [3, Section 14.1]). More precisely,
+                                                  our origami model is as follows; the pa-
+                                                  per has thickness, some layers beneath a
+                                                              $0$
+
+
+
+                                                  crease can be folded simultaneously, each
+                                                  folded state is flat, and the paper is rigid
+                                                  except at given      $n$    creases. Clearly, this
+                                                  folding problem has a trivial solution (or
+                                                  upper bound of the number of foldings);
+                                                  we can fold any mountain-valley assign-
+                                                  ment by just folding              creases indepen-
+                                                                                   $n$
+
+
+                                                  dently. On the other hand, we have a triv-
+                                                  ial lower bound of the number of foldings;
+                                                  we have to fold at least                      times
+                                                                                    $\lceil\log_{2}(n+1)\rceil$
+
+
+                                                  to make creases (by folding repeatedly at
+                                                              $n$
+
+
+                                                  the center point of the paper).
+                                                      For a given string             of length
+                                                                                    $s$
+                                                                                                   in                      $n$
+
+
+                                                  $\{M, V\}^{n}$ , the unit folding problem is to ob-
+
+                                                  tain the well-creased paper following the
+                                                  mountain-valley assignment . We call             $s$
+
+Figure 1: An ‘angel” designed and
+                     $t$
+
+
+
+
+                                                  it pleat folding problem if the mountain-
+folded by Takashi Hojyo on the cover              valley assignment is MVMV                   ”
+                                                                                                  The
+          (http: $//ww$ . origami. gr. $jp/$
+                                                                                                         $\cdots.$
+of [1].
+                                                  complexity is measured by the number of
+Magazine/Index/103-108. html
+                                                  foldings, and the number of unfoldings is
+                                     $)$
+
+
+
+
+                                                  ignored. We first show the following non-
+the paper. That is, we assume that the            trivial upper bound of the number of fold-
+paper corresponds to an interval $[0..n+1]$ ,     ings to solve any unit folding problem:
+$n$creases are placed at each integer point
+  with $1\leq i\leq n$ , and each integer point
+$i$                                               Theorem 1 The unit folding problem
+is assigned to $M$ (mountain) or $V$ (valley)     of    $n$   creases can be solved by                           $\lfloor\frac{1}{2}n\rfloor+$
+
+
+
+
+which is the target folded state. We aim to       $\lceil\log(n+1)\rceil$ foldings for any mountain-
+fold the paper and make it ”well-creased”         valley assignmentl.
+according to the assignment. More pre-               One may th\’ink that the pleat folding
+cisely, each integer point memorizes its last     problem is the most dfficult in the unit
+folded state $(M$ or $V)$ made at the point,      folding problems. However, this is not the
+and we have to make the creases’ folded           case. We show an efficient way to obtain
+states fit the given assignment.                  the pleat foldings.
+   A typical example is pleat folding that is
+one of basic tools for origami design (Fig-       Theorem 2 For any positive real num-
+ure 1; the angel is made from just one            $ber\epsilon>0$ , the pleat folding problem of
+square paper without any cutting). The            $n$creases can be solved by            foldings
+                                                                                             $O(n^{\epsilon})$
+
+
+mountain-valley assignment for the pleat          for ufficiently large .
+                                                        $s$                  $n$
+
+folding is in the form MVMV             ”
+                                          From
+                                  $\cdots.$
+
+
+the industrial point of view, pleat folding       On the other hand, we can show a lower
+has many applications including clothes,          bound of the general unit folding problem.
+curtains, etc.
+                                                      lIn this paper, we assume the base of logarithm
+   We employ simple folding defined in [2]        is two unless specified otherwise.
+                                                                                                         68
+
+Theorem 3 For the unit folding prob-                              we have nothing to do. Therefore, here-
+lem, almost all mountain-valley assign-                           after, we only consider the all-layers simple
+$m$ ents With creases require
+             $n$                  fold-
+                                     $\Omega(\frac{n}{\log n})$   folding and some-layers simple folding. We
+ings.                                                             additionally introduce the following three
+                                                                  unfolding models, which define the allow-
+   Theorems 2 and 3 imply that the pleat                          able unfolding operations.
+folding problem is not the most difficult
+unit folding problem.                                             All-unfold model: Once we decide to
+   In origami, “unfolding” is much easier                             unfold, the paper is unfolded com-
+than “folding.” Hence we ignore the cost                              pletely. That is, we have the paper
+of unfoldings in our model. However, even                             corresponding to the interval $[0..n+1]$
+if we count the number of unfoldings in                               again.
+addition to foldings, all the results in this
+paper hold with small changes within con-                         Reverse-unfold model: We can rewind
+stant factors.                                                       any number of the last folding steps
+                                                                     as far as we can. This model is use-
+2      Models of foldings and unfoldings                             ful to consider some upper and lower
+                                                                     bounds.
+The input to a unit folding problem con-
+sists of a string of length over an alpha-
+                               $n$                                General-unfold model: For a folded
+bet $\{M, V\}$ . The ith letter $(M$ or $V)$ cor-                    state , we can obtain another folded
+                                                                             $s$
+
+
+
+
+responds to the $ith$ assignment at the ith                          state by the one general unfolding
+                                                                             $t$
+
+
+
+
+crease which is placed at the integer point                          operation if can be obtained from
+                                                                                     $s$
+
+
+
+
+  in the interval $[0..n+1]$ . In general, we
+$i$                                                                      by consecutive some-layers simple
+                                                                       $t$
+
+
+
+
+have several ways when we fold the paper                               foldings.
+at the point . The following simple fold
+                   $i$
+
+
+
+
+models are proposed by Arkin et al. [2] (see                      The models will be used to discuss both
+also [3, p. 225] :       $)$                                      of the upper and lower bounds of the
+                                                                  algorithms.       Of course, the general-
+One-layer simple fold model: We al-                               unfold model is the most natural and the
+   ways fold the top layer of paper.                              strongest model. This paper mainly stud-
+                                                                  ies the first two unfold models, which are
+All-layers simple fold model: We                                  natural restrictions of the general-unfold
+    simultaneously fold all layers of paper                       model.
+    under the crease point.                                          Without loss of generality, we assume
+ Some-layers simple fold model: We                                that the leftmost point of any folded paper
+    fold some layers beneath the crease                           is always placed at point . Each point on
+                                                                                             $0$
+
+
+
+
+    point. (Note that we have to valley                           the paper has its own label that is given
+                                                                                                   $i$
+
+
+
+
+    fold inside consecutive layers.)                              by the initial position in [1..n].
+                                                                     A folding algorithm will be called end-
+ We measure the complexity of a folding al-                       ffee if it can be applied on the paper with $n$
+
+
+ gorithm by the number of simple foldings                         creases even if we extend both endpoints of
+ made by it, and ignore the cost of unfold-                       the paper to infimty. Precisely, the paper
+ ings. In the one-layer simple fold model,                        can be corresponds to an interval $[-N..N]$
+ we always fold exactly one crease. Thus,                         for any large $N\gg n$ . This property will
+ we camot improve the trivial upper bound                         be required when we use the algorithm re-
+   for the unit folding problem, and hence
+ $n$                                                              cursively.
+                                                                                                                                                          69
+
+3                        Upper bounds                            by $A’$ to make mountain foldings. Then
+                                                                                                  $n$
+
+
+                                                                 we can solve the pleat folding problem in
+We first prove Theorem 1, which is the ba-                       the model with $f_{0}(Ln/2\rfloor)+f_{0}(\lceil n/2\rceil)$ fold-
+sic tool of this paper.                                          ings.
+Proof. (of Theorem 1) To simplify the
+proof, we first suppose that $n\simeq 2^{k}-1$ .                 Proof. For the mountain-valley assign-
+The strategy is simple; (1) fold the paper                       ment MVMV           ”
+                                                                                         we first fold all
+                                                                                                        $\cdots,$
+
+
+
+in half times, (2) unfold all, and (3) fix
+                                $k$
+                                                                            mountains by $A’$ . Next we re-
+                                                                 $f_{0}(\lceil n/2\rceil)$
+
+
+
+
+each crease if it is not folded correctly.                       verse the paper and fold all          val-                 $f_{0}(\lfloor n/2\rfloor)$
+
+
+
+                                                                 leys by               $A’$   again.
+   On step (1), the folding direction is de-
+termined by the majority at the point.
+                                                                    Now we turn to the upper bounds of the
+That is, we see the point , which is the       $i$
+
+
+
+
+center of the current paper, check the all
+                                                                 number of foldings for solving the pleat
+                                                                 folding problem. First, we focus on the all-
+directions of the desired creases on the
+                                                                 layers simple fold and reverse-unfold (or
+point , and take majority. (We note that
+                          $i$
+
+
+                                                                 all-unfold) model. In this weak model, we
+half creases are turned over from the origi-
+nal direction, but fixing this is easy; the                      show a weaker upper bound. By Propo-
+                                                                 sition 4, we can focus on the mountain
+creases are alternately turned over and
+                                                                 folding problem instead of the pleat fold-
+that can be checked from 1 to $n.$ ) Hence
+                                                                 ing problem. This will help us to have an
+step (1) makes at least half of creases to
+                                                                 intuition.
+be folded correctly. Thus in step (3), the
+number of foldings is bounded above by
+                                                                 Lemma 5 The moun tain folding problem
+      (the rounding comes from the first
+                                                                 of creases can be solved by $O(n^{\log\phi})\sim$
+ $L\frac{n}{2}\rfloor$
+
+
+
+
+                                                                       $n$
+
+folding that always succeeds). Therefore                         $O(n^{0.69})$ foldings in the all-layers simple
+we have the theorem.
+   When $n\neq 2^{k}-1$ , we just add an imagi-
+                                                                 fold and all-unfold model, where                .                     $\phi=\frac{1+\sqrt{5}}{2}$
+
+
+
+
+nary paper to make the length of the paper
+$n’=2^{k}-1$ with $\min_{k}n<2^{k}-1$ , and ap-
+                                                                 Proof. To simplify the proof, we suppose
+                                                                 that $n=2^{k}$ . The basic strategy is simi-
+ply the algorithm on this paper of length
+                                                                 lar to the algorithm in the proof of The-
+$n^{t}$
+            .                                        $\square$
+
+
+
+
+                                                                 orem 1. In step (0), we fold the paper at
+   We note that (a) the algorithm in the                         point 1 and make the length of the pa-
+proof is end-free, (b) it works in the all-                      per . The next two steps (1) and (2)
+                                                                             $2^{k}$
+
+
+
+
+layers simple fold model and hence some-                         are the same; we fold the paper in half                                                        $k$
+
+
+
+layers simple fold model, and (c) it works                       times and unfold completely. Now we fo-
+in all the unfold models we described since                      cus on the mountain-valley pattem made
+all unfoldings in steps (2) and (3) can be                       by the two steps (1) and (2). First, we fold
+done by all-unfoldings.                                          the paper in half, and obtain the correct
+   We call a unit folding problem mountain                       crease at the center point. Second, we fold
+folding problem if the mountain-valley as-                       the paper in half, and obtain one correct
+signment is $MMM\cdots.$ ” We next show a                        crease, and one incorrect crease. Third,
+simple proposition which gives us a strong                       we fold the paper in half, and obtain two
+intuition to consider the pleat folding.                         correct creases, and two incorrect creases.
+                                                                 In ith folding with $i>1$ , we obtain                                                    $2^{i-2}$
+
+
+Proposition 4 Let             be any algorithm
+                                        $A’$
+                                                                 correct creases and        incorrect creases   $2^{i-2}$
+
+
+for the mountain folding problem in any                          that appear on the paper alternately. The
+model, and $f_{0}(n)$ be the number offoldings                        incorrect creases are placed at regular
+                                                                 $2^{i-2}$
+                       $-$
+                                                                                                                                                                                                                                              70
+
+                (1)
+                                                                                                                                                                                                 Proof. In the algorithm of the proof of
+                (2)        $\ovalbox{\tt\small REJECT}$
+
+                                                                                                                                                                                                 Lemma 5, “folding in half” is the basic
+                (3)    $rightarrowrightarrowrightarrowarrow\overline{hl}\overline{\overline{V}}\overline{ht}\overline{\overline{V}}\overline{M}\overline{\overline{V}}\overline{M}MVMVhlV$
+                                                                                                                                                                                                 operation. We change this to ”folding in
+                                                                                                                                                                                                 zig-zag form of   $p$segments” (Figure 2).
+                (4)        $\overline{=-}\underline{=}$
+                                                                                                                                                                                                 Roughly speaking, the algorithm first folds
+                                                                                                                                                                                                 the paper into zig-zag form of segments$p$
+
+
+
+
+Figure 2:                                                                                                                                                                                        of the same length by making $p-1$ al-
+                                                          Mountain folding by zig-zag
+                                                                                                                                                                                                 ternating foldings at regular intervals (in
+method
+                                                                                                                                                                                                 Figure 2(1) and (2) for $p=7$ ). It re-
+                                                                                                                                                                                                 cursively calls itself with the folded pa-
+intervals. Thus, we can use our end-free                                                                                                                                                         per of length $n/p$ . After the recursive
+algorithm recursively on these          creases                                                                                                    $2^{i-2}$
+                                                                                                                                                                                                 call, it unfolds at the folded $p-1$ crease
+in step (3). Let $f_{1}(n)$ be the number of                                                                                                                                                     points. Then around $p/2$ segments have
+the foldings of this recursive algorithm. It                                                                                                                                                     been mountain folded, and $p/2$ segments
+is easy to see that $f_{1}(1)=1,$ $f_{1}(2)=2$ ,                                                                                                                                                 have been valley folded (in Figure 2(3),
+$f_{1}(3)=3$ , and $f_{1}(4)=4$ . By the above
+                                                                                                                                                                                                 thick lines and dashed lines indicate the
+observation, we have                                                                                                                                                                             segments of the mountain and valley fold-
+$f_{1}(2^{k})$                    $=$                     $1+k+f_{1}(2^{k-2})+f_{1}(2^{k-3})+$
+                                                                                                                                                                                                 ings, respectively). The algorithm then
+                                                                                                                                                                                                 piles up the valley segments exactly by
+                                                          . . . $+f_{1}(2)+f_{1}(1)$ .                                                                                                           folding at the center points of the moun-
+                                                                                                                                                                                                 tain segments (see Figure $2(4)$ ). The al-
+By the fact that $f_{1}(2^{k})-f_{1}(2^{k-1})$ equals
+                                                                                                                                                                                                 gorithm again calls itself recursively with
+$f_{1}(2^{k-2})+1$ , we have the following rela-
+                                                                                                                                                                                                 the local area of length $n/p$ that consists
+tionship.
+                                                                                                                                                                                                 of all and only the valley segments. By the
+$(f_{1}(2^{k})+1)=(f_{1}(2^{k-1})+1)+(f_{1}(2^{k-2})+1)$                                                                                                                                     .   recursive call, half of the valley segments
+                                                                                                                                                                                                 are corrected, and still half of them are
+Thus $(f_{1}(2^{k})+1)$ gives the Fibonacci num-                                                                                                                                                 not corrected. (The creases of the center
+bers for . (We define the Fibonacci num-
+                                    $k$                                                                                                                                                          points of the mountain segments are fixed
+bers         by $F_{0}=0,$ $F_{1}=1$ and $F_{i}=$
+                     $F_{i}$                                                                                                                                                                     here.) Hence the algorithm again piles up
+$F_{i-1}+F_{i-2}$ for $i>1$ .   It is well known                                                                                                                                                 the valley segments and recursively calls it-
+that                                 , where $\phi=$
+                    $F_{i}= \frac{\phi^{n}-(-\phi)^{-n}}{\sqrt{5}}=O(\phi^{n})$
+                                                                                                                                                                                                 self again. The algorithm repeats this pro-
+                                                                                                                                                                                                 cess and finally obtain the desired moun-
+           Using initial conditions $f_{1}(2^{0})=1$ ,
+$\frac{1+\sqrt{5}}{2}.)$
+
+
+                                                                                                                                                                                                 tain folded state.
+$f_{1}(2^{1})=2$ , and            $=4$ , we have                                           $f_{1}(2^{2})$
+
+
+$f_{1}(2^{k})+1=F_{k+3}$ . Hence we have $f_{1}(n)=$
+
+$f_{1}(2^{k})=O(\phi^{k})=O(\phi^{\log n})=O(n_{\square }^{\log\phi)}$
+which completes the proof.
+
+  Next, we show that the number of fold-                                                                                                                                                            The algorithm runs in the some-layers
+ings can be reduced by using the stronger                                                                                                                                                        simple fold and reverse-unfold model, and
+model.                                                                                                                                                                                           the correctness of the algorithm is easy.
+                              , the moun-
+                                                                                                                                                                                                 Hence we analyze its complexity. To sim-
+Lemma 6 For any fixed                                                                                                      $\epsilon>0$
+
+                                                                                                                                                                                                 plify the proof, we suppose that $n=p^{k}-1$
+tain folding problem of creases can be                                                                                  $n$
+
+
+                  foldings for sufliciently
+                                                                                                                                                                                                 and $p=2^{q}-1$ . (We let be an arbitrary
+solved by
+                                                                                                                                                                                                                            $q$
+                                                      $O(n^{\epsilon})$
+
+                                                                                                                                                                                                 positive integer, and hence is odd and
+                                                                                                                                                                                                                                  $p$              $n$
+large in the some-layers simple fold and
+                      $n$
+                                                                                                                                                                                                 is even.) Let $f_{2}(n)$ be the number of fold-
+reverse-unfold models.
+                                                                                                                                                                                                 ings made by the algorithm. By a careful
+                                                                                                                                                                                                                                                              71
+
+analysis, we have $f_{2}(0)=0,$ $f_{2}(x)\leq x$ and                                                                                                           the direction of folding (mountain or val-
+                                                                                                                                                               ley). There are at most choices for the             $n$
+
+
+$f_{2}(n)$                           $=$                $q \cdot f(\frac{n+1}{p}-1)+p-2(q-2)$                                                                  set of positions of the folding by consid-
+                                                                                                                                                               ering the bottom-most layer of a valley
+                                                                                                                                                               folding or the top-most layer of a moun-
+                                                        $+ \frac{3(p+1)}{2}\sum_{=p2}^{q-1}\frac{1}{2^{\ell-1}}$
+                                                                                                                   .                                           tain folding. There are at most $n+1$
+                                                                                                                                                               choices for how many unfolding steps we
+By a simple calculation, we obtain                                                                                                                             rewind just after the last folding. In to-
+                                                                                                                                                               tal, the number of the possible mountain-
+                                                                                                                                                               valley assignments made by at most fold-                                                 $k$
+
+      $f_{2}(n)$                            $<$              $q \cdot f(\frac{n+1}{p}-1)+\frac{5p+11}{2}$
+                                                                                                                                                               ings is bounded by $\sum_{i=0}^{k}(2n(n+1))^{i}\leq$
+                                            $<$              $(5p+11)q^{k-2}+p-1$                                                                              $(2n(n+1)+1)^{k}$ $<$ $(2(n+1)^{2})^{k}$ .        If
+                                                                                                                                                               we let                             , then $(2(n+$
+                                                                                            .
+                                                                                                                                                                        $k= L\frac{n}{4(1+\log_{2}(n+1))}\rfloor$
+                                           $=$               $O(p\cdot q^{k-2})$
+                                                                                                                                                               $1)^{2})^{k}<2^{n/2}=o(2^{n})$ . Therefore all but
+                                                                                                                                                               $o(2^{n})$ mountain-valley assignments require
+Since $q=\log_{2}(p+1)$ and $k=\log_{p}(n+1)$ ,
+we have                      . Hence, letting
+                                         $p\cdot q^{k-2}\sim p\cdot nl\circ gp$
+                                                                                       $X1010arrow R$
+                                                                                                                                                               at least                                  foldings
+                                                                                                                                                                         $L\frac{n}{4(1+\log_{2}(n+1))}\rfloor=\Omega(\frac{n}{\log n})$
+
+
+
+  be a sufficiently large constant, we have
+$p$                                                                                                                                                            in the reverse-unfold model hence also in                      $($
+
+
+
+
+            and $p\cdot q^{k-2}=O(n^{\epsilon})$ , which
+$R^{l\circ}lo_{\log p}\ovalbox{\tt\small REJECT}<\epsilon$
+                                                                                                                                                               the all-unfold model).                                                                              $\square$
+
+
+
+
+completes the proof.                                                                                                                               $\square$
+
+
+
+
+                                                                                                                                                                  Lemma 7 implies Theorem 3. Lemma 7
+  By Proposition 4 and Lemma 6, we have                                                                                                                        also implies that if we choose a mountain-
+Theorem 2.                                                                                                                                                     valley assignment of      creases uniformly$n$
+
+
+                                                                                                                                                               at random, the expected number of fold-
+4                  Lower bounds                                                                                                                                ings required to make it is           in the              $\Omega(\frac{n}{\log n})$
+
+
+
+
+                                                                                                                                                               all-unfold model and the reverse-unfold
+We have to clarify the unfold model to                                                                                                                         model.
+state a lower bound. In fact, Theorem 3
+holds for both of the all-unfold model and
+the reverse-unfold model, but we have no                                                                                                                       5   Conclusion
+results about general-unfold model.
+                                                                                                                                                               There are several open problems.
+Lemma 7 All but $o(2^{n})$ mountain-valley                                                                                                                        By Theorem 3, a random mountain-
+assignments of creases require                                       $n$                                                     $\Omega(\frac{n}{\log n})$
+                                                                                                                                                               valley assignment requires            fold-                 $\Omega(\frac{n}{\log n})$
+
+
+
+
+foldings in all of the three folding models                                                                                                                    ings with high probability. Finding a spe-
+and both of the all-unfold model and the                                                                                                                       cific assignment which requires                                               $\Omega(\frac{n}{\log n})$
+
+
+
+
+reverse-unfold model.                                                                                                                                          foldings will give some new insight on
+                                                                                                                                                               which assignments are easy to fold and
+Proof. The lemma is obtained by a sim-                                                                                                                         which are not. Is there any mountain-
+ple counting argument. Since the some-                                                                                                                         valley assignment that requires       fold-                               $\Omega(n)$
+
+
+layers simple fold model is at least as pow-                                                                                                                   ings?
+erful as the one-layer and the all-layers                                                                                                                         Lemma 7 deals with general mountain-
+simple fold models, we only consider the                                                                                                                       valley assignments. When we focus on the
+some-layers simple fold model. Similarly,                                                                                                                      pleat folding problem, is there a nontriv-
+we only discuss the reverse-unfold model.                                                                                                                      ial lower bound for this specific problem?
+Suppose that we make at most foldings.                                                                                 $k$
+                                                                                                                                                               Especially, can we make pleat foldings in
+At each folding, there are two choices for                                                                                                                     poly-log foldings?
+                                                 72
+
+  IFlrom the practical point of view, devel-
+oping better algorithm for the pleat fold-
+ing problem is interesting, especially, in
+general-unfold model. Up to now, we have
+no idea for dealing with general-unfold
+model.
+
+Acknowledgments
+
+The authors thank to Takashi Hojyo who
+gives a permission to use his “angel” for our
+presentation of this research. The authors are
+grateful to Erik Demaine, Joseph O’Rourke,
+and Ron Graham for their helpful comment
+and suggestion at CCCG 2008.
+
+References
+[1] Origami Tanteidan, Number 107. Japan
+    Origami Academic Society, 2008.
+[2] E. Arkin, M. Bender, E. Demaine,
+    M. Demaine, J. Mitchell, S. Sethia, and
+    S. Skiena. When Can You Fold a Map?
+    Computational Geometry: Theory and
+    Applications, 29(1):23-46, 2004.
+
+[3] E. D. Demaine and J. O’Rourke. Ge-
+    ometric Folding Algorithms: Linkages,
+    Origami, Polyhedra. Cambridge Univer-
+    sity Press, 2007.
+
