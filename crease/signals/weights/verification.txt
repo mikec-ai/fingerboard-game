@@ -1,0 +1,89 @@
+Running cutoff.py
+Endpoint triples 39746 grid subsets 12800
+Sharp for a single equation. Additional midpoint equation at a=1/5 rules out every triple.
+Running families.py
+near-relation bits, degree, coarse, fine [(10, 1, 13, 25), (10, 2, 29, 125), (40, 1, 13, 25), (40, 2, 29, 125), (120, 1, 13, 25), (120, 2, 29, 125)]
+nonconstant word tests 630
+good shifted assignments, violations, min absolute residual 1720320 0 27/2
+widened shifted assignments, violations, min absolute residual 1720320 14336 0
+center shifted assignments, violations, min absolute residual 13762560 0 6
+whole shifted assignments, violations, min absolute residual 13762560 237568 0
+Running grid.py
+grid=25x25 vectors=24 excluded with repetition=360 distinct=97
+b=15 n=4 vectors=50624 p=[1, 4, 18, 84] gap=(2, 0, -1) min=(7, 0, -4)
+T=120 M=86892 digits=[0, 1680, 2040, 9600, 9960, 11640] boxes=10260
+unpadded M=12827, shift=1187, closed hit at 0,1187,2867
+b=41 n=3 vectors=68920 p=[1, 11, 171] gap=(-7, 5, 0) min=(1212, -857, 0)
+T=451 M=893745 digits=[0, 2641, 29889, 34399, 74801, 76670] boxes=10260
+Running sidon.py
+B_3, p=5, d=1: 5 symbols and 35 different sums
+B_2, p=3, d=2: 9 symbols and 45 different sums
+B_2, p=3, d=5: 243 symbols and 29646 different sums
+B_2, p=3, d=1: 3 symbols and 6 different sums
+B_2, p=5, d=1: 5 symbols and 15 different sums
+B_2, p=17, d=1: 17 symbols and 153 different sums
+15 paths, 120 unordered sums, minimum scaled gap 918
+no prefix classes: exact rectangle on indices 0,6 and 1,5
+fourth moment: 192 singleton tuples cancel, 64 remain
+Lean (version 4.19.0, arm64-apple-darwin23.6.0, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+'Mask.oneClass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask.twoClasses' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask.splitImpossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Mask.descent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Avoidance.nested' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Avoidance.realize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.variance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.dot_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.err_affine' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.large_fiber' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.exists_sphere' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.unique_blocker' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.free_coefficient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.exists_projection' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.smaller_range_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Boundary.half_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.monomials_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.one_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.next_monomial' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.coeffBox_mem' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.coeffBox_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.alphabet_card' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.alphabet_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.alphabet_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.alphabet_large' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.scale_level' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.alphabet_err_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.alphabet_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.alphabet_sub' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.shifted_power_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.alphabet_log_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.alphabet_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.word_growth' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.parameters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.size_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.err_add' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.err_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.round_err' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.wrap_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.unrotate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.undo' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.safe_iff_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.preserve_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.robust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.paths_nonempty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.paths_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.inject_labels' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.projected' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.rotated_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.least_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.finite_weights' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.exists_paths' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.nodes_avoid' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.weights_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Weights.stable_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonCore.digit_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonCore.prefix_match' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonCore.sum_rigid' depends on axioms: [propext, Classical.choice, Quot.sound]
+59 axiom reports checked. Replacing the quarter-gap by a half-gap broke the proof.

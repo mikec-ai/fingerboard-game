@@ -1,0 +1,391 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.05in,vmargin=1.03in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,fancyhdr}
+\usepackage{tikz}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{slate}{HTML}{344963}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Salem sets avoiding prescribed averages}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\FF}{\dim_{\mathrm F}}
+\newcommand{\note}[1]{\smallskip\noindent\textcolor{sea}{\textbf{#1}}\enspace}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{Salem sets avoiding prescribed averages}}
+\fancyhead[R]{\small\textcolor{sea}{\textsc{Research draft}}}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\textcolor{slate}{Crease \quad / \quad December 2026}}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent\textcolor{sea}{\small\bfseries CREASE \quad / \quad RESEARCH DRAFT \hfill 14 DECEMBER 2026}
+\par\medskip\noindent{\LARGE\bfseries Salem sets avoiding prescribed averages\par}
+\medskip
+\noindent We give a finite construction for avoiding weighted averages with
+arbitrary real coefficients. It replaces the random projection in an earlier
+draft by an inductive choice of integers. One mask protects open
+neighborhoods of prescribed weights at every fixed subcritical target.
+A separate approximation criterion permits certain infinite families
+specified in advance at full dimension. We also give a sharp cardinality
+bound at the critical tolerance for approximate equations.
+
+\section{Which weights can one forbid?}
+Write $t=(t_1,\ldots,t_v)$ with $v\ge2$, $t_i>0$ and $\sum_i t_i=1$.
+The equation and its residual are
+\[
+ f_t(x)=x_0-\sum_{i=1}^v t_i x_i=0 .
+\]
+A set avoids $t$ if every solution in the set is constant, including
+solutions with repeated inputs. A compact set of Hausdorff dimension $d$
+is Salem when its Fourier dimension is also $d$. We construct probabilities
+on our sets with $|\widehat\mu(\xi)|\lesssim_s (1+|\xi|)^{-s/2}$ for every
+$0<s<d$, using the phase $e^{-2\pi i x\xi}$.
+
+\begin{theorem}\label{main}
+Any finite list of prescribed weight vectors, possibly of different
+lengths, has one compact Salem avoider of dimension one in $[0,1]$.
+\end{theorem}
+For instance one may specify $\sqrt{2}-1$ and $\sqrt{3}-1$ simultaneously
+as the ratio $t$ in $tx+(1-t)y=z$. Theorem~\ref{main} addresses the
+question after Theorem 1.10 in Liang--Pramanik \cite{LP}.
+Their Theorem 1.5 covers rational data, and Theorem 1.2 precludes the
+extension to every countable list.
+
+\begin{corollary}\label{neighborhood}
+Fix any such nonempty list and $0<s<1$. There are relatively open
+neighborhoods of its entries in their positive weight simplices and
+a single compact Salem set of dimension greater than $s$ avoiding all
+weights in those neighborhoods. Each neighborhood has positive measure
+in its simplex.
+\end{corollary}
+This concerns the question preceding \cite[Theorem 1.7]{LP}. The
+neighborhood can shrink as $s$ tends to one. In fact no fixed nonempty
+open patch permits Hausdorff dimension one, as shown below.
+The proof separates the finite choice of digits from Fourier analysis.
+The accompanying Lean files verify the finite choice and deterministic
+path argument for both statements. The dimension conclusions are written
+proofs.
+
+\section{Safe digits and a finite projection}
+For base $M\ge2$ call $D\subset\{0,\dots,M-1\}$ safe for $t$ if after
+every cyclic shift of $D$, choosing labels $b_i$ from the shifted digits
+and points $x_i\in[b_i,b_i+1]$ with $f_t(x)=0$ forces all labels equal.
+Equivalently every nonconstant choice of shifted labels has
+$|f_t(b)|>1$. Indeed offsets in $[0,1]$ contribute every residual
+in $[-1,1]$, by using the same offset on all inputs.
+
+\begin{proposition}\label{transfer}
+If a family admits safe digits with $\log |D|/\log M\to d>0$, it has
+a compact Salem avoider of dimension $d$ and an $s$-Ahlfors regular
+Salem avoider for every $0<s<d$.
+\end{proposition}
+\begin{proof}
+We recall the independent-translation argument from \cite{Sh,Base}.
+In every parent choose a uniform cyclic shift independently and retain
+the corresponding closed children. For any nonconstant tuple of limit
+points take addresses and rescale at their first split. The equation
+is invariant under that affine map. Safety excludes it for all shifts,
+including both choices at a shared endpoint.
+
+Let $P_n,N_n$ be the products of the first $n$ bases and digit counts.
+Give each level-$n$ interval mass $1/N_n$ uniformly to form $\mu_n$.
+These laws converge to the uniform path law since cell diameters
+vanish. Put $Q=P_{n+1}$. Before averaging over the length-$1/Q$ cells,
+the difference of the next and previous laws on child left endpoints
+has transform $A$ of period $Q$ and Lipschitz constant at most $4\pi$.
+It is a sum of $N_n$ conditionally independent centered terms bounded
+by $2/N_n$. Hoeffding's bound on real and imaginary parts gives
+$\Pr(|A|>u)\le4\exp(-N_nu^2/16)$ at any frequency. Test $Q^2$ points
+of mesh $1/Q$ with $u=8\sqrt{\log Q/N_n}$. The failure probabilities
+sum. The Lipschitz bound and the transform of a uniform cell now give
+almost surely, uniformly for all $n$ and $\xi\ne0$,
+\[
+ |\widehat\mu_{n+1}(\xi)-\widehat\mu_n(\xi)|
+ \lesssim \sqrt{\log Q/N_n}\min(1,Q/|\xi|).
+\]
+Repeat the $j$th mask until the cumulative log base is at least $j$
+times the log of the next base, using each mask at least once. Then
+$\log P_{n+1}/\log P_n\to1$ and $\log N_n/\log P_n\to d$. The square
+root is $O_s(Q^{-s/2})$ for $s<d$. Since $Q$ at least doubles, summing
+on each side of $|\xi|$ proves the decay. Fourier energy and the level
+covers give dimension $d$.
+
+For regularity fix a mask with $L$ digits and $\log L>s\log M$.
+Use it when $\lfloor ns\log M/\log L\rfloor$ increases and a single
+randomly shifted digit otherwise. Then $N_n\asymp M^{ns}$, giving
+the same decay for every smaller exponent. For $M^{-n}\le r<M^{1-n}$
+a closed ball centered on the set contains a level-$n$ cell and meets
+at most $2M+2$ of them. Endpoints have zero mass. Thus
+$\mu(B(x,r))\asymp r^s$.
+\end{proof}
+
+\begin{lemma}\label{sep}
+Let $0\in B\subset\R$ be finite, $b=|B|$ and
+$|u|\ge\delta>0$ for $u\in B\setminus\{0\}$.
+There are nonnegative integers $p_i<b^i$, $1\le i\le n$, such that
+$|\sum_i p_i u_i|>\delta/4$ for every nonzero word $u\in B^n$.
+\end{lemma}
+\begin{proof}
+At step $i$, each prefix with $u_i\ne0$ excludes at most one integer,
+since two distinct choices would give values separated by at least
+$\delta$ inside an interval of length $\delta/2$. Fewer than $b^i$
+prefixes qualify. Choose any remaining integer in $[0,b^i)$.
+Prefixes ending in zero keep their previous bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} and Corollary~\ref{neighborhood}]
+The empty list permits $[0,1]$. Otherwise let $T$ be the finite set of
+all listed scalar weights, $v_*$ the maximum arity and $\alpha=\min T$.
+Fix $0<s<1$. Put $L=v_*+2$. Let $A_k$ consist of the sums
+$\sum_m a_m m$ over the distinct real monomials $m$ in $T$ with
+each exponent at most $k$, where $a_m\in\Z$ and $|a_m|\le L^k$.
+Then $0,1\in A_k$ and
+\[
+ |A_k|\le (2L^k+1)^{(k+1)^{|T|}}.
+\]
+Every difference of elements of $A_k$ and every listed residual of
+elements of $A_k$ lies in $A_{k+1}$. Multiplication by a fixed positive
+weight is injective on real monomials and raises one exponent by one.
+Each resulting coefficient receives at most $v_*+1$ contributions.
+Consequently some $k$ has $\log |A_k|>s\log |A_{k+1}|$, since failure
+at every step gives exponential growth of $\log|A_k|$ against a
+polynomial upper bound. Fix $A=A_k$, $B=A_{k+1}$ and the least magnitude
+$\delta$ in $B\setminus\{0\}$ before increasing $n$.
+
+Among $A^n$ keep a largest class $W$ of words with identical symbol
+counts. It has at least $|A|^n/(n+1)^{|A|}$ elements of equal norm.
+If $w_0=\sum t_iw_i$ then
+$\sum t_i\|w_i-w_0\|^2=\sum t_i\|w_i\|^2-\|w_0\|^2=0$,
+forcing all words equal. Thus every nonconstant residual and each
+distinct pair difference is a nonzero word in $B^n$.
+
+Use Lemma~\ref{sep} and project by $w\mapsto\sum p_iw_i$. Subtract
+the least projection, multiply by $32/\delta$, and floor. Distinct
+values before flooring differ by more than eight. All nonconstant
+residuals also have magnitude greater than eight. Arbitrary choices
+in the corresponding closed unit cells change each residual by at
+most two. Write $D$ for these labels and $J=\max D+1$. Choose
+$M=\lceil2J/\alpha\rceil+2$. A shifted point is $x_i+j-Me_i$
+with $x_i$ in its original interval and $e_i\in\{0,1\}$. Equal wrap
+indicators cancel. Otherwise $|f_t(e)|\ge\alpha$ and $|f_t(x)|\le J$,
+so the residual cannot vanish. Thus all shifts are safe.
+
+As $M=O_{A,B,\alpha}(n|B|^n)$ the log digit ratio exceeds $s$ for
+large $n$. Let $s$ tend to one and use Proposition~\ref{transfer}.
+For the corollary freeze a single such mask. Each strict inequality
+$|f_t(b)|>1$ for nonconstant labels persists near its vector. There
+are finitely many labels and shifts. Repeat this mask at all levels
+for the desired dimension.
+\end{proof}
+
+\note{Why the neighborhood depends on the target.}
+Vary one weight in a small interval and compensate by another weight.
+Assign the first input one endpoint and every other input the opposite
+endpoint. Any triple with its middle fraction in that interval now
+solves a forbidden equation. Three small disjoint open intervals
+about one such triple preserve this property. At a sufficiently fine
+fixed subdivision into $J$ equal cells inside any parent, each interval
+contains a whole cell after normalization. At least one cell must
+therefore be empty. Iterating gives dimension at most
+$\log(J-1)/\log J<1$.
+
+\input{Infinite.tex}
+
+\section{A cutoff for approximate equations}\label{cutoff}
+We use the convention of Tian--Shang \cite[Definitions 1.1--1.2]{TS}.
+An open hit at tolerance $0<\eps<1$ means that each coordinate of a
+nonconstant exact solution has distance strictly less than $\eps$
+times its diameter from the tested set. Repeated coordinates and
+repeated witnesses are allowed. For closed hits require actual witnesses
+within the weak bound. In the integer case the target equation and its
+solution are still real.
+
+\begin{corollary}\label{ts}
+For a nonempty finite list as above put $a=\min_{t,i}t_i$.
+Below $\eps=a/2$ the supremal Hausdorff dimension $d$ of avoiders lies
+in $(0,1)$ and a compact Salem set of dimension $d$ avoids even closed
+hits. In $\{1,\ldots,N\}$ the maximum avoiding size is comparable to
+$N^d$ for both conventions, with constants depending on the list and
+tolerance. At $\eps=a/2$ every open-hit avoider is finite, with a
+uniform bound given below. For $\eps>a/2$ at most one point survives.
+\end{corollary}
+\begin{proof}
+Normalize each exact solution to have range $[0,1]$. Both extremes are
+inputs, and the output is in $[a,1-a]$. Center an open radius-$\eps$
+window at each coordinate and normalize the whole span to one.
+This is one template per solution, with exactly the original hit
+relation under translation and positive dilation. The normalized widths
+are $2\eps/(1+2\eps)$. The three windows at the extremes and the output
+give successive gaps at least $(a-2\eps)/(1+2\eps)$. Below the cutoff
+apply the uniform-window theorem \cite[Theorem 4]{Base} directly to this
+possibly uncountable family.
+
+For a weight attaining $a$, place its input at one and all others at
+zero. The distinct centers are $0,a,1$ and reversing the assignment
+gives $0,1-a,1$. Above the cutoff the first two windows of the former
+overlap, so any two points hit an affine copy. The same holds for closed
+hits at the cutoff. A single point hits precisely when $\eps>1/2$
+in the open convention and when $\eps\ge1/2$ in the closed convention.
+At the open cutoff, the three indicated windows in every normalized
+solution are disjoint. Two points always avoid. The following estimate
+finishes this case.
+\end{proof}
+
+\begin{proposition}\label{endpoint}
+Set $\lambda=1-2a$. At the open cutoff the sharp universal bound on
+cardinality given only $a$ is one plus the largest positive integer $n$
+satisfying
+\[
+ n=2m:\quad 2\lambda^m\ge1,
+ \qquad\qquad
+ n=2m+1:\quad (1+\lambda)\lambda^m\ge1 .
+\]
+Use $\lambda^0=1$. A single two-input equation with weights $a,1-a$
+attains the bound.
+\end{proposition}
+\begin{proof}
+A normalized triple $0,y,1$ with $0<y<1$ hits the ordered centers
+$0,a,1$ precisely for $y<2a$. Indeed the two gaps are respectively
+less than $2a$ and greater than $1-2a$ in template units. Conversely,
+translate the centers at unit scale by $(y-a)/2$. Each displacement
+has magnitude $|y-a|/2<a/2$. Reflection imposes the other condition.
+Thus each consecutive gap of every triple in an avoider is at least
+$2a$ times its span. For the single two-input equation these conditions
+are sufficient, as every nonconstant exact solution has one of the two
+shapes.
+
+Normalize any finite subset to $0=x_0<\cdots<x_n=1$. For $0\le i<n$
+the triple conditions are equivalent to
+\[
+ x_{i+1}\ge 1-\lambda+\lambda x_i,\qquad x_i\le\lambda x_{i+1}.
+\]
+Use the nearest neighbor on one side and the farthest endpoint on the
+other to minimize each gap fraction. The inequalities with no
+corresponding triple are automatic. Iteration gives $x_i\ge1-\lambda^i$
+and $x_{n-i}\le\lambda^i$. At one middle point this gives the even
+condition, and across the middle pair the second inequality gives the
+odd one. Since $\lambda<1$ this bounds every finite subset.
+
+For sufficiency use $x_i=1-\lambda^i$ on the left, reflect on the
+right, and in the even case place $x_m=1/2$. Before the middle the first
+inequality holds with equality or improves when moving the middle
+point to $1/2$. For the second, $\lambda^i(1+\lambda)\ge1$ for $i<m$
+follows from the respective condition. The central pair in the odd
+case satisfies both inequalities by the odd condition. Reflection
+finishes the check. If $\lambda=0$ use just the endpoints.
+\end{proof}
+For example, at $a=1/5$ the bound is three. Adding a midpoint equation
+lowers the maximum to two, since $[2/5,3/5]\subset(3/10,7/10)$.
+When $a$ is rational, the extremizing single-equation construction has
+rational coordinates and scales into all sufficiently long integer
+intervals. The approximate count in Corollary~\ref{ts} is distinct from
+the exact discrete parameter in \cite[Theorem 1.4]{TS}.
+
+\begin{center}
+\begin{tikzpicture}[x=10.4cm,y=.56cm,font=\small]
+\draw[slate!50] (0,0)--(1,0);
+\foreach \x/\lab in {0/0,.3/{3/10},.4/{2/5},.5/{1/2},.6/{3/5},.7/{7/10},1/1}{
+ \draw[slate] (\x,.12)--(\x,-.12) node[below] {$\lab$};}
+\draw[sea,line width=2.5pt] (.4,1)--(.6,1);
+\foreach \x in {.4,.6} {\fill[sea] (\x,1) circle(2.7pt);}
+\node[sea,left] at (.39,1) {allowed by $a=1/5$};
+\draw[slate,line width=2.5pt] (.3,2)--(.7,2);
+\foreach \x in {.3,.7} {\draw[slate,fill=white,thick] (\x,2) circle(2.7pt);}
+\node[slate,anchor=west] at (.71,2) {midpoint hit};
+\end{tikzpicture}
+
+\parbox{.95\linewidth}{\small\textcolor{slate}{\textbf{The middle point at the cutoff.}
+The endpoints are fixed at zero and one. Adding the midpoint equation
+excludes the entire green interval, including both of its endpoints.}}
+\end{center}
+
+\note{A gallery consequence.}
+For the seven-window family of \cite[Theorem 8]{Base}, let $\mathcal G$
+consist of all nonempty compact avoiders in $[0,1]$. A hit in a Hausdorff
+limit uses finitely many points strictly inside their respective windows,
+so all sufficiently close approximants would hit too. Every nonempty
+compact subset of $rE+u$ inside $[0,1]$, $r\ge1$, still avoids by pulling
+hits back. Thus $\mathcal G$ is a gallery in the sense of
+\cite[Definitions 2.1--2.2]{FSY}. By the cited seven-window result it
+has different attained suprema, $1/5$ for Hausdorff dimension and
+$\log 2/\log 33$ for Fourier dimension.
+
+\newpage
+\section{Verification and scope}
+The finite construction combines the sphere method of \cite[\S4]{LP}
+with monomial boxes related to the Konyagin--\L aba construction
+described in \cite[p.~2]{CL}. The count uses a polynomial upper bound
+on the logarithm of the alphabet size even when products of the weights
+coincide. Counting the residual words before projecting lets the
+projection avoid every listed equation at once.
+
+The files accompanying this draft prove \texttt{Weights.finite\_weights}
+in Lean 4. For a finite set of scalar weights and a bound on arity, a
+single integer digit set has $\log |D|>s\log M$ and works for all
+normalized positive vectors with entries from that set.
+The formal proof uses the common bound $p_i<|B|^n$, a uniform shift
+of all projections into the nonnegative reals and sufficient padding
+in the base. It quantifies over every child label and both endpoints.
+Theorems \texttt{Weights.weights\_transfer} and
+\texttt{Weights.stable\_transfer} establish nonempty paths and exact
+avoidance under arbitrary integer shifts. The latter includes the
+perturbation radius at fixed exponent. The sequence theorem works for
+any prescribed subcritical exponents. Repetition for slow base growth
+is a separate step in the written proof.
+
+The Fourier arguments, infinite approximation criterion, cutoff and
+gallery application are outside these formal statements. The last two
+applications depend on the earlier internal draft \cite{Base}. For
+comparison, the discrete progression literature includes
+Dumitrescu \cite{Du} and R\"odl--Sales \cite{RS}. A variational
+exponent for each fixed tolerance leaves its numerical evaluation and
+small-tolerance behavior separate. The present notes grew from
+AI-assisted research and review, including Dot's observations about
+the three applications. They have no external review or priority
+certification.
+
+\begin{thebibliography}{9}\small
+\bibitem{Base}
+Crease, \href{https://github.com/mikec-ai/fingerboard-game/blob/27410f1729f3651c162032b106a45cc845e6ca75/crease/signals/avoidance/Salem.tex}{Salem sets from finite pattern avoidance},
+internal draft 27410f1, 14 December 2026. Included with the review archive.
+\bibitem{CL}
+D. Conlon and J. Lim,
+\href{https://arxiv.org/pdf/2212.10128\#page=2}{Sums of transcendental dilates},
+arXiv:2212.10128.
+\bibitem{Du}
+A. Dumitrescu,
+\href{https://arxiv.org/abs/1004.1654}{Approximate Euclidean Ramsey theorems},
+arXiv:1004.1654.
+\bibitem{FSY}
+J.~M. Fraser, P. Shmerkin and A. Yavicoli,
+\href{https://arxiv.org/pdf/1910.10074\#page=4}{Improved bounds on the
+dimensions of sets that avoid approximate arithmetic progressions},
+\emph{J. Fourier Anal. Appl.} \textbf{27} (2021), Paper No.~4.
+\bibitem{LP}
+Y. Liang and M. Pramanik,
+\href{https://arxiv.org/pdf/2006.10941\#page=8}{Fourier dimension and
+avoidance of linear patterns}, \emph{Adv. Math.} \textbf{399} (2022),
+108252. Question locations refer to the author preprint.
+\bibitem{RS}
+V. R\"odl and M. Sales,
+\href{https://arxiv.org/pdf/2102.04651}{A blurred view of Van der Waerden
+type theorems}, arXiv:2102.04651.
+\bibitem{Sh}
+P. Shmerkin,
+\href{https://arxiv.org/pdf/1510.07596\#page=5}{Salem sets with no arithmetic
+progressions}, \emph{Int. Math. Res. Not.} \textbf{2017} (2017), 1929--1941.
+\bibitem{TS}
+Z. Tian and L. Shang,
+\href{https://doi.org/10.1017/S0004972725100336}{Dimensions of sets avoiding
+approximate nontrivial zeros of linear patterns},
+\emph{Bull. Aust. Math. Soc.} \textbf{113} (2026).
+\end{thebibliography}
+\end{document}

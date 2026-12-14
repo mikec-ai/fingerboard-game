@@ -1,0 +1,328 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.04in,vmargin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{slate}{HTML}{344963}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={Sharp Fourier dimension of Sidon sets and higher sums}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\FF}{\dim_{\mathrm F}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\note}[1]{\smallskip\noindent\textcolor{sea}{\textbf{#1}}\enspace}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{Sharp Fourier dimension of Sidon sets and higher sums}}
+\fancyhead[R]{\small\textcolor{sea}{\textsc{Research draft}}}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\textcolor{slate}{Crease \quad / \quad December 2026}}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent\textcolor{sea}{\small\bfseries CREASE \quad / \quad RESEARCH DRAFT \hfill 14 DECEMBER 2026}
+\par\medskip\noindent{\LARGE\bfseries Sharp Fourier dimension of Sidon sets\\[2pt] and higher sums\par}
+\medskip
+\noindent The largest Fourier dimension of a Sidon subset of the real line is
+$1/2$. More generally, uniqueness of unordered sums of $h$ points in
+$\R^d$ gives a sharp bound of $d/h$. The upper bound follows by partitioning
+a measure into small pieces and comparing their convolutions. To attain it
+we construct a random compact Salem set. The random translations depend
+additively on earlier symbols, so they preserve exact sum constraints
+while giving cancellation in high Fourier moments.
+
+\section{The result}
+Fix integers $d\ge1$ and $h\ge2$. A set $E\subset\R^d$ is a $B_h$ set if
+\[
+ x_1+\dots+x_h=y_1+\dots+y_h,\qquad x_i,y_i\in E,
+\]
+implies that the two tuples agree up to permutation. Repetitions are allowed.
+The case $h=2$ is the Sidon property. We use the unordered convention
+throughout, since exchanging two summands always preserves their sum.
+
+For Borel $E$ let $\FF E$ be the supremum of $s\in[0,d]$ for which a
+Borel probability $\mu$ giving $E$ full mass satisfies
+\[
+ |\widehat\mu(\xi)|\lesssim (1+|\xi|)^{-s/2},
+ \qquad \widehat\mu(\xi)=\int e^{-2\pi i\xi\cdot x}\,d\mu(x)
+ \qquad (\xi\in\R^d).
+\]
+Fourier energy gives $\FF E\le\HH E$ \cite[Ch.~12]{Mattila}.
+Equality defines a Salem set.
+
+\begin{theorem}\label{main}
+Every Borel $B_h$ set in $\R^d$ has Fourier dimension at most $d/h$.
+There is a compact $B_h$ set $E\subset[0,1]^d$ with
+$\FF E=\HH E=d/h$. A single probability on $E$ realizes the decay
+above for every $s<d/h$.
+\end{theorem}
+
+Cruz \cite[Question~1]{Cruz} asks for the maximal Fourier dimension
+of a Sidon set on the line. Theorem~\ref{main} answers this question
+under the usual unordered convention. Definition~3 there lists one
+pairing for genus two. Here both orderings of the same pair are trivial,
+as in the exceptional sets of Proposition~1 there. Cruz \cite[Theorem~2]{Cruz}
+also states attainment at $1/2$ for the Sidon equation as a special
+case. We give an independent construction in all dimensions.
+Attainment refers to the dimension, with no assertion of a uniform
+power bound at the limiting exponent.
+
+\note{Why later digits matter.}
+If two paths have different first digits, exchanging their tails can
+produce the same sum. For instance the four two-digit words
+$00,11,01,10$ have the same two column sums in the two pairings
+$00+11$ and $01+10$. A uniqueness condition on each column cannot
+distinguish them. We make a later symbol identify the entire earlier
+prefix of a path. At progressively later stages this identifies
+arbitrarily long prefixes. The number of bits needed to do so is a
+vanishing fraction of the new symbol's length.
+
+\newpage
+\section{Why faster decay forces repeated sums}
+
+\begin{proposition}\label{upper}
+If a probability $\mu$ gives full mass to a Borel $B_h$ set $E$ in $\R^d$,
+then $\widehat\mu\notin L^{2h}(\R^d)$.
+\end{proposition}
+\begin{proof}
+Suppose instead that $\widehat\mu\in L^{2h}$. By Plancherel the $h$-fold
+convolution $\mu^{*h}$ has a nonnegative $L^2$ density $f$.
+In particular $\mu$ has no atoms, as an atom would give an atom in
+$\mu^{*h}$. For any positive integer $K$ partition $E$ into Borel
+sets $E_1,\dots,E_K$ of mass $1/K$ and write $\mu_i=\mu|_{E_i}$.
+Let $f_i$ denote the density of $\mu_i*\mu^{*(h-1)}$.
+These measures sum to $\mu^{*h}$, so $0\le f_i\le f$ almost everywhere.
+
+At almost every point, at most $h$ of the $f_i$ can be positive.
+Indeed, take full-mass countable unions of compact sets $F_i\subset E_i$
+for $\mu_i$, using inner regularity, and set $F=\bigcup_i F_i$.
+Each $f_i$ vanishes almost everywhere outside the Borel sumset
+$F_i+F+\dots+F$ with $h$ summands. Every point of such a sumset
+has an actual representation with a summand in $E_i$. Uniqueness
+up to permutation permits at most $h$ different indices. Thus
+Cauchy--Schwarz gives
+\begin{equation}\label{below}
+ \sum_{i=1}^K\|f_i\|_2^2\ge h^{-1}\|f\|_2^2>0.
+\end{equation}
+
+Set $G_K=\sum_i|\widehat\mu_i|^2$. The masses give $0\le G_K\le K^{-1}$.
+For each ordered $h$-tuple of indices $I=(i_1,\ldots,i_h)$ write $g_I$
+for the density of $\mu_{i_1}*\dots*\mu_{i_h}$. These nonnegative
+densities sum to $f$. Expanding the power and applying Plancherel gives
+\[
+ \int G_K^h=\sum_I\|g_I\|_2^2\le\|f\|_2^2.
+\]
+A second use of Plancherel yields
+\[
+ \sum_{i=1}^K\|f_i\|_2^2=\int |\widehat\mu|^{2h-2}G_K.
+\]
+On a fixed ball the integral tends to zero as $K\to\infty$. Off a ball
+of radius $R$, H\"older bounds the integral by
+\[
+ \left(\int_{|\xi|>R}|\widehat\mu(\xi)|^{2h}\,d\xi\right)^{1-1/h}
+ \|f\|_2^{2/h},
+\]
+which tends to zero uniformly in $K$ as $R\to\infty$.
+This contradicts \eqref{below}.
+\end{proof}
+
+If $s>d/h$, decay at exponent $s/2$ implies $L^{2h}$ integrability.
+This proves the upper bound in Theorem~\ref{main}.
+
+\newpage
+\section{A construction preserving uniqueness of sums}
+
+\note{Finite alphabets.} For each $j\ge1$ choose a prime
+$h2^j<p_j<2h2^j$ by Bertrand's postulate. Put
+\[
+ N_j=(hp_j)^h,\qquad C=4h+1,\qquad M_j=C N_j,
+ \qquad Q_j=\prod_{i=1}^j M_i,\qquad Q_0=1.
+\]
+There is a $B_h$ set $S_j\subset\{0,\dots,N_j-1\}^d$ of size $p_j^d$.
+Indeed, put $p=p_j$. Over $\F_{p^d}$ the curve
+$x\mapsto(x,x^2,\dots,x^h)$ has $B_h$ image
+\cite[Theorem~1]{RT}. The first $h$ power sums determine the elementary
+symmetric functions by Newton's identities since $p>h$, hence determine
+the monic polynomial with the $h$ summands' parameters as roots.
+Write each field element in an $\F_p$-basis, using representatives
+$0,\dots,p-1$ for the $d$ coordinates. For each coordinate pack the
+$h$ entries, one per power, as digits of a single base-$hp$ integer.
+Adding $h$ such integers causes no carry since $h(p-1)<hp$.
+Equal integer sums thus imply equal field sums, proving the claim.
+
+\note{Remembering prefixes.} Choose $t_j=\lfloor j^{1/3}\rfloor$,
+replacing it by zero whenever $t_j\ge j$ or
+$B_j=\prod_{i\le t_j}|S_i|>|S_j|$ and recomputing $B_j$.
+Only finitely many replacements occur since $\log B_j=O(j^{2/3})$
+and $\log |S_j|\asymp j$. Use $B_j$ disjoint classes in $S_j$,
+each of size $L_j=\lfloor |S_j|/B_j\rfloor$, discarding any surplus.
+Index the classes by all words in $\prod_{i\le t_j}S_i$.
+A path $s=(s_i)_{i\ge1}$ is allowed if $s_j$ belongs to the class
+indexed by $(s_1,\ldots,s_{t_j})$ at every step. Each allowed word
+through $j-1$ has exactly $L_j$ extensions. Write $\W_j$ for the
+allowed words of length $j$ and $P_j=|\W_j|=\prod_{i\le j}L_i$.
+Since $L_j\ge |S_j|/(2B_j)$, summation gives
+\begin{equation}\label{growth}
+ \log Q_j\asymp j^2,\quad
+ \log M_j=O(j),\quad
+ \log P_j=\sum_{i\le j}\log |S_i|+O(j^{5/3})
+         =\frac dh\log Q_j+O(j^{5/3}).
+\end{equation}
+
+\note{Random translations.} Fix a smooth probability density $\rho$
+compactly supported in $(0,1)^d$. Take independent vectors
+$U_{ji}(a)$ with this density for every $1\le i<j$ and $a\in S_i$.
+For every allowed path let
+\[
+ T_1(s)=0,\qquad
+ T_j(s)=\frac{1}{j-1}\sum_{i<j}U_{ji}(s_i)\quad(j\ge2),
+ \qquad
+ X(s)=\sum_{j\ge1}\frac{C s_j+T_j(s)}{Q_j}.
+\]
+Every digit lies in $[0,M_j-1]^d$ since $C(N_j-1)+1\le M_j-1$.
+The tail after $j$ lies in $[0,1/Q_j]^d$ by telescoping. Thus
+$E=\{X(s):s\text{ allowed}\}$ is a compact subset of $[0,1]^d$,
+as the continuous image of a closed subspace of the product of
+finite alphabets. The $P_j$ prefixes cover $E$ by cubes of side
+$1/Q_j$, so \eqref{growth} gives $\HH E\le d/h$.
+
+\newpage
+\note{Sum rigidity.} Take two lists of $h$ paths with equal sums of
+their images. Suppose inductively that the symbol multisets on the
+two sides agree separately at all earlier levels $i<j$. Then all
+translation sums through level $j$ agree, since each term in $T_k$
+uses only one earlier symbol. After multiplying by $Q_j$ and
+subtracting the equal contributions, we obtain
+\[
+ C\left\|\sum_{a=1}^h s_j^{(a)}-\sum_{a=1}^h {s'}_j^{(a)}\right\|_\infty
+ \le h
+\]
+from the two closed tail boxes. The integer vector must vanish as
+$C>h$. The $B_h$ property of $S_j$ now gives equal multisets at $j$,
+starting the induction with $j=1$. Each used symbol at $j$ determines
+its entire prefix of length $t_j$ by the class assignment. Hence the
+prefix multisets agree through arbitrarily large depths. A finite depth
+separates all distinct paths in the two lists, proving equality of
+path multisets, including multiplicities. Thus $E$ is $B_h$ for
+every choice of the random vectors in their prescribed cube.
+
+\section{Fourier decay from a single level}
+
+Give each allowed extension equal conditional probability. Denote the
+resulting path law by $\nu$ and set $\mu=X_\#\nu$. Each prefix of
+length $j$ has mass $1/P_j$. All expectations below concern the vectors
+$U$, with $\nu$ fixed independently of them.
+
+\begin{lemma}\label{moment}
+For every positive integer $m$ and $0<\eta<1$ we have, uniformly on
+$R/2\le |\xi|\le 3R$ as $R\to\infty$,
+\[
+ \E |\widehat\mu(\xi)|^{2m}\le R^{-m(1-\eta)d/h+o(1)}.
+\]
+\end{lemma}
+\begin{proof}
+Let $j$ be maximal with $Q_j\le R^{1-\eta}$. By \eqref{growth},
+$j\asymp\sqrt{\log R}$ and $Q_{j-1}=R^{1-\eta+o(1)}$.
+For large $R$ take $j\ge2$. Condition on all random vectors except
+those with first index $j$. Integrating the other phases over
+paths with each fixed prefix gives
+\[
+ \widehat\mu(\xi)
+ =\frac1{P_{j-1}}\sum_{w\in\W_{j-1}} b_w
+ \prod_{i<j}\exp\left(-\frac{2\pi i\,\xi\cdot U_{ji}(w_i)}
+                               {(j-1)Q_j}\right),
+ \qquad |b_w|\le1 .
+\]
+Indeed $b_w$ is the conditional path average of the phase obtained by
+removing just $T_j/Q_j$ from $X$. Later translations depend on symbols
+only, so these coefficients are fixed under the conditioning.
+
+Expand the $2m$th moment, with $m$ conjugate factors. If some symbol
+appears exactly once at any one coordinate among the $2m$ prefixes,
+its independent vector contributes a factor of modulus
+\[
+ \left|\widehat\rho\left(\frac{\xi}{(j-1)Q_j}\right)\right|
+ \lesssim_A (2jR^{-\eta})^A
+\]
+for every $A>0$ by smoothness. All other factors have modulus at
+most one. After normalization the entire contribution of such tuples
+is bounded by the same estimate. Choose $A$ with
+$A\eta>m d/h+1$.
+
+In the remaining tuples, each coordinate $i$ induces a partition of
+$2m$ positions into at most $m$ blocks of equal symbols. There are at
+most $(2m)^{2m}$ partitions, and at most $|S_i|^m$ assignments for
+each. Ignoring restrictions between coordinates only increases the
+count. By \eqref{growth} the normalized contribution is bounded by
+\[
+ \frac{(2m)^{2m(j-1)}\prod_{i<j}|S_i|^m}{P_{j-1}^{2m}}
+ = Q_{j-1}^{-m d/h+o(1)}
+ = R^{-m(1-\eta)d/h+o(1)}.
+\]
+Both bounds hold uniformly in the conditioned variables. This proves
+the lemma.
+\end{proof}
+
+\note{All real frequencies.}
+Fix $0<s<d/h$. Choose $\eta>0$ with $(1-\eta)d/h>s$
+and then an integer $m$ with
+$m((1-\eta)d/h-s)>d(d+2)+1$.
+For each large dyadic $R$, use a cubic lattice of mesh $R^{-(d+1)}$
+in $R/2\le|\xi|\le3R$. It has $O_d(R^{d(d+2)})$ points there.
+By Lemma~\ref{moment}, Markov's inequality and the union bound,
+the probability that any of them has
+$|\widehat\mu(\xi)|>R^{-s/2}$ is at most
+\[
+ O_d\left(R^{d(d+2)-m((1-\eta)d/h-s)+o(1)}\right).
+\]
+This is summable over dyadic $R$. Almost surely the lattice bound
+holds eventually by Borel--Cantelli. The transform is
+$2\pi\sqrt d$-Lipschitz by the support bound, so the estimate extends
+with a constant to all $R\le |\xi|\le2R$. Intersecting these
+probability-one events for a countable sequence $s\uparrow d/h$
+gives a single measure with all claimed decay exponents. Together
+with the covering bound and Proposition~\ref{upper}, this proves
+Theorem~\ref{main}.\hfill$\square$
+
+\note{A stronger obstruction.}
+The upper bound still holds if $E$ contains no $g+1$ mutually
+disjoint $h$-element subsets with a common sum, for any fixed $g\ge1$.
+In the proof of Proposition~\ref{upper}, repetitions inside a tuple
+have zero product measure. Use a compact exhaustion up to null sets of
+each ordered index cell in $E^h$ with these diagonals removed. Then for
+almost every $s$ each $g_I(s)>0$ has an actual distinct-entry witness.
+Take a maximal disjoint family of witnesses at $s$. Their union meets
+at most $hg$ partition pieces, indexed by $J$, and every witness meets
+one of those pieces. By symmetry of the convolution factors,
+$f(s)\le h\sum_{i\in J} f_i(s)$. Hence
+$\sum_i f_i(s)^2\ge f(s)^2/(h^3g)$, again a contradiction.
+This pointwise argument needs no measurable choice of witnesses.
+
+\note{Verification.}
+The accompanying Lean theorem \texttt{SidonCore.sum\_rigid} verifies
+the induction and recovery of a single permutation from the stated
+discrete uniqueness, prefix, recursion and tail hypotheses.
+The field construction and Fourier arguments are written proofs.
+This AI-assisted internal draft has no external review or priority determination.
+
+\begin{thebibliography}{9}\small
+\bibitem{Cruz}
+A.~D. Cruz, \emph{Fourier dimension and translation invariant linear
+equations}, \href{https://arxiv.org/pdf/2411.06302v1\#page=2}{arXiv:2411.06302v1}
+(2024), pp.~2--3.
+\bibitem{Mattila}
+P. Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces},
+Cambridge University Press, 1995.
+\bibitem{RT}
+D. Ruiz and C. Trujillo, \emph{Construction of $B_h[g]$ sets in product
+of groups}, \href{https://arxiv.org/pdf/1302.0071\#page=3}{arXiv:1302.0071}
+(2013), Theorem~1.
+\end{thebibliography}
+\end{document}

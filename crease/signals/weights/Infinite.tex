@@ -1,0 +1,137 @@
+\section{Prescribed infinite families}\label{infinite}
+
+Liang and Pramanik \cite[Theorem 1.10 and Proposition 6.2]{LP} obtain
+an uncountable family by fitting successive dyadic restrictions to
+finite constructions. Here is a sufficient condition on a family
+specified in advance. The generators in the condition need satisfy
+no Diophantine lower bounds.
+
+\begin{theorem}\label{generator}
+Fix an integer $r\ge1$ and $\alpha>0$. Let $T$ be a nonempty family of weight vectors
+$t=(t_1,\ldots,t_v)$, possibly of different lengths $v\ge2$, with
+$t_i\ge\alpha$ and $\sum_i t_i=1$. Suppose that along a sequence of
+integers $H\to\infty$ there are $\theta=\theta(H)\in[-1,1]^r$ and
+$L=L(H)\to\infty$ such that for every $t\in T$ one has
+\[
+ \max_i |t_i-P_i(\theta)/q|\le H^{-L}
+\]
+for some integer $1\le q\le H$ and integer polynomials $P_i$ of degree
+at most one with coefficients of magnitude at most $H$. Only $q$ and
+the polynomials may depend on $t$ at a given height.
+There is a compact Salem set of dimension one in $[0,1]$ on which
+every solution of $x_0=\sum_i t_i x_i$ for any $t\in T$ is constant.
+For each $0<s<1$ there is also an $s$-Ahlfors regular compact Salem
+set with the same avoidance property.
+\end{theorem}
+
+\begin{proof}
+Fix $0<\eps<1/10$. Choose $k$ with $(1+\eps)^k>2R$ for
+$R=\binom{k+r}{r}$, possible by polynomial growth. Along the given
+sequence take integers $h\to\infty$ with $h^{2k+1}\le L$. Set
+\[
+ m=H^h,\qquad n_j=h^{2j+1},\qquad \rho_j=H^{-n_j}
+ \qquad(0\le j\le k).
+\]
+All estimates below hold for sufficiently large $H$, uniformly in
+$\theta$ and $j$, with constants depending only on $\eps,r,k,\alpha$.
+
+\note{Two resolutions.}
+Let $S_j$ be the evaluations at $\theta$ of all integer polynomials
+of total degree at most $j$ with coefficient bound $m$.
+Write $N_j$ for the largest size of a $\rho_j$-separated subset.
+Constants give $N_0\ge m$, while counting formal polynomials gives
+$N_k\le(2m+1)^R\le m^{2R}$. Hence some $j<k$ has
+$N_{j+1}\le N_j^{1+\eps}$, even though the resolution gets finer at
+each step. Fix such a $j$, put $n=n_j$, $\rho=\rho_j$, and choose a
+$\rho$-separated alphabet $B\subset S_j$ of size $N=N_j$.
+Then $m\le N\le m^{2R}$ and every symbol has magnitude at most $Rm$.
+
+All scalar errors $b_0-\sum_i t_i b_i$ with $b_i\in B$, $t\in T$,
+and all differences of symbols can be covered by $N^{1+2\eps}$ intervals
+or fewer, of radius $H^{-h^2n/2}$. Indeed, fix polynomial representatives
+for the symbols. Replacing the weights by their approximations and
+multiplying by $q$ gives a polynomial of degree at most $j+1$ with
+coefficient bound $(1+v(r+1))Hm$. Differences use $q=1$.
+Since $v\le1/\alpha$, the coefficient box is covered by $O(H^R)$
+translates of the box of bound $m$, by cutting each coordinate into
+integer blocks of length at most $2m+1$. Evaluations in each translate
+are covered by translating a maximal $\rho_{j+1}$-separated net of
+$S_{j+1}$. After division by $q$ the total radius needed is at most
+\[
+ \rho_{j+1}+vRmH^{-L}\le H^{-h^2n/2},
+\]
+since $L\ge n_{j+1}=h^2n$. Including all denominators costs at most
+$O(H^{R+1})N_{j+1}\le N^{1+2\eps}$ intervals, as $N\ge H^h$.
+
+\note{A thin shell.}
+Group the words in $B^n$ by squared Euclidean norm in bins of width
+$\alpha\rho^2/2$. There are at most
+$1+2nR^2m^2/(\alpha\rho^2)=H^{O(n)}$ bins since $n\ge h$.
+The largest class $W$ has at least $N^{n(1-\eps)}$ words.
+For a nonconstant tuple of these words put $g=w_0-\sum_i t_i w_i$.
+Then
+\[
+ \alpha\rho^2\le\sum_i t_i\|w_i-w_0\|^2
+ =\sum_i t_i\|w_i\|^2-\|w_0\|^2+2\langle w_0,g\rangle
+ \le\alpha\rho^2/2+2nRm\|g\|_\infty .
+\]
+Thus $\|g\|_\infty\ge\alpha\rho^2/(4nRm)\ge H^{-4n}$.
+Differences of distinct words obey the same final lower bound.
+
+\note{Projecting the cover.}
+These nonzero errors and differences lie in at most $D=N^{n(1+2\eps)}$
+product boxes of sup radius $H^{-h^2n/2}$. Choose one actual vector
+from each occupied box. For a linear functional $P$ with independent
+uniform coefficients in $[0,1]$, conditioning on all coefficients except
+one paired with a largest coordinate of a representative $g$ gives
+\[
+ \Pr\{|P(g)|\le\tau\}\le1/(2D),\qquad \tau=H^{-4n}/(4D).
+\]
+A union bound gives one $P$ passing every test. Moving from an arbitrary
+vector to its representative costs at most $2nH^{-h^2n/2}<\tau/2$
+after projection, since $D\le H^{O(hn)}$. Thus every projected error
+or difference under consideration has magnitude greater than $\tau/2$.
+
+Subtract the minimum projection on $W$, scale by $32/\tau$, and take
+floors. The resulting digits are distinct. Before flooring, nonconstant
+tuples have error magnitude greater than $16$, and arbitrary choices in
+the closed digit intervals change that error by at most two.
+Let $J$ be the largest digit plus one and take $M=\lceil 2J/\alpha\rceil+2$.
+In a cyclic shift, equal wrap indicators cancel. Otherwise at least one
+input indicator differs from the output indicator, so the wrap correction
+has magnitude at least $M\alpha>J$, exceeding the unshifted error.
+The digits are safe throughout $T$. Finally,
+\[
+ M=O_\alpha(nRmH^{4n}D)\le H^{O(n)}D\le N^{n(1+3\eps)}.
+\]
+Hence $\log |W|/\log M\ge(1-\eps)/(1+3\eps)$.
+As $\eps$ decreases to zero, the transfer principle~\ref{transfer}
+gives both assertions.
+\end{proof}
+
+\note{A prescribed perfect set of parameters.}
+Let $a_2=8$, $a_{j+1}=j^2a_j$, and let $Z$ consist of binary sums
+$\sum_{i\ge1}d_i2^{-i}$ with digits free for $a_j\le i\le ja_j$
+($j\ge2$) and zero elsewhere. For any $c\in(0,1)$ and
+$0<b<\min(c,1-c)$ prescribe every $t=c+bz$, $z\in Z$, in
+$tx+(1-t)y=w$. For $H=2^{ja_j}$ a truncation $p/H$ of $z$ has
+tail at most $2^{1-a_{j+1}}=2H^{-j}$. Thus the two generators $c,b$
+work with numerators $Hc+pb$ and $H-Hc-pb$ and $L=j-1$.
+In particular $c=1/2$ includes the sequence $1/2+b2^{-a_j}$.
+
+The compact set $Z$ is perfect since arbitrarily late digits are free.
+Its covers by $H$ intervals of length $2H^{-j}$ give Hausdorff
+dimension zero. Yet every fixed prefix cylinder has upper box dimension
+one. Indeed its truncations at $ja_j$ are $1/H$-separated and number
+at least $2^{(j-1)a_j}$ for large $j$. In any countable cover of $Z$,
+the relative closures of the pieces cover $Z$, so by Baire one contains
+a prefix cylinder. Closure preserves upper box dimension. The
+countable-cover characterization of packing dimension gives
+$\dim_{\mathrm P}Z=1$. The same argument gives packing dimension
+$v-1$ for $Z^{v-1}$. One may prescribe its image in the simplex
+by adding small independent multiples of the coordinates to the first
+$v-1$ weights of any fixed interior vector and adjusting the last
+weight to keep the sum one. Choose separate generators for the center
+coordinates and the slopes, with slopes small enough to keep all
+weights uniformly positive. This affine embedding is bi-Lipschitz
+and the same truncations apply.
