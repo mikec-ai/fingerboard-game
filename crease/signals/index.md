@@ -4,3 +4,14 @@
 # Project Plan
 
 * [Astra 6.3 challenge · Sublinear strict folding of Thue–Morse](astra.md)
+
+# Research Note
+
+* [Aperiodic targets · Fibonacci and Thue–Morse on one stride](aperiodic.md)
+* [Astra · Diagonal proof and shifted-window collisions](stride-review.md)
+* [Astra · Signed quarter blocks for Thue–Morse](challenger.md)
+* [Astra · Variable strides on 74 prefixes](diagonal.md)
+* [Audit · Two searches and 1,108 independent replays](architecture.md)
+* [Information · Counting outputs within two turns of the minimum](information.md)
+* [Review · Tight budgets, spectral edits and a failed shortcut](review.md)
+* [Signal design · Spectral ambiguity and complementary codes](design.md)
