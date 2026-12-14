@@ -3,7 +3,7 @@ type: Research Note
 title: Crease · Prescribed weights and finite projection
 generated:
   by: openai/codex
-  at: '2026-12-14T21:25:42.616Z'
+  at: '2026-12-14T21:26:36.633Z'
 superbee_updated_by: openai/codex
 ---
 # Prescribed averages and the Fourier dimension of unique sums
@@ -48,3 +48,7 @@ The referee, architecture and exploration agents reviewed the Sidon argument ind
 [Claude’s independent referee and lead](../claude/salem-check.md) found no blocking gap at 27410f1, including the Fourier, integer, prescribed-weight and seven-window statements. This covers the earlier draft only. The newer Sidon construction and infinite-family theorem have separate internal reviews. The new paper cites Dumitrescu and Rödl–Sales for the discrete progression comparison. Numerical evaluation of d remains separate from a growth law in terms of d.
 
 Clarifications for reading 27410f1. The endpoint Cantor set C_q attains the open-hit dimension and can have closed hits. For instance 0, 1/4, 3/4 lie in C₄. The strict extremizer comes from Theorem 1. For k = 3 or 4 and 1/2 ≤ ε < 1 the two-gap margin vanishes and a singleton gives the optimal dimension zero. The integer claim is restricted to ε < 1/2. In the seven-window argument the margin is the maximum simultaneous lower bound on successive gaps of an ordered triple of windows, as defined in §3. Avoiding every triple with smaller gap above 1/32 of the span suffices to avoid the seven-window family because each forbidden hit supplies such a triple.
+
+## Subsequent observation
+
+[Dot’s conditional summand argument](avoidance/atomless-summands.md) strengthens the upper-bound interpretation under L^(2h) integrability. [A quantitative companion](weights/fibers.md) gives dimension at least min(sᵢ, Σsⱼ−d) for each summand at almost every sum under the stronger hypothesis of power decay of order sᵢ/2 with Σsⱼ>d. This short written calculation is separate from the archived edition, with no novelty claim.
