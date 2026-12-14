@@ -1,0 +1,496 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,margin=1.05in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Z}{\mathbb Z}\newcommand{\N}{\mathbb N}
+\newcommand{\PP}{\mathcal P}\newcommand{\eps}{\varepsilon}
+\newcommand{\E}{\mathbb E}\newcommand{\Pb}{\mathbb P}
+\newcommand{\HH}{\dim_{\mathrm H}}\newcommand{\FF}{\dim_{\mathrm F}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dcell}{d_{\mathrm{cell}}}\newcommand{\drob}{d_{\mathrm{rob}}}
+\newcommand{\Hs}{\mathsf H}\newcommand{\Fs}{\mathsf F}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\setlength{\emergencystretch}{1em}
+\begin{document}
+\noindent{\Large\bfseries One transfer theorem behind \emph{Salem sets from finite pattern avoidance}}\par
+\smallskip\noindent Working note, 14 December 2026. AI-written, not externally reviewed, no claim of novelty.
+``The draft'' is \texttt{crease/signals/avoidance/Salem.tex}. Statements marked \textsc{proved} have complete
+proofs below; computations are in \texttt{tests/} and \texttt{results.txt}.
+
+\section{Summary}
+For a class $\PP$ of nonconstant tuples in $\R^d$ write $\Hs(\PP)$ and $\Fs(\PP)$ for the suprema of
+Hausdorff and Fourier dimensions of sets containing no tuple of $\PP$. Always $\Fs\le\Hs$.
+\begin{itemize}
+\item \textbf{One statement} (Theorem~\ref{U}). If $\PP$ is invariant under translations and positive dilations,
+then a single combinatorial number $\dcell(\PP)$, the best exponent $\log\abs D/\log M$ of a finite set of
+integer cells $D\subset[0,M)^d$ that avoids $\PP$ for arbitrary positions of the points inside the closed cells,
+equals the supremal dimension $\drob(\PP)$ of avoiders that survive a small relative perturbation, and it is attained by a
+compact Salem set avoiding $\PP$:
+\[ \dcell(\PP)=\drob(\PP)\ \le\ \Fs(\PP)\ \le\ \Hs(\PP). \]
+No cyclic condition on $D$ is needed. The draft's ``safe for every cyclic shift'' is replaced by a different
+randomisation (size-biased truncated translates, Lemma~\ref{bias}) for which the plain cell condition suffices.
+Theorems~1 and~2 of the draft are the two verifications $\dcell=\Hs$ (windows of bounded relative width,
+Theorem~\ref{C} with $d=1$) and $\dcell=1$ (convex equations, Theorem~\ref{D}); the wrap case of the
+draft's Lemma~4 and the paragraph ``allowing all cyclic shifts'' in its \S4 become unnecessary. The integer count
+$\asymp N^d$ in the draft's Theorem~1 is not a consequence of the abstract statement.
+\item \textbf{$\R^d$.} The transfer holds in every dimension, but cube measures only give Fourier
+dimension $\min(2,\cdot)$; a spline of order $k>d/2$ in the construction removes this (Theorem~\ref{A}).
+The selection step holds for windows that are unions of balls of bounded relative radius when
+$\Hs>d-1$ (Theorem~\ref{C}), and the threshold is sharp: two tangent balls in $\R^2$ give $\Hs=1$, $\Fs=0$
+(Proposition~\ref{tangent}).
+\item \textbf{Exact patterns.} Shmerkin's theorem, the draft's Theorem~2, and a Salem set of dimension $d$ in
+$\R^d$ with no homothetic image of finitely many given configurations all follow (Theorem~\ref{D}). For a single
+integer equation the method reaches exactly Ruzsa's exponent for constant-only solutions and gives nothing when
+a proper subfamily of coefficients sums to zero (Proposition~\ref{ruzsa}).
+\item \textbf{Necessity.} $\dcell<\Fs$ can happen, and $\Fs<\Hs$ already for one linear equation in four
+variables: for $x_1-x_2=x_3-x_4$, $\Hs=1$, $\Fs\le1/2$, $\dcell=0$ (Proposition~\ref{par}).
+\end{itemize}
+
+\section{Definitions}
+A \emph{tuple} is a family $x=(x_j)_{j\in J}$ of points of $\R^d$, $\abs J\ge2$; index sets may differ from tuple
+to tuple and may be infinite. It is \emph{constant} if all $x_j$ agree. A \emph{pattern class} $\PP$ is a set
+of nonconstant tuples; a set $E$ \emph{avoids} $\PP$ if no $x\in\PP$ has all $x_j\in E$. $\PP$ is
+\emph{TD-invariant} if $x\in\PP$ implies $(\lambda x_j+a)_j\in\PP$ for all $\lambda>0$, $a\in\R^d$.
+Norms: $\abs\cdot$ Euclidean, $\abs\cdot_\infty$ maximum; $\diam_\infty x=\sup_{j,j'}\abs{x_j-x_{j'}}_\infty$.
+$\FF E$ is the supremum of $s\in[0,d]$ such that some probability measure on $E$ has
+$\abs{\widehat\mu(\xi)}\lesssim(1+\abs\xi)^{-s/2}$.
+
+\smallskip\noindent\textbf{Cells.} Let $k\ge1$ be an integer. A finite $D\subset\Z^d$ is a \emph{$k$-cell avoider}
+for a class $\mathcal Q$ if there are no $x\in\mathcal Q$ and labels $b_j\in D$, not all equal, with
+$x_j\in b_j+[0,k]^d$ for every $j$. For TD-invariant $\PP$,
+\[\dcell(\PP)=\sup\{\log\abs D/\log M:\ M\ge2,\ D\subset\Z^d\cap[0,M)^d\text{ a $1$-cell avoider for }\PP\}.\]
+If $D$ is a $1$-cell avoider for TD-invariant $\PP$ then $kD$ is a $k$-cell avoider, and so is every translate
+and every subset.
+
+\smallskip\noindent\textbf{Robustness.} For $\eta>0$ let $\PP^\eta$ be the class of tuples $z$ with
+$0<\diam_\infty z<\infty$ for which some $y\in\PP$ on the same index set has
+$\sup_j\abs{z_j-y_j}_\infty\le\eta\diam_\infty z$. It is TD-invariant when $\PP$ is. Put
+\[\drob(\PP)=\sup_{\eta>0}\ \sup\{\overline{\dim}_{\mathrm B}E:\ E\text{ bounded, avoiding }\PP^\eta\},\]
+and $\drob^{\mathrm H}$ for the same with Hausdorff dimension.
+
+\section{The transfer theorem}
+Fix $d,k\ge1$, integers $M_n\ge2$, $P_n=M_1\cdots M_n$, $P_0=1$, and finite nonempty $D_n\subset\Z^d$ with
+$L_n=\abs{D_n}$. Let $g_n$ be the $k$-fold convolution power of the uniform probability on $\{0,\dots,M_n-1\}^d$;
+it lives on $\{0,\dots,k(M_n-1)\}^d$, and $\|g_n\|_\infty\le M_n^{-d}$. For a finite set $S$ write $g(S)=\sum_{c\in S}g(c)$.
+
+\begin{lemma}[size-biased truncated translates]\label{bias}
+Let $D\subset\Z^d$ be finite, $L=\abs D$, and $g$ a probability mass function on $\Z^d$ with finite support.
+Choose $t\in\Z^d$ with probability $\Pb(t)=g(D+t)/L$ and put $w_c=g(c)/g(D+t)$ for $c\in D+t$, $w_c=0$ otherwise.
+Then $\sum_t\Pb(t)=1$, $\sum_cw_c=1$, $\E w_c=g(c)$ for every $c$, and
+\[q:=\E\sum_cw_c^2\ \le\ \frac{\|g\|_\infty}{L}\,\#\{t:(D+t)\cap\operatorname{supp}g\ne\emptyset\}.\]
+For $g=g_n$ and $D$ inside a translate of $[0,R)^d$ this gives $q\le(k+R/M_n)^d/L$. For $k=1$,
+$q=\#\{t:(D+t)\cap[0,M)^d\neq\emptyset\}/(LM^d)$ exactly, and the rule is: pick an integer translate of $D$ with
+probability proportional to the number of its cells inside the parent, keep those cells, weight them equally.
+\end{lemma}
+\begin{proof}
+$\sum_tg(D+t)=\sum_{p\in D}\sum_tg(p+t)=L$. Next
+$\E w_c=\sum_{t:\,c-t\in D}\frac{g(D+t)}{L}\frac{g(c)}{g(D+t)}=g(c)\,\#\{t:c-t\in D\}/L=g(c)$. Finally
+$\E\sum_cw_c^2=\frac1L\sum_t\sum_{c\in D+t}g(c)^2/g(D+t)\le\frac1L\sum_t\max_{c\in D+t}g(c)$, the sums being over
+$t$ with $g(D+t)>0$. The number of such $t$ is at most $(k(M-1)+R)^d$ in the stated case.
+\end{proof}
+The point is that the retained cells always form a subset of a translate of $D$, so only non-cyclic safety is
+needed, while each child still receives the reference mass $g(c)$ in expectation. The price is unequal masses
+and a factor $(k+R/M)^d$ in $q$, which is invisible to dimension as $M\to\infty$.
+
+\smallskip\noindent\textbf{Construction.} Build a random tree. The root has position $0$ and mass $1$.
+A node $v$ of level $n-1$ with position $a_v\in P_{n-1}^{-1}\Z^d$ and mass $m_v$ draws $t_v$ by Lemma~\ref{bias}
+with $(D,g)=(D_n,g_n)$, independently of everything else, and has one child for each
+$c\in(D_n+t_v)\cap\operatorname{supp}g_n$, at position $a_v+c/P_n$ with mass $m_vw_c$. The \emph{fat cell} of a
+level-$n$ node is $F(v)=a_v+[0,k/P_n]^d$. Since $c\in[0,k(M_n-1)]^d$, fat cells of children lie in the fat cell of
+the parent. Put
+\[E=\bigcap_n\bigcup_{v\text{ of level }n}F(v)\subset[0,k]^d,\qquad
+\nu_n=\sum_{v\text{ of level }n}m_v\delta_{a_v}.\]
+$E$ is compact; $\nu_n$ converges weakly to a probability measure $\mu$ on $E$, because the descendants of $v$
+carry total mass $m_v$ inside $F(v)$. Let $q_n$ be the number $q$ of Lemma~\ref{bias} for $(D_n,g_n)$ and
+$S_n=\sum_{v\text{ of level }n}m_v^2$.
+
+\begin{theorem}[transfer]\label{A}
+Let $\PP$ be a pattern class in $\R^d$ such that for every $n\ge1$ and $z\in\Z^d$ the set $D_n$ is a $k$-cell
+avoider for $P_n\PP+z$. (If $\PP$ is TD-invariant this says: every $D_n$ is a $k$-cell avoider for $\PP$.) Then:
+\begin{enumerate}
+\item[(i)] surely $E$ avoids $\PP$, and $\HH E\le\liminf_n\log(L_1\cdots L_n)/\log P_n$;
+\item[(ii)] almost surely, for every $t<\min(2k,d,\tau)$ with
+$\tau=\liminf_n\dfrac{\log(1/(q_1\cdots q_n))}{\log P_{n+1}}$, one has $\abs{\widehat\mu(\xi)}\lesssim_t\abs\xi^{-t/2}$.
+\end{enumerate}
+In particular, if $D_n\subset[0,M_n)^d$, $M_n\to\infty$, $\log M_{n+1}/\log P_n\to0$,
+$\log L_n/\log M_n\to s$ and $k\ge d/2$, then almost surely $E$ is a compact Salem set of dimension $s$ avoiding $\PP$.
+\end{theorem}
+\begin{proof}
+\emph{Avoidance.} Let $x\in\PP$ with all $x_j\in E$. By finite branching (K\H onig) each $x_j$ lies in $F(v^j_n)$ for
+the nodes of some infinite branch $(v^j_n)_n$. If the branches coincide for all $j$, the $x_j$ share fat cells of
+diameter tending to zero and $x$ is constant, which is excluded. Otherwise take the least $n$ at which the nodes
+$v^j_n$ are not all equal. They are children of one node $v$, at positions $a_v+c_j/P_n$ with
+$c_j\in D_n+t_v$ not all equal. Then $y_j=P_n(x_j-a_v)-t_v\in(c_j-t_v)+[0,k]^d$ with labels $c_j-t_v\in D_n$ not all
+equal, and $y\in P_n\PP+z$ with $z=-P_na_v-t_v\in\Z^d$. This contradicts the hypothesis. The cover of $E$ by the
+at most $L_1\cdots L_n$ fat cells of side $k/P_n$ gives the dimension bound.
+
+\emph{Second moments.} By Lemma~\ref{bias}, $\E[S_{n+1}\mid\mathcal F_n]=q_{n+1}S_n$, where $\mathcal F_n$ is
+generated by the first $n$ levels. So $S_n/(q_1\cdots q_n)$ is a nonnegative martingale, and almost surely
+$S_n\le C(\omega)\,q_1\cdots q_n$ for all $n$.
+
+\emph{Increments.} Let $U_n$ be the uniform probability on $[0,1/P_n]^d$ and $G_n$ the uniform probability on
+$P_n^{-1}\{0,\dots,M_n-1\}^d$, so $U_n=G_{n+1}*U_{n+1}$. Put $\mu_n=\nu_n*U_n^{*k}$ and $Q=P_{n+1}$. Then
+\[\widehat\mu_{n+1}-\widehat\mu_n=A_n\,\widehat U_{n+1}^{\,k},\qquad
+A_n(\xi)=\widehat\nu_{n+1}(\xi)-\widehat\nu_n(\xi)\widehat G_{n+1}(\xi)^k=\sum_{v\text{ of level }n}m_vX_v(\xi),\]
+\[X_v(\xi)=\sum_c\big(w^v_c-g_{n+1}(c)\big)e^{-2\pi i\xi\cdot(a_v+c/Q)}.\]
+Given $\mathcal F_n$ the $X_v$ are independent, centred by Lemma~\ref{bias}, and $\abs{X_v}\le2$. Hoeffding's lemma
+applied to real and imaginary parts gives $\Pb(\abs{A_n(\xi)}>u\mid\mathcal F_n)\le4\exp(-u^2/(16S_n))$.
+$A_n$ is $Q\Z^d$-periodic and, all positions lying in $[0,k]^d$, has Lipschitz constant at most $4\pi k\sqrt d$.
+Apply the tail bound on the $Q^{d(d+2)}$ points of $(Q^{-d-1}\Z)^d\cap[0,Q)^d$ with
+$u_n^2=16(d(d+2)+2)S_n\log Q$. The failure probabilities are at most $4Q^{-2}$ and summable, since
+$Q\ge2^{n+1}$. Hence almost surely, for all large $n$ and all $\xi\in\R^d$,
+\[\abs{A_n(\xi)}\le c_d\sqrt{S_n\log P_{n+1}}+2\pi kd\,P_{n+1}^{-d-1}.\]
+
+\emph{Summation.} $\widehat\mu_n=\widehat\nu_n\widehat U_n^{\,k}\to\widehat\mu$ pointwise, so
+$\widehat\mu=\widehat U_0^{\,k}+\sum_{n\ge0}A_n\widehat U_{n+1}^{\,k}$, and
+$\abs{\widehat U_n(\xi)}\le\min(1,P_n/(\pi\abs\xi_\infty))$. Let $t<\min(2k,d,\tau)$. By the two previous steps
+$\abs{A_n(\xi)}\le C(\omega)P_{n+1}^{-t/2}$ for all $n$ and $\xi$. Therefore, for $\abs\xi_\infty\ge1$,
+\[\abs{\widehat\mu(\xi)}\le\abs\xi_\infty^{-k}+C\sum_nP_{n+1}^{-t/2}\min\big(1,P_{n+1}/\abs\xi_\infty\big)^k
+\lesssim\abs\xi_\infty^{-t/2},\]
+the terms with $P_{n+1}\le\abs\xi_\infty$ forming an increasing geometric progression because $t/2<k$, the others a
+decreasing one; consecutive $P_n$ at least double.
+
+\emph{Salem case.} $q_n\le(k+1)^d/L_n$, so $\log(1/(q_1\cdots q_n))\ge\sum_{i\le n}\log L_i-nd\log(k+1)$.
+As $M_n\to\infty$, $n=o(\log P_n)$; by the Stolz--Ces\`aro theorem $\sum_{i\le n}\log L_i/\log P_n\to s$; and
+$\log P_{n+1}/\log P_n\to1$. So $\tau\ge s$, $\FF E\ge s$ (here $2k\ge d\ge s$), while $\HH E\le s$ by (i) and
+$\FF\le\HH$.
+\end{proof}
+
+\begin{remark}[what is and is not used]\label{used}
+(a) Translation invariance is used only through integer translates at each level; dilation invariance is not
+used at all in Theorem~\ref{A}: level $n$ must avoid the class seen at scale $P_n$. If $\PP$ is not dilation
+invariant, digit sets avoiding the cone $\bigcup_{\lambda>0}\lambda\PP$ suffice; for classes closed under
+shrinking this cone is also what every small piece of an avoider must avoid.
+(b) With $k=1$, $\mu$ is the natural measure of a nested cube construction and (ii) caps at $t<2$. This is not
+an artefact: along a coordinate axis $\E\abs{\widehat\mu(\xi)}^2\ge V(\xi/M_1)\abs{\widehat U_1(\xi)}^2\asymp\abs\xi^{-2}$
+generically (computation T3: exponent $1.995$ for $k=1$ against $2.526=\log(1/q)/\log M$ for $k=2$, in $d=3$).
+Shmerkin--Suomala state the same restriction (``Salem when their dimension is $\le2$, and this is sharp'').
+(c) If the $D_n$ happen to be safe for all cyclic shifts, the draft's Proposition~3 applies instead and gives
+equal masses and Ahlfors regular examples; Theorem~\ref{A} does not give regularity.
+(d) The Fourier part with constant cardinality, uniform marginals and $d=1$ is Shmerkin's Theorem~2.1 in
+arXiv:1510.07596. What is added here is the size-biased rule (no cyclic hypothesis), unequal masses, $\R^d$ and
+the order $k$.
+\end{remark}
+
+\section{Cells are the same as robustness}
+\begin{theorem}\label{B}
+For every TD-invariant pattern class $\PP$ in $\R^d$: $\dcell(\PP)=\drob(\PP)=\drob^{\mathrm H}(\PP)$.
+\end{theorem}
+\begin{proof}
+\emph{$\dcell\ge\drob$.} Let $E$ avoid $\PP^\eta$ with $\overline{\dim}_{\mathrm B}E>s$; by TD-invariance of
+$\PP^\eta$ assume $E\subset[0,1)^d$. Let $K$ be an integer $\ge1+1/\eta$. For infinitely many integers $R$ at least
+$R^s$ of the cells $(b+[0,1)^d)/R$ meet $E$. Keep those with $b$ in a most popular residue class modulo $K$; call
+the set of labels $D$, so $\abs D\ge R^s/K^d$, and fix $z_b\in RE\cap(b+[0,1)^d)$. Suppose $y\in\PP$,
+$y_j\in b_j+[0,1]^d$, $b_j\in D$ not all equal. Then $z=(z_{b_j})_j$ has $\abs{z_j-y_j}_\infty\le1$ and
+$\diam_\infty z>K-1\ge1/\eta$, so $z\in\PP^\eta$ and $z$ lies in $RE$, which avoids $\PP^\eta$. Contradiction. Thus
+$D\subset[0,R)^d$ is a $1$-cell avoider and $\log\abs D/\log R\ge s-d\log K/\log R$.
+
+\emph{$\drob^{\mathrm H}\ge\dcell$.} Let $D\subset[0,M)^d$ be a $1$-cell avoider, $L=\abs D\ge2$. First, the power
+$D^{(r)}=\{\sum_{i=1}^rb_iM^{r-i}:b_i\in D\}\subset[0,M^r)^d$ is a $1$-cell avoider: for labels not all equal look
+at the first digit $i$ where they differ, subtract the common prefix and divide by $M^{r-i}$; the points then lie in
+the unit cells of the $i$-th digits. So it suffices to find, for a $1$-cell avoider $D\subset[0,M)^d$, an avoider of
+some $\PP^\eta$ of Hausdorff dimension $\log L/\log(3M)$. Take $E=\{\sum_{n\ge1}3b_n(3M)^{-n}:b_n\in D\}$, a
+self-similar set with disjoint pieces, of that dimension, and $\eta=1/(12M)$. Let $z\in\PP^\eta$ lie in $E$, with
+$y\in\PP$ as in the definition. At the first digit where the expansions of the $z_j$ differ, rescale the common
+parent: $z'_j\in3b_j+[0,1]^d$ with $b_j\in D$ not all equal, $\diam_\infty z'\le3M$, and the same affine map sends $y$
+to $y'\in\PP$ with $\abs{y'_j-z'_j}_\infty\le1/4$. Hence $y'_j\in3b_j+[-1,2]^d$, i.e.\
+$(y'_j+1)/3\in b_j+[0,1]^d$, and $((y'_j+1)/3)_j\in\PP$. Contradiction.
+Finally $\drob\ge\drob^{\mathrm H}$ trivially.
+\end{proof}
+
+\begin{theorem}[unified statement]\label{U}
+Let $\PP$ be a TD-invariant class of nonconstant tuples in $\R^d$ and $d_*=\dcell(\PP)=\drob(\PP)$. There is a
+compact Salem set of dimension $d_*$ that avoids $\PP$. Consequently $d_*\le\Fs(\PP)\le\Hs(\PP)$, and
+$\Fs(\PP)=\Hs(\PP)$, with the supremum attained by a compact Salem set, whenever $\drob(\PP)=\Hs(\PP)$.
+\end{theorem}
+\begin{proof}
+If $d_*=0$ take a point. Otherwise choose $1$-cell avoiders $D'_i\subset[0,M'_i)^d$ with ratios increasing to $d_*$.
+Replace them by powers (proof of Theorem~\ref{B}) so that $M'_i\to\infty$, then by $kD'_i\subset[0,kM'_i)^d$ with
+$k=\lceil d/2\rceil$; these are $k$-cell avoiders with ratios still tending to $d_*$. Use the $i$-th pair for
+enough consecutive levels that $\log P_n\ge i\log(kM'_{i+1})$ before switching. Theorem~\ref{A} applies.
+\end{proof}
+\begin{remark}
+(a) The inequality $\dcell\le\Fs$ can be strict (Proposition~\ref{par}). (b) In the draft's seven-window
+example $\Fs=\drob=\log2/\log33<\Hs=1/5$: the sets $C_q$ with $q\downarrow33$ avoid thickenings, and the draft's
+upper bound gives the rest. So there the Fourier supremum equals the robust one. Whether $\Fs=\drob$ for every
+family of \emph{open} windows is a question this note does not answer.
+\end{remark}
+
+\section{Windows with a radius floor, in every dimension}
+A \emph{template} is a finite list $T=(U_i)_{i\in I}$ of nonempty bounded open subsets of $\R^d$; put
+$\Delta_T=\diam\bigcup_iU_i$. We always assume that no template has a point common to all its windows (otherwise every nonempty set is
+hit). A \emph{hit} of $T$ is a tuple $(x_i)_{i\in I}$ with $x_i\in a+\lambda U_i$ for some
+$a\in\R^d$, $\lambda>0$; hits are nonconstant. A \emph{closed hit} is a nonconstant tuple with
+$x_i\in a+\lambda\overline{U_i}$. For a family $\mathcal W$ of templates let
+$\PP_{\mathcal W}\subset\overline\PP_{\mathcal W}$ be the classes of hits and of closed hits. Both are TD-invariant. A family that is closed under a group of rotations is covered:
+list the rotated templates.
+\begin{itemize}
+\item[(W)] There is $\beta>0$ such that every window $U_i$ of every $T\in\mathcal W$ is a union of open balls of
+radius at least $\beta\Delta_T$.
+\end{itemize}
+For $d=1$ and intervals this is the draft's width floor.
+
+\begin{theorem}\label{C}
+Assume \emph{(W)} and $\Hs(\PP_{\mathcal W})>d-1$. Then
+$\dcell(\overline\PP_{\mathcal W})=\Fs(\overline\PP_{\mathcal W})=\Fs(\PP_{\mathcal W})=\Hs(\PP_{\mathcal W})$, and a
+compact Salem set of this dimension avoids all closed hits.
+\end{theorem}
+For $d=1$ the hypothesis is $\Hs>0$, and this is the equality and attainment part of the draft's Theorem~5.
+The proof needs two lemmas. Fix $\delta>0$ and $B\ge1$. In a set $E\subset\R^d$ call $z\in E$
+\emph{surrounded} if for every unit vector $e$ there is $w\in E$ with $0<\abs{w-z}\le B\delta$ and
+$(w-z)\cdot e\ge\abs{w-z}/2$.
+
+\begin{lemma}[balls through a surrounded point]\label{ball}
+Let $E$ have all mutual distances $\ge\delta$, let $z\in E$ be surrounded, $\abs{y-z}\le\delta/8$, and
+$y\in\overline{B(c,r)}$ with $r\ge6B^2\delta$. Then the open ball $B(c,r)$ contains a point of $E$.
+\end{lemma}
+\begin{proof}
+If $\abs{y-c}<r-\delta/8$ then $z\in B(c,r)$. Otherwise $\rho=\abs{c-y}\ge r-\delta/8>0$; let $e=(c-y)/\rho$ and take
+$w$ for this $e$. Then $(w-y)\cdot e\ge\abs{w-z}/2-\delta/8\ge3\delta/8$ and $\abs{w-y}\le\tfrac98B\delta$, so
+$\abs{w-c}^2=\abs{w-y}^2-2\rho(w-y)\cdot e+\rho^2\le\tfrac{81}{64}B^2\delta^2-\tfrac34\delta\rho+\rho^2<\rho^2\le r^2$,
+because $\rho\ge6B^2\delta-\delta/8>\tfrac{27}{16}B^2\delta$.
+\end{proof}
+\begin{lemma}[few points are not surrounded]\label{count}
+Let $m_d$ be the size of a set of unit vectors $e_1,\dots,e_{m_d}$ such that every unit vector is within angle
+$30^\circ$ of one of them. If $E$ has mutual distances $\ge\delta$ and meets at most $N$ cubes of the grid of side
+$B\delta/\sqrt d$, then at most $m_d(4B+1)^{d-1}N$ points of $E$ are not surrounded.
+\end{lemma}
+\begin{proof}
+If $z$ is not surrounded, with bad direction $e$, pick $e_j$ within $30^\circ$ of $e$: no $w\in E\setminus\{z\}$ with
+$\abs{w-z}\le B\delta$ makes an angle $\le30^\circ$ with $e_j$ at $z$. Let $F_j$ be the set of such $z$. Two points
+$z,z'\in F_j$ in one grid cube are at distance $\le B\delta$, so $\pm(z'-z)$ both make an angle $>30^\circ$ with
+$e_j$ and the projection $\pi$ to $e_j^\perp$ satisfies $\abs{\pi(z'-z)}>\abs{z'-z}/2\ge\delta/2$. A
+$\delta/2$-separated set of diameter $\le B\delta$ in $\R^{d-1}$ has at most $(4B+1)^{d-1}$ points.
+\end{proof}
+\begin{proof}[Proof of Theorem~\ref{C}]
+Write $h=\Hs(\PP_{\mathcal W})$ and let $Q(\rho)$ be the largest cardinality of a subset of $[0,1]^d$ with mutual
+$\abs\cdot_\infty$-distances $\ge\rho$ avoiding $\PP_{\mathcal W}$. Any avoider in $[0,1]^d$ meets at most
+$2^dQ(1/m)$ grid cubes of side $1/m$ (one point per occupied cube of one parity class), and the same holds inside
+every occupied cube after rescaling, so $h\le\log(2^dQ(1/m))/\log m$, i.e.\ $Q(1/m)\ge m^h/2^d$ for every integer
+$m\ge2$. (Bounded pieces suffice for $h$ by countable stability.)
+
+Fix an integer $B_0$ with $B_0^{\,h}>\Gamma:=2^{d+1}m_d(4\sqrt dB_0+1)^{d-1}$; this is possible because $h>d-1$.
+There are infinitely many $n$ with $Q(B_0^{-n})\ge\Gamma Q(B_0^{1-n})$, since otherwise $Q(B_0^{-n})=O(\Gamma^n)$.
+Fix such $n$, $\delta=B_0^{-n}$, and an extremal $E$. It meets at most $2^dQ(B_0\delta)$ grid cubes of side
+$B_0\delta$, so by Lemma~\ref{count} with $B=\sqrt dB_0$ at least half of its points are surrounded. Among the
+surrounded points keep a most popular residue class of $\lfloor z/\delta\rfloor\in\Z^d$ modulo
+$K=\lceil2+6dB_0^2/\beta\rceil$; call it $S$. Then $\abs S\ge Q(\delta)/(2K^d)$ and distinct points of $S$ are
+more than $(K-1)\delta$ apart. Let $R=\lceil8\sqrt d/\delta\rceil$, $D=\{\lfloor Rz\rfloor:z\in S\}\subset[0,R]^d$;
+the labels are distinct.
+
+$D$ is a $1$-cell avoider for $\overline\PP_{\mathcal W}$. Indeed let $(y_i)$ be a closed hit of $T$ with
+$y_i\in b_i+[0,1]^d$, $b_i=\lfloor Rz_i\rfloor$ not all equal. After division by $R$ we have
+$\abs{y_i-z_i}\le\sqrt d/R\le\delta/8$ and $y_i\in a+\lambda\overline{U_i}$ with
+$\lambda\Delta_T\ge\diam(y)\ge(K-1)\delta-\delta/4$. By (W) and a limit of balls, $y_i$ lies in the closure of an
+open ball of radius $\beta\Delta_T\lambda\ge\beta(K-2)\delta\ge6dB_0^2\delta$ contained in $a+\lambda U_i$.
+By Lemma~\ref{ball} this ball contains some $w_i\in E$. Then $(w_i)$ is a hit of $T$ inside $E$. Contradiction.
+
+Now $\log\abs D/\log(R+1)\ge(nh\log B_0-O(1))/(n\log B_0+O(1))\to h$. So
+$\dcell(\overline\PP_{\mathcal W})\ge h$. By Theorem~\ref{U} and $\PP_{\mathcal W}\subset\overline\PP_{\mathcal W}$,
+$h\le\dcell(\overline\PP_{\mathcal W})\le\Fs(\overline\PP_{\mathcal W})\le\Fs(\PP_{\mathcal W})\le h$.
+\end{proof}
+
+\begin{corollary}[approximate homothetic copies]\label{copies}
+Let $K_1,\dots,K_m\subset\R^d$ be finite configurations with at least three points and $\eps>0$. Suppose some unit
+vector $\ell$ and, for each $r$, three points of $K_r$ have $\ell$-coordinates pairwise more than $2\eps$ apart.
+Let $\PP$ be the class of tuples $(x_p)_{p\in K_r}$ with $\abs{x_p-a-\lambda p}<\eps\lambda$ for some $a$, $\lambda>0$,
+$r$. Then $\Fs(\PP)=\Hs(\PP)>d-1$, attained by a compact Salem set that avoids even the closed version
+$\abs{x_p-a-\lambda p}\le\eps\lambda$. This covers $(k,\eps)$-progressions $a+i\lambda v$ in $\R^d$ for $\eps<\abs v/2$,
+and $\eps$-approximate homothetic copies of a finite grid or arithmetic patch $\{\sum n_iv_i:0\le n_i<k\}$ for small $\eps$.
+\end{corollary}
+\begin{proof}
+The windows are balls of radius $\eps$, so (W) holds. Project to $\ell$: a hit projects to a hit of the
+one-dimensional templates with windows $(\ell\cdot p-\eps,\ell\cdot p+\eps)$, which contain three pairwise
+disjoint ordered windows. By the draft's \S3 (two end intervals of small ratio) some $E_1\subset\R$ of positive
+dimension avoids these, and $\{x:\ell\cdot x\in E_1\}\cap[0,1]^d$ avoids $\PP$ and has dimension $d-1+\HH E_1$.
+\end{proof}
+\noindent\textbf{Status with rotations.} If all rotated copies are also forbidden, (W) still holds and
+Theorem~\ref{C} applies \emph{provided} $\Hs>d-1$, which the projection argument no longer supplies. I did not
+establish $\Hs>d-1$ for approximate similar copies. The exact definitions in Fraser--Yu, Saito, Dumitrescu and
+R\"odl--Sales were not checked against the hypothesis (W); if a tolerance is relative to different scales in
+different directions, the windows are not uniformly fat and Theorem~\ref{C} does not apply as stated.
+
+\begin{proposition}[the threshold $d-1$ is sharp under (W)]\label{tangent}
+In $\R^d$, $d\ge2$, let $T$ consist of the two unit balls $U_\pm=B(\pm e_1,1)$. Then (W) holds with $\beta=1/4$, the two windows are disjoint,
+the avoiders of $\PP_{\{T\}}$ are exactly the subsets of hyperplanes $\{x_1=\text{const}\}$, and
+$\Hs=d-1$, $\Fs=0$.
+\end{proposition}
+\begin{proof}
+A hit $(x_-,x_+)$ has $x_-\cdot e_1<a\cdot e_1<x_+\cdot e_1$. Conversely if $p\cdot e_1<q\cdot e_1$ let $a$ be the
+midpoint; $p\in a+\lambda U_-$ iff $\abs{p-a}^2<2\lambda(a-p)\cdot e_1$, true for large $\lambda$, and likewise for
+$q$. So a set avoids iff $x\cdot e_1$ is constant on it. A measure on a hyperplane has no decay in the normal
+direction.
+\end{proof}
+Here the two windows are tangent. I do not know whether Theorem~\ref{C} holds for $\Hs\le d-1$ when the closed
+windows of each template have no common point; two disjoint closed balls force avoiders into Lipschitz graphs,
+where curved graphs still give $\Fs=\Hs=d-1$.
+
+\section{Exact patterns}
+Write $f_t(y_0,\dots,y_v)=y_0-\sum_{i=1}^vt_iy_i$ for $t$ in the open simplex ($t_i>0$, $\sum t_i=1$, $v\ge2$).
+\begin{lemma}[the draft's \S4, first three steps]\label{convexdigits}
+For every finite list $\mathcal F$ of such $t$ and every $s<1$ there are $M$ and $D_1\subset\Z\cap[0,M)$ with
+$\log\abs{D_1}>s\log M$ such that $f_t(y)\ne0$ whenever $t\in\mathcal F$, $y_i\in[b_i,b_i+1]$, $b_i\in D_1$ not all
+equal.
+\end{lemma}
+\noindent This is what the draft proves under the headings ``a finite alphabet'', ``words on a sphere'' and ``one
+projection''; its final step (cyclic shifts, modulus $\lceil2H/\alpha\rceil+2$) is not needed here, and one may take
+$M=\max D_1+1$.
+
+\begin{theorem}\label{D}
+Let $\ell_1,\dots,\ell_d$ be a basis of linear functionals on $\R^d$ and $\mathcal F$ a finite list of weight
+vectors. Let $\PP$ be a class of tuples such that each $x\in\PP$ has a finite set $I$ of indices, $\abs I\ge3$,
+with $(x_i)_{i\in I}$ nonconstant, and for each $r\le d$ a bijection of $I$ with $\{0,\dots,v\}$ and a
+$t\in\mathcal F$ of that arity with $f_t\big(\ell_r(x_i)_{i\in I}\big)=0$. Then some compact Salem set of dimension
+$d$ in $\R^d$ avoids $\PP$.
+\end{theorem}
+\begin{proof}
+Invertible linear maps preserve Hausdorff and Fourier dimension, so take $\ell_r$ to be the coordinates. The class
+$\PP^*$ of all nonconstant tuples $(x_i)_{i\in I}$ satisfying such relations is TD-invariant, and a set avoiding
+$\PP^*$ avoids $\PP$. With $D_1$ from Lemma~\ref{convexdigits}, $D=D_1^d$ is a $1$-cell avoider for $\PP^*$: if the
+labels $\beta_i\in D$ are not all equal, their $r$-th coordinates are not all equal for some $r$, and the $r$-th
+coordinates of the points lie in the corresponding unit intervals and solve $f_t=0$. So $\dcell(\PP^*)=d$ and
+Theorem~\ref{U} applies.
+\end{proof}
+\begin{corollary}\label{exactcor}
+\emph{(a)} ($d=1$) The draft's Theorem~2; with $t=(1/2,1/2)$, Shmerkin's theorem that a compact Salem set of
+dimension $1$ contains no three-term progression, hence no $k$-term progression.
+
+\emph{(b)} For finitely many vector equations $x_0=\sum t_ix_i$ in $\R^d$, a compact Salem set of dimension $d$ in $\R^d$
+has only constant solutions.
+
+\emph{(c)} For finitely many finite configurations $K_1,\dots,K_m\subset\R^d$ with at least three points each, a
+compact Salem set of dimension $d$ contains no image $a+\lambda K_r$, $\lambda\in\R\setminus\{0\}$. In particular
+no homothetic copy of a given triangle, grid or arithmetic patch.
+
+\emph{(d)} Let $Ax=0$ be a real linear system in $n$ unknowns with $A\mathbf 1=0$. If the row space of $A$
+contains a vector $c$ with exactly one positive entry and at least two negative ones, a compact Salem set of
+dimension $1$ contains no solution that is nonconstant on the support of $c$.
+\end{corollary}
+\begin{proof}
+(b) Every coordinate satisfies the same equation. (c) Fix three points of each $K_r$ and choose a basis
+$\ell_1,\dots,\ell_d$ of functionals injective on each triple (a generic choice). For $x_p=a+\lambda p$ the three
+numbers $\ell_r(x_p)$ are distinct and the middle one is a convex combination of the others with weights depending
+only on the triple and $r$. (d) $c\cdot x=0$ is $f_t=0$ on the support of $c$ after normalising, since
+$\sum c_i=0$.
+\end{proof}
+Rotations are not covered by (c): the coordinate relations change with the rotation. T6 checks (c) for a
+triangle by linear programming over all $4080$ triples of product cells, with three negative controls.
+
+\begin{proposition}[the exact reach for one integer equation]\label{ruzsa}
+Let $c\in\Z^n$ with all $c_i\ne0$, $n\ge3$, $\sum c_i=0$, $\PP_c=\{x\in\R^n\text{ nonconstant}:c\cdot x=0\}$, and
+$\PP_c^{\ne}$ the solutions with pairwise distinct coordinates. Let $r_c(N)$ be the largest size of a subset of
+$\{1,\dots,N\}$ in which $c\cdot x=0$ has only constant solutions and $\rho(c)=\limsup\log r_c(N)/\log N$. Then
+\[\dcell(\PP_c)=\dcell(\PP_c^{\ne})=\rho(c),\]
+so a compact Salem set of dimension $\rho(c)$ has only constant solutions. Moreover: \emph{(a)} $\rho(c)=1$ if
+exactly one $c_i$ is positive; \emph{(b)} $\rho(c)=0$, indeed no two cells form a cell avoider, if some proper
+nonempty subset of the $c_i$ sums to zero.
+\end{proposition}
+\begin{proof}
+Since $\sum c_i=0$, $c\cdot\theta$ ranges over $[-\|c\|_1/2,\|c\|_1/2]$ for $\theta\in[0,1]^n$. If $A$ has only
+constant solutions and $q>\|c\|_1/2$, then for nonconstant $b\in(qA)^n$ we have $\abs{c\cdot b}\ge q$, so $qA$ is a
+cell avoider for $\PP_c$: $\dcell(\PP_c)\ge\rho(c)$. Conversely let $D$ be a cell avoider for $\PP_c^{\ne}$ and
+$b\in D^n$ nonconstant with $c\cdot b=0$. The hyperplane $c\cdot\theta=0$ contains $(\tfrac12,\dots,\tfrac12)$ and
+is contained in no $\{\theta_i=\theta_j\}$ because $n\ge3$, so it contains points $\theta\in(0,1)^n$ near the centre
+with $b+\theta$ having distinct coordinates; this is a solution in the cells. Hence $\abs D\le r_c(M)$. (a) is
+Lemma~\ref{convexdigits}. (b) Give one value on the subset and another on its complement.
+\end{proof}
+\begin{remark}[where this stops]\label{stops}
+(a) For equations with no proper zero-sum subfamily and at least two coefficients of each sign, $\rho(c)$ is a
+problem of Ruzsa type; from memory its value is not known in general (for instance $x_1+3x_2=2x_3+2x_4$), and
+this note adds nothing there. (b) Liang--Pramanik's Theorem~1.2 says that a closed set with
+$\FF>2/(v+1)$ contains a nontrivial zero of some $m_0x_0=\sum_{i\le v}m_ix_i$ with positive integers,
+$m_0=\sum m_i$. So Corollary~\ref{exactcor}(a) cannot be extended from finite lists to the countable list of all
+rational weights of arity $v+1$ beyond dimension $2/(v+1)$, in any way. For that list the digit method gives
+exactly $0$ ($\PP^\eta$ is everything), whereas by Liang--Pramanik's account K\H orner has examples of Fourier
+dimension $1/v$. The finite-to-countable step is therefore blocked for the method, not only for the proof.
+(c) Perfect sets of admissible coefficients, as in the draft's Corollary~6, come from stability of finite cell
+conditions and are unaffected.
+\end{remark}
+
+\section{Necessity}
+\begin{proposition}\label{par}
+Let $\PP_\square$ be the class of quadruples with $x_1-x_2=x_3-x_4\ne0$, $x_1\ne x_3$ (parallelograms, including
+three-term progressions $x_2=x_3$). Then $\Hs(\PP_\square)=1$, $\Fs(\PP_\square)\le1/2$ and $\dcell(\PP_\square)=0$.
+\end{proposition}
+\begin{proof}
+$\dcell=0$: for cells $b\ne b'$ take $x_1,x_3\in b+[0,1]$ distinct and $x_2,x_4\in b'+[0,1]$ with
+$x_2-x_4=x_1-x_3$.
+
+$\Fs\le1/2$. Let $E$ be closed and $\mu$ a probability on $E$ with $\int\abs{\widehat\mu}^4<\infty$, which holds
+if $\abs{\widehat\mu(\xi)}\lesssim\abs\xi^{-\beta}$, $\beta>1/4$. Multiplying by a smooth cutoff we may take $E$
+compact. Let $\nu$ be the law of $x-y$ under $\mu\times\mu$. Then $\widehat\nu=\abs{\widehat\mu}^2\in L^2$, so
+$\nu=g\,dt$ with $g\in L^2$, $\int g=1$, and $\mu$ has no atoms. Suppose $E$ avoids $\PP_\square$. Then
+$\Delta(x,y)=x-y$ is injective on $\{(x,y)\in E^2:x\ne y\}$: two preimages $(x,y)\neq(x',y')$ of $t\ne0$ give the
+parallelogram $(x,y,x',y')$. For $\eta>0$ the map $\Delta$ is a homeomorphism of the compact set
+$F_\eta=\{(x,y)\in E^2:\abs{x-y}\ge\eta\}$ onto its image, so there is $\omega_\eta(\eps)\to0$ as $\eps\to0$
+with $\abs{x-x'}<\omega_\eta(\eps)$ whenever $(x,y),(x',y')\in F_\eta$ and $\abs{(x-y)-(x'-y')}<\eps$. Put
+$\phi_\eps=(2\eps)^{-1}1_{(-\eps,\eps)}$ and
+\[I(\eps)=(2\eps)^{-1}\mu^4\{\abs{(x-y)-(x'-y')}<\eps\}=\int g\,(g*\phi_\eps)\ \longrightarrow\ \int g^2 .\]
+The part of $I(\eps)$ where $\abs{x-y}<\eta$ is $\int_{\abs u<\eta}g\,(g*\phi_\eps)\le\|g1_{(-\eta,\eta)}\|_2\|g\|_2$,
+and the same for $\abs{x'-y'}<\eta$. On the remaining part $\abs{x-x'}<\omega=\omega_\eta(\eps)$, and since
+$(x-y)-(x'-y')=(x-x')-(y-y')$ with $x-x'$ and $y-y'$ independent of law $\nu$, that part is at most
+$\int_{\abs u<\omega}g\,(g*\phi_\eps)\le\|g1_{(-\omega,\omega)}\|_2\|g\|_2$. Letting $\eps\to0$ and then $\eta\to0$
+gives $\int g^2=0$, a contradiction.
+
+$\Hs=1$ is a theorem of Keleti (1999). A self-contained construction: let stage $n$ consist of $N$ disjoint closed
+intervals $I_i=[L_i,L_i+l]$, $i=1,\dots,N$, with $L_i\in l\Z$. Choose $m\ge2$, put $p=l/m$, $l'=p4^{-N-2}$, and let
+stage $n+1$ consist of the $Nm$ intervals $[L_i+jp+p4^{-i},\,L_i+jp+p4^{-i}+l']$, $0\le j<m$. They are disjoint,
+inside the $I_i$, with left ends in $l'\Z$ and gaps $\ge p/2$. If $x_a$ lies in a new interval inside $I_{i_a}$,
+$a=1,\dots,4$, then modulo $p$
+\[x_1-x_2-x_3+x_4\equiv p\sigma+\theta,\qquad\sigma=4^{-i_1}+4^{-i_4}-4^{-i_2}-4^{-i_3},\quad\abs\theta\le2l'<p4^{-N}.\]
+If $i_1\notin\{i_2,i_3\}$ the multisets $\{i_1,i_4\}$, $\{i_2,i_3\}$ differ, so $\sigma\ne0$ by uniqueness of base-$4$
+expansions with digits $\le2$; $\sigma$ is a multiple of $4^{-N}$ and $\abs\sigma\le1/2$, so $p\sigma$ is at
+distance $\ge p4^{-N}$ from $p\Z$ and $x_1-x_2-x_3+x_4\ne0$. Let $E$ be the intersection of the stages, starting
+from $[0,1]$. A quadruple in $E$ with $x_1\ne x_2$, $x_1\ne x_3$ has, at some stage, $x_1$ in a different interval
+from $x_2$ and from $x_3$, so it is not a parallelogram. By the standard lower bound for Cantor sets with $m_n$
+children per parent separated by gaps $\ge p_n/2$ (Falconer, \emph{Fractal Geometry}, Example~4.6),
+$\HH E\ge\liminf\log N_n/\log(2/l_n)$, and
+$\log(1/l_{n+1})=\log(1/l_n)+(N_n+2)\log4+\log m_n$, $\log N_{n+1}=\log N_n+\log m_n$. Choosing $m_n$ so large that
+$\log m_n\ge n\,(\log(2/l_n)+(N_n+2)\log4)$ gives $\HH E=1$.
+\end{proof}
+By Liang--Pramanik's account of K\H orner's Theorem~2.4 (Fourier dimension $1/v$ with no integer relation among
+$v+1$ distinct points, on the circle) one expects $\Fs(\PP_\square)\ge1/3$; I did not verify the transfer from
+the circle to the line. In any case the robust exponent $0$ is not the Fourier supremum there.
+
+\begin{remark}[what this says about the draft's Theorem~8]
+(a) For a \emph{finite} family of open-window templates on the line the width floor is automatic, so
+$\Fs=\Hs$ always (draft, Theorem~5): any counterexample with open windows needs infinitely many templates with
+relative widths tending to $0$. (b) Proposition~\ref{par} is a simpler counterexample in a different category:
+one translation- and dilation-invariant linear equation, four points, zero width. (c) I could not turn it into
+a family of four open windows: the device of the draft (all rational templates missed by a fixed set, then a
+compactness argument) needs the fixed set to be self-similar, and self-similar sets contain parallelograms.
+(d) Within the draft's own argument seven looks rigid: with blocks $Q=32^r$ the union bound needs
+$4^rp^m<1$ for $m$ samples, while summability of the Riesz product forces $p>\|\widehat F\|_{\ell^1}2^{-r/2}\ge
+F(0)2^{-r/2}\ge2^{-r/2}$ at exponents near $1/5$, so $m>4$ for every $r$. This is a heuristic about one proof, not
+a lower bound.
+\end{remark}
+
+\section{Computations}
+All scripts are in \texttt{tests/}; \texttt{results.txt} is their output. T1: exact rational check of
+Lemma~\ref{bias} in $81$ cases ($d\le2$, $k\le3$); with uniform instead of size-biased $t$ the marginals are wrong
+in $65$ of them. T2: $d=1$, exhaustive absence of split progressions for $D=5\{0,1,3,4\}$ ($688$ violations for
+the unscaled control); $\E S_n=q^n$ by Monte Carlo ($0.2591,0.0672,0.0171$ against $0.2589,0.0670,0.0174$);
+$\sup_\xi\abs{A_n(\xi)}/\sqrt{S_n\log P_{n+1}}\le0.74$ on all grid frequencies up to level $5$, decay exponent
+$0.227$ against $t/2=0.244$; a shared translate per level gives exponent $0.07$. T3: Remark~\ref{used}(b). T4:
+Lemmas~\ref{ball} and~\ref{count} on random separated sets in $\R^2,\R^3$: $0$ failures in $115{,}800$ balls, with
+$510$ empty balls at non-surrounded points and $290$ at radius $\delta$; the counting lemma has $0$ failures in
+$3009$ close pairs and $2171$ failures for a $4^\circ$ cone. T5: the construction of
+Proposition~\ref{par}, $0$ of $85{,}860$ quadruples of intervals, against $1324$ for linear offsets. T6:
+Corollary~\ref{exactcor}(c). T7: the recipe of Theorem~\ref{B} on $C_9$ for closed $0.3$-progressions ($0$ hits;
+$30$ for $C_6$, which is not robust; $48$ without thinning). T8: order $k=2$ avoidance in $d=1$ ($0$ against
+$3482$ violating triples for a $1$-cell avoider that is not a $2$-cell avoider).
+
+\section{Not done}
+The integer extremal counts of the draft's Theorem~1 in $\R^d$; Ahlfors regularity without a cyclic hypothesis;
+$\Hs>d-1$ for rotation-invariant approximate patterns; whether the threshold $d-1$ is needed when closed windows
+have no common point; the value of $\Fs$ for parallelograms; non-convex equations of Ruzsa type; any Lean
+formalisation; a literature search beyond Shmerkin (arXiv:1510.07596, Theorem~2.1 read in full),
+Shmerkin--Suomala (introduction only), Denson (abstract only) and Liang--Pramanik (pages 1--9). Keleti's theorem
+and Falconer's Example~4.6 are quoted from memory and from Liang--Pramanik's introduction.
+\end{document}

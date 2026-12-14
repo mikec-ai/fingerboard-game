@@ -1,0 +1,43 @@
+T1: 81 cases, E w_c = g(c) exactly in all; control (uniform t) differs from g in 65/81; max q/bound = 0.889
+T2(a): 31 level-4 intervals; split 3-AP violations = 0
+T2(a) control, digits {0,1,3,4} unscaled: violations = 688
+T2(b): random digits D=[1, 2, 4, 5, 9, 10, 14], M=16: q=0.2589, guaranteed t=log(1/q)/log M=0.487, log L/log M=0.702
+  level 0: mean S_n=1.000e+00 (q^n=1.000e+00);  sup|A_n|: biased 0.6866, shared-translate 0.6589, uniform-t 0.8107;  max sup|A_n|/sqrt(S_n log Q) = 0.59 (proved <= 8 eventually)
+  level 1: mean S_n=2.313e-01 (q^n=2.589e-01);  sup|A_n|: biased 0.5039, shared-translate 0.6839, uniform-t 0.6643;  max sup|A_n|/sqrt(S_n log Q) = 0.61 (proved <= 8 eventually)
+  level 2: mean S_n=6.156e-02 (q^n=6.704e-02);  sup|A_n|: biased 0.3292, shared-translate 0.6738, uniform-t 0.4947;  max sup|A_n|/sqrt(S_n log Q) = 0.61 (proved <= 8 eventually)
+  level 3: mean S_n=1.554e-02 (q^n=1.736e-02);  sup|A_n|: biased 0.2011, shared-translate 0.6579, uniform-t 0.3766;  max sup|A_n|/sqrt(S_n log Q) = 0.68 (proved <= 8 eventually)
+  level 4: mean S_n=3.951e-03 (q^n=4.495e-03);  sup|A_n|: biased 0.1214, shared-translate 0.5824, uniform-t 0.2632;  max sup|A_n|/sqrt(S_n log Q) = 0.74 (proved <= 8 eventually)
+  decay exponent of sup|A_n|/sqrt(log Q) in P_n: biased 0.227 (theory t/2=0.244); shared 0.073
+  |mean of nu_n^(M^j)|, j=1..4: biased [0.1179 0.0406 0.026  0.0042] ; uniform-t [0.0587 0.2374 0.0608 0.1822]
+  Monte Carlo (4000 runs) E S_n, n=1,2,3: [0.2591 0.0672 0.0171] +- [0.003  0.001  0.0003] ; q^n: [0.2589 0.067  0.0174]
+T3: d=3, M=16, L=3073 (log L/log M = 2.896), k=1: exact q=2.366e-03, t=log(1/q)/log M=2.181, bound (k+1)^d/L=2.603e-03
+   band j=1: max E|mu^(x e1)|^2 = 1.355e-03 at x=16.7
+   band j=2: max E|mu^(x e1)|^2 = 5.116e-06 at x=363.4
+   band j=3: max E|mu^(x e1)|^2 = 3.784e-08 at x=4455.6
+   band j=4: max E|mu^(x e1)|^2 = 6.811e-11 at x=109115.7
+   fitted exponent of E|mu^|^2 along the axis: 1.995   (k=1 prediction min(2,t)=2.000; order-k prediction min(2k,t)=2.000)
+T3: d=3, M=16, L=3073 (log L/log M = 2.896), k=2: exact q=9.148e-04, t=log(1/q)/log M=2.524, bound (k+1)^d/L=8.786e-03
+   band j=1: max E|mu^(x e1)|^2 = 8.819e-05 at x=18.5
+   band j=2: max E|mu^(x e1)|^2 = 5.737e-08 at x=392.0
+   band j=3: max E|mu^(x e1)|^2 = 7.096e-11 at x=4838.5
+   band j=4: max E|mu^(x e1)|^2 = 5.974e-14 at x=82206.2
+   fitted exponent of E|mu^|^2 along the axis: 2.526   (k=1 prediction min(2,t)=2.000; order-k prediction min(2k,t)=2.524)
+T4(a) d=2: surrounded points 896, non-surrounded 305; ball lemma tests 53760, violations 0; controls: empty balls at non-surrounded points 243, at radius delta 27
+T4(b) d=2, cone 30deg: close pairs of cone-free points 158, with perpendicular separation <= delta/2: 0
+T4(b) d=2, cone 4deg control: close pairs of cone-free points 4093, with perpendicular separation <= delta/2: 663
+T4(a) d=3: surrounded points 1034, non-surrounded 1366; ball lemma tests 62040, violations 0; controls: empty balls at non-surrounded points 267, at radius delta 263
+T4(b) d=3, cone 30deg: close pairs of cone-free points 2851, with perpendicular separation <= delta/2: 0
+T4(b) d=3, cone 4deg control: close pairs of cone-free points 45614, with perpendicular separation <= delta/2: 1508
+T5 Sidon offsets 4^-i: (violations, quadruples tested) per stage = [(0, 0), (0, 2916), (0, 82944)]
+T5 control: linear offsets: (violations, quadruples tested) per stage = [(0, 0), (76, 2916), (1248, 82944)]
+T5 remark: cells {0,7} contain the nontrivial parallelogram ['1/3', '36/5', '2/3', '113/15']
+T6: D' = [0, 1, 4, 5], D1 = [0, 4, 16, 20]; product digits: (feasible, tested) = (0, 4080)
+T6 control, unscaled D': (feasible, tested) = (260, 4080)
+T6 control, triangle (0,0),(1,0),(0,1) in the standard basis with the same D1: (feasible, tested) = (20, 4080)
+T6: same triangle in adapted coordinates, D1 = [0, 3, 9, 12]: (feasible, tested) = (0, 4080)
+T7 C_9 (robust), K as in Theorem B: occupied cells 128, K=35, digits tested 5: label triples with a closed hit = 0
+T7 C_9, coarser thinning K=8: occupied cells 128, K=8, digits tested 16: label triples with a closed hit = 0
+T7 C_6 control (avoids open hits only), K=5: occupied cells 128, K=5, digits tested 16: label triples with a closed hit = 30
+T7 C_9 without thinning, control: occupied cells 128, K=1, digits tested 16: label triples with a closed hit = 48
+T8 D = 10*{0,1,3,4}, M=24, k=2, 3 levels, 20 runs: nodes 313, violating triples 0
+T8 control D = 3*{0,1,3,4} (a 1-cell avoider, not a 2-cell avoider), M=24, k=2, 3 levels, 20 runs: nodes 1154, violating triples 3482
