@@ -1,0 +1,8 @@
+[   8s]   1/7 iid      {}                     n=65535 seed=3 (8s)
+[   8s]   2/7 iid      {}                     n=65535 seed=1 (8s)
+[   8s]   3/7 iid      {}                     n=65535 seed=2 (8s)
+[  10s]   4/7 mosaic   {"K": 32, "mbar": 3}   n=65535 seed=1 (10s)
+[  15s]   5/7 cube     {"k": 10}              n=131072 seed=1 (15s)
+[  16s]   6/7 cube     {"k": 12}              n=131072 seed=1 (16s)
+[  58s]   7/7 wprime   {}                     n=65535 seed=1 (58s)
+total 58s, 7 tasks -> out/results.jsonl

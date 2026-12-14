@@ -1,0 +1,10 @@
+pair 0: cube n=131072 turns=3003 naive=0.481 bps code=0.324 bps, control differs at 50.1% of sites
+pair 1: cube n=131072 turns=2835 naive=0.454 bps code=0.308 bps, control differs at 50.4% of sites
+pair 2: cube n=131072 turns=2979 naive=0.477 bps code=0.321 bps, control differs at 50.2% of sites
+pair 3: cube n=131072 turns=2883 naive=0.462 bps code=0.310 bps, control differs at 50.0% of sites
+wrote 4 pairs to out/pairs (answers.json holds labels and certificates)
+pair 0 ok: 3003 turns reproduce the structured word; (h+1)=13-mer counts match; strict-legal: True
+pair 1 ok: 2835 turns reproduce the structured word; (h+1)=13-mer counts match; strict-legal: True
+pair 2 ok: 2979 turns reproduce the structured word; (h+1)=13-mer counts match; strict-legal: True
+pair 3 ok: 2883 turns reproduce the structured word; (h+1)=13-mer counts match; strict-legal: True
+verified 4/4 pairs

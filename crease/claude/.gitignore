@@ -19,3 +19,4 @@ ambitious/sorting/psmeasure
 **/__pycache__/
 ambitious/layers/phasecap
 ambitious/layers/exactK
+ambitious/benchmark/out/pairs/

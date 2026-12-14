@@ -1,0 +1,33 @@
+referee agreement: 3000 random programs x {strict,carried} x {window,full}; legal: 273
+family gpf {} seed 0 cost 12 numpy-referee ok; strict-legal: True
+family gpf {} seed 1 cost 12 numpy-referee ok; strict-legal: True
+family gpf {} seed 2 cost 12 numpy-referee ok; strict-legal: True
+family comb {} seed 0 cost 21 numpy-referee ok; strict-legal: True
+family comb {} seed 1 cost 20 numpy-referee ok; strict-legal: True
+family comb {} seed 2 cost 20 numpy-referee ok; strict-legal: True
+family mosaic {'K': 8, 'mbar': 1} seed 0 cost 79 numpy-referee ok; strict-legal: True
+family mosaic {'K': 8, 'mbar': 1} seed 1 cost 79 numpy-referee ok; strict-legal: True
+family mosaic {'K': 8, 'mbar': 1} seed 2 cost 79 numpy-referee ok; strict-legal: True
+family mosaic {'K': 8, 'mbar': 5} seed 0 cost 621 numpy-referee ok; strict-legal: True
+family mosaic {'K': 8, 'mbar': 5} seed 1 cost 577 numpy-referee ok; strict-legal: True
+family mosaic {'K': 8, 'mbar': 5} seed 2 cost 536 numpy-referee ok; strict-legal: True
+family wprime {} seed 0 cost 1117 numpy-referee ok; strict-legal: True
+family wprime {} seed 1 cost 1117 numpy-referee ok; strict-legal: True
+family wprime {} seed 2 cost 1117 numpy-referee ok; strict-legal: True
+family rfp {'k': 64} seed 0 cost 76 numpy-referee ok; strict-legal: True
+family rfp {'k': 64} seed 1 cost 76 numpy-referee ok; strict-legal: False
+family rfp {'k': 64} seed 2 cost 76 numpy-referee ok; strict-legal: True
+family cube {'k': 5} seed 0 cost 1509 numpy-referee ok; strict-legal: True
+family cube {'k': 5} seed 1 cost 1503 numpy-referee ok; strict-legal: True
+family cube {'k': 5} seed 2 cost 1539 numpy-referee ok; strict-legal: True
+family cube {'k': 8} seed 0 cost 462 numpy-referee ok; strict-legal: True
+family cube {'k': 8} seed 1 cost 471 numpy-referee ok; strict-legal: True
+family cube {'k': 8} seed 2 cost 471 numpy-referee ok; strict-legal: True
+euler h=1: counts preserved up to length 2, Hamming distance 9954 / 20000
+euler h=3: counts preserved up to length 4, Hamming distance 10002 / 20000
+euler h=8: counts preserved up to length 9, Hamming distance 9988 / 20000
+euler h=12: counts preserved up to length 13, Hamming distance 9976 / 20000
+uniformity: class size 36, chi2 = 28.5 on 35 dof
+KT on iid: 1.0002 bps; BM: LFSR -> 31, iid prefix 4096 -> 2050
+GRU gradient check: max abs error 1.26e-11
+ALL TESTS PASSED
