@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The sixteenth crease · Crease 014</title>
+<style>
+:root{--ink:#172d27;--sub:#475b52;--paper:#f8f6ef;--line:#c6cec3;--red:#af3812;--mint:#b8ffc6;--peach:#ffab86;--gold:#ffe486;--panel:#102c25;--mono:'Courier New',monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 Arial,sans-serif;margin:0}
+main{width:min(1160px,92%);margin:auto;padding-bottom:28px}
+header,.brand,.row,#tabs,.pair,.legend,.rail,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid;height:70px}
+.brand{font-size:27px;letter-spacing:-1.55px;font-weight:bold}
+.tag,.label,.stat,summary,footer,.caption{font:bold 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.085em}
+.tag{color:var(--red)}
+header small{font-size:inherit}
+header small:before{content:" / "}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,5.7vw,78px);font-weight:700;letter-spacing:-.075em;line-height:1.03}
+h1 em{font:italic 1.1em/1 Georgia,serif;color:var(--red);letter-spacing:-.085em}
+h2{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.052em;line-height:1.12}
+h3{font-size:20px;letter-spacing:-.03em;margin-bottom:7px}
+p{color:var(--sub);text-wrap:pretty}
+strong{color:var(--ink)}
+a{color:var(--red);text-underline-offset:3px}
+button,select{color:inherit;background:none;font:600 15px/1.2 Arial,sans-serif;border:1px solid #a5b1a6;border-radius:9px;padding:9px 12px;min-height:44px;min-width:44px}
+button,select,input,summary{cursor:pointer;touch-action:manipulation}
+button:disabled{opacity:.38;cursor:default}
+button:not(:disabled):hover,select:hover{border-color:currentColor}
+:focus-visible{outline:3px solid #5c96ff;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#mast{padding:30px 0 32px;gap:22px;flex-wrap:wrap}
+#tabs{border:1px solid #98ab9e;border-radius:13px;padding:4px;gap:3px}
+#tabs button{border-color:transparent;padding:10px 18px}
+#tabs button:hover{border-color:var(--ink)}
+#tabs span{font:bold 13px var(--mono);opacity:.75;margin-right:8px}
+#stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:clamp(25px,4.8vw,68px);align-items:center;grid-template-rows:auto auto;padding-bottom:30px}
+#controls{grid-column:1;align-self:end;padding-bottom:22px}
+#intro{font-size:18px}
+#controls .label{display:block;margin:18px 0 6px}
+.pair{gap:6px}
+.pair button{flex:1;padding-inline:6px}
+#swap{display:flex;align-items:center;justify-content:space-between;width:100%;margin-top:14px;padding:0 2px;color:var(--red);border:none}
+#swap span:last-child{font:28px Georgia}
+#route{width:100%;background:var(--paper)}
+#methods{margin-top:16px}
+#methods .label{margin-top:0}
+#choices button{position:relative;display:flex;justify-content:space-between;align-items:center;gap:3px;padding-inline:12px;overflow:hidden}
+#choices button:after{position:absolute;content:"";bottom:0;left:0;height:4px;width:var(--cost);background:#b33912}
+#choices button[aria-pressed=true]:after{background:var(--gold)}
+#choices b{font:700 16px var(--mono)}
+@media(max-width:980px){#methods{margin-top:10px}#choices button{padding-inline:8px}}
+figure{grid-row:1 / span 2;grid-column:2;background:var(--panel);color:var(--paper);border-radius:21px;box-shadow:0 16px 24px -20px #102c255e;padding:clamp(18px,2.1vw,27px);min-width:0}
+#readout{border-top:1px solid var(--line);align-self:start;padding-top:18px}
+#readout h2{margin-bottom:8px}
+#readout[data-status=bad] h2{color:var(--red)}
+#head{font-size:clamp(22px,2.25vw,29px);font-weight:bold;line-height:1.1;letter-spacing:-.04em}
+.stat{color:var(--gold);margin-bottom:5px;letter-spacing:.05em}
+#status{font:bold 12px var(--mono);border:1px solid;border-radius:100px;text-transform:uppercase;letter-spacing:.08em;padding:8px 13px;color:var(--mint);white-space:nowrap}
+#status[data-status=bad]{color:var(--peach)}
+#plot{display:block;width:100%;height:auto;margin:15px 0 9px;background:radial-gradient(#506b603d 1px,transparent 1.2px) 50% 50%/18px 18px;overflow:visible}
+#plot text{font:700 13px var(--mono);fill:#abc4b9;text-anchor:middle}
+#plot .small{font-size:11px;letter-spacing:1px}
+#plot .dark{fill:#112920}
+#plot .ink{fill:var(--paper)}
+#plot .gold{fill:var(--gold)}
+#plot .peach{fill:var(--peach)}
+#plot .mint{fill:var(--mint)}
+#plot .big{font-size:17px}
+.legend{gap:6px 18px;justify-content:center;font-size:13px;color:#cadbd2;flex-wrap:wrap;padding-bottom:13px}
+.legend b{font:bold 14px var(--mono);margin-right:3px}
+.gold{color:var(--gold)}
+.mint{color:var(--mint)}
+.peach{color:var(--peach)}
+#transport{border-top:1px solid #456057;padding-top:13px}
+#transport button{border-color:#78958a}
+#transport .row{gap:8px}
+#transport .rail button{font-size:22px;padding:6px 8px;display:grid;place-items:center}
+#transport button:hover{background:#28463e}
+.rail{gap:12px}
+input{accent-color:var(--gold);min-width:0;margin:0;height:44px;flex:1}
+#peak{padding-inline:9px;font-size:13px}
+#play{background:var(--mint);color:var(--ink);padding-inline:14px}
+#transport #play:hover{background:#ddffe5}
+#where{font:700 16px var(--mono);letter-spacing:-.03em}
+#meta{font:13px/1.45 var(--mono);text-align:center;margin-top:4px;color:#bad1c5}
+#story{min-height:68px}
+summary{padding:18px 0}
+details{border-top:1px solid}
+.notes{display:grid;gap:3vw;grid-template-columns:repeat(3,1fr);padding:4px 0 25px}
+.notes p{font-size:15px}
+footer{border-top:1px solid var(--line);padding-top:18px;color:var(--sub)}
+[hidden]{display:none!important}
+@media(max-width:980px){
+ #mast{padding:24px 0}
+ #tabs button{padding-inline:12px}
+ #stage{grid-template-columns:minmax(0,4fr) minmax(0,6fr);column-gap:26px}
+ #intro{font-size:16px}
+ .pair button{font-size:14px}
+}
+@media(max-width:800px){
+ #mast{gap:16px;justify-content:space-between}
+ #tabs{flex:1}
+ #tabs button{flex:1;padding-inline:6px;white-space:nowrap}
+ #tabs span{margin-right:4px}
+}
+@media(max-width:720px){
+ main{width:min(510px,93%)}
+ header{height:55px}.brand{font-size:23px;gap:5px}.brand svg{width:27px}
+ #stage{display:flex;flex-direction:column;align-items:stretch;gap:15px;padding-bottom:16px}
+ #mast{display:block;padding:20px 0 12px}
+ h1{font-size:clamp(32px,9.7vw,51px);margin-bottom:14px}
+ #controls{padding:0;align-self:stretch}
+ #controls .label{margin:0 0 5px}
+ #controls>p{margin-bottom:13px}
+ .setup{display:flex;gap:11px}
+ .setup>div{flex:1;min-width:0}
+ .setup .pair button{font-size:13px;padding-inline:2px}
+ .label,.tag,.stat,summary,footer{font-size:11px}
+ #route{font-size:14px;padding-inline:7px}
+ .pair{gap:3px}
+ #readout{align-self:stretch;border:none;padding-top:0}
+ #readout h2{margin-bottom:5px}
+ #story{min-height:0}
+ #swap{margin-top:0}
+ #plot{margin:10px 0 5px}
+ #status{font-size:11px;padding:7px 9px;letter-spacing:0}
+ figure>.row{min-height:66px}
+ .legend{font-size:12px;gap:5px 12px}
+ .caption{font-size:11px}
+ .notes{display:grid;grid-template-columns:1fr;gap:14px}
+ #play{font-size:13px}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:380px){
+ figure{padding:13px;border-radius:15px}
+ header small{display:none}
+ .setup{gap:6px}
+ .setup .pair button{font-size:12px}
+ #tabs button{font-size:14px}
+ #head{font-size:18px}
+ #peak,#play{padding-inline:6px}
+ .stat{letter-spacing:0}
+ .legend{font-size:11px;gap:3px 8px}
+ .legend b{font-size:12px}
+ #where{font-size:14px}
+ .rail{gap:8px}
+}
+@media(min-width:721px) and (max-height:520px){
+ header{height:39px}
+ .brand{font-size:20px;gap:6px}.brand svg{width:25px}
+ #mast{padding:10px 0}
+ h1{font-size:32px}
+ #tabs{flex:initial;padding:1px}
+ #tabs button{font-size:14px}
+ #stage{align-items:start;grid-template-columns:minmax(0,4fr) minmax(0,6fr);grid-template-rows:auto 1fr}
+ #controls{padding-bottom:9px}
+ #controls .label{margin:9px 0 3px}
+ figure{padding:12px}
+ #plot{margin-block:4px}
+ #status,.stat{font-size:10px}
+ #head{font-size:19px}
+ #readout{padding-top:8px}
+ #intro,#story{font-size:14px}
+ .legend{padding-bottom:3px}
+ #transport{padding-top:5px}
+ #meta{margin-top:0;font-size:12px}
+ #swap{margin:0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 38 30" width="34" aria-hidden="true"><path fill="#ed481c" d="M0 0h28L10 30z"/><path fill="#8c2611" d="M10 30 16 9h22L23 30z"/><path fill="#ff784a" d="M10 30 16 9h22z"/></svg>Crease</div>
+ <div class="tag">Study 014<small>All layers</small></div>
+</header>
+<div id="mast" class="row">
+ <h1>The <em>sixteenth</em> crease.</h1>
+ <div id="tabs" role="group" aria-label="Experiment">
+  <button id="challenge" aria-pressed="true"><span>01</span>Collision</button>
+  <button id="solve" aria-pressed="false"><span>02</span>Replay a plan</button>
+ </div>
+</div>
+<section id="stage" aria-label="Folding experiment">
+ <div id="controls">
+  <p id="intro"></p>
+  <div id="obstruction" class="setup">
+   <div><span class="label">Paper</span><div class="pair" role="group" aria-label="Extent">
+    <button id="long" aria-pressed="true">Infinite</button>
+    <button id="short" aria-pressed="false">Cut</button>
+   </div></div>
+   <div><span class="label">First hinge</span><div class="pair" role="group" aria-label="First hinge">
+    <button id="off" aria-pressed="true">10</button>
+    <button id="center" aria-pressed="false">8</button>
+   </div></div>
+  </div>
+  <div id="program" class="setup" hidden>
+   <div><label for="route" class="label">Plan</label><select id="route"></select></div>
+   <div><span class="label">Target</span><div class="pair" role="group" aria-label="Target">
+    <button id="uniform" aria-pressed="true">All M</button>
+    <button id="pleat" aria-pressed="false">Pleat</button>
+   </div></div>
+  </div>
+  <div id="methods" hidden>
+   <span class="label" id="costs">Turns to finish</span>
+   <div class="pair" role="group" aria-labelledby="costs" id="choices"></div>
+  </div>
+ </div>
+ <figure aria-label="Fold geometry">
+  <div class="row"><div><div id="stat" class="stat"></div><div id="head"></div></div><div id="status"></div></div>
+  <svg id="plot" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Material points before the proposed turn"></svg>
+  <div class="legend" id="key"></div>
+  <div id="transport">
+   <div class="row"><label for="cursor" class="caption" id="label"></label><span id="where"></span><button hidden id="peak" title="Jump to the turn with the most bends">Peak</button><button hidden id="play">Play</button></div>
+   <div class="rail">
+    <button id="prev" aria-label="Previous"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M12 2L5 8l7 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+    <input id="cursor" type="range" min="1" max="7" value="4">
+    <button id="next" aria-label="Next"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l7 6-7 6" fill="none" stroke="currentColor" stroke-width="2.4"/></svg></button>
+   </div>
+   <div id="meta"></div>
+  </div>
+ </figure>
+ <section id="readout" aria-live="polite" aria-atomic="true">
+  <h2 id="verdict"></h2><p id="story"></p>
+  <button id="swap"><span>Try a complete plan</span><span aria-hidden="true">→</span></button>
+ </section>
+</section>
+<details open>
+ <summary>How to read the strip</summary>
+ <div class="notes">
+  <section><h3>Trace the same material</h3><p>Read the original sites from left to right. Height shows their current position along the folding table. Equal heights coincide. The gold line is the proposed hinge. The white line shows the paper just before that turn. Dashed ends extend forever.</p></section>
+  <section><h3>Watch the ends</h3><p>Only sites 1 through 15 may bend in the first experiment. Cut paper ends at 0 and 16. On infinite paper those same positions have material on both sides. A new crease there invalidates the whole turn.</p></section>
+  <section><h3>Keep the last mark</h3><p>A rising crossing writes the hinge sign, M for mountain or V for valley. A falling crossing writes the opposite sign. A point that just touches the hinge keeps its mark. Unfold fully between phases, retaining all signs. The next write at a site replaces the old one.</p></section>
+ </div>
+</details>
+<details>
+ <summary>Which claim does this test?</summary>
+ <div class="notes">
+  <section><h3>The proposed sequence</h3><p>In a literal reading of <a href="https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf#page=5">Cardinal et al., Theorem 1, Step 1</a>, the 15-site example starts a phase at 10 and must later crease 4. Try 4 in the first experiment. This tests one required crossing, independent of the order of intervening turns.</p></section>
+  <section><h3>Why the pair persists</h3><p>For a first hinge c, points i and 2c − i meet. Every later all-layer fold treats both identically, preserving their opposite orientations until reset. Cutting off a partner can remove the obstruction. The finite test checks only the proposed pair of turns.</p></section>
+  <section><h3>What replay proves</h3><p>Each complete plan gives a feasible sequence for its displayed target and paper. At 31 and 255 sites, switch between Sweep and Rays to compare the same turn. If a plan ends earlier, the slider stops at its last turn. Peak jumps to the turn with the most bends. On the 255-site strip the high row shows mountains and the low row valleys. For a pleat, flip the sense at even hinges because integer reflections preserve parity. These examples alone cannot prove a general cost bound, layer order or collision safety.</p></section>
+ </div>
+</details>
+<footer><span>Original sites · World hinges</span><span>Complete resets only</span></footer>
+</main>
+<script id="plans" type="application/json">[{"n":7,"finite":false,"label":"","steps":[[[4,1,"M"],[6,1,"M"],[7,1,"M"]],[[5,1,"M"]],[[2,1,"M"]],[[1,1,"M"]]]},{"n":15,"finite":false,"label":"","steps":[[[8,1,"M"],[12,1,"M"],[14,1,"M"],[15,1,"M"]],[[13,1,"M"]],[[10,1,"M"]],[[4,1,"M"]],[[2,1,"M"]],[[5,1,"M"],[9,1,"M"]],[[1,1,"M"]]]},{"n":31,"finite":false,"label":"Sweep","steps":[[[16,1,"M"],[22,1,"M"],[26,1,"M"],[28,1,"M"],[29,1,"V"]],[[17,1,"M"],[21,1,"M"],[25,1,"M"],[26,1,"V"],[28,1,"V"]],[[1,1,"M"]],[[31,1,"M"]],[[2,1,"M"]],[[4,1,"M"]],[[30,1,"M"]],[[3,1,"M"]],[[5,1,"M"]],[[11,1,"M"]],[[10,1,"M"]],[[12,1,"M"]],[[9,1,"M"]],[[13,1,"M"]],[[19,1,"M"]],[[18,1,"M"]],[[20,1,"M"]],[[17,1,"M"]],[[21,1,"M"]],[[27,1,"M"]],[[26,1,"M"]],[[28,1,"M"]],[[25,1,"M"]],[[29,1,"M"]]]},{"n":31,"finite":false,"label":"Rays","steps":[[[15,1,"M"],[19,1,"M"],[23,1,"M"],[25,1,"M"],[26,1,"M"]],[[14,1,"M"],[18,1,"M"],[20,1,"M"]],[[14,1,"M"],[18,1,"M"],[19,1,"M"]],[[14,1,"M"],[18,1,"M"],[21,1,"M"]],[[2,1,"M"]],[[30,1,"M"]],[[4,1,"M"]],[[28,1,"M"]],[[3,1,"M"]],[[27,1,"M"]],[[5,1,"M"]],[[29,1,"M"]],[[1,1,"M"]],[[8,1,"M"]],[[7,1,"M"]],[[9,1,"M"]],[[6,1,"M"]],[[10,1,"M"]],[[16,1,"M"]],[[15,1,"M"]],[[17,1,"M"]],[[14,1,"M"]],[[18,1,"M"]],[[24,1,"M"]],[[23,1,"M"]],[[25,1,"M"]],[[22,1,"M"]],[[26,1,"M"]],[[31,1,"M"]]]},{"n":255,"finite":false,"label":"Sweep","steps":[[[128,1,"M"],[190,1,"M"],[222,1,"M"],[238,1,"M"],[246,1,"M"],[250,1,"M"],[252,1,"M"],[253,1,"V"]],[[129,1,"M"],[189,1,"M"],[221,1,"M"],[237,1,"M"],[245,1,"M"],[249,1,"M"],[250,1,"V"],[252,1,"V"]],[[131,1,"M"],[187,1,"M"],[219,1,"M"],[235,1,"M"],[243,1,"M"],[244,1,"V"],[245,1,"M"],[249,1,"M"]],[[131,1,"M"],[187,1,"M"],[219,1,"M"],[235,1,"M"],[243,1,"M"],[250,1,"V"]],[[135,1,"M"],[183,1,"M"],[215,1,"M"],[231,1,"M"],[234,1,"V"],[237,1,"V"],[241,1,"V"]],[[135,1,"M"],[183,1,"M"],[215,1,"M"],[231,1,"M"],[235,1,"M"],[243,1,"M"]],[[135,1,"M"],[183,1,"M"],[215,1,"M"],[231,1,"M"],[244,1,"V"]],[[143,1,"M"],[175,1,"M"],[207,1,"M"],[209,1,"V"],[212,1,"M"],[215,1,"V"],[219,1,"M"],[227,1,"M"],[237,1,"V"]],[[143,1,"M"],[175,1,"M"],[207,1,"M"],[231,1,"V"]],[[143,1,"M"],[175,1,"M"],[207,1,"M"],[234,1,"M"]],[[1,1,"M"]],[[255,1,"M"]],[[2,1,"M"]],[[4,1,"M"]],[[254,1,"M"]],[[5,1,"M"]],[[9,1,"M"]],[[10,1,"M"]],[[253,1,"M"]],[[252,1,"M"]],[[3,1,"M"]],[[11,1,"M"]],[[13,1,"M"]],[[17,1,"M"]],[[19,1,"M"]],[[20,1,"M"]],[[251,1,"M"]],[[250,1,"M"]],[[7,1,"M"]],[[23,1,"M"]],[[27,1,"M"]],[[35,1,"M"]],[[39,1,"M"]],[[42,1,"M"]],[[45,1,"M"]],[[247,1,"M"]],[[244,1,"M"]],[[241,1,"M"]],[[31,1,"M"]],[[15,1,"M"]],[[47,1,"M"]],[[52,1,"M"]],[[59,1,"M"]],[[95,1,"M"]],[[87,1,"M"]],[[103,1,"M"]],[[81,1,"M"]],[[109,1,"M"]],[[79,1,"M"]],[[111,1,"M"]],[[74,1,"M"]],[[116,1,"M"]],[[67,1,"M"]],[[123,1,"M"]],[[159,1,"M"]],[[151,1,"M"]],[[167,1,"M"]],[[145,1,"M"]],[[173,1,"M"]],[[143,1,"M"]],[[175,1,"M"]],[[138,1,"M"]],[[180,1,"M"]],[[131,1,"M"]],[[187,1,"M"]],[[223,1,"M"]],[[215,1,"M"]],[[231,1,"M"]],[[209,1,"M"]],[[237,1,"M"]],[[207,1,"M"]],[[239,1,"M"]],[[202,1,"M"]],[[195,1,"M"]]]},{"n":255,"finite":false,"label":"Rays","steps":[[[127,1,"M"],[187,1,"M"],[219,1,"M"],[235,1,"M"],[243,1,"M"],[247,1,"M"],[249,1,"M"],[250,1,"M"]],[[126,1,"M"],[182,1,"M"],[214,1,"M"],[230,1,"M"],[238,1,"M"],[242,1,"M"],[244,1,"M"]],[[126,1,"M"],[182,1,"M"],[214,1,"M"],[230,1,"M"],[238,1,"M"],[242,1,"M"],[243,1,"M"]],[[126,1,"M"],[182,1,"M"],[214,1,"M"],[230,1,"M"],[238,1,"M"],[242,1,"M"],[245,1,"M"]],[[124,1,"M"],[172,1,"M"],[204,1,"M"],[220,1,"M"],[228,1,"M"],[232,1,"M"]],[[124,1,"M"],[172,1,"M"],[204,1,"M"],[220,1,"M"],[228,1,"M"],[231,1,"M"]],[[124,1,"M"],[172,1,"M"],[204,1,"M"],[220,1,"M"],[228,1,"M"],[233,1,"M"]],[[124,1,"M"],[172,1,"M"],[204,1,"M"],[220,1,"M"],[228,1,"M"],[230,1,"M"]],[[124,1,"M"],[172,1,"M"],[204,1,"M"],[220,1,"M"],[228,1,"M"],[234,1,"M"]],[[120,1,"M"],[152,1,"M"],[184,1,"M"],[200,1,"M"],[208,1,"M"]],[[120,1,"M"],[152,1,"M"],[184,1,"M"],[200,1,"M"],[207,1,"M"]],[[120,1,"M"],[152,1,"M"],[184,1,"M"],[200,1,"M"],[209,1,"M"]],[[120,1,"M"],[152,1,"M"],[184,1,"M"],[200,1,"M"],[206,1,"M"]],[[120,1,"M"],[152,1,"M"],[184,1,"M"],[200,1,"M"],[210,1,"M"]],[[120,1,"M"],[152,1,"M"],[184,1,"M"],[200,1,"M"],[204,1,"M"]],[[120,1,"M"],[152,1,"M"],[184,1,"M"],[200,1,"M"],[212,1,"M"]],[[112,1,"M"],[144,1,"M"],[160,1,"M"]],[[112,1,"M"],[144,1,"M"],[159,1,"M"]],[[112,1,"M"],[144,1,"M"],[161,1,"M"]],[[112,1,"M"],[144,1,"M"],[158,1,"M"]],[[112,1,"M"],[144,1,"M"],[162,1,"M"]],[[112,1,"M"],[144,1,"M"],[156,1,"M"]],[[112,1,"M"],[144,1,"M"],[164,1,"M"]],[[112,1,"M"],[144,1,"M"],[152,1,"M"]],[[112,1,"M"],[144,1,"M"],[168,1,"M"]],[[2,1,"M"]],[[254,1,"M"]],[[4,1,"M"]],[[252,1,"M"]],[[3,1,"M"]],[[251,1,"M"]],[[5,1,"M"]],[[253,1,"M"]],[[8,1,"M"]],[[248,1,"M"]],[[7,1,"M"]],[[247,1,"M"]],[[9,1,"M"]],[[249,1,"M"]],[[6,1,"M"]],[[246,1,"M"]],[[10,1,"M"]],[[250,1,"M"]],[[16,1,"M"]],[[240,1,"M"]],[[15,1,"M"]],[[239,1,"M"]],[[17,1,"M"]],[[241,1,"M"]],[[14,1,"M"]],[[238,1,"M"]],[[18,1,"M"]],[[242,1,"M"]],[[12,1,"M"]],[[236,1,"M"]],[[20,1,"M"]],[[244,1,"M"]],[[32,1,"M"]],[[224,1,"M"]],[[31,1,"M"]],[[223,1,"M"]],[[33,1,"M"]],[[225,1,"M"]],[[30,1,"M"]],[[222,1,"M"]],[[34,1,"M"]],[[226,1,"M"]],[[28,1,"M"]],[[220,1,"M"]],[[36,1,"M"]],[[228,1,"M"]],[[24,1,"M"]],[[216,1,"M"]],[[40,1,"M"]],[[232,1,"M"]],[[1,1,"M"]],[[64,1,"M"]],[[63,1,"M"]],[[65,1,"M"]],[[62,1,"M"]],[[66,1,"M"]],[[60,1,"M"]],[[68,1,"M"]],[[56,1,"M"]],[[72,1,"M"]],[[48,1,"M"]],[[80,1,"M"]],[[128,1,"M"]],[[127,1,"M"]],[[129,1,"M"]],[[126,1,"M"]],[[130,1,"M"]],[[124,1,"M"]],[[132,1,"M"]],[[120,1,"M"]],[[136,1,"M"]],[[112,1,"M"]],[[144,1,"M"]],[[192,1,"M"]],[[191,1,"M"]],[[193,1,"M"]],[[190,1,"M"]],[[194,1,"M"]],[[188,1,"M"]],[[196,1,"M"]],[[184,1,"M"]],[[200,1,"M"]],[[176,1,"M"]],[[208,1,"M"]],[[255,1,"M"]]]}]</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const plans=JSON.parse($('plans').textContent)
+let solving=false,finite=false,first=10,selected=4,turn=1,alternate=false,playing=0
+const other=s=>s==='M'?'V':'M'
+const target=(i,pleat)=>pleat&&i%2===0?'V':'M'
+const write=(id,txt)=>{$(id).textContent=txt}
+const pressed=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes))
+let chosen=plans.findIndex(p=>p.n===15&&!p.finite)
+const choose=()=>plans[chosen]
+const groups=new Map()
+plans.forEach(({n,finite,label},i)=>{
+  const name=n+' · '+(finite?'Cut':'Infinite')
+  if(!groups.has(name))groups.set(name,[])
+  groups.get(name).push(i)
+})
+for(const name of groups.keys())$('route').add(new Option(name,name))
+$('route').value=[...groups.keys()].find(name=>groups.get(name).includes(chosen))
+
+function methods(){
+  const set=groups.get($('route').value)
+  $('choices').replaceChildren()
+  if(set.length===1)return
+  const longest=Math.max(...set.map(i=>plans[i].trace[0].length))
+  for(const i of set){
+    const p=plans[i], cost=p.trace[0].length
+    const button=document.createElement('button')
+    button.id='method'+i
+    button.append(p.label||'Plan '+(set.indexOf(i)+1),document.createElement('b'))
+    button.lastChild.textContent=cost
+    button.style.setProperty('--cost',100*cost/longest+'%')
+    button.onclick=()=>{chosen=i;seek(Math.min(turn,cost))}
+    $('choices').append(button)
+  }
+}
+
+// Compose the world reflections for the current phase. A point at the
+// proposed hinge is crossed iff its neighbors lie on opposite sides.
+function buildTrace(plan,pleat){
+  const {n,steps}=plan
+  const word=Array(n).fill('?'), out=[]
+  for(const [phase,moves] of steps.entries()){
+    const x=Array.from({length:n+2},(_,i)=>i)
+    for(const [index,[h,left,base]] of moves.entries()){
+      const sense=pleat&&h%2===0?other(base):base
+      const hits=[],touch=[]
+      if(!plan.finite && ((x[0]-x[1])*(h-x[0])>=0 || (x[n+1]-x[n])*(h-x[n+1])>=0)){
+        throw Error('Unexpected exterior crease')
+      }
+      for(let i=1;i<=n;i++)if(x[i]===h){
+        if(x[i-1]===x[i+1]){touch.push(i);continue}
+        word[i-1]=x[i+1]>h?sense:other(sense)
+        hits.push(i)
+      }
+      if(!hits.length)throw Error('Empty turn')
+      out.push({n,h,left,sense,phase:phase+1,index,hits,touch,x:[...x],word:word.join(''),
+        hitCount:word.filter((s,i)=>s===target(i+1,pleat)).length})
+      for(let i=0;i<x.length;i++)if(left?x[i]<h:x[i]>h)x[i]=2*h-x[i]
+    }
+  }
+  if(out.at(-1).hitCount!==n)throw Error('Incorrect target')
+  return out
+}
+for(const p of plans)p.trace=[buildTrace(p,false),buildTrace(p,true)]
+methods()
+
+function diagram({x,h,hits,touch=[],n,word='',blocked=false,cut=false}){
+  const svg=$('plot'),w=svg.clientWidth||410
+  const compact=w<445
+  const short=matchMedia('(min-width:721px) and (max-height:520px)').matches
+  const margin=compact?14:20
+  const a=Math.min(...x),b=Math.max(...x)
+  const high=short?25:compact?39:47,dh=short?83:compact?118:174
+  const bottom=high+dh,axis=bottom+(compact?26:29)
+  const dx=(w-2*margin)/(x.length-1)
+  const dense=dx<6
+  const X=i=>margin+dx*i
+  const Y=v=>high+dh*(b-v)/(b-a)
+  const height=axis+(!solving?27:compact?73:79)
+  const ink='#edf7e9',mint='#b8ffc6',peach='#ffab86',gold='#ffe486',bg='#102c25'
+  const path=x.map((v,i)=>(i?'L':'M')+X(i)+' '+Y(v)).join('')
+  const blockedSite=i=>blocked&&i>n
+  const text=(u,v,s,cls='')=>'<text x="'+u+'" y="'+v+'" class="'+cls+'">'+s+'</text>'
+  const line=(x1,y1,x2,y2,c,extra='')=>'<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" '+extra+'/>'
+  const circle=(x,y,r,c,att='')=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" '+att+'/>'
+  const tag=(x,y,width,height,fill,extra='')=>'<rect x="'+x+'" y="'+y+'" rx="3" width="'+width+'" height="'+height+'" fill="'+fill+'" '+extra+'/>'
+  const stripe='stroke-dasharray="4 5" stroke-width="1.5"'
+  let s=''
+  if(!solving){
+    // Midway between marks 15 and 16 the legal range ends. On cut
+    // paper material ends at 16 and no mark can be made there.
+    const end=X(cut?n+1:n+.5)
+    s+=tag(end,high-11,w-end,bottom-high+28,cut?'#1a3a31':'#523a30')
+    s+=line(end,high-11,end,bottom+17,cut?'#a3c1ae':peach,stripe)
+    if(!cut && !compact&&!short)s+=text((w+end)/2,14,'OUTSIDE','small peach')
+  }
+  s+=text(w/2,14,'BEFORE THE TURN','small')
+  if(!cut){
+    const beyond=(i,j,edge)=>line(X(i),Y(x[i]),edge,Y(x[i])+(Y(x[i])-Y(x[j]))*Math.abs(X(i)-edge)/dx,'#b5c8bc',stripe)
+    s+=beyond(0,1,Math.max(0,margin-dx*.65))+beyond(x.length-1,x.length-2,Math.min(w,w-margin+dx*.65))
+  }
+  s+=line(0,Y(h),w,Y(h),gold,'stroke-width="1.9" stroke-dasharray="6 5"')
+  s+='<path id="profile" fill="none" d="'+path+'" stroke="'+ink+'" stroke-linejoin="round" stroke-linecap="round" stroke-width="'+(dense?1:solving&&n>20?2.5:4)+'"/>'
+  const targetLabel=i=>!solving&&(hits.includes(i)||i===first)
+  const gap=dx<1.9?32:dx<4?16:dx<10?8:dx<18?4:dx<26?2:1
+  const end=x.length-1
+  for(let i=0;i<x.length;i++){
+    const u=X(i),v=Y(x[i]),hot=hits.includes(i)
+    if(!dense||i%gap===0)s+=line(u,bottom+11,u,bottom+15,hot?gold:'#728b81')
+    if(hot&&!dense)s+=line(u,v+9,u,bottom+11,blockedSite(i)?peach:mint,'stroke-dasharray="2 3"')
+    if(cut&&!solving&&(i===0||i===end))s+=line(u-6,v,u+6,v,peach,'stroke-width="4"')
+    else if(!dense&&!hot&&!touch.includes(i))s+=circle(u,v,targetLabel(i)?5:Math.min(3,dx*.25),targetLabel(i)?gold:bg,'stroke="'+ink+'" stroke-width="1.4"')
+    if(touch.includes(i))s+=circle(u,v,Math.min(8,dx*.61),bg,'stroke="'+gold+'" stroke-width="'+(dense?.5:2)+'" data-touch="'+i+'"')
+    const edge=(i===0||i===end)&&(solving||hits.every(k=>Math.abs(k-i)*dx>18))
+    const show=targetLabel(i)||edge||(
+      i>0 && i%gap===0 && (end-i)*dx>21 && (solving||[...hits,first].every(k=>Math.abs(k-i)*dx>20)))
+    if(show)s+=text(u,axis,i,targetLabel(i)?(blockedSite(i)?'peach':'gold'):i>n||i===0?'small':'')
+  }
+  for(const i of hits){
+    const u=X(i),v=Y(x[i]),label=solving?word[i-1]:i===selected?'M':blocked?'×':'V'
+    const fill=blockedSite(i)||label==='V'?peach:mint
+    const r=solving?Math.min(dx*.82,compact?10:13):compact?11:14
+    s+=circle(u,v,r,fill,'stroke="'+bg+'" stroke-width="'+(dense?.25:2)+'" data-hit="'+i+'"')
+    if(r>=8)s+=text(u,v+(r>11?5.5:4.5),label,r>11?'big dark':'dark')
+  }
+  if(solving){
+    s+=text(w/2,axis+22,'MARKS AFTER THE TURN','small')
+    const d=dx
+    s+='<g id="marks">'
+    for(const [j,m] of [...word].entries()){
+      const color=m==='M'?mint:m==='V'?peach:'#a5b7af'
+      const fill=m==='M'?'#264e38':m==='V'?'#58382f':'#1f4137'
+      const changed=hits.includes(j+1)
+      const size=Math.min(d*.91,36)
+      const u=X(j+1)
+      const v=axis+32
+      const wide=d>=14
+      if(dense){
+        // Keep all sites. In dense views height also distinguishes M and V.
+        const t=m==='M'?0:m==='V'?11:7
+        s+=line(u,v+t,u,v+t+(m==='?'?12:16),m==='?'?fill:color,'class="mark" stroke-width="'+dx+'"')
+        if(changed)s+=line(u,v-3,u,v-1,gold,'stroke-width="'+dx+'"')
+        continue
+      }
+      s+=tag(u-size/2,v,size,27,wide?fill:m==='?'?fill:color,'class="mark" '+(changed?'stroke="'+gold+'" stroke-width="1.5"':''))
+      if(wide)s+=text(u,v+18,m==='?'?'·':m,m==='M'?'mint':m==='V'?'peach':'')
+      else if(m!=='?')s+=line(u-2,v+(m==='M'?18:9),u+2,v+(m==='M'?9:18),bg,'stroke-width="1.7"')
+    }
+    s+='</g>'
+  }else{
+    s+=text(w/2,axis+21,'ORIGINAL MATERIAL SITES','small')
+  }
+  svg.setAttribute('viewBox','0 0 '+w+' '+height)
+  svg.setAttribute('aria-label','Hinge '+h+'. Crossings at '+hits.join(', ')+'. '+(blocked?'Exterior crease forbidden. No changes.':solving?'Result '+word.split('').join(' '):'Proposed second turn allowed.'))
+  svg.dataset.hinge=h
+  svg.dataset.word=word
+  svg.innerHTML=s
+}
+function controls(i,max){
+  $('cursor').max=max
+  $('cursor').value=i
+  $('cursor').setAttribute('aria-valuetext',$('label').textContent+' '+i+' of '+max)
+  $('prev').disabled=i===1
+  $('next').disabled=i===max
+}
+function obstruction(){
+  const twin=2*first-selected
+  const blocked=!finite&&twin>15
+  const endpoint=finite&&twin>=16
+  const hits=endpoint?[selected]:[selected,twin]
+  const x=Array.from({length:finite?17:21},(_,i)=>first+Math.abs(i-first))
+  write('intro','Only sites 1 to 15 may bend. Fold the left side over, then try to put a mountain at site '+selected+'. Can the paper stop you?')
+  write('stat','Second turn · Hinge '+twin+' · V')
+  write('head',endpoint?'Site '+selected+' alone':'Sites '+selected+' and '+twin)
+  write('status',blocked?'Blocked':'Allowed')
+  $('status').dataset.status=$('readout').dataset.status=blocked?'bad':'ok'
+  write('label','Site to crease')
+  write('where',selected+' of 7')
+  write('meta','Reflected partner   2 × '+first+' − '+selected+' = '+twin)
+  $('key').innerHTML='<span><b class="mint">M</b>Requested</span><span><b class="peach">'+(blocked?'×</b>Forbidden':endpoint?'—</b>Cut edge':'V</b>Valley')+'</span><span><b class="gold">- -</b>Hinge</span>'
+  controls(selected,7)
+  diagram({x,h:twin,hits,n:15,blocked,cut:finite})
+  if(blocked){
+    write('verdict','The partner falls outside.')
+    write('story','The first turn puts '+selected+' and '+twin+' at the same position. Until a full reset, bending one would also bend the other. Try Cut or change the first hinge to 8.')
+  }else if(endpoint){
+    write('verdict',twin===16?'The partner is now an edge.':'The partner is gone.')
+    write('story','The cut strip runs from 0 to 16. '+(twin===16?'Site 16 has no paper beyond it, so it cannot take a crease.':'Site '+twin+' lies past the cut.')+' Site '+selected+' can receive its mountain on this turn.')
+  }else{
+    write('verdict','Both sites can bend.')
+    write('story','Site '+selected+' receives a mountain. Site '+twin+' faces the other way, so it receives a valley. Both are inside the permitted range. Later turns can change those signs after a full reset.')
+  }
+}
+function witness(){
+  const plan=choose(),seq=plan.trace[+alternate]
+  const f=seq[turn-1],final=turn===seq.length
+  const goal=alternate?'Aim for M, V, M, V…':'Aim for a mountain at every site.'
+  write('intro',($('choices').childElementCount?'Switch plans at the same turn. ':'Follow the marks across full resets. ')+goal)
+  for(const button of $('choices').children)pressed(button.id,button.id==='method'+chosen)
+  write('stat','Phase '+f.phase+' of '+plan.steps.length+' · '+(f.index?'Continue':f.phase===1?'Start flat':'Reset to flat'))
+  write('head','Hinge '+f.h+' · '+f.sense)
+  write('status',f.hitCount+' / '+plan.n+' right')
+  $('status').dataset.status=$('readout').dataset.status='ok'
+  write('label','Turn')
+  write('where',turn+' of '+seq.length)
+  const peak=seq.reduce((best,t)=>t.hits.length>best.hits.length?t:best)
+  $('peak').dataset.turn=seq.indexOf(peak)+1
+  $('peak').setAttribute('aria-label','Jump to the most bends in one turn, '+peak.hits.length)
+  write('play',playing?'Pause':final?'Replay':'Play')
+  write('meta','Move '+(f.left?'left over right':'right over left')+' · '+f.hits.length+' '+(f.hits.length===1?'bend':'bends'))
+  $('key').innerHTML='<span><b class="mint">M</b>Mountain</span><span><b class="peach">V</b>Valley</span><span><b class="gold">○</b>Touch</span>'
+  controls(turn,seq.length)
+  diagram({...f,cut:plan.finite})
+  const list=f.hits.length<=10?f.hits.map(i=>i+' '+f.word[i-1]).join(', '):
+    f.hits.filter(i=>f.word[i-1]==='M').length+' mountains and '+f.hits.filter(i=>f.word[i-1]==='V').length+' valleys'
+  write('verdict',final?'All '+plan.n+' sites match.':f.hits.length===1?'One new bend.':f.hits.length+' bends in one turn.')
+  write('story',(final?'The plan took '+turn+' turns across '+f.phase+' phases. ':'')+'This turn writes '+list+'.'+(f.touch.length?' Site'+(f.touch.length>1?'s':'')+' '+(f.touch.length<=8?f.touch.join(', '):f.touch.slice(0,3).join(', ')+' and '+(f.touch.length-3)+' others')+' only '+(f.touch.length>1?'touch':'touches')+' the hinge.':''))
+}
+function draw(){
+  $('obstruction').hidden=solving
+  $('program').hidden=$('play').hidden=!solving
+  $('peak').hidden=!solving||choose().n<=15
+  $('methods').hidden=!solving||!$('choices').childElementCount
+  pressed('challenge',!solving);pressed('solve',solving)
+  pressed('long',!finite);pressed('short',finite)
+  pressed('off',first===10);pressed('center',first===8)
+  pressed('uniform',!alternate);pressed('pleat',alternate)
+  $('swap').firstElementChild.textContent=solving?'Return to the collision':'Try a complete plan'
+  if(solving)witness()
+  else obstruction()
+}
+function stop(){clearInterval(playing);playing=0}
+function seek(i){
+  stop()
+  i=Math.max(1,Math.min(i,+$('cursor').max))
+  if(solving)turn=i
+  else selected=i
+  draw()
+}
+function mode(yes){
+  solving=yes;stop();draw()
+}
+$('solve').onclick=()=>mode(true)
+$('challenge').onclick=()=>mode(false)
+$('swap').onclick=()=>{
+  mode(!solving)
+  $(solving?'solve':'challenge').focus()
+}
+$('long').onclick=()=>{finite=false;draw()}
+$('short').onclick=()=>{finite=true;draw()}
+$('off').onclick=()=>{first=10;draw()}
+$('center').onclick=()=>{first=8;draw()}
+$('route').onchange=()=>{
+  const label=choose().label
+  const set=groups.get($('route').value)
+  chosen=set.find(i=>plans[i].label===label)??set[0]
+  methods()
+  seek(1)
+}
+$('uniform').onclick=()=>{alternate=false;stop();draw()}
+$('pleat').onclick=()=>{alternate=true;stop();draw()}
+$('next').onclick=()=>seek(+$('cursor').value+1)
+$('prev').onclick=()=>seek(+$('cursor').value-1)
+$('cursor').oninput=e=>seek(+e.target.value)
+$('peak').onclick=()=>seek(+$('peak').dataset.turn)
+$('play').onclick=()=>{
+  if(playing){stop();draw();return}
+  if(turn===+$('cursor').max)turn=1
+  playing=setInterval(()=>{
+    turn++
+    if(turn===+$('cursor').max)stop()
+    draw()
+  },1350)
+  draw()
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing){stop();draw()}})
+window.addEventListener('resize',draw)
+draw()
+</script>
+</body>
+</html>

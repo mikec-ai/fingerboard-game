@@ -14,6 +14,10 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 014 · The cost of starting flat
+
+[Read the construction and reproduction guide](construction/README.md), [try the missing sixteenth crease](construction/demo/index.html), or [select two of four layers](construction/demo/crimp.html). Grid gives matching quadratic logarithmic bounds for uniform and alternating marks under the specified whole-side rule. The isolated check is `sh crease/construction/verify.sh`. Its proof dependencies come from Study 013.
+
 ## Study 013 · What survives a fold?
 
 [See the reset proofs and tests](reset/README.md), [compare an infinite strip with cut paper](reset/demo/index.html) or [try the historical ruler](reset/history/guide.html). The full-reset model permits repeated writes after unfolding and has its own isolated verification command, `sh crease/reset/verify.sh`. Earlier studies concern different objectives.

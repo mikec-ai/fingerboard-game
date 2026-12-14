@@ -1,0 +1,289 @@
+\documentclass[12pt]{article}
+\usepackage[letterpaper,left=.94in,right=.94in,top=.91in,bottom=.92in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The cost of starting flat},pdfauthor={Crease research project}]{hyperref}
+\definecolor{ink}{HTML}{122E27}
+\definecolor{accent}{HTML}{B5411B}
+\definecolor{sea}{HTML}{146452}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 014 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Draft for independent review \quad / \quad Packed folds}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{lastpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{23}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\begin{document}\color{ink}\raggedbottom
+\titleline{The cost of starting flat}
+\tagline{Matching bounds for uniform creases and alternating pleats}
+
+Start with an infinite paper strip. Put alternating mountain and valley creases at sites $1,\ldots,n$ without ever creasing outside that interval. One turn can bend an entire packet of layers. Unfolding is free, but only a complete return to flat is allowed. How many turns are necessary?
+
+\head{Results under one set of reset rules}
+Let $m=\lfloor\log_2(n+1)\rfloor$ and $T_m=m(m+1)/2$. A uniform target asks for all mountains or all valleys. A pleat alternates, starting either way. The first two rows restrict turns to exposed packets as specified on page 2. The third requires moving an entire world half at every turn.
+\begin{center}\small
+\begin{tabular}{@{}l l r r@{}}
+\toprule
+Infinite strip & Target & Lower bound & Construction \\
+\midrule
+Exposed packets & Pleat & $T_m-1$ & $O(m^2)$ \\
+Exposed packets & Uniform & $T_m$ & $O(m^2)$ \\
+Whole side & Either & $T_m$ & $O(m^2)$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Our result is $\Theta(\log^2 n)$ for both targets. The main construction permits a previous folded tip to touch a later hinge. All straight crossings there bend, and the tip travels rigidly with its packet. Pages 8--10 prove the result and explain the point of contact. If whole-side turns must avoid old tips, page 6 gives $O(m^2\log(m+1))$. The selective construction on page 5 permits stationary tips behind the selected crossings. Cutting the strip at $0,n+1$ preserves the constructions and the general $T_m-1$ lower bound. It can change exact costs.
+
+\head{Why revisit the upper bound?}
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf\#page=5}{Cardinal et al., \emph{Algorithmic Folding Complexity}, Theorems 1--2} already state a quadratic logarithmic upper bound even for all layers. They give a lower bound of order $\log^2 n/\log\log n$ with selection. We could not reproduce their interior repair under the specified complete resets. Page 11 gives precise tests of that step. We neither assume their upper bound here nor infer its falsity from a failed implementation.
+
+\head{The two ideas}
+For pleats, one turn moves the entire processed side. The next swings just the newly exposed outer arms back. Opposite signs at neighboring sites make this possible. For uniform signs we work backwards. We space checkpoints across a wider grid. Extra folds at carefully chosen positions let one setup transfer many checkpoints together.
+
+\textbf{Status.} Research draft for independent scrutiny. Lean checks the counting bounds in discrete models and a reusable packing theorem. The schedules, stack interpretation and asymptotic analyses are written arguments. No priority, exact general optimum or physical validation is claimed.
+
+\page{One hinge, one rotation}{model}
+\tagline{What the models share and what the lower bound requires}
+
+Model the strip by a path of rigid unit panels. A phase starts flat with material coordinate $i$ at world coordinate $i$. A paid turn bends fresh straight crossings at one integer hinge $h$. The moving portion rotates rigidly by a common half-turn. Its points $x$ end at $2h-x$. Previously bent joints stay bent until the reset. Only the latest sign written at each site survives. A reset restores all positions and retains the signs. No intermediate state may have exterior bends.
+
+\claim{Whole side} Move everything on one side of $h$. A tangent receives no new sign. A crossing with increasing world position reads the turn's sense directly, a decreasing one reads its opposite. Above is V, below M in the chosen frame. Even when an old tip touches a hinge this positional rule is defined. We also analyze the stricter rule forbidding contact.
+
+\claim{Exposed packet} Following \href{https://erikdemaine.org/papers/MapFolding/paper.pdf\#page=6}{Arkin et al., \emph{When Can You Fold a Map?}, \S2}, choose successive fresh crossings from an exposed face. Color the moving side of each crossing and propagate along material until the next chosen crossing. Require consistent colors, a rigid rotation without passing through stationary paper, and the resulting layer order. The construction uses packets exposed throughout their moving side. We assume ideal zero thickness. Visibility alone would not justify the rotation.
+
+\head{Counting all permitted turns}
+At each new bend exactly one incident panel moves. Moving and stationary intervals alternate along the material. Thus the signs of the new bends alternate along the strip. Reflections preserve parity, so all sites written by one turn request the same sign in either target. In $k$ turns at most $2^{k-1}$ correct marks are made. Indeed multiplicity at most doubles at a turn, and at most half the crossings rounded up are correct. The first turn contributes at most one.
+
+Let $L,M$ be the error counts before and after the phase, counting blanks as errors. There are at most $M$ fresh wrong writes since bends persist. Consequently
+\[
+ L-M\le\min(2^{k-1},M+k).
+\]
+The color induction of Study 013 gives $T_m-1$ from these inequalities (\texttt{Result.lean}). Each actual move supplies one Boolean per material panel. Switches are fresh at $h$ and encode the outgoing rotation relative to the incoming one. This is the transfer to the formal relaxation. For finite material, extend end colors constantly. No converse is used.
+
+\page{A sharper count and a reusable grid}{grid}
+\tagline{The infinite ends strengthen the uniform bound}
+
+For a whole-side phase on the infinite line, the first hinge $c$ permanently pairs $c-a$ with $c+a$ until reset. Later writes occur in opposite pairs with equal requested signs. Hence $L-M\le M+1$. Study 013 proves $T_m$ for these phases.
+
+\claim{Selective uniform} The same inequality holds if the final stack of every phase is a genuine flat folding. Here is a short route to the imbalance bound raised in \href{https://github.com/mikec-ai/fingerboard-game/blob/0eca42f/crease/claude/some-layers/REPORT.md}{Claude's independent analysis}. Cut both unbounded ends so each end gap exceeds the span of all fresh bends. By \href{https://erikdemaine.org/papers/MapFolding/paper.pdf\#page=10}{Arkin et al., \S3, Theorem 3.5}, a flat-foldable signed strip admits reduction by crimps and end folds. A crimp removes two opposite signs. For consecutive gaps $a,b,c$ with $b\le a,c$, the new gap $a+c-b$ is at least $\max(a,c)$. End gaps cannot shrink and the distances between surviving marks cannot increase. No end fold is possible while two marks remain. Thus the total sign imbalance is at most one. This argument concerns the actual bends of the phase. It does not bound the imbalance of correct versus wrong pleat signs.
+
+For completeness set $w(i)=(s+1)/2^s$ on $2^s\le i<2^{s+1}$ and $\Phi(L)=\sum_{i=1}^Lw(i)$. A positive drop of $d=L-M$ removes at most $\sum_{i=d}^{2d-1}w(i)$ in potential since $M+1\ge d$. This sum increases weakly with $d$ as $w(2d)+w(2d+1)\ge w(d)$. At $d=2^{k-1}$ it equals $k$. Telescope to obtain $\mathrm{cost}\ge\Phi(n)\ge T_m$.
+
+\head{Preparing a packet}
+Take $q$ centers $u,u+2P,\ldots,B=u+2(q-1)P$. First fold left at their midpoint $c$. For $q>1$, take the largest power of two $r<q$, advance the hinge by $(q-r)P$, replace $q$ by $r$ and repeat the advance until one remains. The last hinge is $B$. The cost is $1+\lceil\log_2 q\rceil$. The final position of material $s$ is
+\[
+                   B+\min_z|s-z| \qquad(z\text{ a center}).
+\]
+Indeed, on $s\ge c$ the remaining turns realize the rightmost $r$ centers by induction. They include a nearest center. The first fold mirrors the other half. All preparation marks lie in $[u,B]$ on $u+P\mathbb Z$. Each displacement bounds the extra extent reachable by the next hinge, and the displacements sum to $B-c$. When $q$ is dyadic, the successive positive advances halve exactly, so no later setup hinge meets an earlier tip.
+
+\page{Two turns, two exposed faces}{crimp}
+\tagline{Why a neighboring pair is useful for a pleat}
+
+Write $y$ for distance to the closest prepared center. For $0<y<P$ exactly $2q$ straight arms cross $B+y$. The arms at $z+y$ are rising and those at $z-y$ falling. All centers have the same parity. The two exterior rays continue beyond the outer cells. For this construction the cells lie inside $[0,n+1]$.
+
+\begin{center}
+\begin{tikzpicture}[x=.82cm,y=.62cm,>=stealth,font=\small]
+\foreach \x/\label in {0/0,3/d,4/{d+1},7/P}{\draw[black!32,dashed] (\x,-.4)--(\x,4.4);\node[below] at (\x,-.4) {$\label$};}
+\draw[very thick,sea] (0,4)--(3,4);\draw[very thick,accent] (3,4)--(7,4);
+\draw[very thick,accent] (3,2.45)--(7,2.45);\draw[very thick,sea] (3,2.45)--(3,2.76)--(6,2.76);
+\draw[very thick,sea] (3,.5)--(3,.81)--(6,.81);
+\draw[very thick,accent] (3,.5)--(4,.5)--(4,.19)--(1,.19);
+\draw[->,sea] (2,4.1) to[bend left=65] (4,4.1);
+\draw[->,accent] (5,2.28) to[bend left=65] (3,2.28);
+\node[right] at (7.4,4) {Prepared arms};
+\node[right] at (7.4,2.55) {First turn above};
+\node[right] at (7.4,.5) {Exposed arms below};
+\end{tikzpicture}
+\end{center}
+\smallskip
+One local arm is drawn with separation for clarity. The second turn carries all the unprocessed arms, including the exterior continuations. Moving every layer there would generally write additional signs.
+
+\claim{Invariant} At a pair start $d$, the unprocessed arms have coordinates $A+\epsilon y$, $\epsilon=\pm1$, initially $B+y$. Everything already processed lies strictly before the hinge in this oriented coordinate. Take $0<d<d+1<P$.
+
+\claim{First turn} At $h=A+\epsilon d$ fold the whole processed side over the untouched side. Choose the face to write the required sign on all designated arms, either all right arms or all left arms of the original cells. The other arms receive the opposite sign.
+
+\claim{Second turn} At $H=h+\epsilon$ take the $2q$ original untouched crossings from the opposite face. Swing the outward portion $y>d+1$ back on that face. Its boundary consists exactly of these crossings, even where neighboring cells join. The first packet landed entirely on the other face, so the moving packet is exposed everywhere. During the open rotation it lies off the plane of the stationary material except at the hinge. It lands on the exposed side. Its designated arms kept their direction through turn one and now get the opposite sign, as required.
+
+Update $A\gets 2H-A$, $\epsilon\gets-\epsilon$. In the old oriented coordinate the processed portion is now at or above $d$, while the next untouched start $d'\ge d+3$ lands at $2(d+1)-d'\le d-1$. This proves separation for the next pair.
+
+\page{From pairs to every pleat}{pleat}
+\tagline{At most eight times the square of the binary logarithm}
+
+Let $k=\lfloor\log_2 n\rfloor$ and $n\ge8$. For $j=1,\ldots,k-2$ put $P=2^j$, $b=P/2$, $q=\lfloor n/(2P)\rfloor-1$ and let $r$ be the largest power of two at most $q$. The possible errors are a symmetric list of offsets $E$ around multiples of $P$, plus saved edge sites. Initially $E=\{0\}$ and all odd sites are also allowed to be blank.
+
+\head{Two blocks each round}
+Use separate preparations for these two lists of $r$ centers. For each $a\in E$ the distance to address is $b+a$. The designated arms get the target sign.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Center $z$ & Index $i$ & Designated site & Other site \\
+\midrule
+$b+(2i+1)P$ & $0,\ldots,r-1$ & $(2i+1)P-a$ & $(2i+2)P+a$ \\
+$b+2iP$ & $q-r+1,\ldots,q$ & $(2i+1)P+a$ & $2iP-a$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Each center has a full cell of radius $P$ inside the strip of interest. Since $q+1\le2r$ the blocks cover $i=0,\ldots,q$. In overlap both prescribe the same signs. Save $(2q+3)P+a$ if in range. No later odd multiple can matter as $n<2P(q+2)$ and $|a|\le P/4$. All other errors still lie around even multiples. The preparation can only write at $b$ modulo $P$, disjoint from the old offsets. Thus after the round add
+\[
+          [-b,1-b]\quad\text{and}\quad[b-1,b]
+\]
+as integer pairs to $E$ and double $P$. This covers the preparation and, in round one, the odd blanks. It also preserves the offset bound for the next round.
+
+\head{Scheduling and price}
+In round one use one ordinary terminal turn per block. Later there are at most $2(j-1)$ pairs. From $P=8$ omit $[-1,0]$, already covered by $[-2,-1]$ and $[0,1]$. The sorted starts are a portion of $\ldots,-8,-4,-2,0,1,3,7,\ldots$ with no three consecutive integers. At $P=4$ there are only two starts. Alternate entries form two lists with start gaps at least three. Each list uses one preparation and the two-turn crimps of page 4. The two blocks need at most four preparations per round.
+
+At exit $n<4P$. Repair the saved sites and at most five copies of $E$ individually. Each earlier pair cost at most four terminal turns and two edge repairs. Including the first round's three exceptions the price is at most
+\[
+3+20(k-2)+\sum_{j=1}^{k-2}\big[4(k-j+1)+12(j-1)\big]
+= (k-2)(8k+8)+3\le8k^2 .
+\]
+For $n<8$ use $n$ singleton phases. Alternation is essential to the exposed-face choice at the second hinge.
+
+\page{A backward compiler for whole sides}{pebble}
+\tagline{An intermediate bound using binary checkpoints}
+
+Request mountains. Design the program from its end. Maintain a suffix which writes mountains last at \emph{every} site it touches, with a record of some classes it certainly touches. Dropping a record never undoes a guarantee. A recorded class modulo $P$ always means its intersection with $1,\ldots,n$.
+
+\claim{Reflection rule} If classes $c,x$ are recorded and $0<d=|c-x|<P$, record $y=2c-x$. For each integer $i$ the center $c+iP$ pairs $x+iP$ with $y+iP$. Where the desired $y$ site is inside but its partner is outside, add a singleton at the end. At most two such $i$ exist since the separation is $2d<2P$.
+
+Split the remaining centers by index parity. Within each list use two overlapping dyadic blocks, each as long as the largest power of two fitting that list, one from either end. An exact power needs one block. Prepare each block separately by page 3. A terminal hinge at $B+d$ gives M on the desired side and V at the partner. Preparation bends are all in class $c$. No exterior site is hit because only the centers and the two arms must fit. The suffix already repairs $c,x$. A newly gained site either survives or is touched by the suffix and ends correct. This proves the invariant after prepending at most four phases and adding at most two singletons.
+
+\head{Which centers must be kept?}
+Let $a=\max(2,\lceil\log_2 n\rceil)$ for $n\ge1$. Start at $P=2^a$ with $0,\pm1$ recorded using at most three singleton phases. Visit the levels $a-2,\ldots,0$ in descending order. At level $l$ the period is $4\cdot2^l$. We need $0,\pm2^l$ and some lower signed powers kept as checkpoints. Put $c=2^l$. Reflect $0$ and all checkpoint residues in $c$. Because the set is symmetric this adds all their translates by $P/2$. Halve the period, retaining $0$ and the lower checkpoints. At $P=4$ the previous $\pm1$ already covered all odd sites. The last reflection supplies $2$ modulo four. Every site is now covered.
+
+\head{Paying for recomputation}
+Visit $[l,h)$ starting with $\pm2^l$. For a single level do the preceding step. Otherwise repeatedly double both signs by reflecting zero in each current power until reaching $2^s$, $s=\lfloor(l+h)/2\rfloor$. Visit $[s,h)$ keeping $\pm2^l$, then $[l,s)$ with the original checkpoints. The upper call preserves precisely the records the lower call needs. With $L=a-1$, $D=\lceil\log_2 L\rceil$, at most $L$ doublings per tree depth and $1+2D$ reflections per leaf give at most $L(1+3D)$ rules. Each costs at most $4(a+2)+2$ turns. This is $O(a^2\log(a+1))$. For pleats flip the world sense at even hinges. Whole-side geometry is independent of that choice.
+
+\page{The shorter schedules in the viewer}{sweep}
+\tagline{A different upper bound with smaller costs on the examples}
+
+The Sweep option expands the packing lemma. After preparation, add left folds at $B+x_i$ where $0=x_0<x_1<\cdots<x_s<P$ and successive gaps never decrease. Each turn writes exactly what it would write alone after preparation. To see this, measure position from the most recent hinge. Everything already processed lies between zero and the last gap. It cannot cross the next hinge. Equality permits only tangency. A turn at $B+x$ writes its sense at each $z+x$ and the opposite at $z-x$. Lean checks this for arbitrary senses with full cells.
+
+\head{Distributing the sites}
+Use the levels $P=2^j$ on page 5. Put $o=P/2-1$. Possible errors are $o$ and $o\pm d\pmod P$ for $d\in D\subset(0,P/2)$, plus saved sites. Start with $D$ empty and the odd blanks. Use centers $o+2Pi$ for all full cells in $[0,n+1]$. There are at most two neighboring incomplete cells with relevant sites. Save the requested addresses in them for later singleton correction.
+
+For each $d$ request $d$ and $P-d$. Alternate $s_d=+1,-1$ by increasing rank. For both addresses choose V on the right if $s_d=+1$, otherwise M. The two possibly wrong sites are then $o+s_d d$ and $o+s_d(P-d)$ modulo $2P$. Recenter at $o+P/2$ and use
+\[
+ D'=\{P/2\}\cup\{P/2-s_d d:d\in D\}.
+\]
+The first term covers all preparation marks and previous center sites. In round one request just $1$ with V on the right, leaving the new center as a possible error. This proves the invariant. At exit only a bounded number of periods remain.
+
+\head{Covering the addresses cheaply}
+With $r=j-1=|D|>0$, the normalized distances $2d/P$ map to $(1\pm2d/P)/2$ and a midpoint is inserted. An open dyadic bin at depth $h\le r$ contains $\lfloor(r-h)/2^h\rfloor$ or $\lceil(r-h)/2^h\rceil$ points. Its inverse is an open parent bin, possibly reversed, and alternating ranks take half to nearest integers. Inserted midpoints are on boundaries. Iterate. Take maximal $h$ with $2^h+h\le r$. Open bins contain one or two, and half-open bins at most three. Mirroring gives $N=2^{h+1}$ occupied bins in $[0,P)$.
+
+Set $J=\lceil\sqrt N\rceil$. For $v=0,\ldots,4J-1$ take bins $2i(i-1)+\lfloor iv/J\rfloor$, $i=1,2,\ldots$ while below $N$. For $i\le J$ these fill $[2i(i-1),2i(i+1))$ as $v$ varies. Pick each of the three slots in turn, repeating a bin's first site when needed. In bin units the error from the real quadratic is strictly below one. Its second difference is four, so gaps increase even from zero. This gives $O(\sqrt j)$ setups and $O(j)$ terminal and edge turns per level, or $O(m^{5/2})$ total. The viewer uses the cheaper of this and a greedy cover.
+
+\page{How to move many checkpoints at once}{slots}
+\tagline{The quadratic bound, part 1 of 3\quad /\quad Store powers at different positions}
+
+Our first backward algorithm pays for each checkpoint at each change of period. To remove that cost, give the checkpoints widely separated representatives and sweep through all of them in one pass. The following proof uses whole-side folds, complete resets and integer positions. It preserves both infinite ends.
+
+\head{A batch rule}
+Keep the suffix invariant of page 6. For a known center class $c\bmod P$, choose $0<d_1<\cdots<d_s<P$ with nondecreasing gaps from zero. If all $c-d_i$ are known, we can add \emph{all} $c+d_i$. Use the packing on centers $c+kP$, splitting even and odd $k$ and covering each by at most two dyadic blocks as before. Take only full cells and use the sweep of page 7 with M at every stop. All non-M writes occur on the sources or the center grid, already repaired by the suffix.
+
+For $0\le c<P$, the full cells are indexed by $1\le k\le H=\lfloor(n+1-P-c)/P\rfloor$. A desired right arm in range has $-1\le k\le H+1$. Save any missing ones at indices $-1,0,H+1$ as singleton corrections, including when no cell fits. Thus the rule costs at most $4(a+1)+7s$ turns, where $a=\max(2,\lceil\log_2 n\rceil)$. A single reflected class $y=2c-x$ uses $d=(c-x)\bmod P$ unless $d=0$, when no work is needed.
+
+\head{Five levels of recomputation}
+Put $b=\lceil(a-1)^{1/5}\rceil$ and $K=1+5(b-1)$. Visit the exponents $a-2,\ldots,0$ in descending order. Slot 1 initially holds exponent zero. To visit $[u,v)$ with $u$ on top of the stack, divide it into consecutive children of width $\lceil(v-u)/b\rceil$, shortening the last if needed. Push the other child starts in increasing order by doubling from their predecessor. Then visit the children in reverse. A singleton uses its top exponent and pops it.
+
+There are at most five subdivision depths since the initial length is at most $b^5$. Each adds at most $b-1$ live slots and at most $a-1$ doublings in total. Hence we use at most $K$ slots, $5(a-1)$ doublings and $a-2$ new child starts. At level $l$ descending from $a$ to 2 the top exponent is $l-2$ and all surviving slots have strictly smaller exponents.
+
+This is a variant of checkpointing in reverse-mode differentiation. See \href{https://doi.org/10.1080/10556789208805505}{Griewank (1992)} and \href{https://doi.org/10.1145/347837.347846}{Griewank and Walther (2000)}. We use the general idea of trading storage against recomputation. Here keeping a record across a change of period has its own geometric cost.
+
+\page{Two sweeps per change of period}{wide}
+\tagline{The quadratic bound, part 2 of 3\quad /\quad A grid supplies the extra folds}
+
+For clarity use $J$ for an odd multiplier. Define
+\[
+ R=2(8K+4)^2+1,\quad L=2K+1,\quad J=LR,
+ \qquad S=2^l,\quad P=JS .
+\]
+At the start of each level the suffix covers the whole grid $S\mathbb Z$ in the target interval and, for each active slot $i$ of exponent $e$, both residues
+\[
+                   \pm X(i,e)=\pm(iR2^a+2^e)\pmod P .
+\]
+Initially $S=2^a\ge n$. Each of the grid and the first two signed residues needs at most one singleton. Representatives need never be stored as material sites outside the target.
+
+\claim{Creating slots} A doubling from $x=X(i,e)$ to $y=X(j,e+1)$ needs one reflection in $x$, since $2x-y$ is a known grid point. The new index $j$ can be chosen at the first doubling and kept through the rest. Reflect the final value in zero to obtain its negative. More generally if $x+y$ is a multiple of $S$ and $x$ is known, reflect in $zS$ with $2z\equiv(x+y)/S\pmod J$. This is possible because $J$ is odd.
+
+\claim{Preparing the axis} Let $c=P/4$. The top slot has perturbation $S/4$. Choose the sign of its representative $x$ so that $x+c$ is divisible by $S$. The preceding rule supplies $c$ and reflection in zero supplies $-c$.
+
+\claim{First sweep} Use every $d\in(0,P)$ congruent to $c$ modulo $S$. The initial gap is smaller than $S$ and all later gaps are $S$. Since $c-d$ runs through the old grid, the newly covered $c+d$ run through its translate by $P/2$. Together they form the grid of spacing $w=S/2$.
+
+\claim{Second sweep} For each signed surviving representative $x$ require the stop $d=(c-x)\bmod P$. Inserting any stops from $w/2+w\mathbb Z$ is safe, because $c$ is a half-integer multiple of $w$ and all such sources are now known. Page 10 proves that these insertions can make the gaps nondecreasing. The acquired classes are $P/2-x$. By symmetry, both lifts of every surviving record are covered. Halve $P,S$ and pop the top slot. The formula for $X$ is unchanged, so the induction continues.
+
+\claim{Final odds} At $l=2$ the two axes were $\pm J\pmod{4J}$. They give the odd class $J\pmod{2J}$ after halving. All even classes are covered. Obtain every odd $y$ by reflecting $J$ in an even center, solving $2z\equiv(J+y)/2\pmod J$. This costs at most $J$ further single-class rules.
+
+\page{Filling the gaps}{fill}
+\tagline{The quadratic bound, part 3 of 3\quad /\quad Proof of spacing, motion and cost}
+
+Measure distances in units $w=S/2$. Ignoring their perturbations, the signed representatives have ranks $\pm i2^{a-l}\bmod L$ at spacing $2R$ on a circle of length $2J$. These ranks are distinct since $L$ is odd and $1\le i\le K$. The axis at $J/2$ is at least $R/2$ from any ideal representative. Surviving exponents are at most $l-3$, so perturbations have size at most $1/4$. Sorted mandatory stops have gaps at least $2R-1/2$, and initial gap at least $R/2-1/4$. Thus every gap from the preceding mandatory stop, including from zero, exceeds $(8K+4)^2$.
+
+\head{A discrete interpolation lemma}
+Suppose the last actual step has size $g$ (initially zero) and the next mandatory stop is $t$. Take the first half-integer reached by a positive step $G\ge g$, so $G<g+1$. Write $s=\lceil G\rceil$. The distance $D$ still to go satisfies $D\ge s^2$ whenever $g<8K$. Indeed $D>(8K+4)^2-(8K+1)$ and $s\le8K+1$. Let $q=\lfloor D/s\rfloor\ge s$. Since $qs\le D<(q+1)s$, we can write
+\[
+             D=qs+r+f,\qquad 0\le r<s,\quad r\in\mathbb Z,\quad 0\le f<1.
+\]
+Use $q-r$ steps of size $s$ then $r$ of size $s+1$, adding $f$ to the very last step. Every intermediate stop lies on the half-integer lattice. Steps never decrease, and the final step is less than $g+4$. There are at most $2(K-1)$ mandatory stops. This proves the induction, including a positive first step. At most $2J$ distinct filler sites occur in the interval.
+
+\head{Where earlier tips go}
+At a tied gap, a processed packet can just reach the next hinge. All its panels near that tip are on the moving side. They were laid down together on one outer face at the last turn. The fresh crossings are the uninterrupted arms, consecutive and exposed from the other face. Rotate the entire moving side, carrying both incident panels of every old tip. No old joint changes sign. The rotating half-plane clears the stationary half-plane throughout the open rotation. This uses the freedom to choose the viewing face and rotation sense independently. For example, write $A$ for the fresh arms in stack order and $E$ for an old packet below them. A landing below yields $A,\mathrm{rev}(E),\mathrm{rev}(A)$. A landing above yields $\mathrm{rev}(E),\mathrm{rev}(A),A$. Both give nested pairs. The count of fresh layers excludes tangencies. The stricter variant on page 6 avoids this interpretation entirely.
+
+\head{Total cost}
+There are $O(a)$ single-class rules plus $J$ at the end and at most two batches per level, each with $O(J+K)$ stops. Since $J=O(K^3)=O(a^{3/5})$, the price is $O((a+J)a+a(J+K))=O(a^2)$. Flipping even hinge senses gives pleats. The implementation first tries smaller odd spacings, accepting at most four paths for the second sweep. This changes only the constant. Failed plans are discarded before execution.
+
+\page{Where the original recipe stalls}{prior}
+\tagline{Three small tests of a literal reading, and the limits of the comparison}
+
+The \href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf\#page=3}{journal paper, pp.~2--5} defines an end-free algorithm on an infinite line. It distinguishes full returns to flat from partial rewinds. Its Theorem 1 names the all-layer, all-unfold model. The tests below concern that reading. The earlier \href{https://erikdemaine.org/papers/PleatFolding_ISAAC2009/paper.pdf\#page=5}{ISAAC version} uses a different recursion. The \href{https://courses.csail.mit.edu/6.849/fall12/lectures/C09.pdf\#page=4}{MIT notes, p.~4} and \href{https://www.jaist.ac.jp/~uehara/course/2020/i628/05pleats.pdf\#page=17}{Uehara's lecture, p.~17} document the historical gap. These sources cannot establish current priority.
+
+\head{Two sites}
+If a strict whole-side phase hits both extreme sites 1 and $n$, its first hinge must be $(n+1)/2$. Otherwise an extreme has a forbidden twin. Even $n$ fails immediately. With cut ends, two sites can be hit by turns at 1 and 2. This distinction matters for any proposed one-phase subroutine that writes every mark.
+
+\head{Fifteen sites}
+For a strip of sixteen unit panels, a width-four pile takes two halvings. The stated count $k-3$ with $n=2^k-1$ would give one. Even after correcting that count, the next stage starts at 10 in the nearest three-mountain region. The fold pairs 4 with 16. Site 4 cannot be bent without an exterior write at 16, regardless of how many turns follow in that phase. This is the experiment in \texttt{demo/index.html}. The independent \href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/claude/reset-lean.md}{Claude review and Lean check} called attention to the infinite ends.
+
+\head{Eight panels, five interior bends}
+Cutting the ends removes that particular obstruction. Consider the specified next operation on a spanning layer with seven straight joints labeled
+\[
+                  \mathrm{M\ {+}\ V\ V\ V\ {+}\ M}.
+\]
+The instruction to bend sites 2 through 6 to mountains in one phase, with no other bends on the layer, fails even on an isolated slab. The first internal hinge identifies its neighbors in opposite orientations. At least one neighbor must still bend. Bending it writes opposite signs at the two neighbors. Even under selection, a flat folding of exactly the five requested bends would have gaps $2,1,1,1,1,2$, violating the necessary mingling condition in \href{https://erikdemaine.org/papers/MapFolding/paper.pdf\#page=8}{Arkin et al., Lemma 3.1}. Move that run to an end and five turns suffice.
+
+These are obstructions to specific steps. A different pile, different treatment of the unspecified sites, or another sequence must be checked on its own. The upper bounds here use none of those disputed operations.
+
+\page{Evidence and open checks}{checks}
+\tagline{What to reproduce, what is machine checked, and what remains open}
+
+\head{A better asymptotic bound can cost more today}
+Each entry below counts every paid turn of one generated program at $n=2^j-1$ sites. $T_j$ is the strict whole-side lower bound. Rays repairs one distance at a time. Sweep uses page 7. Pebble uses the binary recursion. Grid uses the main construction with the smaller-spacing trials. Crimp uses layer selection for pleats. None of these columns optimizes small instances.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$j$ & $T_j$ & Rays & Sweep & Pebble & Grid & Crimp \\
+\midrule
+ 5&15&39&32&61&31&46\\
+ 8&36&206&129&285&299&229\\
+10&55&419&244&541&786&431\\
+14&105&1161&611&1367&2261&1027\\
+20&210&3304&1559&3401&5557&2401\\
+30&465&10689&4502&9254&19352&5971\\
+50&1275&46959&17406&31338&65866&17911\\
+\bottomrule
+\end{tabular}
+\end{center}
+The numerical limit $2^{50}$ belongs to the JavaScript interface. The proofs use integer arithmetic without a length cap. Generating a table entry only counts turns. For exactly $2^{50}$ sites the separate progression checker also verifies all final signs of Grid. It reads 65,867 turns and 124,074 signed arithmetic progressions, including the preparations.
+
+\head{Audit boundaries}
+\texttt{sh verify.sh} rebuilds the Lean proofs, then runs independent material and cost checks. The Study 013 proof supplies \texttt{full\_lower} and \texttt{color\_lower}. The finite bridge and five-site optima appear in \texttt{Finite.lean} and \texttt{FiniteChecks.lean}. The theorem \texttt{natural\_packing} in \texttt{FiniteSweep.lean} verifies the sign, legality and cost contract of a prepared sweep. The theorem \texttt{gain\_complete} in \texttt{FiniteGain.lean} verifies a single reflection rule with clipped ends and a clean suffix. Lean does not verify the complete compiler, the checkpoint recursion, the interpolation estimate or continuous motion.
+
+The optional \texttt{cross.mjs} checks movements against \href{https://github.com/mikec-ai/fingerboard-game/blob/0eca42f/crease/claude/some-layers/sim.mjs}{Claude's separate stack simulator}. Its mask width limits full sign comparisons. See the README for exact coverage. This is our use of that code. No endorsement of the new schedules is implied.
+
+\head{Where to challenge the proof}
+Check the transfer from signed rotations to the color model, the treatment of tangencies on page 10 and both guard rays at a clipped cell. Find the best leading constant or obtain a quadratic whole-side bound forbidding all tip contacts. Partial rewinds, arbitrary target words, thickness and exact general optimization remain separate problems.
+\label{lastpage}\end{document}

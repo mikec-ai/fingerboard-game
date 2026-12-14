@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Two out of four · Crease 014</title>
+<style>
+:root{--ink:#172d27;--sub:#475b52;--paper:#f8f6ef;--line:#c6cec3;--red:#af3812;--mint:#b8ffc6;--peach:#ffab86;--gold:#ffe486;--panel:#102c25;--mono:"Courier New",monospace}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:16px/1.45 Arial,sans-serif;margin:0}
+main{width:min(1160px,92%);margin:auto;padding-bottom:28px}
+header,.brand,.row,.steps,.pair,.legend,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid;height:70px}
+.brand{font-size:27px;letter-spacing:-1.55px;font-weight:bold}
+.tag,.label,.stat,summary,footer,.caption{font:bold 12px/1.45 var(--mono);text-transform:uppercase;letter-spacing:.085em}
+.tag{color:var(--red)}
+header small{font-size:inherit}
+header small:before{content:" / "}
+h1,h2,h3,p,figure{margin:0}
+h1{font-size:clamp(42px,5.7vw,78px);font-weight:700;letter-spacing:-.075em;line-height:1.03}
+h1 em{font:italic 1.1em/1 Georgia,serif;color:var(--red);letter-spacing:-.085em;margin-right:.085em}
+h2{font-size:clamp(22px,2.3vw,30px);letter-spacing:-.052em;line-height:1.12}
+h3{font-size:20px;letter-spacing:-.03em;margin-bottom:7px}
+p{color:var(--sub);text-wrap:pretty}
+strong{color:var(--ink)}
+button{background:none;color:inherit;min-height:44px;border:1px solid #9caa9f;border-radius:9px;font:600 15px/1.2 Arial,sans-serif;padding:10px 12px;touch-action:manipulation}
+button,summary{cursor:pointer}
+button:hover{border-color:currentColor}
+:focus-visible{outline:3px solid #5c96ff;outline-offset:3px}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+#mast{padding:30px 0 32px;gap:20px;flex-wrap:wrap}
+.steps{border:1px solid #98ab9e;border-radius:13px;padding:4px;gap:3px}
+.steps button{border-color:transparent;padding-inline:17px}
+.steps button:hover{border-color:var(--ink)}
+.steps span{font:bold 13px var(--mono);opacity:.75;margin-right:8px}
+#stage{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:25px clamp(28px,5vw,68px);padding-bottom:30px}
+#controls{align-self:end}
+#lead{font-size:18px;margin-bottom:21px}
+#controls .label{display:block;margin:17px 0 6px}
+.pair{gap:6px}
+.pair button{flex:1;padding-inline:5px}
+#story{border-top:1px solid var(--line);padding-top:21px;align-self:start}
+#story h2{margin-bottom:9px}
+#story[data-extra=true] h2{color:var(--red)}
+#switch{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;margin:15px 0 0;color:var(--red);padding:0 3px;border:none}
+#switch span:last-child{font:27px Georgia}
+figure{grid-row:1 / span 2;grid-column:2;padding:clamp(18px,2.1vw,27px);min-width:0;border-radius:21px;background:var(--panel);color:var(--paper);box-shadow:0 16px 24px -20px #102c255e}
+.stat{color:var(--gold);margin-bottom:6px}
+#status{font:bold 12px var(--mono);border:1px solid;border-radius:100px;text-transform:uppercase;letter-spacing:.075em;padding:8px 13px;color:var(--mint);white-space:nowrap}
+#status[data-extra=true]{color:var(--peach)}
+#stack{display:block;width:100%;height:auto;margin:15px 0 2px;background:radial-gradient(#506b603d 1px,transparent 1.2px) 50% 50%/18px 18px;overflow:visible}
+#stack text{font:700 14px var(--mono);text-anchor:middle;fill:var(--paper)}
+#stack .small{font-size:11px;letter-spacing:1px;fill:#bed1c5}
+#stack .dark{fill:var(--panel)}
+#stack .sign{font-size:17px}
+#stack .gold{fill:var(--gold)}
+.legend{gap:6px 18px;justify-content:center;font-size:13px;color:#cadbd2;flex-wrap:wrap;padding-bottom:16px}
+.legend b{font:bold 17px var(--mono);margin-right:4px;vertical-align:middle}
+.fresh{color:var(--mint)}
+.extra{color:var(--peach)}
+.kept{color:#9fbab0}
+.caption{color:#cadbd2;display:flex;justify-content:space-between;border-top:1px solid #456057;padding:14px 0 10px}
+#marks{display:grid;grid-template-columns:repeat(9,1fr);gap:clamp(3px,.5vw,7px);text-align:center;font:700 14px var(--mono)}
+#marks small{display:block;font:700 13px var(--mono);color:#c0d3c8}
+#marks b{display:block;margin-top:6px;padding:9px 0;border:1px solid transparent;border-radius:4px;font-size:17px;background:#25453c;color:#b5ccc0}
+#marks b[data-ink=old]{background:#385d4f;color:#f4f3eb}
+#marks b[data-ink=new]{background:var(--mint);color:var(--panel)}
+#marks b[data-ink=extra]{background:var(--peach);color:var(--panel);border:1px dashed var(--panel)}
+#changes{font:14px/1.4 var(--mono);color:#c0d3c8;text-align:center;margin-top:13px}
+summary{padding:18px 0}
+details{border-top:1px solid}
+.notes{display:grid;grid-template-columns:repeat(3,1fr);gap:3vw;padding:4px 0 25px}
+.notes p{font-size:15px}
+footer{border-top:1px solid var(--line);padding-top:18px;color:var(--sub)}
+@media(max-width:960px){
+ #mast{padding:21px 0}
+ .steps button{padding-inline:10px}
+ #stage{grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:18px 26px}
+ #lead{font-size:16px}
+ .pair button{font-size:14px}
+}
+@media(max-width:720px){
+ main{width:min(510px,93%)}
+ header{height:55px}.brand{font-size:23px;gap:5px}.brand svg{width:27px}
+ #mast{display:block;padding:20px 0 12px}
+ h1{font-size:clamp(35px,10vw,51px);margin-bottom:14px}
+ .steps button{flex:1;padding-inline:4px;font-size:14px}
+ .steps span{margin-right:4px}
+ #stage{display:flex;flex-direction:column;align-items:stretch;gap:15px;padding-bottom:16px}
+ #controls,#story{align-self:stretch}
+ #controls{display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+ #controls .label{margin:0 0 5px}
+ #lead{grid-column:1 / span 2;margin-bottom:0}
+ .pair{gap:3px}
+ .pair button{padding-inline:3px;font-size:13px}
+ .label,.stat,.tag,summary,.caption,footer{font-size:11px}
+ #story{padding-top:0;border:none}
+ #switch{margin-top:4px}
+ #status{font-size:11px;padding:7px 9px}
+ #stack{margin-top:8px}
+ .legend{font-size:12px;gap:2px 9px;padding-bottom:9px}
+ .caption{padding:10px 0}
+ #marks b{padding:6px 0;font-size:14px}
+ #changes{font-size:12px;margin-top:9px}
+ .notes{grid-template-columns:1fr;gap:14px}
+ footer{flex-wrap:wrap}
+}
+@media(max-width:390px){
+ figure{padding:13px;border-radius:15px}
+ header small{display:none}
+ #controls{gap:8px}
+ .pair button{font-size:12px}
+ .legend{font-size:11px}
+ .legend b{font-size:13px}
+ .stat{font-size:10px}
+ #status{font-size:10px}
+}
+@media(min-width:721px) and (max-height:520px){
+ header{height:39px}
+ .brand{font-size:20px;gap:6px}.brand svg{width:25px}
+ #mast{padding:10px 0}
+ h1{font-size:32px}
+ #stage{gap:10px 20px}
+ #controls{align-self:start}
+ #controls .label{margin:9px 0 3px}
+ #story{padding-top:10px}
+ #lead,#story p{font-size:14px;margin-bottom:0}
+ #switch{margin-top:3px}
+ figure{padding:12px}
+ #stack{margin-block:4px}
+ .stat,#status{font-size:10px}
+ .legend{padding-bottom:4px}
+ .caption{padding:7px 0}
+ #marks b{font-size:14px;padding:4px 0}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+ <div class="brand"><svg viewBox="0 0 38 30" width="34" aria-hidden="true"><path fill="#ed481c" d="M0 0h28L10 30z"/><path fill="#8c2611" d="M10 30 16 9h22L23 30z"/><path fill="#ff784a" d="M10 30 16 9h22z"/></svg>Crease</div>
+ <div class="tag">Study 014<small>Selective folds</small></div>
+</header>
+<div id="mast" class="row">
+ <h1>Two <em>out of</em> four.</h1>
+ <div class="steps" role="group" aria-label="Crimp turn">
+  <button id="one" aria-pressed="false"><span>01</span>Hinge 23</button>
+  <button id="two" aria-pressed="true"><span>02</span>Hinge 24</button>
+ </div>
+</div>
+<section id="stage" aria-label="Two-turn crimp">
+ <div id="controls">
+  <p id="lead">Compare the two choices at the gold hinge.</p>
+  <div><span class="label">Turn 2 layers</span><div class="pair" role="group" aria-label="Second turn layers">
+   <button id="select" aria-pressed="true">Exposed 2</button>
+   <button id="all" aria-pressed="false">All 4</button>
+  </div></div>
+  <div><span class="label">Pleat begins</span><div class="pair" role="group" aria-label="First sign at original site 1">
+   <button id="mountain" aria-pressed="true">M</button>
+   <button id="valley" aria-pressed="false">V</button>
+  </div></div>
+ </div>
+ <figure aria-label="Side view of the paper and record of the new creases">
+  <div class="row">
+   <div><div class="stat" id="phase"></div><h2 id="action"></h2></div>
+   <span id="status"></span>
+  </div>
+  <svg xmlns="http://www.w3.org/2000/svg" role="img" id="stack" aria-label="Side view of paper at the hinge"></svg>
+  <div class="legend"><span><b class="fresh">━</b>Moving</span><span><b class="kept">━</b>Still</span><span id="extraKey"><b class="extra">━</b>Extra</span><span><b>→</b>Site order</span></div>
+  <div class="caption"><span>Original sites</span><span>After turn <span id="step"></span></span></div>
+  <div id="marks"></div>
+  <div id="changes"></div>
+ </figure>
+ <section id="story" aria-live="polite" aria-atomic="true">
+  <h2 id="conclusion"></h2>
+  <p id="reason"></p>
+  <button id="switch"><span>See the first turn</span><span aria-hidden="true">→</span></button>
+ </section>
+</section>
+<details open>
+ <summary>Trace the strip</summary>
+ <div class="notes">
+  <section><h3>Start at the center</h3><p>On an infinite strip, allow creases at sites 1 through 32. Fold the left side under at 20. Both ends now extend right. A point at distance <em>d</em> from site 20 sits at world position 20 + <em>d</em>. This setup costs one turn before the two shown here.</p></section>
+  <section><h3>Follow the moving side</h3><p>The side view separates layers just before each turn. Gold dots mark old bends. Dashed ends continue forever. At 23, swing the whole left side to the right. Points at distance 2 land on those at distance 4. At 24, swing only the exposed ends back to the left. The paper is never cut.</p></section>
+  <section><h3>Read the signs</h3><p>Arrows point toward increasing original site numbers. A swing above gives a valley (V) on a rightward layer and a mountain (M) on a leftward layer. A swing below reverses these signs. Each dot in the strip below means no mark in this example.</p></section>
+ </div>
+</details>
+<details>
+ <summary>Why this is only a local step</summary>
+ <div class="notes">
+  <section><h3>Distance 3, then 4</h3><p>The two neighboring turns make one crimp. The first swing puts the center on one face. The ends stay together on the opposite face. They can rotate together without passing through the center. The all-layer alternative is legal here and writes two additional marks.</p></section>
+  <section><h3>Check odd and even</h3><p>For an M-first pleat, odd sites need M and even sites need V. Reverse the letters for V-first. The selected turns give sites 23 and 24 the desired pair. Sites 17 and 16 receive opposite signs because their material runs the other way. They need later repair.</p></section>
+  <section><h3>What remains</h3><p>This isolated example starts with blank paper and shows sites 16 to 24. A complete plan must cover every target site and correct any remaining signs. Full resets restore the flat strip while preserving marks. Each new crease replaces the previous sign at its site.</p></section>
+ </div>
+</details>
+<footer><span>One center · Two arms</span><span>Local crimp · Infinite strip</span></footer>
+</main>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const write=(id,text)=>$(id).textContent=text
+const press=(id,yes)=>$(id).setAttribute('aria-pressed',String(yes))
+const flip=s=>s==='M'?'V':'M'
+let second=true,all=false,first='M'
+
+// After the center fold, the original right arm lies above the left.
+// Reflecting the inner packet reverses its stack order AND its direction.
+// It lands at the bottom for M and the top for V.
+function atHinge(){
+  const arms=[1,-1]
+  const outer=arms.map(dir=>({site:20+dir*(second?4:3),dir,loop:false}))
+  const inner=arms.slice().reverse().map(dir=>({site:20+dir*2,dir:-dir,loop:true}))
+  if(!second)return outer
+  return first==='M'?outer.concat(inner):inner.concat(outer)
+}
+
+function stackView(layers,sense){
+  const svg=$('stack'),w=svg.clientWidth||410
+  const short=matchMedia('(min-width:721px) and (max-height:520px)').matches
+  const slim=w<440
+  const gap=short?36:slim?42:59
+  const top=short?40:slim?46:59
+  const y=i=>top+gap*(second?i:i*2+0.5)
+  const height=top*2+gap*3
+  const left=w*.17, hinge=w*.54, right=w*.85
+  const ink='#9fbab0',fresh='#b8ffc6',extra='#ffab86',bg='#102c25',gold='#ffe486'
+  const text=(x,y,t,c='')=>'<text x="'+x+'" y="'+y+'" class="'+c+'">'+t+'</text>'
+  const stroke=(d,col,width,more='')=>'<path d="'+d+'" stroke-linecap="round" fill="none" stroke="'+col+'" stroke-width="'+width+'" '+more+'/>'
+  const dot=(x,y,r,color)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'"/>'
+  const line=(a,b,y,color,dash='')=>stroke('M'+a+' '+y+' H'+b,color,slim?6:8,dash)
+  const label=(x,y,site)=>'<rect x="'+(x-15)+'" y="'+(y-12)+'" rx="6" width="30" height="24" stroke="#55776b" fill="'+bg+'"/>'+text(x,y+5,site)
+  const dashed='stroke-dasharray="5 11"'
+  let s=text(54,14,'BEFORE TURN '+(second?2:1),'small')+text(w-28,14,'TOP','small')
+  s+=text(hinge,14,second?24:23,'gold')+text(hinge,height-5,'HINGE','gold small')+text(w-28,height-5,'BOTTOM','small')
+  // Delimit the moving packet, including its side of the hinge.
+  const pad=gap*.4
+  if(second){
+    const exposed=first==='M'?0:2,other=2-exposed
+    const band=(a,fill)=>'<rect x="'+hinge+'" y="'+(y(a)-pad)+'" width="'+(w-hinge)+'" height="'+(gap+2*pad)+'" rx="10" fill="'+fill+'"/>'
+    s+=band(exposed,'#214a3b')
+    if(all)s+=band(other,'#493a30')
+  }else s+='<rect x="0" y="'+(y(0)-pad)+'" width="'+hinge+'" height="'+(gap*2+2*pad)+'" rx="10" fill="#214a3b"/>'
+  s+=stroke('M'+hinge+' 23 V'+(height-21),gold,2,'stroke-dasharray="5 6"')
+  // Curves link the two sides of each existing bend. Their radii separate
+  // layers visually and carry no claim about thickness or scale.
+  function bend(i,j,site,x,r,color){
+    const start=y(i),end=y(j),side=x+4*r/3
+    s+='<g data-bend="'+site+'">'+stroke('M'+x+' '+start+' C'+side+' '+start+' '+side+' '+end+' '+x+' '+end,color,slim?6:8)
+    s+=dot(x+r,(start+end)/2,5,gold)+'</g>'
+  }
+  if(second){
+    const underneath=first==='M'
+    bend(0,3,underneath?23:17,left,-.136*w,ink)
+    bend(1,2,underneath?17:23,left,-.064*w,ink)
+    const a=underneath?2:0
+    bend(a,a+1,20,right,.11*w,all?extra:ink)
+  }else bend(0,1,20,left,-.12*w,fresh)
+
+  const description=[]
+  for(const [i,{site,dir,loop}] of layers.entries()){
+    const v=y(i),active=!loop||all
+    const color=loop?(all?extra:ink):fresh
+    const sign=dir>0?sense:flip(sense)
+    const current=active?sign:'·'
+    description.push('Site '+site+', '+(dir>0?'rightward':'leftward')+', '+(active?sign:'held still'))
+    s+='<g data-site="'+site+'" data-direction="'+dir+'">'
+    s+=line(left,hinge,v,second?ink:color)
+    s+=line(hinge,right,v,second?color:ink)
+    if(!loop)s+=line(right,w-5,v,second?color:ink,dashed)
+    s+=label(w*.29,v,site)
+    const a=w*.417
+    s+=dot(a,v,10,bg)
+    s+=stroke('M'+(a-3*dir)+' '+(v-5)+' l'+(6*dir)+' 5 l'+(-6*dir)+' 5',second?ink:color,2.6)
+    if(active){
+      s+=dot(hinge,v,slim?15:18,bg)+dot(hinge,v,slim?12.5:15,color)
+      s+=text(hinge,v+5.5,current,'dark sign')
+    }else s+=dot(hinge,v,6,bg)+dot(hinge,v,3,ink)
+    s+='</g>'
+  }
+  svg.setAttribute('viewBox','0 0 '+w+' '+height)
+  svg.setAttribute('aria-label','Before turn '+(second?2:1)+', top to bottom. '+description.join('. ')+'.')
+  svg.innerHTML=s
+}
+
+function draw(){
+  const layers=atHinge()
+  const sense=second?flip(first):first
+  const above=sense==='V'
+  const pairs=second&&all
+  const writes=[]
+  const ink={20:'M'}
+  if(second){ink[17]=flip(first);ink[23]=first}
+  for(const {site,dir,loop} of layers){
+    if(loop&&!all)continue
+    ink[site]=dir>0?sense:flip(sense)
+    writes.push(site)
+  }
+  writes.sort((a,b)=>a-b)
+  press('one',!second);press('two',second)
+  press('select',!all);press('all',all)
+  press('mountain',first==='M');press('valley',first==='V')
+  $('extraKey').hidden=!pairs
+  $('status').dataset.extra=$('story').dataset.extra=String(pairs)
+  write('step',second?2:1)
+  write('phase','Hinge '+(second?24:23)+' · '+sense)
+  write('action','Swing '+(above?'above':'below')+' '+(second?'←':'→'))
+  write('status',writes.length+' creases')
+  write('lead',second?'Four layers cross the gold line. The pleat needs '+first+' at odd sites and '+flip(first)+' at even sites. Which layers should move?':'One setup fold at 20 puts both ends on the right. Now swing the center around 23. Every layer takes this turn.')
+  write('conclusion',!second?'The center folds back.':all?'Two extra creases.':'Only the ends move.')
+  const face=first==='M'?'top':'bottom'
+  const direction=first==='M'?'below':'above'
+  write('reason',!second?
+    'The center swings '+direction+' both ends. Sites 18 and 22 land at the next hinge, directly in line with sites 16 and 24.':
+    all?'Folding the entire right side also bends sites 18 and 22 on the center loop. This is a legal fold, but it changes two more marks.':
+    'Sites 16 and 24 lie together on the '+face+' face. Swinging just those layers leaves the center loop still. Sites 18 and 22 stay blank.')
+  $('switch').firstElementChild.textContent=second?'See the first turn':'See the second turn'
+  stackView(layers,sense)
+  let marks=''
+  for(let site=16;site<=24;site++){
+    const kind=writes.includes(site)?(site===18||site===22?'extra':'new'):ink[site]?'old':'blank'
+    marks+='<div><small>'+site+'</small><b data-ink="'+kind+'">'+(ink[site]||'·')+'</b></div>'
+  }
+  $('marks').innerHTML=marks
+  write('changes','Writes  '+writes.map(i=>i+' '+ink[i]).join('  ·  '))
+}
+function turn(isSecond){second=isSecond;draw()}
+function choose(full){all=full;turn(true)}
+$('one').onclick=()=>turn(false)
+$('two').onclick=()=>turn(true)
+$('select').onclick=()=>choose(false)
+$('all').onclick=()=>choose(true)
+$('mountain').onclick=()=>{first='M';draw()}
+$('valley').onclick=()=>{first='V';draw()}
+$('switch').onclick=()=>{
+  turn(!second)
+  $(second?'two':'one').focus()
+}
+window.addEventListener('resize',draw)
+draw()
+</script>
+</body>
+</html>
