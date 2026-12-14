@@ -1,0 +1,56 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Six turns, twelve corrections · Crease</title>
+<style>
+*{box-sizing:border-box}body{font:16px/1.5 ui-sans-serif,system-ui,sans-serif;background:#f6f5ef;color:#162e37;margin:0}main{margin:auto;max-width:940px;padding:32px 24px 44px}header,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap}header,.tag{font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:#006559}header{border-bottom:1px solid #9eb8af;padding-bottom:12px}h1{font:normal clamp(34px,5vw,51px)/1.06 Georgia,serif;letter-spacing:-.035em;margin:28px 0 14px}p{margin:6px 0 20px;max-width:740px}section{background:#fff;border:1px solid #d2ded7;padding:24px;border-radius:12px}button{cursor:pointer;background:white;border:1px solid #c3d6cf;padding:9px 16px;border-radius:7px;color:#123d37;font:inherit;font-weight:600}button[aria-current=true],#next{background:#006559;color:white}button:disabled{opacity:.38;cursor:default}#steps{display:flex;gap:5px;flex-wrap:wrap}#steps button{font-size:14px;padding:7px 12px}.keys{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin-bottom:15px}.green{color:#00685d}.red{color:#a84219}.gray{color:#4f6674}h2{font:normal 27px/1.15 Georgia,serif;margin:18px 0 12px}.line{padding-top:15px;border-top:1px solid #dbe5df}.key{font-size:13px;color:#526570}input{accent-color:#006559}label{cursor:pointer;font-size:14px}#plot{width:100%;margin:12px 0 0;display:block}#text{min-height:48px}#fact{border-left:3px solid #d1915d;margin-top:20px;padding:0 15px;font-size:14px}#data{font-variant-numeric:tabular-nums;font-size:14px}#data strong{font-size:18px}footer{margin-top:20px;color:#47616c;font-size:13px}a{color:#006559}button:focus-visible{outline:3px solid #ffaff2} @media(max-width:620px){main{padding:18px 12px}section{padding:16px 12px}.keys{gap:10px}#steps button{padding:7px 9px}.key{font-size:12px}label{font-size:13px}}
+</style>
+<main><header><span>Crease &nbsp; / &nbsp; Signals</span><span>Whole-side folding</span></header>
+<h1>Six turns, twelve corrections</h1>
+<p>Three setup folds line up four copies of a pattern. Each following turn corrects four valleys at once. Change the last gap to see why strict spacing matters.</p>
+<section>
+<nav aria-label="Select turn"><span class="tag" id="count"></span><div id="steps"></div></nav>
+<h2 id="name"></h2><div class="keys"><b class="green">● Desired valley</b><b class="red">◆ Mirror mountain</b><b class="gray">■ Setup crease</b></div>
+<svg id="plot" xmlns="http://www.w3.org/2000/svg" aria-label="Sites on the original strip, shown in four consecutive rows" role="img"></svg>
+<div id="data"></div>
+<p id="text" aria-live="polite"></p>
+<div class="line"><div><button id="back">← Back</button> <button id="next">Next →</button></div><label><input type="checkbox" id="fail"> Make the last two jumps equal</label></div>
+</section>
+<p id="fact"></p>
+<footer>This is one phase of a longer program. Read the rows left to right as one original strip of 191 marked positions. Each axis is a coordinate on the folded stack. The simulator reflects every layer to the right of the axis. All marks keep their last sign when the strip reopens. <a href="https://github.com/mikec-ai/fingerboard-game/blob/345f0e377b729ca39ffd2ac99aefe4f2331d1237/crease/signals/ALL.md">Proof and code</a></footer></main>
+<script>
+const el=id=>document.getElementById(id)
+let step=4
+function render(){
+const broken=el('fail').checked, axes=[97,49,25,23,17,broken?11:5], pos=Array.from({length:193},(_,i)=>i), ink=new Map(), ns='http://www.w3.org/2000/svg'
+let last=[],tip=[],done=0
+for(let k=0;k<step;k++){
+ const a=axes[k];last=[];tip=[]
+ for(let i=1;i<=191;i++)if(pos[i]===a){if(pos[i-1]===pos[i+1])tip.push(i);else last.push(i)}
+ if(tip.length){last=[];break}
+ for(const i of last)ink.set(i,k<3?'setup':pos[i-1]<a?'wanted':'mirror')
+ for(let i=0;i<pos.length;i++)pos[i]=a-Math.abs(pos[i]-a)
+ done++
+}
+el('steps').replaceChildren(...[0,...axes].map((a,i)=>{let b=document.createElement('button');b.textContent=i?a:'Flat';b.setAttribute('aria-label',i?'Turn '+i+' at '+a:'Start flat');b.setAttribute('aria-current',step===i);b.onclick=()=>{step=i;render()};return b}))
+el('count').textContent='Turn '+step+' of 6'
+el('name').textContent=tip.length?'Axis 11 would hit an old tip':!step?'Start with a flat strip':(step<=3?'Set up':'Correct valleys')+' at axis '+axes[step-1]
+const plot=el('plot'), w=Math.max(270,Math.floor(plot.clientWidth)),scale=(w-24)/47
+plot.setAttribute('viewBox','0 0 '+w+' 212');plot.replaceChildren()
+function shape(tag,attrs,txt){let e=document.createElementNS(ns,tag);for(const [k,v]of Object.entries(attrs))e.setAttribute(k,v);if(txt)e.textContent=txt;plot.appendChild(e);return e}
+for(let i=1;i<=191;i++){
+ const id=(i-1)%48,row=(i-1-id)/48,x=12+id*scale,y=17+row*51,kind=ink.get(i),r=Math.min(5.2,scale*.41)
+ if(!id){shape('line',{x1:12,y1:y,x2:w-12-(row===3?scale:0),y2:y,stroke:'#afc1bd'})}
+ if(tip.includes(i)||last.includes(i))shape('circle',{cx:x,cy:y,r:r+3,fill:'#fff',stroke:tip.length?'#a84219':'#0d7364','stroke-width':1.3})
+ let e=kind==='mirror'?shape('path',{d:'M'+x+' '+(y-r)+'l'+r+' '+r+' -'+r+' '+r+' -'+r+' -'+r+'Z',fill:'#b65328'}):kind==='setup'?shape('rect',{x:x-r*.85,y:y-r*.85,width:r*1.7,height:r*1.7,fill:'#597280'}):shape('circle',{cx:x,cy:y,r:kind?r:1.25,fill:kind?'#006559':'#aec4bd'})
+ let ttl=document.createElementNS(ns,'title');ttl.textContent=i+' · '+(kind||'blank');e.appendChild(ttl)
+ if(tip.includes(i)||last.includes(i)||(!step&&[1,48,49,96,97,144,145,191].includes(i)))shape('text',{x,y:y+23,'text-anchor':'middle','font-size':11,fill:'#344f57'},String(i))
+}
+const good=[...ink.values()].filter(k=>k==='wanted').length
+el('data').innerHTML='<strong>'+good+' / 12</strong> desired valleys &nbsp; · &nbsp; '+ink.size+' total creases &nbsp; · &nbsp; '+done+' legal turns'
+el('text').textContent=tip.length?'The old tip at material site '+tip[0]+' lies exactly on the proposed axis. The simulator stops before making this turn.':!step?'The numbers above are the successive world axes. Select an axis or use the arrow keys.':step<=3?'This setup turn bends '+last.length+' site'+(last.length===1?'':'s')+'. The four centers will be 25, 73, 121 and 169.': 'The new valleys are at '+last.filter(i=>ink.get(i)==='wanted').join(', ')+'. Their mirror copies land at '+last.filter(i=>ink.get(i)==='mirror').join(', ')+'.'
+el('fact').textContent=broken?'From 25 to 23 to 17 to 11 the jumps are 2, 6 and 6. The previous turn sends the old tip at 23 to 11.':'The tail jumps are 2, 6 and 12. Every requested valley lies two places past a multiple of three. All setup and mirror marks fall in the two other classes, so we can fix them later without changing these valleys.'
+el('back').disabled=step===0;el('next').disabled=step===6
+}
+el('back').onclick=()=>{step--;render()};el('next').onclick=()=>{step++;render()};el('fail').onchange=()=>{step=6;render()}
+window.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')el('back').click();if(e.key==='ArrowRight')el('next').click()})
+window.addEventListener('resize',render);render()
+</script></html>
