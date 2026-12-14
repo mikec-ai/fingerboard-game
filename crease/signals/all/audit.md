@@ -3,12 +3,12 @@ type: Research Note
 title: Strict material audit of the arbitrary-word construction
 generated:
   by: openai/codex
-  at: '2026-12-14T16:22:05.650Z'
+  at: '2026-12-14T16:29:02.222Z'
 superbee_updated_by: openai/codex
 ---
 # Strict material audit of the arbitrary-word construction
 
-**Active · 14 December 2026 · openai/codex architecture steward.** [Goal](../all.md) · [Architecture](../../architecture.md) · [Strict model](../../study-017.md). Source under crease/signals/all-audit.py on crease/signals based at 5954e9a. Claim under test is a feasible legal program for every binary word. Finite replay checks individual outputs only. The review is a separate assignment.
+**Checked · 14 December 2026 · openai/codex architecture steward.** [Goal](../all.md) · [Architecture](../../architecture.md) · [Strict model](../../study-017.md). Source under crease/signals/all-audit.py on crease/signals based at 5954e9a. Claim under test is a feasible legal program for every binary word. Finite replay checks individual outputs only. The review is a separate assignment.
 
 ## Before accepting a planner
 
@@ -30,8 +30,25 @@ Random seed 3398127 generated 360 layouts per row with moduli 3, 9 or 27, up to 
 | More than doubling | >max t | 2,132 | 24,824 | 39,693 |
 | Strictly increasing gaps | >max t | 2,947 | 42,268 | 113,324 |
 
-The triangular offsets 1,3,6,…,55 at B=56 and half steps 56,112 give 13 turns and 87 crossings on 447 sites. This control crosses both boundaries exactly.
+The triangular offsets 1,3,6,…,55 at B=56 and half steps 56,112 give 13 turns and 87 crossings on 447 sites. This control touches the first and last requested site. A second family exercises eight signed-shift representations of the same three-dimensional layout, both orientations and both senses. The 32 replays passed. All 64 one-unit outward shifts failed at an exterior bend.
 
 ## Compiler gate
 
-Test every target through ten sites including empty, mirror all programs, corrupt the final sense, and replay adverse inputs at small power boundaries, de Bruijn order 16, and forced parameter choices. A final-sign error must surface because no later turn can mask it. Record actual activated branches separately from proof claims.
+Run `python3 -B crease/signals/all-audit.py` from the source root. The two source files use only Python standard libraries. SHA-256 of the tested allfold.py was d02b23a771321c412e3fbf70fc94992563ddea265510dee685567d974250be21 and of all-audit.py was 367e5a1c0e5ce60f4141617c4ecf58709546b3ac035267a3cfc771afcb14fbe5.
+
+All 2,047 targets through ten sites including empty passed all five policies. The verifier accepted all reflected programs and rejected every altered final sign of a nonempty program. An early sign error can be repaired later, motivating this mutation. Another 120 auto cases covered eight families on each side of power boundaries, including the local halving switch at 2,048. The de Bruijn challenge uses an independent edge traversal and checks every cyclic window.
+
+| Family | n | Base | Cube default | Proof | Fast | Auto |
+|---|---:|---:|---:|---:|---:|---:|
+| Uniform and alternating, each | 4,096 | 2,060 | 1,296 | 1,392 | 1,496 | 1,296 |
+| Uniform and alternating, each | 65,536 | 32,784 | 8,495 | 9,007 | 8,067 | 8,067 |
+| de Bruijn | 4,096 | 2,017 | 2,861 | 3,000 | 1,999 | 1,999 |
+| de Bruijn | 65,536 | 31,499 | 35,433 | 36,939 | 27,351 | 27,351 |
+
+The first selector compared only base and fast. It missed 200 turns of savings on the first row. The final selector tries all four candidates and reports diagnostics for the selected program. Its actual emitted cost matched the minimum on every row above. Proof used no minority batches on these finite inputs. Fast used 967 on the longer de Bruijn target. Local baseline steps fall outside cube counters, so use replay to measure total cost.
+
+## Forced cases and limits
+
+- SHAKE-256 stream from crease/all-audit/2, bit zero of each byte. At n=4,097, depth 1, 16 cells, two minimum tails, the candidate fired both orientations and used 2,907 turns. At n=65,536, depth 2, 24 cells, two minimum tails, three reflected batches used up to three tails, costing 38,701 turns overall. For each size the verifier independently located a phase with the expected pattern of doubling and then constant crossing counts. Auto used 2,005 and 28,879 respectively.
+- A minority concentrated at either edge of one residue on n=6,561 reverted to singles after setup in both polarities. At n=1,228,800, place all 640 minority sites in the fourth of 320 cells from the right on one lane. The first long shift cannot match any pair. The concentration step enabled 33 reflected batches. Direct replay accepted all 56,210 turns. No asymptotic performance claim follows from these policy overrides.
+- Keep the verifier independent. Only the harness imports compile_word. Sharing packet geometry, majority choices, or the planner's bit sets with the checker could let a clipping or orientation error pass twice. Only a genuinely new motion rule justifies another verifier. An interchange format for the existing JavaScript layer checker would be useful if a later claim depends on explicit layer order. Neither arbitrary optimality nor continuous physical feasibility was tested.

@@ -3,14 +3,18 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T16:14:51.483Z'
+  at: '2026-12-14T16:37:04.699Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
 
-## Latest test · gradients through training
+## Arbitrary words · draft for review
+
+The [all-layer construction](signals/all.md) proposes the bound (1.8 + o(1)) n/lg n for **every** binary pattern, using complete resets. This addresses the all-layers question following Theorem 4 in Cardinal et al. The [mathematical challenge](signals/all/review.md) and [execution audit](signals/all/audit.md) passed internally. Only the packet geometry has a Lean proof. [Manuscript and reproduction](https://github.com/mikec-ai/fingerboard-game/blob/345f0e377b729ca39ffd2ac99aefe4f2331d1237/crease/signals/ALL.md). The [independent file codec](signals/all/codec.md) illustrates a related application with mixed results. The existing explicit hard-family problem remains open.
+
+## Earlier test · gradients through training
 
 [Rating batches](signals/ratings.md) reduced elapsed time on a small trained network by 4.66–5.05% versus binomial scheduling at eight saved states. A cheap batch-aware heuristic narrowed the advantage to 1.48–1.80%. Linear, cached-feature and equal-batch cases lost. See the [methods and results](https://github.com/mikec-ai/fingerboard-game/blob/5954e9a9ecc028fc339d2fb706a5614360fbb986/crease/signals/RATINGS.md). The test measures a separate scheduling idea that grew out of Study 016.
 
