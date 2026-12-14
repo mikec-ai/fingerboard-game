@@ -33,4 +33,5 @@
 * [frontier](frontier/index.md)
 * [hard](hard/index.md)
 * [next](next/index.md)
+* [synthesis](synthesis/index.md)
 * [thickness](thickness/index.md)

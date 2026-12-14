@@ -3,12 +3,16 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T18:31:16.199Z'
+  at: '2026-12-14T19:01:40.361Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
+
+## Sharp synthesis, coordinated errors and precision
+
+[Campaign and next test](signals/synthesis.md) · [Interactive experiments](../artifacts/crease-where-can-the-errors-go.md) · [Shared modes](signals/synthesis/modes.md) · [Precision law](signals/synthesis/precision.md) · [Explicit costly family](signals/synthesis/hard.md). In the 14 December follow-up, Lean verified the rational sharp error law with a fixed decoder and a separate direct upper bound. Layout can change the rate when neighboring errors are forbidden. One chain can fit 100,000 labels in 895 units with 229 fractional pivot bits. The explicit polynomial lower bound assumes bounded writes per site. The [source and reproducibility map](https://github.com/mikec-ai/fingerboard-game/tree/ec16e34d06da678489d49ac011e19b085d5c099c/crease/signals/synthesis) distinguishes Lean from hand claims.
 
 ## Global height and transfer from Study 019
 
