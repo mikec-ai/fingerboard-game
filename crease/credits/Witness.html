@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crease 019 · The seventh fold</title>
+<style>
+:root{--ink:#152f34;--soft:#475f61;--good:#006854;--rule:#cfd8d2;--gold:#8b5010;--bad:#b0311f;--accent:var(--good)}
+*{box-sizing:border-box}
+body{margin:0;background:#f8f7f0;color:var(--ink);font:16px/1.52 system-ui,sans-serif}
+main{width:min(1060px,94vw);margin:auto;padding:26px 0 40px}
+header,footer,.line,.key{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+header,footer{font:600 12px ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;padding:12px 0;border-block:1px solid var(--ink)}
+h1,h2,.math{font:normal clamp(34px,5.7vw,65px)/1.1 Georgia,serif;letter-spacing:-.035em;margin:22px 0 12px}
+h2{font-size:clamp(29px,3.5vw,40px)}
+p{margin:8px 0 14px;max-width:72ch}
+.lead{font-size:clamp(16px,2vw,20px);color:var(--soft);max-width:82ch}
+.grid{display:grid;grid-template-columns:1.35fr 1fr;gap:3%;margin:24px 0 0}
+article,section{padding:18px 0;border-top:1px solid var(--rule);min-width:0}
+.label{font:bold 12px ui-monospace,monospace;letter-spacing:.095em;text-transform:uppercase}
+.group{display:flex;gap:4px}
+button,select{font:600 15px system-ui,sans-serif;color:var(--ink);border:1px solid #93a9a4;background:transparent;padding:9px 14px;cursor:pointer;border-radius:5px}
+button[aria-pressed=true]{background:var(--accent);border-color:var(--accent);color:white}
+button:focus-visible,select:focus-visible{outline:3px solid #db9949;outline-offset:2px}
+svg{width:100%;height:auto;display:block;margin:8px auto 0}
+svg text{font:14px ui-monospace,monospace;fill:var(--soft)}
+strong,.live{color:var(--accent)}
+.live{font-size:23px;font-weight:650;letter-spacing:-.025em}
+.small,details{font-size:14px;color:var(--soft)}
+#explain{min-height:4em}
+table{width:100%;border-spacing:3px 5px;table-layout:fixed;font-variant-numeric:tabular-nums;margin:18px 0 6px}
+th{font-size:12px;color:var(--soft);font-weight:500}
+td{height:44px;background:#d8ece4;color:var(--good);text-align:center;border-radius:4px;font:600 clamp(12px,1.28vw,15px) ui-monospace,monospace}
+.old{background:#f6e5c6;color:var(--gold)}.fail{background:#f8dcd7;color:var(--bad)}
+.key{justify-content:flex-start;font-size:13px;gap:18px}.dot{display:inline-block;vertical-align:middle;width:11px;height:11px;border-radius:50%;margin-right:6px}
+details{border-top:1px solid var(--rule);padding:12px 0;overflow-wrap:anywhere}
+summary{cursor:pointer;color:var(--ink);font-weight:600}
+code{font-size:.9em;overflow-wrap:anywhere}
+.math{font-size:clamp(26px,3.1vw,38px);color:var(--good);margin:16px 0}
+#scale{background:#e7eee9;padding:14px;border-radius:6px}
+a{color:var(--good);text-underline-offset:3px}
+@media(max-width:760px){main{width:92vw;padding-top:8px}.grid{display:block;margin-top:12px}article{padding:13px 0}td{font-size:clamp(11px,3.5vw,16px);height:36px}header,footer{font-size:10px}.lead{line-height:1.4}#explain{min-height:0}svg text{font-size:17px}}
+@media print{main{padding-top:0;width:100%}header,footer{font-size:9px}h1{font-size:42px}h2{font-size:28px}.grid{display:grid;grid-template-columns:1.25fr 1fr}body,.lead{font-size:13px}button,select{padding:4px 9px}article,section{padding:8px 0}details{display:none}td{font-size:11px}.math{font-size:28px}*{print-color-adjust:exact}}
+</style>
+<main>
+<header><span>Crease &nbsp; / &nbsp; 019</span><span>Geometry of the strict reset model</span></header>
+<h1>The seventh fold</h1>
+<p class="lead">Six folds line up six distant neighborhoods of a paper strip. Where can the next hinge go? Try moving it six units closer. The whole strip moves together, so one old tip can block the turn.</p>
+<div class="grid" id="trial">
+<article>
+<div class="line"><span class="label">Last hinge</span><div class="group" aria-label="Hinge coordinate"><button data-h="6956" aria-pressed="true">6,956</button><button data-h="6950" aria-pressed="false">6,950</button></div></div>
+<svg id="plot" role="img" aria-label="Where each original label sits after six folds near label 6938" viewBox="0 0 550 250"></svg>
+<div class="live" aria-live="polite" id="verdict"></div>
+<p class="small" id="explain"></p>
+<details><summary>Inspect the entire strip</summary>
+<p>Each point starts at its label x. Each of the first six hinges h sends its current coordinate v to max(v, 2h − v). The graph plots that coordinate against the original label. A turn must meet at least one label. Every label at the hinge must have neighbors at different positions.</p>
+<p id="log"></p><p id="tips"></p>
+<p>This page scans 12,288 labels and their immediate neighbors. The Lean declarations <code>worked_program</code> and <code>Peaks.collision</code> cover the example on the infinite line. The page is a separate numerical illustration.</p>
+</details>
+</article>
+<article>
+<div class="label" style="margin:8px 0 20px">The useful part of each turn</div>
+<div class="live" id="score"></div>
+<table aria-label="Original labels hit on forward arms by turns five to seven"><thead><tr><th>Turn</th><th colspan="6">Original label on the strip</th></tr></thead><tbody id="marks"></tbody></table>
+<div class="key"><span><i class="dot" style="background:#00775e"></i>New valley</span><span><i class="dot" style="background:#c78019"></i>Already correct</span></div>
+<p>Each useful turn also stamps six opposite signs elsewhere. The construction puts those marks in separate groups that later folds will repair.</p>
+<p class="small">Requiring every valley to be new would throw away this phase. The proof counts only newly corrected marks and lets a fold reuse earlier work.</p>
+</article>
+</div>
+<section>
+<div class="line"><h2>How many folds are enough?</h2><label class="label">Error &nbsp;<select id="eps" aria-label="Relative error"><option value="2">50%</option><option value="4">25%</option><option value="10" selected>10%</option><option value="20">5%</option><option value="100">1%</option></select></label></div>
+<p>Choose the hardest possible mountain and valley pattern on n sites. Let F(n) be its minimum number of paid folds, with complete resets to flat free of charge. Write L for the integer part of log₂ n.</p>
+<div class="math" id="ratio"></div>
+<p id="scale"></p>
+<p class="small">The bound holds for every sufficiently large n. Fewer than 2/n of all patterns can be completed at or below the lower threshold. The seven-turn example above illustrates a local operation. The proof of the limit uses no extrapolation from it.</p>
+<details><summary>Read the argument in four steps</summary>
+<ol><li><b>Count programs.</b> Identify a hinge with an original crossing label. A side, a direction and a reset bit leave at most 8n choices per paid turn. Short programs run out before target words do.</li>
+<li><b>Collect new marks.</b> Give credit to symmetric pairs that repair pending sites. Choose one shared legal radius at a time. Freeze each center when it first reaches the goal, then keep the largest group that finished together.</li>
+<li><b>Align the groups.</b> Find a shortest interval holding a quota of successful centers. Pair it with a distant translated copy. Repeating this doubles the number of sites served together. Increasing jumps keep the next hinge clear.</li>
+<li><b>Pay once.</b> At each correction the number of pending sites falls. Charging each rank once gives a binomial coefficient bounded by 2ⁿ. The two remaining residue classes receive smaller copies of the program.</li></ol>
+<p>Lean 4.19.0 proves the result in the integer model. Applying it to ideal physical paper also requires a geometric interpretation of the stacked layers. See <a href="https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/credits/Sharp.lean">the formal theorem</a> and the <a href="https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf#page=9">published question</a>.</p>
+</details>
+</section>
+<footer><span>Crease &nbsp; / &nbsp; Research edition</span><span>14 December 2026</span></footer>
+</main>
+<script>
+const el=id=>document.getElementById(id), axes=[4993,5113,6073,6937,6938,6944];
+function scan(p,h) {
+  const forward=[], back=[], tips=[];
+  for(let i=1;i<=12288;i++) if(p[i]===h)
+    (p[i-1]===p[i+1]?tips:p[i-1]<p[i+1]?forward:back).push(i);
+  return {forward,back,tips};
+}
+let pos=Array.from({length:12290},(_,i)=>i);
+const tape=axes.map(h=>{
+  const row=scan(pos,h);
+  pos=pos.map(v=>Math.max(v,2*h-v));
+  return row;
+});
+const known=[4970,4976,4988];
+function show(h){
+  const info=scan(pos,h),bad=info.tips.length>0;
+  document.documentElement.style.setProperty('--accent',bad?'var(--bad)':'var(--good)');
+  document.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.h===h)));
+  const X=i=>64+(i-6916)*10,Y=v=>203-(v-6944)*8;
+  let svg='<title>After six turns, the folded tip at label 6938 lies at 6950.</title>';
+  for(const y of [6944,6950,6956,6962]) svg+='<path d="M60 '+Y(y)+'H528" stroke="#ccd7d0"/><text x="6" y="'+(Y(y)+5)+'">'+y+'</text>';
+  for(const x of [6918,6928,6938,6948,6958]) svg+='<text x="'+X(x)+'" y="225" text-anchor="middle">'+x+'</text>';
+  svg+='<text x="62" y="19">Position after six folds</text><text x="295" y="248" text-anchor="middle">Original label</text>';
+  svg+='<polyline points="'+pos.slice(6916,6963).map((v,i)=>X(6916+i)+','+Y(v)).join(' ')+'" stroke="#15363a" stroke-width="3" fill="none" stroke-linejoin="round"/>';
+  svg+='<path d="M60 '+Y(h)+'H528" stroke="var(--accent)" stroke-dasharray="6 4" stroke-width="2.5"/>';
+  for(let i=6916;i<=6962;i++) if(pos[i]===h)
+    svg+='<circle cx="'+X(i)+'" cy="'+Y(h)+'" r="6.5" stroke="white" stroke-width="2" fill="'+(info.tips.includes(i)?'var(--bad)':'var(--good)')+'"/>';
+  el('plot').innerHTML=svg;
+  el('verdict').textContent=bad?'Blocked by '+info.tips.length+' old tips':'Clear at all '+(info.forward.length+info.back.length)+' crossings';
+  el('explain').textContent=bad?'Label 6,938 sits exactly on this hinge. Its two neighbors both sit at 6,949. The strip turns back on itself here, so the fold is illegal.':'The hinge passes above the folded tip at position 6,950. All twelve material labels on the hinge pass straight through it. Green dots show crossings in the plotted window.';
+  const rows=tape.slice(4).concat(bad?[]:[info]);
+  el('marks').innerHTML=rows.map((row,i)=>'<tr><th>'+(i+5)+'</th>'+row.forward.map(z=>'<td class="'+(known.includes(z)?'old':'')+'">'+z+'</td>').join('')+'</tr>').join('')+(bad?'<tr><th>7</th><td class="fail" colspan="6">No turn made</td></tr>':'');
+  const hits=rows.flatMap(r=>r.forward);
+  el('score').textContent=hits.length+' valleys, '+hits.filter(i=>!known.includes(i)).length+' new';
+  el('log').textContent='Hinges in order — '+axes.concat(h).join(' → ')+'. Straight crossings — '+tape.concat(info).map(r=>r.forward.length+r.back.length).join(', ')+'.';
+  el('tips').textContent=bad?'Old tips at labels '+info.tips.join(', ')+'.':'No tip shares the last hinge.';
+}
+function scale(){
+  const d=+el('eps').value,e=7*d,k=Math.floor(Math.log2(e))+1,cap=6+k+Math.floor(Math.log2(k))+1;
+  const J=e*(41+14*Math.ceil(Math.log2(e*(41+14*cap)))),t=J**7;
+  el('ratio').textContent=(1-1/d).toFixed(2)+' × n / L  ≤  F(n)  ≤  '+(1+1/d).toFixed(2)+' × n / L';
+  const w=((2*t+1)*Math.log2(t)+1).toExponential(2).split('e+');
+  el('scale').innerHTML='For this tolerance, the proof takes J = '+J.toLocaleString('en-US')+'. Even after taking log₂ three times, the sufficient starting length is about '+w[0]+' × 10<sup>'+w[1]+'</sup>. The actual crossover could be much earlier.';
+}
+for(const b of document.querySelectorAll('button')) b.onclick=()=>show(+b.dataset.h);
+el('eps').onchange=scale;show(6956);scale();
+</script>
+</html>

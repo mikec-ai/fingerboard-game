@@ -14,6 +14,10 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 
 The existing games, Pages build and deployment workflow are separate. The proof check uses Lean's standard library. The proofs and heavyweight comparisons stay outside the browser bundle.
 
+## Study 019 · The sharp price of folding
+
+[Lean theorem and verification](credits/README.md) · [Interactive seven-turn example](credits/Witness.html). For strict all-layer folds with complete resets, the worst-case leading coefficient of n/log₂ n is one. Lean checks both bounds, including the repeated construction, and a quantitative lower bound for almost every word. Run `python3 -B crease/credits/verify.py` with Lean 4.19.0. The physical interpretation of the integer model still requires a separate argument.
+
 ## Study 018 · Paying only for new creases
 
 [Independent proof review, construction and reproduction](referee/README.md). The proposed sharp bound is (1+o(1)) n/log₂ n turns for the hardest binary targets in the strict complete-reset model. A weighted average of symmetric pairs and a binomial count give a new hand argument. Lean verifies the finite mass inequalities. Build the interactive example with `python3 -B crease/referee/viewer.py /tmp/Folds.html`.

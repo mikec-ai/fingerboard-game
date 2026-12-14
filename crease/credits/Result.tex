@@ -1,0 +1,89 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,left=.93in,right=.93in,top=.96in,bottom=.94in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,booktabs,xcolor,fancyhdr,microtype,tikz}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={The sharp price of folding},pdfauthor={Crease research project}]{hyperref}
+\renewcommand{\sfdefault}{phv}
+\renewcommand{\ttdefault}{pcr}
+\definecolor{ink}{HTML}{142D31}
+\definecolor{accent}{HTML}{B14625}
+\definecolor{sea}{HTML}{086A5F}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\textbf{CREASE}\quad / \quad COMPUTATIONAL FOLDING}
+\fancyhead[R]{\sffamily\small STUDY 019 \quad $\cdot$ \quad 14 DEC 2026}
+\fancyfoot[L]{\small\itshape Lean 4.19.0 \quad / \quad Strict whole-side folding with complete resets}
+\fancyfoot[R]{\thepage\quad / \quad \pageref*{endpage}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\newcommand{\head}[1]{\par\vspace{3pt}{\color{sea}\large\bfseries #1}\par\nobreak}
+\newcommand{\titleline}[1]{{\fontsize{22}{26}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\tagline}[1]{{\color{accent}\sffamily\small\bfseries #1}\par}
+\newcommand{\claim}[1]{\textbf{\color{sea}#1.}\enspace}
+\newcommand{\page}[2]{\newpage\phantomsection\pdfbookmark[1]{#1}{#2}\titleline{#1}}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\newcommand{\E}{\mathbb E}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\source}[2]{\href{https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/credits/#1.lean}{\texttt{#2}}}
+\begin{document}\color{ink}\raggedbottom
+\titleline{The sharp price of folding}
+\tagline{A machine-checked result for strict all-layer folds with complete resets}
+
+Write a mountain or a valley at each of $n$ consecutive integer marks. One turn can write many marks at once. How many turns are necessary for the hardest binary pattern?
+
+Let $F(n)$ be the maximum, over those patterns, of the minimum number of paid turns from flat. The leading constant is exactly one. With $\lg$ denoting the base-two logarithm,
+\[
+  \boxed{\quad F(n)=(1+o(1))\,\frac{n}{\lg n}.\quad}
+\]
+\head{What Lean checked}
+Take any integer $d\ge 2$. There is an explicit $n_0(d)$ such that for every $n\ge n_0(d)$, writing $L=\lfloor\lg n\rfloor$, the following statements hold simultaneously.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item Every target admits a legal program of cost $k$ with $dLk\le(d+1)n$.
+\item Some target requires $dLk\ge(d-1)n$ for every legal program producing it.
+\item Fewer than $2^{n+1}/n$ distinct targets admit any legal program with $dLk\le(d-1)n$.
+\end{itemize}
+These are the integer statements in \source{Sharp}{Crease.Credits.sharp}. The first two also appear explicitly for a blank strip in \source{Sharp}{sharp\_blank}. Since $L/\lg n\to1$ and $d$ is arbitrary, the displayed asymptotic follows. The third statement extends the leading constant to a uniformly random target with probability tending to one.
+
+\head{The rules that matter}
+The strip is the infinite line with an integer lattice. It starts flat. A turn reflects all material on one side of an integer world hinge. A straight crossing is required. No folded tip may lie at the hinge. A forward crossing takes the chosen sign and a reversed crossing takes the opposite sign. No exterior mark may bend. A free complete unfolding restores flat coordinates and retains the last sign written at each mark. Every phase starts flat.
+
+A turn can be described by one original crossing label, the side, the chosen sign and a reset bit. The label determines the current world hinge. Thus at most $\sum_{i=0}^k(8n)^i$ different outputs can cost at most $k$ turns. This is the basis of the lower bound.
+
+\head{Relation to the published question}
+\href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf\#page=9}{Cardinal et al., \emph{Algorithmic Folding Complexity}, after Theorem 4}, ask if the upper bound with leading coefficient four can be achieved using all layers. In the ideal zero-thickness interpretation, a strict through-hinge turn folds every layer together, and complete resets are allowed. Under this inclusion the upper bound here answers that question affirmatively with coefficient one.
+
+The geometric inclusion is a \href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/018/model.md}{written argument}. Lean checks the integer model. It does not simulate a three-dimensional swing or prove a result for a physical sheet of positive thickness. The counting proof here uses complete resets. A model allowing partial rewinds needs its own lower-bound argument.
+
+\page{How the proof fits together}{proof}
+\tagline{One shared choice, many sites, and a cost charged only to new marks}
+
+\head{A fold worth keeping}
+In a phase on $12{,}288$ sites, the hinges $4993,5113,6073,6937$ bring six neighborhoods together. Three more turns put valleys at the following original labels. In the test pattern the orange labels already had the correct sign.
+\begin{center}
+\begin{tabular}{crrrrrr}
+\toprule
+Hinge & \multicolumn{6}{c}{Forward crossings}\\
+\midrule
+6938 & 3050 & 4778 & \textcolor{accent}{4970} & 5018 & 5210 & 6938\\
+6944 & 3056 & 4784 & \textcolor{accent}{4976} & 5024 & 5216 & 6944\\
+6956 & 3068 & 4796 & \textcolor{accent}{4988} & 5036 & 5228 & 6956\\
+\bottomrule
+\end{tabular}
+\end{center}
+The phase fixes fifteen new marks in seven turns. The opposite signs go into classes handled later. Changing the last hinge to $6950$ puts an old tip at that hinge. See \source{ResetBridge}{worked\_program} and \source{PeaksMirror}{collision}. This example illustrates a local operation.
+
+\head{From an average to a program}
+\claim{Choose together} A weighted average over pairs of symmetric sites gives many eligible centers. At each step choose a single permitted radius maximizing their combined credit. Freeze a center the first time it reaches the required number of new sites. Keep the largest group that reached the goal on the same step. The credit argument guarantees a large group. See \source{Lane}{Lane.selection}.
+
+\claim{Align and separate} In one cell, find a shortest interval holding a quota of centers. Pair them with distant translates by the most frequent signed displacement. Repeating the operation gives a family of subset sums. Increasing jumps avoid old tips. Separation shows that the selected endpoints are genuinely distinct. See \source{Dense}{dense} and \source{Correction}{colored}. The sparse case skips the symmetric radii.
+
+\claim{Charge once} Rank the still-pending sites from $m$ downwards as each batch consumes them. For $q$ initial minority sites in a lane of size $N$, the main charge collapses to
+\[
+  \sum_{i=1}^q\lg\frac{N-q+i}{i}=\lg\binom Nq\le N .
+\]
+The formal proof uses integer products. It includes the sparse correction, binary background, edges, leftover singletons and recursion. See \source{Run}{finish}, \source{Whole}{whole} and \source{Price}{Price.total}.
+
+\head{What the bound does not promise}
+For $10\%$ error the proof takes $d=10$ and $J=17{,}570$. Even $\lg\lg\lg n_0$ is about $10^{32}$. The threshold is sufficient and extremely conservative. This is an existence theorem. The selector is executable, but the entire formal construction has no verified runtime bound. The earlier Fourier argument and its referee report are separate from this proof.
+
+\label{endpage}
+\end{document}
