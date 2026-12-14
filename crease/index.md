@@ -22,6 +22,7 @@
 * [Study 014 · Can the same rules support both bounds?](study-014.md)
 * [Study 015 · What survives a stricter rule?](study-015.md)
 * [Study 016 · The universal folding compiler](study-016.md)
+* [Study 017 · Can strict folding match the cost of carrying tips?](study-017.md)
 * [Where methods disagree](comparison.md)
 
 # Subdirectories
