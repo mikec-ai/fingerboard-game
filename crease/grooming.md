@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-14T01:01:52.536Z'
+  at: '2026-12-14T05:04:53.767Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -27,3 +27,7 @@ Fix invalid evidence first. Next prefer a direct baseline or a small test that c
 ## Calibration · 14 December 2026
 
 A fresh A1 census matched the frozen report across 8,190 strips. Of 90,114 candidate hinge positions some admit no completion. Leftmost ties lost 1,104 times, optimal tie handling at every step lost 956 times and constraining only the opening lost 448 times. On `MMMMVVM`, forcing hinge 6 costs five folds against four at 1. On `MMVVMVMM`, hinges 2 and 7 tie for largest overlap but cost five and four respectively. Check both when editing the viewer. Longer presets sit outside this census.
+
+## 014 · Check the contact convention
+
+A solver may count straight crossings at an axis where a different implementation also sees folded tips. Inspect both faces and both adjacent columns before declaring agreement. In [Study 014](study-014.md), the packet verifier deliberately rejects all-layer turns at any earlier tip. The coordinate model carries that packet without a fresh bend. Keep [these checks](014/review.md) distinct in future status updates. A clean replay from a different implementation is evidence only for the tested intersection of the models.

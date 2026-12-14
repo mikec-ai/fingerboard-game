@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.11
+title: Crease · Research recipe v0.12
 generated:
   by: openai/codex
-  at: '2026-12-14T04:20:38.549Z'
+  at: '2026-12-14T05:04:55.229Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.11
+# Crease · Research recipe v0.12
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -112,3 +112,11 @@ Before optimizing a solver again, look for a named gap with a precise shared set
 
 1. For a lower bound proved in a relaxed model, explicitly map each allowed operation into the relaxation. Name the rule that preserves old information, the choices that are simultaneous, and the restrictions dropped. A success in the relaxation needs its own physical replay. Identify a minimal move that would invalidate the inclusion. Record which steps are machine-checked and which interpret a paper.
 2. For historical sources, identify the copy, scan, page or canvas, and exactly what is visible. Distinguish the date of that copy from a proposed origin. Label a reconstruction and any new optimization separately. If a second sheet is used, account for the preparation, reuse, transfer cost and the workpiece independently. See [the historical source trail](013/history.md).
+
+## v0.12 · Prove the move and audit the transcript separately
+
+[Study 014](study-014.md) made three changes to the loop.
+
+1. Identify the rotating face, stationary side, old tips, exposed crossings, propagation around folded ends, and both unbounded rays. When a geometric rule ignores tangent tips, check the order on both adjacent columns at a tie. Record what a stricter implementation rejects and provide the best witness that avoids this ambiguity.
+2. Verify a large transcript from its actual turns without passing private state from the planner. If compression is possible, specify the class of supported transcripts, prove the coverage argument, cross-check against direct replay and corrupt final writes deliberately. Test both practical heuristics and the worst-case proof construction on a large enough instance to activate the mechanism.
+3. Rebuild the release from committed sources. Run the checks on the extracted package, including the exact HTML copies. Distinguish machine-checked primitives, written inductions, a bounded replay, a claim about the literature and an independent review. Preserve the cases where a simpler older schedule still wins.

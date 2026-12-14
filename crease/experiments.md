@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T04:20:40.313Z'
+  at: '2026-12-14T05:04:54.633Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -170,3 +170,15 @@ a166059858a2c9523f8556de70c532a5df9daed503ad1b49ebf98746f24563b0  Crease-013/Pro
 218b1f8379480079a012978e8b5c38d0e240bd8a813fe974c1c18c796153a6e7  Crease-013/Slanted-ruler.html
 e68d29c5feb3f243c546c02bf01a433deab8bfb2fb2cebe5c62b9e8b4305816a  Crease-013-bundle.zip
 ```
+
+## 014 · The cost of starting flat · 2026-12-14
+
+Protocol at board aed0240 on baseline a19178c. [Study and decision](study-014.md) · [Grid proof](014/grid.md) · [Review](014/review.md) · [Source df9d6f7](https://github.com/mikec-ai/fingerboard-game/tree/df9d6f7/crease/construction).
+
+Matched Θ(log² n) for uniform and alternating complete-reset problems conditional on the stated whole-side rules, including rigid carriage at coincident tips. Preserved a contact-free O(log² n log log n) construction and a separate quadratic selective pleat proof. Failed literal operations in the published recipe at two sites, at a first hinge 10 on fifteen sites and at an isolated five-bend interior run are controls, not a finding that no valid alternative exists. No external review or priority claim.
+
+From the clean committed export, sh crease/construction/release.sh ran a 12-page build, extracted and hash-checked the ZIP, verified 53 inherited and 50 additional Lean dependency reports, 34 Node tests, a 1,024-level bin check, extended exposure checks, 24 direct comparisons and 20 rejected corruptions. The independent grid certificate at exactly 2^50 sites used 65,867 turns and 124,074 progressions. Forced proof spacing at 1,048,575 sites used 1,394,005 turns and included a 70,318-turn phase. All 3,496 primary viewer states plus the crimp options passed on four emulated viewports. No hardware testing.
+
+The first bundle SHA-256 is 14402a247d452c80ec5f2b8683c7a3927426fbc5264d5f904f7168f4c5742738. PDF and ZIP timestamps may change in a rerun. The included revision and per-file manifest identify the exported tree. Separate comparison to Claude 0eca42f used its unmodified simulator. The final sign masks were limited to 31 marks and the simulator's state alphabet limited movements to 58. See the study for the exact comparison set.
+
+Next challenge the interpretation and formalize the remaining induction. The switch from separate repairs to a shared grid was inspired by recomputation in reverse-mode differentiation and a preparation-cost question from [the historical guide](013/geometry-history.md). The historical plates supply no evidence for this algorithm.

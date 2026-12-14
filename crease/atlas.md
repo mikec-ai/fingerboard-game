@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T04:20:39.632Z'
+  at: '2026-12-14T05:04:53.226Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -128,8 +128,18 @@ Can we close the gap for all-layer precreasing with free complete resets? [Read 
 
 Lean proves the end-free all-layer lower bound from actual integer motion, and a bound one smaller for a relaxation with a rigid moving color, fresh bends and complete resets. The asymptotic gap appears in both the 2012 MIT notes and 2020 JAIST slides. The [literature search](claude/novelty.md) has explicit gaps. Priority and outside review are pending.
 
-### Current decision
+### Decision at Study 013
 
 1. First scrutinize the mapping from Arkin's simple folds into the two-color rules. Compare the independent review tracks against the exact endpoints. In particular, a theorem that starts with alternating writes has a different scope from deriving them from material colors. Challenge the separate all-layer strictness argument. Do not generalize to partial rewinds.
 2. Use the [archive track](013/history.md) to define a reconstruction task with hidden intermediate states. Benchmark a solver on held-out drawings only after defining what discrepancies a human can actually score. The [reusable ruler](013/guide.md) already suggests separating preparation from application cost.
 3. For no-unfolding programs, include Claude's [anchored recurrence](claude/assigned.md) and [mixed bounds](claude/mixed.md) before timing additional solvers. Keep the fixed unit-width and unknown-sign questions separate. Their running-time and optimality claims are distinct.
+
+## Study 014 · Matching order for full resets
+
+[Study and decisions](study-014.md) · [Grid proof](014/grid.md) · [Large-scale audit](014/grid-audit.md) · [Independent critique](014/review.md) · [Selective route](014/pleat.md) · [Two interactive checks](014/demo.md)
+
+The proposed order is Θ(log² n) for uniform and alternating targets in the specified whole-side model. The proof permits an old tip to touch a later axis without receiving a sign. It combines the 013 lower bound with a backward construction in which powers of two are recorded far enough apart to transfer together. A narrower rule forbidding even tip contact leaves an extra log log n factor in our whole-side upper bound. These are hand results supported by formal components and independent transcripts, pending outside scrutiny. The published literature already states a quadratic logarithmic upper bound.
+
+### Current decision
+
+Seek a fresh review of the signed representative argument and the exact exposed-layer semantics before any public novelty claim. For a formal follow-up, extend the [verified geometric primitives](014/finite-lean.md) to the [traversal](014/slots.md), clipped full cells and interpolation. For a separate mathematical problem try eliminating tip contact without losing the order. Keep [Claude's no-unfolding minimization problem](claude/some-layers-min.md) separate.

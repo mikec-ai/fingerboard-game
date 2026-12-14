@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T04:20:41.279Z'
+  at: '2026-12-14T05:04:54.119Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -69,3 +69,11 @@ Tested against source based on `b0244b6` with `npm run test:crease`. Type checki
 Keep the two executors separate. Geometry uses the projected neighbor positions at every material site and a common side choice. Colors uses changes of panel motion and a freshness predicate. Both write a phase-local memory. Only after a reset is that memory superimposed on the previous one. They share doubling of coordinate multiplicity, parity targets, scoring, and the arithmetic consequences. The formal files separate these layers, and verify.sh rebuilds from copied source. No new dependencies for a game, the no-reset solver or the earlier study release.
 
 Independent controls use panel centers and faces, an original-vertex model, color propagation and a Lean adapter. Avoid converting them into a shared fold routine. The reference guide uses unsigned marks on a finite second sheet and charges preparation only. Its optimizer is isolated from both signed reset problems.
+
+## 014 · Share the emitted program
+
+[Record](study-014.md) · [Replay contract](014/controls.md) · [Compressed audit](014/grid-audit.md) · [Traversal](014/slots.md)
+
+The interface between planners and checkers is a sequence of phases of fixed world hinges, moving sides and signs. Only a selective turn adds a layer count. The whole-side verifier rejects that field, preventing a silent downgrade. Share grid preparation among planners, and share the parity conversion where moving the other face does not alter geometry. Preserve three independent checks for whole-side coordinates, conservative exposed packets and compressed residue coverage. Sharing solver state with an oracle would have hidden boundary and scheduling mistakes.
+
+The checkpoint traversal needs only create, halve and drop callbacks. It is independent of signs and grid arithmetic. The grid abstraction is worthwhile because a power can be stored far from its ordinary coordinate, which lets unrelated powers share a sweep. Broad physical simulation and general compiler infrastructure stay separate until a new operation actually needs them. Use crease/construction/release.sh to rebuild and recheck the distribution.
