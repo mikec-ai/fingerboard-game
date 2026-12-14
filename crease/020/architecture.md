@@ -3,14 +3,14 @@ type: Research Note
 title: Study 020 · Auditing Lean proof boundaries
 generated:
   by: openai/codex
-  at: '2026-12-14T19:11:00.509Z'
+  at: '2026-12-14T19:15:44.537Z'
 superbee_updated_by: openai/codex
 ---
 # Study 020 · Which declarations actually passed?
 
 14 December 2026 · Architecture steward · [Study 019](../study-019.md) · [Source claim](../signals/next/source-rate.md) · [Independent hand review](../claude/entropy-referee.md)
 
-**Integration in progress.** The first test is whether new theorems about the carried rule can be checked from the existing reset semantics without duplicating the solver or accidentally inheriting a strict assumption. The probability library is a separate dependency so that the finite construction can be checked with Std alone.
+**First finite audit passed.** The new theorems about the carried rule use the existing reset semantics without duplicating the solver or inheriting a strict assumption. The probability library is a separate dependency so that the finite construction can be checked with Std alone.
 
 ## What is shared
 
@@ -36,3 +36,20 @@ python3 -B crease/entropy/verify.py --output /tmp/first-std \
 ```
 
 For the combined build, use a fresh directory and add `--mathlib /path/to/built/mathlib4` plus required probability theorem names. A successful Std check alone cannot certify the almost-sure limit.
+
+
+## First cold audit
+
+In the 14 December working snapshot on 0db6b73, the driver rebuilt 66 pinned modules and 27 new Std modules. The command above also used `--jobs 2`, `--require Crease.Entropy.cover` and `--require Crease.Entropy.sum_fees`. The generated `audit.json` digest was `90117430b25de325eb43b9d5025dc7f69bc7249044a931a00ac16d5140435d0b`. All 284 explicit reports passed. A fresh Lean kernel environment replayed 3,060 safe declarations, omitting 799 compiler-generated entries. All 2,333 theorems were present, including 633 from the new modules. The combined walk used only propext, Classical.choice and Quot.sound. The two arithmetic lemmas need only propext and Quot.sound. Changes to the earlier verifier, packet and a reset proof each correctly failed a digest check in a scratch copy.
+
+This snapshot predates `Primitive20.lean` and `Productive20.lean`. The 27 new source digests matched the checkout immediately after the run. Consult the lead's integrated audit for subsequent modules and the probability layer.
+
+## Can the minimum include turns with no crossing?
+
+**Yes.** In `Productive20.lean` the theorem `Crease.Entropy.productive_program` replaces every whole-side program by a productive one. Its cost is no larger. It has identical output for every starting memory, including when the output is only partially marked. Legality agrees for every strip size. The derived theorems `printed_iff_legal` and `turns_le_iff_legal` remove the productivity premise from both the attainable-word criterion and the minimum characterization.
+
+The proof classifies each unit edge by whether it has an endpoint strictly left of the current hinge. When no straight material vertex crosses the axis, two neighboring edges always agree, even if their common point is a tip. Thus the operation either fixes the strip or reflects it as a whole. In the latter case, transport every later axis through the coordinate change and toggle both its moving side and sense. A complete reset ends the need for that coordinate change.
+
+A three-turn control starts at hinge 2, reflects the whole folded frame at 2, then turns at 1. Simply deleting the reflection leaves site 3 blank. Moving the last axis to 3 and reversing the side while keeping the old sense gives the wrong sign. Transforming all three fields works. The axiom-free `reflection_control` records these outcomes.
+
+This module compiled against the first cold audit's imports. Its three general results use exactly the three standard axioms. Add `--require Crease.Entropy.turns_le_iff_legal` for the integrated build. The argument concerns free complete resets, signed integer whole-side motion and old tips on hinges. It makes no transfer claim to selected-layer, limited-thickness or partial-rewind semantics.

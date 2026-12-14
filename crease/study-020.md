@@ -3,7 +3,7 @@ type: Project Plan
 title: Study 020 · Entropy rate from carried folds in Lean
 generated:
   by: openai/codex
-  at: '2026-12-14T19:13:17.539Z'
+  at: '2026-12-14T19:18:18.002Z'
 superbee_updated_by: openai/codex
 ---
 # Study 020 · Entropy rate from carried folds
@@ -36,7 +36,7 @@ The deterministic upper theorem `Crease.Entropy.sliding` now elaborates with the
 
     e · floor(log₂ n) · k · T ≤ (e+5) · (sum of ℓ over n sliding k-windows + 4n).
 
-The threshold is independent of the sample. The sliding sum reads through n+k−1, but the actual program must respect 1 through n. The proof uses both arms of the verified selector, a k-turn ending and a descending sweep. Separate prices for groups of equal blocks let us avoid the earlier one-sided selector, aligned empirical histograms and telescoping integral. Dyadic rounding and the constant per block disappear as k grows. A first clean replay and independent restatement are in progress.
+The threshold is independent of the sample. The sliding sum reads through n+k−1, but the actual program must respect 1 through n. The proof uses both arms of the verified selector, a k-turn ending and a descending sweep. Separate prices for groups of equal blocks let us avoid the earlier one-sided selector, aligned empirical histograms and telescoping integral. Dyadic rounding and the constant per block disappear as k grows. The [initial deterministic checkpoint](https://github.com/mikec-ai/fingerboard-game/tree/5193f24/crease/entropy) passed a fresh build of 93 modules. Lean replayed 3,060 safe declarations and checked 2,333 theorems, of which 633 come from Study 020. The [independent statement and idle-turn simplification](https://github.com/mikec-ai/fingerboard-game/tree/33816cf/crease/entropy) also compiled. In particular, allowing turns that write nothing gives the same minimum. A global reflection may be needed to remove an idle turn safely. The separate [primitive statement](https://github.com/mikec-ai/fingerboard-game/blob/33816cf/crease/entropy/Primitive20.lean) uses only explicit hinge, sign and length conditions and was independently checked from source. These counts precede the two additional modules.
 
 The probability layer is still in development. The plan uses time averages of fixed block costs. For the converse, repeated cheap prefixes on a set of positive probability propagate to almost every path after discarding a finite initial segment. A variable-length dictionary would then force the source entropy down. This avoids needing a separate proof of the pointwise Shannon–McMillan–Breiman theorem.
 

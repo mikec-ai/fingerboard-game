@@ -3,7 +3,7 @@ type: Research Note
 title: Study 020 · Guarded peaks for contiguous blocks
 generated:
   by: openai/codex
-  at: '2026-12-14T19:10:56.425Z'
+  at: '2026-12-14T19:13:40.232Z'
 superbee_updated_by: openai/codex
 ---
 # Turning a fan into contiguous blocks
@@ -160,4 +160,34 @@ theorem audit (k e W : Nat) (pos : 1 ≤ k) (rate : 2 ≤ e)
 #print axioms Crease.Entropy.slice
 #print axioms Crease.Entropy.classes
 #print axioms Crease.Entropy.weighted_wide
+```
+
+## Full-strip check
+
+The completed deterministic upper proof also implies the following restatement directly over the physical model. The numerator on the right evaluates n sliding windows, so the last windows can inspect a continuation beyond the prefix. The program creates no creases in that continuation. I checked this separately with the same standard axioms. This certificate addresses the whole strip. The first audit above isolates what the lane pricing layer itself supplies.
+
+```lean
+import Upper20
+open Crease.Entropy Crease.Credits Crease.Reset
+
+theorem physical (k e W : Nat) (pos : 1 ≤ k) (rate : 2 ≤ e)
+    (ls : List (Fin k → Bool)) (ℓ : (Fin k → Bool) → Nat)
+    (nd : ls.Nodup) (all : ∀ b, b ∈ ls) (width : ∀ b, ℓ b ≤ W)
+    (kraft : (ls.map fun b => 2^(W-ℓ b)).sum ≤ 2^W) :
+    ∃ n₀ : Nat, ∀ n : Nat, n₀ ≤ n → ∀ x : Nat → Bool, ∃ p : Program,
+      (∀ ts ∈ p, ∀ z, (phase ts).ink z ≠ none → 1 ≤ z ∧ z ≤ (n:Int)) ∧
+      (∀ ts ∈ p, ∀ pre u post, ts = pre ++ u::post → ∃ z, crosses (phase pre) u z) ∧
+      (∀ i : Nat, i < n → play p (fun _ => none) (i+1) = some (x i)) ∧
+      e*n.log2*k*cost p ≤ (e+5)*
+        (((List.range n).map (fun i : Nat => ℓ (fun j => x (i+j.val)))).sum+4*n) := by
+  obtain ⟨n₀,proof⟩ := sliding pos rate (code:=⟨nd,all,width,kraft⟩)
+  refine ⟨n₀,?_⟩
+  intro n hn x
+  obtain ⟨p,ok,live,fee,marks⟩ := turns_attained n (pref n x)
+  refine ⟨p,ok,live,?_,by rw [fee];exact proof n hn x⟩
+  intro i hi
+  have e := congrArg (fun l => l[i]?) marks
+  simpa [sites,List.getElem?_eq_getElem,hi,pref] using e
+
+#print axioms physical
 ```

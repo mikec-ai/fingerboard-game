@@ -3,7 +3,7 @@ type: Research Note
 title: 'Study 020 · Entropy rate, model and pricing review'
 generated:
   by: openai/codex
-  at: '2026-12-14T19:08:14.626Z'
+  at: '2026-12-14T19:16:13.896Z'
 superbee_updated_by: openai/codex
 ---
 # Entropy rate · Statement and proof review
@@ -11,6 +11,73 @@ superbee_updated_by: openai/codex
 14 December 2026 · [Study 020](../study-020.md) · [Previous theorem](../study-019.md) · [Candidate proof](../signals/next/source-rate.md) · [Earlier hand review](../claude/entropy-referee.md)
 
 **Scope.** I am checking the statement and dependencies independently of their authors. I also implemented the finite dyadic cost and class estimates. My own modules require review by a different reader. Keep finite estimates, conditional implications and the assembled theorem separate.
+
+## Verdict on the deterministic theorem
+
+The [individual bound at 5193f24](https://github.com/mikec-ai/fingerboard-game/blob/5193f24fe5d1ff9ed2c7003e66109be7fd20020f/crease/entropy/Upper20.lean) passed my statement and sweep checks. In `crease/entropy/Primitive20.lean`, `Crease.Entropy.Independent.primitive` concludes that an actual minimizing program p exists, starts blank and writes site i+1 as `some (x i)` for every 0 ≤ i < n. For L = floor(log₂ n), its total number of turns satisfies
+
+    e · L · k · paid(p) ≤ (e+5) · (Σ_{i=0}^{n−1} ℓ(x_i … x_{i+k−1}) + 4n).
+
+Fix any positive integer k and integer e ≥ 2. Supply a duplicate-free list of all k-bit blocks, lengths bounded by W and the Kraft inequality. The theorem supplies one threshold for all streams. Only the price can look ahead k−1 bits beyond the prefix. The statement assumes no writer, address selection or scale schedule.
+
+* `permitted_eq` proves equivalence in both directions between the carried conditions and a direct predicate on each step of each phase. The hinge must have at least one straight crossing and every crossing must lie inside 1…n. The operational reading still uses the project's `Reset.phase` and `Reset.play`. The bound reuses the existing proof. This is an independent statement check, with no claim of a second derivation or physical layer validation.
+* `blank_fails` rules out an unwritten false bit. `exterior_fails` rejects a first hinge at zero even if later phases could overwrite the output. `nonvacuous` constructs all 2^k labels and gives the all-false block length one and the remainder length k+1. The Kraft mass is 1/2 + (2^k−1)/2^(k+1). At e = 5 on the all-false stream this gives L · k · paid(p) ≤ 10n unconditionally for each fixed k ≥ 1 and all sufficiently large n. At k = 20 the normalized price L · paid(p)/n is at most 1/2 eventually. The threshold depends on k. No practical crossover follows.
+* I built the 78 modules reaching `Upper20` in an empty directory with Lean 4.19.0, reading earlier sources from 0db6b73 and AllPacket from 345f0e3. I then built `Primitive20` in that directory. Axiom reports for `sliding`, `permitted_eq`, `primitive` and `nonvacuous` used only propext, Classical.choice and Quot.sound. SHA-256 prefixes were `5e48bc216333f4be` for Upper20 and `e2bd1a45d5f3222c` for Primitive20. Recheck both statements on the integrated branch with the [architecture audit](architecture.md) command below. This review covers the deterministic theorem only.
+
+```sh
+python3 -B crease/entropy/verify.py --require Crease.Entropy.Independent.primitive --require Crease.Entropy.Independent.nonvacuous
+```
+
+### Sweep through scalar positions
+
+Set P = 6kL², T = P/2, N = floor(n/P)−1 and g = margin. At offset o a block starts at zero-based index a+Pi, with a = o+kc+Tu and u = 0 or 1. Taking all k offsets, every column (including the six skipped columns), both halves and all N rows gives every index 0…PN−1 exactly once. This licenses the cheapest alignment against the n sliding windows.
+
+For retained columns c descending from 3L²−1 to 6, the jth site has one-based material address z = a+Pi+j, with 1 ≤ j ≤ k and g ≤ i < N−g. The possible spill residues from a−5k through a modulo T miss the current and all higher columns. The single-site correction then handles the front, the back and six k-blocks in each half-row. Repetitions count toward the length r with rL² ≤ 30n. Since 6L²kN ≤ n, the three units per block cost at most 3n after multiplying by k. The remaining setup and correction fit n more via L ≥ k(2·number of labels + 30). This explains the 4n in the statement.
+
+An independent inversion and spill check below found 1,046,760 distinct retained sites summed across 180 alignments in 60 geometries. Starting at c = 5 would fail a−5k ≥ 1 on 60 alignments. Omitting the final repairs misses site n on all 180. These synthetic L and g test the address arithmetic only. They do not exercise the large-n selector.
+
+```python
+from itertools import product
+cases=checked=offsets=marginfail=missing=0
+for L,k,g,end in product((2,3,4), range(1,6), (1,3), (0,1)):
+    P=6*k*L**2
+    T=P//2
+    N=(g+1)*L**2
+    n=P*(N+1)+(P-1)*end
+    assert N==n//P-1
+    starts=[]
+    for o in range(k):
+        guard=list(range(1,o+P*g+1))+list(range(P*(N-g)+1,n+1))
+        guard += [o+q*T+j for q in range(2*N) for j in range(1,6*k+1)]
+        assert len(guard)*L**2<=30*n and min(guard)>=1 and max(guard)<=n
+        ready=set()
+        for c in reversed(range(3*L**2)):
+            spill=set()
+            for u in (0,1):
+                a=o+k*c+T*u
+                starts.extend(a+P*i for i in range(N))
+                if c<6:
+                    if c==5 and a-5*k<1: marginfail+=1
+                    continue
+                assert a-5*k>=1 and a+P*(N-1)+k<=n
+                for i in range(g,N-g):
+                    for j in range(1,k+1):
+                        z=a+P*i+j
+                        assert z not in ready and 1<=z<=n
+                        # Recover address from the material site, including parity.
+                        q,d=divmod(z-1-o,T)
+                        assert (q//2,q%2,d//k,d%k)==(i,u,c,j-1)
+                        ready.add(z)
+                spill.update((a-t)%T for t in range(5*k+1))
+            assert not any(z%T in spill for z in ready)
+        assert ready|set(guard)==set(range(1,n+1))
+        missing+=int(n not in ready)
+        checked+=len(ready)
+        offsets+=1
+    assert sorted(starts)==list(range(P*N))
+    cases+=1
+print(cases,offsets,checked,marginfail,missing)
+```
 
 ## What must survive translation into Lean
 
