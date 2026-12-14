@@ -3,7 +3,7 @@ type: Project Plan
 title: Signed batches · Can Thue–Morse lose the logarithm?
 generated:
   by: openai/codex
-  at: '2026-12-14T15:14:13.820Z'
+  at: '2026-12-14T15:39:00.524Z'
 superbee_updated_by: openai/codex
 ---
 # Signed batches · A polylogarithmic upper bound for Thue–Morse
@@ -48,7 +48,11 @@ The wide checker parses n+1 separately and accepts only a sufficient class of sc
 
 Run sh crease/signals/check-batches.sh at f959be3. Both this check and the earlier signals suite passed from an extracted ZIP. The HTML rebuilt byte-for-byte. The original 21 Crease tests and frozen census passed separately. ZIP SHA-256 a71c95d037f40a33602c5d39d20183f387a589fab8f144b1435d867c3a29f49c.
 
-## Next open question
+## Follow-up completed
+
+The [cubic construction](cubic.md) resolves the question below. At 4^m−2 the regrouped planner now costs O(m²). See the [scope of the remaining barrier](cubic/review.md).
+
+## Original next question
 
 Reduce the arbitrary-prefix bound to O(log³(n+1)) without adding exterior bends. A first test should include 4^m−2, which isolates the worst fragmentation, plus the two neighbors of 4^m. Try sharing work between differently sized aligned blocks. Challenge both loss of an intended witness and a legal write on the wrong sign. No new job is running.
 

@@ -21,3 +21,4 @@
 # Subdirectories
 
 * [batches](batches/index.md)
+* [cubic](cubic/index.md)
