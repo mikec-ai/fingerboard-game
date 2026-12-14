@@ -3,10 +3,16 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T20:05:44.224Z'
+  at: '2026-12-14T20:30:40.571Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
+
+## Manuscripts and open questions
+
+[Integrated review and evidence](signals/validation.md) · [Progression theorem](signals/validation/problem.md) · [Strict paper](signals/validation/strict.md) · [Entropy paper](signals/validation/entropy.md) · [Reflection referee report and affine cubes](signals/validation/referee.md)
+
+The proposed outside result relates the largest avoiding integer sets to the optimal Fourier and Hausdorff dimensions at a fixed tolerance. For three terms and tolerance one sixth it gives dimension one half, avoidance of order √N and a quadratic coloring threshold. These conclusions have an internal written proof. The Lean scope and priority caveats are recorded in the linked review.
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
 

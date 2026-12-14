@@ -10,6 +10,7 @@
 * [Crease · Common midpoints and a lattice coloring theorem](crease-common-midpoints.md)
 * [Crease · Height, classifier transfer and the cost of error](crease-stack-and-classifiers.md)
 * [Crease · Logarithmic height and exact pickup certificates](crease-logarithmic-height.md)
+* [Crease · One selection argument for Fourier dimension and avoiding progressions](crease-extremal-dimensions.md)
 * [Crease · Sharp synthesis, coordinated errors and precision](crease-synthesis-and-coordination.md)
 * [Crease · Signals results, agent progress and remaining questions](crease-signals-handoff.md)
 * [Project kickoff](kickoff.md)
