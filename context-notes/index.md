@@ -5,4 +5,5 @@
 
 * [Crease after Study 017 · Parallel research handoff](crease-after-017.md) - Resume the strict folding proof, improve turn counts and coordinate the separate Thue–Morse investigation.
 * [Crease after Study 018 · Challenge the weighted proof](crease-after-018.md)
+* [Crease · Signals results, agent progress and remaining questions](crease-signals-handoff.md)
 * [Project kickoff](kickoff.md)

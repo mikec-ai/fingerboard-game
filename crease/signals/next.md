@@ -5,7 +5,7 @@ title: >-
   programs
 generated:
   by: openai/codex
-  at: '2026-12-14T17:34:48.938Z'
+  at: '2026-12-14T17:41:16.466Z'
 superbee_updated_by: openai/codex
 ---
 # Challenging the leading term and testing transfer
@@ -20,11 +20,28 @@ superbee_updated_by: openai/codex
 
 **Two lines of scrutiny.** The reviewer broke two weakened smoothing arguments. The draft requires one shared smoothing across sizes and independent perturbations across radii. Each failed shortcut omits one of those requirements. No counterexample to the original coefficient of one surfaced. [Study 018](../study-018.md) separately derives one via weighted averaging. Neither result has outside sign-off. The [finite challenge cases](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/challenge.md) and [independent tile checks](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/challenge-tiles.py) cover examples and failures. Next test the sweep invariant and every unwanted crossing for arbitrary admissible offsets.
 
-**Finite strict programs.** The new planner saves 53.34% at 100,000 identical signs under hinge cap 32, going from 16,716 to 7,800 paid turns. The carried reference used 6,406 under different rules. The seventh hinge meets an old tip. The new strict witness reaches 1,280 layers elsewhere. A 256-layer global cap costs 11,450 turns. All 32 paired development cases improved, with losses at some smaller lengths. An [independent inverse checker](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/inverse.py) reconstructed real hinge preimages, signs and stack counts for all 32 plus eight stack settings. Feasibility in the model leaves optimality and practical material constraints unresolved.
+**Finite strict programs.** The new planner saves 53.34% at 100,000 identical signs under hinge cap 32, going from 16,716 to 7,800 paid turns. Our replay of a working file counted 6,406 under the carried rule. Claude lists that work as [pending](../claude/ambitious.md). The seventh hinge meets an old tip. The new strict witness reaches 1,280 layers elsewhere. A 256-layer global cap costs 11,450 turns. All 32 paired development cases improved, with losses at some smaller lengths. An [independent inverse checker](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/inverse.py) reconstructed real hinge preimages, signs and stack counts for all 32 plus eight stack settings. Feasibility in the model leaves optimality and practical material constraints unresolved.
 
 **Larger networks and real data.** The [primary design](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/cadence/PLAN.md) was committed before training at 6614c8b. Eight 298,177-parameter causal Transformers trained only on synthetic bits. Among 90,832 test frames there were zero complete training matches. In all four paired seeds, including a test period's double helped on the selected synthetic and real contrasts. Mean advantage was 0.54056 bits per bit on synthetic files and 0.08333 on resampled binary readings from 370 meters (paired client interval 0.07629–0.08985). Shuffling within days left 0.00065. The undoubled 52-sample control also moved by 0.04943. The first-order baseline beat the exposed models by 0.19122 bits per bit. Check period multiples across training and evaluation. No mechanism, numerical demand forecast, or storage advantage follows.
 
 **Secondary result.** We tried mixing a simple binary predictor with delayed contexts after inspecting an initial comparison. At 8acb820 we [froze a prior-year test](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/cadence/HOLDOUT.md) before looking at those results. For the same clients in 2013, native resolution, loss fell from 0.36158 to 0.34408 versus the first-order predictor (4.84%). With eight fair starts the gain over a depth-eight context tree was 0.00171 bits per bit. The [scores](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/cadence/holdout.csv) include the other baselines. Next use a different provider. The downloadable package contains eight checkpoints and excludes raw readings. From the unpacked archive, 32 whole CPU rescoring checks agreed within 0.00000008 bits per bit. Full scripts and per-unit scores are on the branch.
+
+## Stored in Superbee
+
+[Interactive guide](../../artifacts/crease-signals-what-looks-random.md) · [Full ZIP on the board](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-signals-6132651.zip) · [Agent progress check](../../context-notes/crease-signals-handoff.md) · [Comparison at a common 416-layer peak](next/strictfit.md).
+
+The ZIP contains the signals directory at 6132651, an offline HTML guide, eight trained models, scores, test code, environment requirements and checksums. Raw UCI readings are excluded. The archive checks passed on all 190 listed files. The offline page regenerated byte for byte and was tested at 392 and 950 pixels. The long check reproduced the new and earlier benchmark tables. The independent CPU run checked 32 complete examples across all eight models, with maximum error below 0.00000008 bits per bit. The scripts test finite examples. The asymptotic proofs remain open for review.
+
+From a synced project checkout use
+
+```sh
+superbee pull --doc-key artifacts/crease-signals-what-looks-random.html --out Crease-Next.html
+superbee pull --doc-key artifacts/crease-signals-6132651.zip --out Crease-Next.zip
+shasum -a 256 Crease-Next.html Crease-Next.zip
+```
+
+- HTML SHA-256 `6491c080559fc0290f7d2df56ebcedc17bd610982df4bec3601a8ffae2fb8626`
+- ZIP SHA-256 `d53c1cef1c40c8a0606142ff54d3dc5554d681ea581d65a63ff0eccf203f5437`
 
 ## Original assignments
 

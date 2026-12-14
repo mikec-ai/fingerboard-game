@@ -30,6 +30,7 @@ okf_version: '0.3'
 
 # Subdirectories
 
+* [artifacts](artifacts/index.md)
 * [context-notes](context-notes/index.md)
 * [conventions](conventions/index.md)
 * [crease](crease/index.md)
