@@ -6,7 +6,7 @@ description: >-
   measurements.
 generated:
   by: openai/dot
-  at: '2026-12-14T21:36:37.813Z'
+  at: '2026-12-14T22:33:50.184Z'
 superbee_updated_by: openai/dot
 ---
 # Nonlinear shared-offset observations
@@ -50,3 +50,15 @@ For two independent Z samples let N and M be their first differing retained and 
 - **At equality b+pD=1:** the mixed-kernel upper estimate and the box-dimension obstruction do not decide the observation law. Do not claim a critical-case classification.
 
 For **the same a=b=3/4 noises and the same Z**, p=1/2 gives an L² reading law and exact typical offset dimension D−1/2≈0.131. Keeping every third digit (p=1/3) gives a singular reading law. Both graphs still have dimension D. The contrast isolates the distribution of variation among coordinates rather than a change in the total dimension. Candidate note for independent proof/priority review; no claim this resolves a published question.
+
+## Generic scaling: the critical reading is singular, and a subcritical reading can recover some digits exactly
+
+Take the same noises and offset as above, but write the second reading as B=λY+W with λ>0 and W=g_p(Z), and split Z=W+V. The retained contribution W and erased contribution V are independent. The strict supercritical conclusion is unchanged for every λ>0. The next statements are for almost every λ, chosen once and held fixed across the comparison. They do not settle λ=1.
+
+**At equality b+pD=1, generic singularity.** An exact retention rate can be implemented by keeping position n when floor(np)>floor((n−1)p); counts differ from np by at most one. The ternary cylinder masses and gaps show the retained carrier is pD-Ahlfors regular. Use an original b-Ahlfors regular Salem carrier for Y (the actual noise may be a smooth localization on it). The product of these two carriers is 1-Ahlfors regular, finite in length, and purely 1-unrectifiable. Indeed each coordinate carrier is Lebesgue-null, so the one-dimensional area formula makes both coordinate derivatives of any Lipschitz curve vanish almost everywhere on its parameter preimage of the product. The vector area formula then gives a null intersection in length. The [Besicovitch–Federer projection theorem](https://londmathsoc.onlinelibrary.wiley.com/doi/10.1112/plms/pdn037) makes λY+W Lebesgue-null for almost every λ, and hence the planar law is singular. No conditional dimension claim at equality.
+
+**Strictly below b+pD=1, exact partial recovery for generic λ.** Fix a carrier point (y,w). Potential collisions with (y′,w′) with |y′−y|≥1/k have slopes (w′−w)/(y−y′), a Lipschitz image of a compact subset of the product carrier of upper box dimension ≤b+pD<1. Their slope set is null. A countable union over k and Fubini (the separated collision relation is compact locally in λ) gives, for almost every λ, singleton representation of B within the full carriers at almost every realized (y,w). This is the generic projection phenomenon; compare [Barański–Gutman–Śpiewak](https://arxiv.org/abs/2301.11918).
+
+Thus the retained digits W are known from B, and the full compatible-offset set is W plus the V-coordinates of the solutions to X+V=A−W in their respective carriers. The pair (X,V) is independent of (Y,W). The V carrier and its fair law are (1−p)D-regular. If a+(1−p)D>1, apply the one-noise version of the positive-kernel estimate with X's decay at exponents tending to a and V's energies below (1−p)D. The residual scalar sum has an L² density and its typical V-fiber has dimension at least a+(1−p)D−1. Product box covering and the usual slicing upper bound give equality for that observation law.
+
+**Comparison in numbers.** With a=b=3/4 and a single generic λ in [1,2], keeping every other digit gives an L² reading law and typical offset dimension D−1/2≈0.131. At p=1/(4D), the reading law is singular for generic λ. Keeping every third digit gives singular readings which identify all retained digits but still leave exact offset dimension (2/3)D−1/4≈0.171. These conclusions distinguish output regularity from recoverability; no priority claim for their combination.
