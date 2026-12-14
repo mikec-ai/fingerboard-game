@@ -1,0 +1,9 @@
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"pleat","n":1,"opt":1,"nodes":3,"ms":1}
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"pleat","n":2,"opt":2,"nodes":15,"ms":0}
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"pleat","n":3,"opt":3,"nodes":75,"ms":1}
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"pleat","n":4,"opt":4,"nodes":375,"ms":7}
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"pleat","n":5,"opt":5,"nodes":2187,"ms":10}
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"pleat","n":6,"opt":5,"nodes":9203,"ms":29}
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"pleat","n":7,"opt":6,"nodes":66343,"ms":178}
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"pleat","n":8,"opt":6,"nodes":242362,"ms":822}
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"pleat","n":9,"opt":7,"nodes":2082691,"ms":5911}

@@ -1,0 +1,3 @@
+{"mode":"all","ends":"rays","target":"uniform","n":13,"opt":10,"states":2299,"triples":1693,"maxSurplusByDepth":[1,1,1,1,1,1,1],"maxWrittenByDepth":[1,3,7,13,13,13,13],"plan":[[4,3193,4998],[1,2,0],[2,768,128],[2,132,4096],[1,4096,0]],"ms":86}
+{"mode":"all","ends":"rays","target":"uniform","n":14,"opt":11,"states":3381,"triples":2422,"maxSurplusByDepth":[1,1,1,1,1,1,1],"maxWrittenByDepth":[1,3,7,13,13,13,13],"plan":[[4,1243,6948],[1,4,0],[1,256,0],[2,544,8192],[2,6144,8192],[1,8192,0]],"ms":151}
+{"mode":"all","ends":"rays","target":"uniform","n":15,"opt":11,"states":6339,"triples":4123,"maxSurplusByDepth":[1,1,1,1,1,1,1,1],"maxWrittenByDepth":[1,3,7,15,15,15,15,15],"plan":[[4,5019,27748],[1,4,0],[1,32,0],[1,2048,0],[1,8192,0],[2,1088,16384],[1,16384,0]],"ms":349}

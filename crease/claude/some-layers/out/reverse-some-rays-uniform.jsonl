@@ -1,0 +1,15 @@
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"uniform","n":8,"opt":7,"nodes":484064,"ms":1566}
+{"model":"reverse-unfold","mode":"some","ends":"rays","target":"uniform","n":9,"opt":8,"nodes":3974673,"ms":14267}
+file:///Users/collier/projects/fingerboard-game-crease/crease/claude/some-layers/reverse.mjs:39
+        seen.set(k, c + 1)
+             ^
+
+RangeError: Map maximum size exceeded
+    at Map.set (<anonymous>)
+    at reverseUnfold (file:///Users/collier/projects/fingerboard-game-crease/crease/claude/some-layers/reverse.mjs:39:14)
+    at file:///Users/collier/projects/fingerboard-game-crease/crease/claude/some-layers/reverse.mjs:49:70
+    at ModuleJob.run (node:internal/modules/esm/module_job:569:25)
+    at async node:internal/modules/esm/loader:650:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:105:5)
+
+Node.js v26.12.1

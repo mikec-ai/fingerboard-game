@@ -1,0 +1,11 @@
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":1,"opt":1,"nodes":3,"ms":1}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":2,"opt":2,"nodes":11,"ms":0}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":3,"opt":3,"nodes":35,"ms":0}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":4,"opt":4,"nodes":95,"ms":2}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":5,"opt":5,"nodes":263,"ms":4}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":6,"opt":6,"nodes":671,"ms":4}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":7,"opt":6,"nodes":1749,"ms":8}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":8,"opt":7,"nodes":4319,"ms":12}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":9,"opt":8,"nodes":10943,"ms":38}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":10,"opt":9,"nodes":26495,"ms":98}
+{"model":"reverse-unfold","mode":"all","ends":"rays","target":"uniform","n":11,"opt":9,"nodes":65465,"ms":355}

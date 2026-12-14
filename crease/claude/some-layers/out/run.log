@@ -1,0 +1,112 @@
+== controls on the paper's statements
+Lemma 1 control: fewest folds to have all n creases folded at once ("-" = impossible)
+ n | ceil(lg(n+1)) | all-layers,rays | some-layers,rays | all-layers,finite | some-layers,finite
+ 1 | 1 | 1 | 1 | 1 | 1
+ 2 | 2 | - | 2 | 2 | 2
+ 3 | 2 | 2 | 2 | 2 | 2
+ 4 | 3 | - | 3 | 3 | 3
+ 5 | 3 | 3 | 3 | 3 | 3
+ 6 | 3 | - | 3 | 3 | 3
+ 7 | 3 | 3 | 3 | 3 | 3
+ 8 | 4 | - | 4 | 4 | 4
+ 9 | 4 | 4 | 4 | 4 | 4
+ 10 | 4 | - | 4 | 4 | 4
+Theorem 1 step-1 pile control (all-layers, free strip with 7 creases, 3749 states): states with creases 2..6 all of one sense and 1,7 flat: 0
+Theorem 1 step-1 pile control (some-layers, free strip with 7 creases, 4241 states): states with creases 2..6 all of one sense and 1,7 flat: 0
+Step-0 pile control (roll of 3 creases on a free strip, all-layers): 6 states (expected > 0)
+== phase tables + lemma checks on every fold
+# some-layers, rays, n=10: 26399 folded states, 115884 folds checked (alternation, capacity, ray lemma: all hold)
+  target uniform:  k | max(correct-wrong) | max written | max correct | max potential drop (at)
+    1 | 1 | 1 | 1 | 1 (a=1,b=0)
+    2 | 1 | 3 | 2 | 2 (a=2,b=1)
+    3 | 1 | 7 | 4 | 3 (a=4,b=3)
+    4 | 1 | 10 | 5 | 3.25 (a=5,b=4)
+    5 | 1 | 10 | 5 | 3.25 (a=5,b=4)
+    6 | 1 | 10 | 5 | 3.25 (a=5,b=4)
+    7 | 1 | 10 | 5 | 3.25 (a=5,b=4)
+    8 | 1 | 10 | 5 | 3.25 (a=5,b=4)
+    9 | 1 | 10 | 5 | 3.25 (a=5,b=4)
+    10 | 0 | 10 | 5 | 3 (a=5,b=5)
+  target pleat:  k | max(correct-wrong) | max written | max correct | max potential drop (at)
+    1 | 1 | 1 | 1 | 1 (a=1,b=0)
+    2 | 2 | 3 | 2 | 2 (a=2,b=0)
+    3 | 3 | 7 | 4 | 3.5 (a=4,b=1)
+    4 | 4 | 10 | 6 | 4.5 (a=6,b=2)
+    5 | 5 | 10 | 7 | 5 (a=6,b=1)
+    6 | 6 | 10 | 8 | 5.5 (a=7,b=1)
+    7 | 7 | 10 | 8 | 6 (a=7,b=0)
+    8 | 8 | 10 | 8 | 6.5 (a=8,b=0)
+    9 | 9 | 10 | 9 | 7 (a=9,b=0)
+    10 | 10 | 10 | 10 | 7.5 (a=10,b=0)
+# some-layers, finite, n=9: 46403 folded states, 249364 folds checked (alternation, capacity: all hold)
+  target uniform:  k | max(correct-wrong) | max written | max correct | max potential drop (at)
+    1 | 1 | 1 | 1 | 1 (a=1,b=0)
+    2 | 2 | 3 | 2 | 2 (a=2,b=0)
+    3 | 3 | 7 | 4 | 3.5 (a=4,b=1)
+    4 | 4 | 9 | 6 | 4.5 (a=6,b=2)
+    5 | 5 | 9 | 7 | 5 (a=6,b=1)
+    6 | 6 | 9 | 7 | 5.5 (a=7,b=1)
+    7 | 7 | 9 | 8 | 6 (a=7,b=0)
+    8 | 8 | 9 | 8 | 6.5 (a=8,b=0)
+    9 | 9 | 9 | 9 | 7 (a=9,b=0)
+  target pleat:  k | max(correct-wrong) | max written | max correct | max potential drop (at)
+    1 | 1 | 1 | 1 | 1 (a=1,b=0)
+    2 | 2 | 3 | 2 | 2 (a=2,b=0)
+    3 | 3 | 7 | 4 | 3.5 (a=4,b=1)
+    4 | 4 | 9 | 6 | 4.5 (a=6,b=2)
+    5 | 5 | 9 | 7 | 5 (a=6,b=1)
+    6 | 6 | 9 | 7 | 5.5 (a=7,b=1)
+    7 | 7 | 9 | 8 | 6 (a=7,b=0)
+    8 | 8 | 9 | 8 | 6.5 (a=8,b=0)
+    9 | 9 | 9 | 9 | 7 (a=9,b=0)
+# all-layers, rays, n=15: 6339 folded states, 14324 folds checked (alternation, capacity, ray lemma: all hold)
+  target uniform:  k | max(correct-wrong) | max written | max correct | max potential drop (at)
+    1 | 1 | 1 | 1 | 1 (a=1,b=0)
+    2 | 1 | 3 | 2 | 2 (a=2,b=1)
+    3 | 1 | 7 | 4 | 3 (a=4,b=3)
+    4 | 1 | 15 | 8 | 4 (a=8,b=7)
+    5 | 1 | 15 | 8 | 4 (a=8,b=7)
+    6 | 1 | 15 | 8 | 4 (a=8,b=7)
+    7 | 1 | 15 | 8 | 4 (a=8,b=7)
+    8 | 1 | 15 | 8 | 4 (a=8,b=7)
+  target pleat:  k | max(correct-wrong) | max written | max correct | max potential drop (at)
+    1 | 1 | 1 | 1 | 1 (a=1,b=0)
+    2 | 1 | 3 | 2 | 2 (a=2,b=1)
+    3 | 1 | 7 | 4 | 3 (a=4,b=3)
+    4 | 1 | 15 | 8 | 4 (a=8,b=7)
+    5 | 1 | 15 | 8 | 4 (a=8,b=7)
+    6 | 1 | 15 | 8 | 4 (a=8,b=7)
+    7 | 1 | 15 | 8 | 4 (a=8,b=7)
+    8 | 1 | 15 | 8 | 4 (a=8,b=7)
+== abstract potential capacity
+k=23 G=23.000110149383545 at d=4194304  G/k=1.0000  (ray model: 23)
+k=24 G=24.000060319900513 at d=8388608  G/k=1.0000  (ray model: 24)
+sup G/k over k<=24 = 1.1875
+== exact optima, all-unfold (columns n:opt)
+all-layers rays uniform: 1:1 2:2 3:3 4:4 5:5 6:6 7:6 8:7 9:8 10:9 11:9 12:10 13:10 14:11 15:11
+some-layers rays uniform: 1:1 2:2 3:3 4:4 5:5 6:6 7:6 8:7 9:8 10:9 11:9 12:10
+some-layers rays pleat: 1:1 2:2 3:3 4:4 5:5 6:5 7:6 8:6 9:7 10:8 11:8 12:9
+all-layers finite uniform: 1:1 2:2 3:3 4:4 5:4 6:5 7:6 8:6 9:7 10:7 11:8
+some-layers finite uniform: 1:1 2:2 3:3 4:4 5:4 6:5 7:6 8:6 9:7 10:7 11:8
+some-layers finite pleat: 1:1 2:2 3:3 4:4 5:4 6:5 7:6 8:6 9:7 10:7 11:8
+== reverse-unfold (exact) and general-unfold
+reverse some-layers rays uniform: 1:1 2:2 3:3 4:4 5:5 6:6 7:6 8:7
+reverse some-layers rays pleat: 1:1 2:2 3:3 4:4 5:5 6:5 7:6 8:6
+reverse all-layers rays uniform: 1:1 2:2 3:3 4:4 5:5 6:6 7:6 8:7 9:8 10:9 11:9
+unfold some-layers rays uniform: 1:1 2:2 3:3 4:4 5:5 6:5 7:6 8:7 9:7 10:8
+unfold some-layers rays pleat: 1:1 2:2 3:3 4:4 5:5 6:5 7:6 8:6 9:7 10:8
+unfold all-layers rays uniform: 1:1 2:2 3:3 4:4 5:5 6:6 7:6 8:7 9:8 10:9 11:9
+== general-unfold witness, n=6
+n=6 general-unfold optimum 5
+fold at world 4, right side under, 1 layer(s): M{4} V{} -> correct {4}   state AG|AG|AG|AG|AG|AG|AG|AG|AG|BG|CF|DE
+fold at world 2, right side over, 2 layer(s): M{6} V{2} -> correct {4,6}   state AG|AG|AG|AG|AG|AG|AG|AG|EDAG|FCBG
+  unfold (free) to A|A|A|A|A|A|A|A|EDA|FCB|G|G|G|G|G|G|G
+fold at world 1, right side under, 3 layer(s): M{1,5} V{3} -> correct {1,4,5,6}   state AG|AG|AG|AG|AG|AG|AG|AG|EDABCF
+  unfold (free) to A|A|A|A|A|A|A|A|EDABC|F|G|G|G|G|G|G|G
+  unfold (free) to GA|GA|GA|GA|GA|GA|FA|EA|DABC
+  unfold (free) to A|A|A|A|A|A|A|A|ABC|D|E|F|G|G|G|G|G
+  unfold (free) to AG|AG|AG|AG|AF|AE|AD|AC|AB
+  unfold (free) to A|A|A|A|A|A|A|A|A|B|C|D|E|F|G|G|G
+fold at world 2, right side under, 1 layer(s): M{2} V{} -> correct {1,2,4,5,6}   state AG|AG|AG|AG|AG|AG|AF|AE|AD|BC
+  unfold (free) to A|A|A|A|A|A|A|A|A|B|C|D|E|F|G|G|G
+fold at world 3, right side under, 1 layer(s): M{3} V{} -> correct {1,2,3,4,5,6}   state AG|AG|AG|AG|AG|AG|AG|AG|AF|BE|CD
