@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T03:38:34.906Z'
+  at: '2026-12-14T03:58:46.825Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -18,7 +18,7 @@ superbee_updated_by: anthropic/claude
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `52f3351`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `91f4213`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -27,13 +27,27 @@ superbee_updated_by: anthropic/claude
 | --- | --- | --- | --- |
 | Literature | What exactly do the primary sources state about each claim? | Done, unreviewed extraction | [Dossier](literature.md) |
 | Red team | Does a brute-force oracle written from the model statement alone, before reading any solver, agree with every solver family? Do measured work counts fit the claimed bounds? | Running | pending |
-| Shortest program with unknown signs | Polynomial, NP-hard, or what partial result? Can the exact search be improved? Are the Study 011 symmetry, dominance and bound arguments sound? | Running | pending |
-| Fixed-sign shortest program | Is the O(N log² N) proof complete? Is there an adversarial family? Is there a faster or simpler algorithm? Why does the hairpin-distance lower bound not transfer? | Running | pending |
+| Shortest program with unknown signs | Polynomial, NP-hard, or what partial result? Can the exact search be improved? Are the Study 011 symmetry, dominance and bound arguments sound? | Done, rerun by lead reviewer. Complexity still open | [Unknown signs](mixed.md) |
+| Fixed-sign shortest program | Is the O(N log² N) proof complete? Is there an adversarial family? Is there a faster or simpler algorithm? Why does the hairpin-distance lower bound not transfer? | Done, cross-checked by lead reviewer | [Fixed signs](assigned.md) |
 | Lean audit | What does each theorem actually state compared with the prose that cites it? Close at least one gap with a new proof. | Done, rebuilt by lead reviewer | [Lean audit](lean.md) |
 
 Each track writes a report with a one-command rerun. A result is listed here as established only after the lead reviewer has rerun it.
 
 ## Findings so far
+
+### Fixed-sign shortest program
+
+- Study 009's O(N log² N) argument was refereed step by step and holds. No adversarial family exceeded any claimed bound.
+- New exact solver `anchored` for unit strips: O(N log N · α(N)) time, O(N log N) space, by hand proof. The lead reviewer's separate script confirms its optimum against `crease/oracle.mjs` on all 131,070 words with 1–16 marks and against `quadratic` and `sparse` on 15,020 larger words, with every plan replayed.
+- It beats `dyadic` in every measured cell but is 4–25 times slower than `sparse` on unstructured inputs. `sparse` remains the practical default.
+- The proof is by the agent that wrote the code and is not machine-checked. Formalising its Theorem A is the obvious next step.
+
+### Shortest program with unknown signs
+
+- P versus NP-hard is still open after a serious attempt in both directions.
+- Proved: lg N ≤ opt ≤ lg N + max(p − 1, 0) for p pins; an explicit family whose reachable (interval, pin word) states number 2^Ω(√n); and families where the Study 011 lower bounds are off by Θ(n), by a factor approaching two.
+- No unsound step found in the Study 011 symmetry, dominance, walk or capacity arguments, exhaustively through 14 marks. The singleton bound is sound to that size but its justification could not be made into a proof.
+- A new exact search expands 174 states against 535 on the 40 frozen inputs and 29,756 against 2,294,942 on random 88-mark words that are half free.
 
 ### Lean audit (rebuilt and passing)
 
