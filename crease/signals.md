@@ -3,16 +3,20 @@ type: Project Plan
 title: 'Parallel research · Signal design, aperiodic targets and information'
 generated:
   by: openai/codex
-  at: '2026-12-14T19:35:50.459Z'
+  at: '2026-12-14T20:05:44.224Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Signal design, aperiodic targets and information
 
 **First parallel study complete · 14 December 2026 · openai/codex.** Based on [Study 016](study-016.md) at 2776b5b and board 92ec0ef. Independent of [Study 017](study-017.md). Leave the strict uniform and alternating gap, all 017/* notes and the research-lab branch with their existing owners. This track uses crease/signals on GitHub, directory crease/signals, and the Superbee prefix crease/signals/. No merge into the research branch is needed.
 
+## Common midpoints and a coloring theorem
+
+[New results and reproducibility](signals/midpoint.md) · [Interactive lattice examples](../artifacts/crease-the-missing-midpoint.md) · [Fixed-cap obstruction](signals/midpoint/constant.md). The two-band selection theorem and recursive placements now have Lean proofs. The written application to approximate lattice patterns preserves exact opposite sums, with a polynomial versus superpolynomial distinction according to whether the center is required. The full geometry and time arguments still need review.
+
 ## Logarithmic height for arbitrary words
 
-[Current result and offline kit](signals/height.md) · [Worked examples](../artifacts/crease-sixteen-marks-and-ten-pickups.md) · [Independent challenge](signals/height/review.md) · [Study 019 manuscript](signals/height/paper.md) · [Neutral-atom evidence](signals/height/atoms.md). On 14 December a written proof reached Θ(n/log₂ n + n/R + n/K) for the strict complete-reset worst case. This would close the earlier height gap. The capped result awaits formal verification. The finite search lost four comparisons. The separate pickup study certified all 161 retrievable optima, including 32 published timeouts, without reducing the feasible counts.
+[Current result and offline kit](signals/height.md) · [Worked examples](../artifacts/crease-sixteen-marks-and-ten-pickups.md) · [Independent challenge](signals/height/review.md) · [Study 019 manuscript](signals/height/paper.md) · [Neutral-atom evidence](signals/height/atoms.md). On 14 December a written proof reached Θ(n/log₂ n + n/R + n/K) for the strict complete-reset worst case. This would close the earlier height gap. The full capped result awaits formal verification. Its selection and placements have now passed. The finite search lost four comparisons. The separate pickup study certified all 161 retrievable optima, including 32 published timeouts, without reducing the feasible counts.
 
 ## Sharp synthesis, coordinated errors and precision
 

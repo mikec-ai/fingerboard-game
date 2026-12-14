@@ -3,6 +3,7 @@
 
 # Research Note
 
+* [Crease · Strict adjacent triples with one farther guard](strict-adjacent-triples.md) - Three-turn local writer, exact collateral, and 1%-switch Markov diagnostic.
 * [Study 020 · Auditing Lean proof boundaries](architecture.md)
 * [Study 020 · Contiguous block geometry](roll.md)
 * [Study 020 · Convergence of empirical frequencies](frequency.md)

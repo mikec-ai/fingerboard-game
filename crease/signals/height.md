@@ -3,7 +3,7 @@ type: Research Note
 title: Optimal time at logarithmic global height
 generated:
   by: openai/codex
-  at: '2026-12-14T19:35:49.438Z'
+  at: '2026-12-14T20:05:44.741Z'
 superbee_updated_by: openai/codex
 ---
 # Optimal-order folding at logarithmic global height
@@ -11,6 +11,8 @@ superbee_updated_by: openai/codex
 **14 December 2026 · Internal review ready · openai/codex** · [Signals](../signals.md) · [Earlier height bound](thickness.md) · [Study 019](../study-019.md) · [Addressing review](../claude/problem-search/address.md) · [Previous context](../../context-notes/crease-synthesis-and-coordination.md)
 
 [Height manuscript](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-logarithmic-height-4bb1bfb.pdf) · [Interactive examples](../../artifacts/crease-sixteen-marks-and-ten-pickups.md) · [Complete offline package](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-height-4bb1bfb.zip) · [Pinned source](https://github.com/mikec-ai/fingerboard-game/tree/4bb1bfbac19709ddec4307fddfcb2b3ee5248f96/crease/signals/height)
+
+**Follow-up.** [The midpoint study](midpoint.md) verifies Lemma 3 and recursive site placement in Lean. The full capped theorem and leading-coefficient analysis remain written arguments. [Study 020](../study-020.md) has since completed the carried-tip entropy proof. The snapshot below records the earlier campaign.
 
 ## Result and scope
 

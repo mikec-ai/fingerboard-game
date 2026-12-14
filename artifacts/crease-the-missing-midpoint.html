@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crease · The missing midpoint</title>
+<style>
+:root{--sea:#006b60;--dark:#163739;--light:#e1eee7;--dim:#526567;--paper:#faf9f4;--clay:#ad4222;--line:#ced8d0}
+*{box-sizing:border-box}body{margin:auto;max-width:1090px;padding:26px 32px 38px;background:var(--paper);color:var(--dark);font:16px/1.55 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+header,nav,.name,.key,.row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+header,section{border-bottom:1px solid var(--line)}header{padding-bottom:14px;font-size:14px}
+a{color:var(--sea);text-underline-offset:4px}nav{gap:22px}
+section{padding:30px 0 38px}header b,.cap{font:bold 12px/1.5 -apple-system,Arial,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--sea)}
+h1,h2,h3{font-family:Georgia,serif;line-height:1.08;font-weight:normal;letter-spacing:-.028em;margin:.25em 0}
+h1{font-size:clamp(42px,5.2vw,66px)}h2{font-size:clamp(33px,4vw,44px)}h3{font-size:25px}
+.lead{font:21px/1.45 Georgia,serif;max-width:780px;margin:14px 0 25px}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;align-items:center}
+figure{background:white;border:1px solid var(--line);border-radius:12px;margin:0;padding:14px}
+svg{display:block;width:100%;font:13px -apple-system,Arial,sans-serif;color:var(--dark)}
+.key{font-size:13px;justify-content:center;gap:15px;line-height:1.3;color:var(--dim)}
+.key span:before{content:"";display:inline-block;height:8px;width:8px;border-radius:8px;background:var(--sea);margin-right:6px}
+.key span:first-child:before{background:white;border:1.5px solid var(--clay)}
+.key span:last-child:before{background:var(--light);border:1px solid #81ae9b}
+.buttons{display:flex;gap:6px;margin:12px 0 18px}button{font:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);background:white;color:var(--sea);border-radius:6px;flex:1;padding:9px 6px}
+button[aria-pressed=true]{background:var(--sea);color:white;border-color:var(--sea)}
+input{accent-color:var(--sea);cursor:pointer}input[type=range]{display:block;width:100%;margin:8px 0 13px}
+input[type=checkbox]{height:16px;width:16px;vertical-align:text-bottom;margin:0 7px 0 0}label.tick{display:block;padding:4px 0}
+output{font-weight:600;font-variant-numeric:tabular-nums}
+.note{padding:15px;background:var(--light);margin:16px 0 0;border-radius:7px;font-size:15px}.note b{display:block;color:var(--sea);font-size:17px}
+.warn{background:#f8e6d8}.warn b{color:var(--clay)}
+.detail{color:var(--dim);font-size:14px}summary{cursor:pointer;color:var(--sea);font-size:15px;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;font-size:14px;margin-top:12px}td,th{text-align:left;border-bottom:1px solid var(--line);padding:6px 0}
+#proofgrid{display:grid;grid-template-columns:1fr 1fr;gap:5%}#proofgrid>div{padding:18px 0 0}
+p{max-width:76ch;margin:12px 0}footer{padding:20px 0;font-size:14px}
+@media(max-width:740px){body{padding:18px}.cols,#proofgrid{grid-template-columns:1fr;gap:16px}section{padding:24px 0}figure{padding:10px}.key{gap:8px;font-size:12px}.lead{font-size:18px}.tick{font-size:15px}header{font-size:13px}}
+</style>
+</head><body>
+<header><b>Crease &nbsp;/&nbsp; Common midpoints</b><nav><a href="#draw">Try a shape</a><a href="#why">Why it matters</a></nav></header>
+<main>
+<section id="draw"><h1>The missing midpoint</h1>
+<p class="lead">Land on the grid, stay close to the ideal shape, and keep opposite points exactly balanced. What changes if the center must be one of the points?</p>
+<div class="cols"><figure>
+<svg id="scene" viewBox="0 0 460 424" role="img" aria-label="A shape with ideal and integer positions"></svg>
+<figcaption class="key"><span>Ideal point</span><span>Grid point</span><span>Allowed error</span></figcaption>
+</figure>
+<div>
+<div class="cap">Pick a shape</div>
+<div class="buttons" id="shapes"><button aria-pressed="true">Hexagon</button><button aria-pressed="false">Square</button><button aria-pressed="false">Four in a line</button></div>
+<label class="row" for="radius">Radius <output id="rad"></output></label><input type="range" id="radius" min="6" max="36" value="10">
+<label class="row" for="angle">Rotation <output id="ang"></output></label><input type="range" id="angle" min="0" max="90" value="0">
+<label class="row" for="error">Allowed error <output id="err"></output></label><input type="range" id="error" min="1" max="15" value="12">
+<label class="tick"><input type="checkbox" id="center">Require the exact center</label>
+<label class="tick"><input type="checkbox" id="move">Move one grid point one unit right</label>
+<div id="verdict" class="note" aria-live="polite"></div>
+<details><summary>Check the opposite sums</summary>
+<table><thead><tr><th>Point A</th><th>Point B</th><th>A + B</th></tr></thead><tbody id="rows"></tbody></table>
+<p id="triples" class="detail"></p></details>
+</div></div>
+<p class="detail">Here the points are rounded to the nearest integers in opposite pairs. The example tests one placement. A red result leaves open other choices of center, scale or points.</p></section>
+<section id="why">
+<div class="cap">The coloring problem</div>
+<h2>One extra point changes the question</h2>
+<p>Imagine coloring every point of a large integer grid. Choose a shape made of opposite pairs. You want all its grid points to have the same color. Each may miss the ideal position by a small fraction of the radius, but each pair must have precisely the same midpoint.</p>
+<div id="proofgrid">
+<div><h3>Leave the center out</h3><p>For a fixed shape and tolerance, our written proof gives a grid side length bounded by a polynomial in the number of colors. Even the orientation can be prescribed. The polynomial is enormous.</p></div>
+<div><h3>Include the center</h3><p>An opposite pair and its own midpoint make an exact three-term arithmetic progression. A coloring built from digit vectors on spheres can avoid every such triple in grids larger than any fixed polynomial in the number of colors.</p></div>
+</div>
+<h3>How folding led here</h3>
+<p>A single fold connects sites that share a midpoint. The original task was to find enough such pairs at two different distances. Counting pairs with the same sum at two scales led to a stronger observation. We can prescribe the directions first, then find many centers that work for all of them at once.</p>
+<p class="detail">Lean checks the two-distance lemma, recursive placement trees a Fourier coefficient inequality and a finite variance bound. The full geometric argument is a research draft awaiting external review. Related questions appear in <a href="https://arxiv.org/pdf/1004.1654#page=8">Dumitrescu</a> and <a href="https://arxiv.org/pdf/2102.04651#page=3">Rödl and Sales</a>.</p>
+</section>
+</main><footer>14 December 2026 &nbsp;·&nbsp; All calculations run in this page.</footer>
+<script>
+const $=id=>document.getElementById(id),buttons=[...$('shapes').children];
+let shape=0;
+function inspect(shape,R,deg,eps,center,move) {
+ let ideal=[],actual=[],table=[],max=0,sym=true;
+ const k=shape===0?3:2;
+ for(let i=0;i<k;i++){
+  const a=(deg+(shape===2?0:i*180/k))*Math.PI/180,r=shape===2&&i===1?R/3:R;
+  const x=r*Math.cos(a),y=r*Math.sin(a),u=Math.round(x),v=Math.round(y);
+  const A=[u+(move&&i===0?1:0),v], B=[-u,-v];
+  ideal.push([x,y],[-x,-y]); actual.push(A,B);
+  let sum=[A[0]+B[0],A[1]+B[1]];sym=sym&&!sum[0]&&!sum[1];table.push([A,B,sum]);
+  max=Math.max(max,Math.hypot(x-A[0],y-A[1]),Math.hypot(x+B[0],y+B[1]))
+ }
+ let pts=center?[...actual,[0,0]]:actual,triples=[];
+ const keys=new Set(pts.map(p=>p.join(',')));
+ for(let i=0;i<pts.length;i++)for(let j=0;j<i;j++){
+  let m=pts[i].map((x,k)=>(x+pts[j][k])/2);
+  if(keys.has(m.join(',')))triples.push([pts[i],m,pts[j]])
+ }
+ return {ideal,actual,table,max,sym,triples,distinct:keys.size===pts.length,fit:max<eps*R}
+}
+const fmt=p=>'('+p.join(', ')+')';
+function draw(){
+ const R=+$('radius').value,deg=+$('angle').value,eps=+$('error').value/100,center=$('center').checked,move=$('move').checked;
+ $('rad').textContent=R+' units';$('ang').textContent=deg+'°';$('err').textContent=$('error').value+'% of radius';
+ const {ideal,actual,table,max,sym,triples,distinct,fit}=inspect(shape,R,deg,eps,center,move);
+ let z=165/R,xy=p=>[230+z*p[0],212-z*p[1]];
+ function line(a,b,c,w=1,dash=''){let [x,y]=xy(a),[u,v]=xy(b);return '<line x1="'+x+'" y1="'+y+'" x2="'+u+'" y2="'+v+'" stroke="'+c+'" stroke-width="'+w+'" stroke-dasharray="'+dash+'"/>'}
+ function dot(p,r,color,stroke='none',w=1){let [x,y]=xy(p);return '<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+color+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'}
+ let plot='',bound=1.18*R;
+ for(let j=-Math.floor(bound);j<=bound;j++){const c=j===0?'#b4cbc4':'#e9ede9';plot+=line([-bound,j],[bound,j],c,.8)+line([j,-bound],[j,bound],c,.8)}
+ for(const p of ideal)plot+=dot(p,z*R*eps,'#def1e6','#91bca7');
+ if(shape!==2){
+  const poly=ideal.slice().sort((p,q)=>Math.atan2(p[1],p[0])-Math.atan2(q[1],q[0]));
+  poly.forEach((p,i)=>{plot+=line(p,poly[(i+1)%poly.length],'#96aaa3',1.3,'4 4')})
+ }
+ table.forEach(([a,b],i)=>{plot+=line(a,b,move&&i===0?'#ad4222':'#006b60',center?2:1.3)});
+ actual.forEach((p,i)=>{plot+=dot(p,5.4,move&&i===0?'#ad4222':'#006b60','white',1.3)+dot(ideal[i],7.6,'none','#ad4222',1.5)});
+ plot+=dot([0,0],center?6:4,center?'#006b60':'white',center?'white':'#536564',1.5);
+ $('scene').innerHTML=plot;
+ $('rows').innerHTML=table.map(row=>'<tr>'+row.map(p=>'<td>'+fmt(p)+'</td>').join('')+'</tr>').join('');
+ let label=!distinct?'Two points coincide':!sym?'The opposite sums disagree':!fit?'Symmetric, outside the tolerance':center?'The center forces an exact triple':'Close to ideal, exactly symmetric';
+ let note='Largest error '+max.toFixed(3)+' units. The limit is '+(R*eps).toFixed(2)+'. ';
+ note+=!sym?'One pair has a different midpoint.':center?'Every opposite pair now forms an arithmetic progression with the center.':'All '+table.length+' opposite pairs have midpoint (0, 0).';
+ $('verdict').className=distinct&&sym&&fit?'note':'note warn';$('verdict').innerHTML='<b>'+label+'</b>'+note;
+ $('triples').textContent=triples.length?'An exact three-term progression is '+triples[0].map(fmt).join(' → ')+'.':'These points contain no exact three-term progression.';
+ $('scene').setAttribute('aria-label',buttons[shape].textContent+' on an integer grid. '+label+'. '+note)
+}
+buttons.forEach((b,i)=>b.onclick=()=>{shape=i;buttons.forEach((c,j)=>c.setAttribute('aria-pressed',i===j?'true':'false'));draw()});
+document.querySelectorAll('input').forEach(e=>e.oninput=draw);
+draw()
+</script></body></html>
