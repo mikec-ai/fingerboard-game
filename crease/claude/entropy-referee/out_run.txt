@@ -1,0 +1,80 @@
+t_sim: 6000 random phases agree with ref.seg and ref.literal (5264 illegal, 2 legal-with-carried-tips)
+t_sim: 1500 guided carried-legal phases agree with both referees under both rules; 483 of them touch old tips (strict-illegal in all three simulators)
+t_local: {'cfg': 389, 'turns': 5237, 'peaks': 5965, 'maxpeaks': 256, 'maxk': 60, 'strict': 389, 'beyond': 246, 'beyond_fail': 246}
+planted: depth order 2,1 -> turn 2: hinge 500000181058 bends nothing
+planted: depths 2,3 strict-legal; second turn bends c+-1 and c+-3 (the strict pair ending; a third unit step would meet a tip)
+planted: strict third step after 2,3 -> turn 3: old tips on hinge 50
+planted: repeated depth -> turn 2: hinge 500000181058 bends nothing
+t_geom: 1197 midpoint / binary stages exact at the stated hypotheses; smallest measured new band after midpoints = 1.000 * a_1 (claimed >= 0.1)
+planted: ratio 2 instead of >= 4: 97/200 fail (the ratio hypothesis matters; ratio 2 is not always fatal)
+t_batch: 2560 phases legal under the carried rule; 207477 block signs written exactly; 1436044 creases, every one in its claimed class
+t_batch: strict rule accepts k = 1 and rejects all 21 phases with k >= 2 (old tip)
+planted: start q = k+1 < 5k+2 (dense): 40/40 phases rejected
+planted: start q = 4k+1 < 5k+2 (dense): 40/40 phases rejected
+planted: start q = 2k+1 (sparse needs only 3k+2): 40/40 phases rejected
+planted: start q = 4k+1 (sparse): 0/40 phases rejected
+source | k | Q | n | h | phases | batches | new blocks by batch | block signs written | garbage creases | tip contacts | turns in lanes / lane sites | total turns / n | thrifty: batches, turns in lanes / lane sites
+iid p=0.10 | 2 | 32 | 240000 | 0.469 | 260 | 120 | 480 | 150960 | 304540 | 75960 | 0.111 | 0.422 | 0, 0.109
+iid p=0.10 | 4 | 64 | 240000 | 0.469 | 3185 | 3045 | 7341 | 183192 | 354583 | 324576 | 0.211 | 0.471 | 0, 0.110
+iid p=0.50 | 3 | 48 | 240000 | 1.000 | 5531 | 5431 | 18881 | 215172 | 526881 | 280344 | 0.539 | 0.641 | 983, 0.485
+Markov e=0.05 | 3 | 48 | 240000 | 0.286 | 4478 | 4378 | 17022 | 202536 | 473178 | 255072 | 0.358 | 0.545 | 4389, 0.357
+Markov e=0.05 | 6 | 96 | 240000 | 0.286 | 3447 | 3347 | 9826 | 213504 | 429625 | 692760 | 0.340 | 0.534 | 2923, 0.329
+Markov e=0.30 | 4 | 64 | 240000 | 0.881 | 7609 | 7469 | 19424 | 239648 | 575983 | 493944 | 0.547 | 0.643 | 2032, 0.447
+period 7, flips 0.02 | 5 | 80 | 240000 | 0.141 | 3270 | 3130 | 7060 | 198690 | 393384 | 496120 | 0.542 | 0.648 | 13, 0.497
+planted: ascending start order -> crease on finished site 6117 (col 21, q=22)
+planted: no guard columns (first start k+1) -> turn 11: hinge 0 bends non-site 0
+t_pipeline: every word exact; no crease on a finished lane; every crease in a block or in columns [q-5k-1, q-1]
+t_xor: all windows of length <= 11 exactly uniform (2,048 eleven-bit words equiprobable, alignment mixed in)
+t_xor: P(X0 xor X4 xor X11 = 0) = 2/3
+n : H(X_1..X_n)  conditional H(X_n | past)   H/n
+10:  10.0000   1.0000   1.0000
+11:  11.0000   1.0000   1.0000
+12:  11.9183   0.9183   0.9932
+13:  12.8250   0.9067   0.9865
+14:  13.6887   0.8637   0.9778
+15:  14.5221   0.8333   0.9681
+16:  15.3321   0.8100   0.9583
+17:  16.1109   0.7788   0.9477
+18:  16.8711   0.7602   0.9373
+19:  17.6153   0.7442   0.9271
+20:  18.3414   0.7262   0.9171
+21:  19.0574   0.7160   0.9075
+22:  19.7643   0.7069   0.8984
+t_xor: H_n within [mean(n - c_s), + lg 3] for 12 <= n <= 22; hence h = lim H_n/n = 2/3 exactly (conditional entropies decrease towards it)
+source | h | n=10: E[F] carried, strict, C carried | n=14: E[F] carried, strict, C carried | n=18: E[F] carried, strict, C carried
+iid p=0.0 | 0.000 | 9.000, 9.000, 2.990 | 11.000, 12.000, 2.991 | 13.000, 13.000, 3.012
+iid p=0.02 | 0.141 | 8.800, 8.800, 2.923 | 10.722, 11.720, 2.916 | 12.656, 12.723, 2.932
+iid p=0.05 | 0.286 | 8.504, 8.506, 2.825 | 10.318, 11.306, 2.806 | 12.191, 12.315, 2.824
+iid p=0.1 | 0.469 | 8.030, 8.044, 2.667 | 9.692, 10.645, 2.636 | 11.504, 11.661, 2.665
+iid p=0.2 | 0.722 | 7.211, 7.285, 2.395 | 8.661, 9.528, 2.355 | 10.322, 10.507, 2.391
+iid p=0.3 | 0.881 | 6.623, 6.778, 2.200 | 7.943, 8.753, 2.160 | 9.399, 9.675, 2.177
+iid p=0.4 | 0.971 | 6.279, 6.501, 2.086 | 7.523, 8.314, 2.046 | 8.828, 9.202, 2.045
+iid p=0.5 | 1.000 | 6.168, 6.414, 2.049 | 7.384, 8.174, 2.008 | 8.639, 9.052, 2.001
+Markov e=0.02 | 0.141 | 8.612, 8.701, 2.861 | 10.412, 11.376, 2.832 | 12.154, 12.267, 2.816
+Markov e=0.05 | 0.286 | 8.136, 8.323, 2.703 | 9.744, 10.664, 2.650 | 11.298, 11.509, 2.617
+Markov e=0.1 | 0.469 | 7.548, 7.832, 2.507 | 8.986, 9.860, 2.444 | 10.437, 10.732, 2.418
+Markov e=0.2 | 0.722 | 6.836, 7.167, 2.271 | 8.122, 8.959, 2.209 | 9.502, 9.888, 2.201
+Markov e=0.3 | 0.881 | 6.445, 6.746, 2.141 | 7.669, 8.489, 2.086 | 8.987, 9.410, 2.082
+Markov e=0.4 | 0.971 | 6.235, 6.498, 2.071 | 7.449, 8.249, 2.026 | 8.721, 9.140, 2.020
+Markov e=0.5 | 1.000 | 6.168, 6.414, 2.049 | 7.384, 8.174, 2.008 | 8.639, 9.052, 2.001
+Markov e=0.7 | 0.881 | 6.445, 6.746, 2.141 | 7.669, 8.489, 2.086 | 8.987, 9.410, 2.082
+Markov e=0.9 | 0.469 | 7.548, 7.832, 2.507 | 8.986, 9.860, 2.444 | 10.437, 10.732, 2.418
+Markov e=0.98 | 0.141 | 8.612, 8.701, 2.861 | 10.412, 11.376, 2.832 | 12.154, 12.267, 2.816
+period3+flips e=0.0 | 0.000 | 6.000, 6.000, 1.993 | 7.000, 8.000, 1.904 | 8.000, 10.000, 1.853
+period3+flips e=0.02 | 0.141 | 5.991, 6.039, 1.990 | 6.981, 8.011, 1.899 | 8.000, 9.741, 1.853
+period3+flips e=0.05 | 0.286 | 5.990, 6.093, 1.990 | 6.977, 8.024, 1.898 | 8.035, 9.487, 1.861
+period3+flips e=0.1 | 0.469 | 6.010, 6.170, 1.997 | 7.016, 8.041, 1.908 | 8.141, 9.272, 1.886
+period3+flips e=0.2 | 0.722 | 6.077, 6.285, 2.019 | 7.159, 8.082, 1.947 | 8.380, 9.133, 1.941
+period3+flips e=0.3 | 0.881 | 6.132, 6.358, 2.037 | 7.287, 8.128, 1.982 | 8.547, 9.086, 1.980
+period3+flips e=0.5 | 1.000 | 6.168, 6.414, 2.049 | 7.384, 8.174, 2.008 | 8.639, 9.052, 2.001
+Spearman(h, E[F] carried) within iid family at n=18: -1.000
+Spearman(h, E[F] carried) within Markov family at n=18: -0.973
+Spearman(h, E[F] carried) within period3 family at n=18: +0.964
+Twist check: Markov e=0.1 and e=0.9 have equal means (10.436510, 10.436510)
+numerics: price integral telescopes to H(p) on 300 random laws with up to 64 types (max error 4.4e-15)
+numerics: stopping-law bound P >= lambda^j / 2 holds on 2000 random non-identical laws (min ratio 1.764)
+numerics: Markov sampling formula exact on 10 gap lists; per-bit entropy with gaps g_j = j, e = 0.1: k=2: 0.734, k=4: 0.738, k=8: 0.833, k=16: 0.913, k=64: 0.978  (h = 0.469)
+numerics: strict tile d_i = k i + i(i+1)/2 admissible for k = 2..256 (powers of two); residues collide for k in [3, 5, 6, 7, 9, 10, 11, 12]...
+Codex check.py from the note: 640 phases, 109824 target signs, 2046 signed block tests
+entropy-referee: all checks passed
+sh run.sh  33.38s user 0.11s system 99% cpu 33.519 total
