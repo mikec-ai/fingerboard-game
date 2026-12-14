@@ -11,6 +11,7 @@
 * [Crease · Independent check of summand and linear observation claims](linear-review.md)
 * [Crease · Independent finite projections and Sidon bounds](referee.md)
 * [Crease · Independent review of finite-precision guessing](precision-review.md)
+* [Crease · Spectral multiplicity and unique sums](spectral.md)
 * [Crease · Symmetric powers and an obstruction to localization](linear-exploration.md)
 * [Crease · Unbounded multiplicity after reweighting](square-obstruction.md)
 * [Crease · What can a linear observation identify?](linear.md)
