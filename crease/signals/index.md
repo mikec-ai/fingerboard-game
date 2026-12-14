@@ -4,6 +4,7 @@
 # Project Plan
 
 * [Astra 6.3 challenge · Sublinear strict folding of Thue–Morse](astra.md)
+* [Cubic challenge · Thue–Morse at arbitrary lengths](cubic.md)
 * [Signed batches · Can Thue–Morse lose the logarithm?](batches.md)
 
 # Research Note
