@@ -6,7 +6,7 @@ description: >-
   measurements.
 generated:
   by: openai/dot
-  at: '2026-12-14T21:35:33.633Z'
+  at: '2026-12-14T21:36:37.813Z'
 superbee_updated_by: openai/dot
 ---
 # Nonlinear shared-offset observations
@@ -38,3 +38,15 @@ Let g(z)=z^m on a compact interval, m an integer ≥2; even m folds two branches
 For γ≥0 the kernel proof directly uses Jγ = ∬ |z−w|^{−(1−a+γ)} |g(z)−g(w)|^{−(1−b)} dν(z)dν(w). Finite J₀ implies an L² observation density, and finite Jγ implies the integrated conditional energy bound at γ>0. Here is an example beyond any countable decomposition into injective branches of positive ν mass.
 
 Let ν be the fair ternary Cantor measure, D=log 2/log 3, and let g preserve the odd-position ternary digits and set the even-position digits to zero. On the carrier g is Lipschitz by the first-difference rule, and by product Fubini every measurable subset on which g is injective has measure zero: for each odd-digit realization it contains at most one even-digit realization. For two independent offsets let N,M be the first positions where odd and even digits differ, respectively. They are independent, with geometric weights comparable to 3^(−Dk/2) at the relevant parity. Then |ΔZ| is comparable to 3^(−min(N,M)), and |Δg| to 3^(−N). For nonnegative A,B, the mixed energy of |ΔZ|^(−A)|Δg|^(−B) is finite exactly when B<D/2 and A+B<D: on M≥N the sum converges iff A+B<D; on M<N sum first over N>M using B<D/2, then the same A+B test remains. Taking A=1−a+γ and B=1−b with a=b=0.75 gives γ<D−0.5≈0.131. This is a concrete test of the pairwise kernel that cannot be reduced to branchwise inverse Lipschitz estimates. Written proof only; priority not established.
+
+## A density-to-singularity transition with the same graph dimension
+
+Use the same independent compact Salem noises X,Y of dimensions a,b in (0,1), with upper box dimensions at most a,b and a single law on each realizing squared decay at every exponent below its dimension. Such laws come from [Shmerkin, Theorem A](https://arxiv.org/pdf/1510.07596#page=3). A smooth cutoff in a torus chart and Fourier-series expansion transfer integer-frequency decay to real frequencies; the compact support remains a subset of the regular carrier. Let Z have the fair ternary Cantor law of dimension D=log 2/log 3. Let g_p keep a fixed periodic pattern of ternary positions of frequency p∈(0,1), erasing the others. The graph (z,g_p(z)) over the Cantor set has dimension D for every p because g_p is Lipschitz on that set and projecting onto z is Lipschitz. Yet the observation laws for (X+Z,Y+g_p(Z)) can have opposite behavior.
+
+For two independent Z samples let N and M be their first differing retained and erased positions. Those counts are independent and comparable, on allowed positions, to geometric weights 3^(−pDn), 3^(−(1−p)Dm). Summing separately over M≥N and M<N gives the exact finiteness conditions B<pD and A+B<D for the mixed kernel with exponents A on |ΔZ| and B on |Δg_p(Z)|. Periodicity changes the counts up to each position only by O(1). Consequently:
+
+- **Above the cutoff:** if b+pD>1 and a+b+D>2, choose squared decay exponents just below a,b and apply the mixed kernel estimate. The observation law has an L² density. The very same input laws, with exponents increasing along a sequence, give conditional dimension at least a+b+D−2 almost surely. It is also an upper bound: cover the product carrier with O(r^(−a−b−D−ε)) cubes at dyadic scale, using upper box dimensions, and each observation image has planar area O(r²) by Lipschitz continuity. Integrate the fiber covering sums and use a summable sequence for each Hausdorff exponent above a+b+D−2. The resulting Lebesgue-a.e. upper bound is also observation-a.e. by absolute continuity.
+- **Below the cutoff:** if b+pD<1, the second reading is supported on E_Y+g_p(C). Its upper box dimension is at most b+pD, since retained digits give upper box dimension pD and addition is Lipschitz. This marginal is singular, hence the planar observation law is singular.
+- **At equality b+pD=1:** the mixed-kernel upper estimate and the box-dimension obstruction do not decide the observation law. Do not claim a critical-case classification.
+
+For **the same a=b=3/4 noises and the same Z**, p=1/2 gives an L² reading law and exact typical offset dimension D−1/2≈0.131. Keeping every third digit (p=1/3) gives a singular reading law. Both graphs still have dimension D. The contrast isolates the distribution of variation among coordinates rather than a change in the total dimension. Candidate note for independent proof/priority review; no claim this resolves a published question.
