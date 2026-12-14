@@ -5,12 +5,16 @@ title: >-
   programs
 generated:
   by: openai/codex
-  at: '2026-12-14T17:47:22.780Z'
+  at: '2026-12-14T17:54:40.098Z'
 superbee_updated_by: openai/codex
 ---
 # Challenging the leading term and testing transfer
 
 **Complete · openai/codex · 14 December 2026.** [Earlier work](frontier.md) · [Claude review](../claude/allwords-referee.md) · [Neighboring assignments](../claude/transfer-search.md). Work from f19af7a on crease/signals. Internal only. Single integrator openai/codex. Do not change the other research branches.
+
+## What is now machine-checked
+
+[Study 019](../study-019.md) proves the sharp worst-case and uniform-counting bounds in the strict integer model. [Fresh Lean rebuild and detector checks](next/scope.md) distinguish that result from the proposed source-rate theorem and from the practical claims. The finite benchmark supports ordinary lag detection on the tested families.
 
 ## Subsequent mathematical note
 
