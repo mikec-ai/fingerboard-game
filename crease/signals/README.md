@@ -1,5 +1,9 @@
 # Can you hear a fold?
 
+## Can we choose the distances as well as the midpoint?
+
+[Common midpoints and exact reflection](midpoint/README.md) · [Worked examples](midpoint/index.html) · [Sharp constant](midpoint/constant/README.md). Lean checks the choice of distances and the recursive tree placements. A separate written proof gives a coloring theorem for approximate lattice patterns with exact opposite sums.
+
 ## What can an optimal writer do with imperfect answers?
 
 [Synthesis results and proof guide](synthesis/README.md) · [Interactive experiments](synthesis/index.html) · [Independent errors](synthesis/guards.md) · [Shared choices](synthesis/modes.md) · [Precision](synthesis/precision.md) · [Explicit lower bound](synthesis/hard.md). Lean verifies the sharp error law for a fixed decoder. Printing full-length answers directly has a remaining gap.

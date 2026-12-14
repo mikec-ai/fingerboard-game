@@ -1,0 +1,221 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,top=1.03in,bottom=1in,left=1.04in,right=1.04in,headheight=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo,amsmath,amssymb,microtype,xcolor,fancyhdr,tikz}
+\usepackage[scaled=.9]{helvet}
+\definecolor{ink}{HTML}{17363D}\definecolor{teal}{HTML}{006C63}
+\definecolor{rust}{HTML}{AA4426}\definecolor{pale}{HTML}{E3F1EB}
+\usepackage[colorlinks,linkcolor=teal,urlcolor=teal,pdftitle={Approximate patterns with exact reflection symmetry}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\color{teal}\sffamily\bfseries CREASE\quad / \quad ADDITIVE COMBINATORICS}
+\fancyhead[R]{\small\color{ink}\sffamily COMMON MIDPOINTS}
+\fancyfoot[L]{\small\itshape Internal research draft\quad\textperiodcentered\quad 14 December 2026}
+\fancyfoot[R]{\small\thepage\quad/\quad\pageref*{last}}
+\renewcommand{\headrulewidth}{.35pt}
+\setlength{\parskip}{6pt}\setlength{\parindent}{0pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\secpage}[2]{\clearpage\phantomsection\pdfbookmark[1]{#1. #2}{s#1}
+{\color{teal}\sffamily\bfseries\small SECTION #1\par}\nobreak
+{\fontsize{23}{26}\selectfont#2\par}\nobreak\vspace{1pt}}
+\newcommand{\subh}[1]{\par\addvspace{4pt}{\large\bfseries\color{teal}#1\par}\nobreak}
+\newcommand{\key}[1]{\textbf{\color{teal}#1.}\enspace}
+\newcommand{\Z}{\mathbb Z}\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}\newcommand{\lgx}{\log_2}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\A}{\mathcal A}
+\begin{document}\color{ink}
+\pdfbookmark[1]{The question}{title}
+{\small\sffamily\bfseries\color{teal} RESEARCH NOTE\quad / \quad LATTICE PATTERNS\par}
+\vspace{6pt}
+{\fontsize{30}{34}\selectfont Approximate patterns with\\exact reflection symmetry\par}
+\vspace{5pt}
+{\large Can a set of integers contain points close to a regular progression, with every opposite pair sharing \emph{exactly} the same midpoint? The answer changes when we require the midpoint itself to be among the points.\par}
+
+\begin{center}\begin{tikzpicture}[x=.385cm,y=.55cm]
+\foreach \x in {0,5,9,14}{
+\draw[teal!35] (\x,.3)--(\x,-.3);
+\fill[teal](\x,0) circle(3pt);
+\node[below, font=\small] at (\x,-.15){\x};}
+\draw[ink!40](-.75,0)--(14.75,0);
+\foreach \x in {-.5,4.5,9.5,14.5}{\draw[ink!65,thick] (\x,.23)--(\x,-.23);}
+\draw[teal] (0,.3) to[bend left=24] (14,.3);
+\draw[teal] (5,.3) to[bend left=32] (9,.3);
+\draw[ink!50,dashed] (7,-.3)--(7,2.05);
+\node[font=\small] at (7,2.47){$0+14=5+9$};
+\begin{scope}[shift={(24,.7)},x=.179cm,y=.179cm]
+\foreach \x/\y in {10/0,5/9,-5/9}{\draw[teal!55] (\x,\y)--(-\x,-\y);}
+\draw[ink!45,thick] (0:10) \foreach \a in {60,120,...,300}{-- (\a:10)}--cycle;
+\foreach \x/\y in {10/0,5/9,-5/9,-10/0,-5/-9,5/-9}{\fill[teal] (\x,\y) circle(2.4pt);}
+\draw[rust,thick] (0,0) circle(1.8pt);
+\end{scope}
+\end{tikzpicture}
+
+{\small Left, the four points miss a progression of gap 5 by half a unit. Right, the lattice points $\pm(10,0),\pm(5,9),\pm(-5,9)$ miss a regular hexagon of radius 10 by less than 0.34. Each configuration has exact opposite sums and contains no three-term progression.}
+\end{center}
+
+\subh{A polynomial threshold and an obstruction}
+Fix a finite centrally symmetric pattern in $\R^d$ and a positive relative tolerance. Color the lattice cube $\{0,\dots,N-1\}^d$ with $r$ colors. We require points of a single color close to a translated and scaled copy of the pattern. Their opposite pairs must sum to one common vector.
+
+\key{Center absent}A side length polynomial in $r$ suffices, even with orientation fixed. The proof controls all the specified offsets at a common scale. We obtain many possible centers and many independent choices at each pair.
+
+\key{Center required}If that same color must also supply the exact center, a polynomial threshold is impossible for every nontrivial pattern. This gives the even versus odd distinction for progressions.
+
+\key{Status}This is a written proof for review. Lean checks the related one-dimensional two-band lemma, its placement recursion, the scalar inequality in Section 3 and the finite variance estimate used here. The full geometric extension is a separate argument. We make no claim of priority.
+
+\secpage{1}{The quantitative statement}
+Write $[N]=\{0,\ldots,N-1\}$. Fix $d,k\ge1$ and a set of $2k$ distinct points
+\[
+      P=\{\pm p_1,\ldots,\pm p_k\}\subset\R^d,\quad
+      \max_i\norm{p_i}_2=1.
+\]
+Write $\sigma$ for the minimum distance between distinct members of $P$. Choose $0<\eps\le\min(1/8,\sigma/4)$. The allowed error is relative to the radius of the copy. For error relative to minimum separation, replace $\eps$ by the desired tolerance times $\sigma$, decreasing it further if needed.
+
+\subh{Theorem 1}
+Suppose $A\subset[N]^d$ has density $\alpha=|A|/N^d>0$. Put $a=\lgx(1/\alpha)$ and set
+\[
+ \eta=(2^{21}\cdot5^{3d} k)^{-1},\quad
+ L=\left\lceil\max\{12d/\eta,\,256\sqrt d/\eps\}\right\rceil,\quad
+ J=\left\lceil(4a+d+1)/\eta\right\rceil .
+\]
+If $N\ge L^J$, there is a $j$ with $0\le j<J$ giving widths $n=\lfloor N/L^j\rfloor$, $m=\lfloor n/L\rfloor$ and the following conclusion. Put $\gamma=2^{-4d-6}$.
+
+There are at least $\gamma\alpha^2 n^d$ distinct centers $\mu\in\frac12\Z^d$. Set $\lambda=n/16$. At each of these centers, in the original orientation, every $i$ admits at least $\gamma\alpha^2 m^d$ distinct pairs $x_i^-,x_i^+\in A$ with
+\[
+ \boxed{\quad x_i^-+x_i^+=2\mu,\qquad
+    \norm{x_i^\pm-(\mu\pm\lambda p_i)}_2<\eps\lambda .\quad}
+\]
+The choices are independent. The error balls are disjoint by the bound on $\eps$, so all $2k$ points are distinct. Positions are exact lattice points. The center need not be among them.
+
+\subh{What the exponent says}
+For fixed $P,d,\eps$ take the largest color class, of density at least $1/r$. The sufficient side length is at most $L^{(4\lgx r+d+1)/\eta+1}$, a polynomial in $r$. The corresponding extremal bound on a set avoiding the pattern is
+\[
+  |A| < 2^{(d+1+\eta)/4} N^{d-\eta/(4\lgx L)}.
+\]
+In particular the loss from the exponent $d$ is of order $1/\log(1/\eps)$ as $\eps$ decreases for a fixed pattern. This describes the upper bound, without claiming it is best possible.
+
+\secpage{2}{Counting at two scales}
+A quadruple is coherent if $x_1+x_2=x_3+x_4$. Denote its ordered count in $B$ by $E(B)$. In $[b]^d$ this count is
+\[
+             D_b=\big((2b^3+b)/3\big)^d.
+\]
+Indeed in one coordinate the triangular sum histogram gives $b^2+2\sum_{i<b,\ i>0}i^2$ and different coordinates are independent.
+
+\subh{Mixed counts}
+If $B_i$ have $E(B_i)\le\Lambda$, at most $\Lambda$ coherent quadruples have $x_i\in B_i$ for all four coordinates. For two sets $B,C$ write $p_{BC}$ for the vector of sum counts and $q_B$ for the vector of differences inside $B$. Rearrange the equality of two sums and apply Cauchy--Schwarz.
+\[
+  \norm{p_{BC}}_2^2=\langle q_B,q_C\rangle
+        \le\sqrt{E(B)E(C)} .
+\]
+Apply the same inequality to $\langle p_{B_1B_2},p_{B_3B_4}\rangle$.
+
+\subh{Choose the first successful scale}
+Let $M_b$ be the largest $E(A\cap I)/D_b$ over translates $I$ of $[b]^d$. It is at most one. At width $N$ the possible pair sums number at most $(2N)^d$, so
+$M_N\ge |A|^4/((2N)^d D_N)\ge\alpha^4/2^d$.
+Use the first consecutive widths $n,m$ in the theorem with $M_n>(1-\eta)M_m$. If all $J$ attempts failed, then $M_N\le e^{-\eta J}<\alpha^4/2^d$. Earlier failures give $M_n\ge M_N$ without a general monotonicity assumption.
+
+Translate the part of $A$ in a maximizing $n$-cube to $B\subset[n]^d$. Put $\Lambda=M_mD_m$. For every coherent $X$ from $B$ write $X=Y+Z$ for each coherent $Z$ from $[m]^d$. The number of decompositions is $M_n D_nD_m$. Each $Y$ is coherent in the enlarged cube $\{1-m,\ldots,n-1\}^d$.
+
+For fixed $Y$ the possible coordinates $Z_i$ lie in $(B-Y_i)\cap[m]^d$. Each has energy at most $\Lambda$, so there are at most $\Lambda$ choices of $Z$. Also
+\[
+ D_{n+m-1}/D_n\le (1+1/L)^{3d}\le\exp(3d/L)\le1+\eta .
+\]
+Thus $M_n\le(1+\eta)M_m$ and
+$\Lambda\ge 2^{-2d-1}\alpha^4m^{3d}$, since $D_m\ge(m^3/2)^d$.
+
+\key{Deficit}Subtract each actual count at $Y$ from $\Lambda$. The total of these nonnegative deficits is less than $2\eta\Lambda D_n\le2\eta\Lambda n^{3d}$. Almost all coarse relations have a small deficit. Our desired relations may still be exceptional. The next step transfers the bound to the prescribed offsets.
+
+\secpage{3}{A four-relation inequality}
+For $x\in[n]^d$ let $B_x=(B-x)\cap[m]^d$. For coarse lattice points $x+y=u+v$, define $\delta(x,y;u,v)$ as $\Lambda$ minus the number of coherent quadruples from $B_x,B_y,B_u,B_v$, in that order. These are the deficits of Section 2.
+
+\subh{Lemma 2}
+Suppose all the following points are in $[n]^d$. For any $a,b,c$ put $r=x+a-b$, $s=y+b-c$, $p=u+a-c$. The four relations
+\[
+ R_1:x+a=r+b,\quad R_2:y+b=s+c,\quad
+ R_3:u+a=p+c,\quad R_4:v+p=r+s
+\]
+satisfy $\delta(x,y;u,v)\le64\sum_{i=1}^4\delta(R_i)$. Here letters name positions and may coincide.
+
+\key{Proof}Take the Fourier transform $g_x$ of the indicator of $B_x$ on $(\Z/(2m)\Z)^d$, using unnormalized sums and uniform averaging over frequencies. No pair sums wrap. Character orthogonality gives $E(B_x)=\mathbb E|g_x|^4$ and the mixed count is
+$\mathbb E\operatorname{Re}(g_xg_y\overline{g_u g_v})$, since the average character is one at zero and zero elsewhere.
+
+At one frequency use the letters $x,y,\ldots$ for the complex coefficients at those same positions. Write $N_x=|x|^2$. We can express the loss as a sum of squares.
+\[
+\begin{aligned}
+ e(x,y;u,v)&=N_x^2+N_y^2+N_u^2+N_v^2-4\operatorname{Re}(xy\overline{uv})\\
+ &= (N_x-N_y)^2+(N_u-N_v)^2+2|xy-uv|^2 .
+\end{aligned}
+\]
+Conjugating an exchanged pair of variables across the equality preserves $e$. Thus any two squared moduli in one relation differ by at most $\sqrt e$.
+
+Write $H=\sum_i e(R_i)$ and $M=N_a$. For $w=x,y,u,v,r,c$ one has $(N_w-M)^2\le2H$. Indeed $x,u,r,c$ share a relation with $a$. Compare $y$ through $b$ and $v$ through $p$, using $(f+g)^2\le2(f^2+g^2)$.
+
+If $M^2\le2H$, each such $N_w^2\le8H$. Nonnegativity of $e(-x,y;u,v)$ then gives $e(x,y;u,v)\le2(N_x^2+N_y^2+N_u^2+N_v^2)\le64H$.
+
+Otherwise $M>0$ and these $N_w$ are at most $2M$. The cancellation
+\[
+ a(xy-uv)=y(xa-rb)+r(yb-sc)-v(ua-pc)-c(vp-rs)
+\]
+yields $M|xy-uv|^2\le4(2M)(H/2)$ by Cauchy--Schwarz. The two squared differences in the identity cost at most $8H$ each. Hence $e(x,y;u,v)\le24H$ here.
+
+Finally $4\delta$ equals the average of $e$ plus the four nonnegative vertex deficits $\Lambda-E(B_i)$. All four target vertices occur on the left of the auxiliary relations, including repetitions. Averaging proves the lemma.\hfill$\square$
+
+\secpage{4}{Recovering a prescribed shape}
+Set $\lambda=n/16$. Round $\lambda p_i$ coordinatewise to $t_i\in\Z^d$. Take $z,a,b,c$ independently uniform in the cube $I=[\lfloor3n/8\rfloor,\lfloor5n/8\rfloor)^d\cap\Z^d$, of side at least $n/5$. For any two prescribed offsets $t,w$ set
+\[
+              x=z-t,\quad y=z+t,\quad u=z-w,\quad v=z+w .
+\]
+All ten points of Lemma 2 are in $[n]^d$, since the offsets have sup norm at most $n/16+1$ and the cube has side at most $n/4+1$.
+
+For each $R_i$ the map from $(z,a,b,c)$ to the ordered quadruple has multiplicity at most $|I|$. In the first three relations the quadruple determines $z$ and two of $a,b,c$. In the fourth, $v$ determines $z$, and given $a$ the points $p,r$ determine $c,b$. The total deficit bound and Lemma 2 yield
+\[
+ \mathbb E_z\,\delta(z-t,z+t;z-w,z+w)
+    \le 64\cdot4\cdot 2\eta\Lambda n^{3d}/|I|^3\le\Lambda/(1024k).
+\]
+This works even for $t=w$.
+
+\subh{Find one fine sum for all offsets}
+Fix $z$. For $s\in[2m]^d$ let $f_i(s)$ count pairs $p,q\in[m]^d$ with $p+q=s$, $z-t_i+p\in B$, $z+t_i+q\in B$. Each row has $\norm{f_i}_2^2\le\Lambda$. With $F=k^{-1}\sum_i f_i$, the average deficit over all ordered $i,j$ is $\Lambda-\norm F_2^2$. At least half the $z$ have this deficit at most $\Lambda/(512k)$. For each such $z$,
+\[
+ \sum_i\norm{f_i-F}_2^2\le k(\Lambda-\norm F_2^2)\le\Lambda/512 .
+\]
+Discard sums where any $f_i(s)<F(s)/2$. They cost at most four times this last bound in squared mass. Discard also $F(s)^2<\Lambda/(8(2m)^d)$, costing at most $\Lambda/8$. More than $\Lambda/2$ remains.
+
+\subh{Count the choices}
+Any $m$-cube with $w$ points of $B$ has energy at least $w^4/(2m)^d$. Thus $F(s)\le((2m)^d\Lambda)^{1/4}$, so at least $\sqrt{\Lambda}/(2(2m)^{d/2})$ sums remain. Each gives center $\mu=z+s/2$ before translating back. At most $m^d$ choices of $(z,s)$ give that center by parity. Using $|I|/2$ good $z$ and the lower bound on $\Lambda$ proves the center count.
+
+Each offset admits at least $F(s)/2\ge\sqrt{\Lambda/(32(2m)^d)}\ge\gamma\alpha^2 m^d$ distinct pairs. The positive position is $\mu+t_i+(q-p)/2$, the other its reflection. Each misses the ideal point by at most $\sqrt d\,m/2<\eps\lambda$. This proves Theorem 1.\hfill$\square$
+
+\secpage{5}{Where the result breaks}
+\subh{Requiring the center changes the answer}
+Suppose the pattern includes the origin as well as a nonzero opposite pair. Require the origin to land on their actual midpoint, in the same color. This forces three distinct points $x,y,z$ of one color with $x+z=2y$.
+
+Here is a direct obstruction. Fix $b\ge1$, $q=2^b$, $N=(2q)^b$. Write a coordinate of $[N]$ in base $2q$ with $b$ digits. Color by the vector of upper-half flags of those digits and the squared Euclidean norm of their remainders modulo $q$. There are at most $2^b(1+b(q-1)^2)\le2^{4b}$ colors. For a monochromatic triple the flags cancel in $x+z=2y$. There are no carries for the remainders. The digit vectors therefore satisfy the same equation and have equal squared norms. Strict convexity forces all three to be identical.
+
+Color all coordinates separately, using at most $2^{4bd}$ colors. Taking $b=\lfloor\lgx(r)/(4d)\rfloor$ gives a coloring of side length $\exp(\Omega_d((\log r)^2))$ with no such triple. Thus no polynomial in $r$ suffices when the exact center must be included. This is the classical sphere argument in a coloring form.
+
+\subh{Progressions and small errors}
+On the line take $P$ equally spaced and symmetric, of even length. Taking $\eps$ to be the requested relative gap tolerance times the normalized spacing gives the polynomial conclusion. For odd lengths at least three the coloring above applies. A separate one-dimensional proof in the package also produces many integer gaps.
+
+For fixed $P,d$, take $\alpha\ge\exp(-C\sqrt{\ln N})$ for a fixed $C>0$. Then $J=O_{P,d,C}(\sqrt{\ln N})$. With $\eps=\exp(-c\sqrt{\ln N})$ and $c>0$ sufficiently small, $J\ln L\le(\ln N)/2$ for all large $N$. Thus the theorem applies with error tending to zero, even at densities where examples with no exact three-term progression exist.
+
+\subh{The lattice hypothesis matters}
+For $k\ge2$ one cannot impose exact opposite sums on arbitrary separated real inputs. Enumerate the lattice points by $j=1,\ldots,N^d$ and add $4^{-j}$ to the first coordinate. Separation is still at least $3/4$. Equality of pair sums forces equality of fractional parts in that coordinate. Uniqueness of finite base-four expansions then forces the same unordered pair of indices. No two disjoint pairs survive with one midpoint.
+
+\secpage{6}{What is established}
+\subh{Comparison with earlier problems}
+\href{https://arxiv.org/pdf/1004.1654\#page=8}{Dumitrescu, \emph{Approximate Euclidean Ramsey theorems}, Theorem 8}, gives approximate homothetic copies for general finite patterns in dense separated inputs. Exact equality of opposite sums is an extra condition here. The argument in Section 5 explains the restriction to lattice inputs.
+
+\href{https://arxiv.org/pdf/2102.04651\#page=3}{R\"odl and Sales, \emph{A blurred view of Van der Waerden type theorems}, Definition 1.6 and Theorem 1.7}, bound sets avoiding approximate grids. Their grids have prescribed orientation and allow approximation errors without exact opposite sums. For even side counts, centering and rescaling such a grid produces a pattern covered by Theorem 1. Our upper bound has the same order of loss in the exponent for fixed dimension and side count as the tolerance decreases, with the added exact constraints.
+
+\href{https://arxiv.org/pdf/1910.10074}{Fraser, Shmerkin and Yavicoli, \emph{Improved bounds on the dimensions of sets that avoid approximate arithmetic progressions}}, discuss related small-tolerance bounds for ordinary approximation. Our lattice result does not imply a Hausdorff dimension bound for arbitrary subsets of Euclidean space.
+
+\subh{What came from the folding problem}
+The folding construction asks for close and far pairs with precisely the same sum. Its proof controls the change in normalized additive energy across two interval sizes. Here four auxiliary relations transfer an average bound to prescribed offsets, and a variance estimate gives one fine sum serving them all. No folding operation enters Theorem 1.
+
+\subh{Verification boundary}
+The accompanying Lean sources verify a one-dimensional selection theorem with two prescribed bands, its translation into symmetric placement trees, the pointwise complex inequality in Lemma 2, and a rational variance calculation for a finite matrix satisfying explicit hypotheses. The two-filter mass estimate applies to Section 4 with $K=k$. At most a fraction $1/(16k)$ of $k$ rows can be bad at a retained sum, hence none. The retained-count corollary in Lean uses the one-dimensional normalization. The higher-dimensional cube analysis, Fourier averaging, rounding and coloring arguments in this note are hand proofs. The executable examples check finite cases and deliberate failures. The numerical thresholds here are very large.
+
+\subh{Open direction}
+How much can the small-tolerance exponent be improved while keeping all opposite sums exact? A comparison with the strongest available bounds for ordinary avoidance would need to control how much normalized energy is lost at each scale. No historical priority or resolution of a previously named conjecture is asserted.
+\label{last}
+\end{document}

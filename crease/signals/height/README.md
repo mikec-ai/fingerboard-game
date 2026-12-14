@@ -8,7 +8,7 @@ How many folds are needed to write an arbitrary string if the stack has to stay 
 
 for the worst minimum over binary strings of length n ≥ 2. R ≥ 2 bounds the number of layers above each open unit interval at every stage. K ≥ 1 separately bounds the number of straight crossings at a working hinge. Omit the last term without that cap. Each turn must have a crossing, avoid old tips and bend only sites 1 through n. The last sign at each site survives. Height measures geometric multiplicity on an ideal line. Material thickness, layer order and the cost of unfolding are outside this result.
 
-This would remove the residual slowly growing loss in the [earlier arbitrary-word upper bound](../stack/any.md). The [separate Study 019 supplement](paper/README.md) proves the uncapped leading constant one in Lean. The height result is a **hand proof** and has no external review or Lean verification yet. We make no priority claim.
+This would remove the residual slowly growing loss in the [earlier arbitrary-word upper bound](../stack/any.md). The [separate Study 019 supplement](paper/README.md) proves the uncapped leading constant one in Lean. The full height result is a **hand proof** awaiting external review. The [follow-up](../midpoint/README.md) verifies the selection lemma and recursive placements in Lean. Geometry and total cost remain separate. We make no priority claim.
 
 ## Where to challenge the proof
 
@@ -41,4 +41,4 @@ The controls include all 20,475 four-point subsets of 28 indices, planted groups
 
 ## Next decision
 
-Check Lemma 3 in Lean first. It is finite, independent of the folding model and shared by both bounds. The unsolved quantitative question here is whether logarithmic global height can retain the uncapped leading constant one. Improving the practical planner would require separate evidence at finite lengths.
+The [finite selection theorem](../midpoint/Radii.lean) is now checked in Lean. The geometric argument is the next formal step. The unsolved quantitative question here is whether logarithmic global height can retain the uncapped leading constant one. Improving the practical planner would require separate evidence at finite lengths.
