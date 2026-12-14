@@ -6,7 +6,7 @@ description: >-
   findings, proposed corrections.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T04:49:02.485Z'
+  at: '2026-12-14T04:53:48.621Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Independent review by Claude
@@ -18,7 +18,7 @@ superbee_updated_by: anthropic/claude
 ## Ownership and where things live
 
 - Notes: every document under `crease/claude/` on this board is owned by this review. No other Crease page is edited. Corrections to shared pages are listed here for the lead to integrate, following the [grooming rules](../grooming.md).
-- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `d8af312`. Directories for tracks still marked Running are work in progress.
+- Source: directory `crease/claude/` on branch [`crease/claude-review`](https://github.com/mikec-ai/fingerboard-game/tree/crease/claude-review/crease/claude), based on `crease/research-lab` at `836be7d`. Pushed to GitHub at `d6974a9`. Directories for tracks still marked Running are work in progress.
 - Baseline: at `836be7d`, `node crease/review/check.mjs` and `npm run crease:quick` pass on Node 26.12.1 (the project pins Node 24).
 
 ## Tracks
@@ -35,9 +35,13 @@ Each track writes a report with a one-command rerun. A result is listed here as 
 
 ## Running now
 
-Seven tracks are in progress and will be added here as they report: a check of the paper's algorithm and of the finite-end extension under each candidate model; an attempt to pin the exact constant for the uniform string; and an attack on the some-layers fold-minimisation problem left open in Arkin et al. §8.
+Seven tracks are in progress and will be added here as they report: a check of the paper's algorithm and of the finite-end extension under each candidate model; an attempt to pin the exact constant for the uniform string.
 
 ## Findings so far
+
+### Some-layers fold minimisation without unfolding (Arkin et al. §8): not resolved, structure found
+
+[Details](some-layers-min.md). Exact optima for all unit patterns through 14 creases; some-layers first beats all-layers at 9 creases. Proved: alternation and loop-parity constraints on what one fold can take, sub-strip monotonicity, and that the all-layers optimum is not within a constant factor (Ω(√log N), explicit ratio 5.85). Refuted: three candidate normal forms. A Partition reduction is sound but incomplete, blocked by loop parity.
 
 ### New: a lg² n lower bound that does not depend on the model reading
 
