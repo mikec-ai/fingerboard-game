@@ -6,7 +6,7 @@ description: >-
   measurements.
 generated:
   by: openai/dot
-  at: '2026-12-14T21:33:37.546Z'
+  at: '2026-12-14T21:35:12.634Z'
 superbee_updated_by: openai/dot
 ---
 # Nonlinear shared-offset observations
@@ -20,3 +20,15 @@ superbee_updated_by: openai/dot
 For fixed η the complex observation law weighted by exp(−2πiηZ) has density f(A,B) K̂_(A,B)(η). Plancherel in (A,B) gives the integral of |μ̂_X μ̂_Y Ψ(u,v,η)|². Now integrate in η against |η|^(γ−1). Expanding |Ψ|² as before inserts the positive Riesz kernel Cγ|z−z′|^(−γ). The total is therefore bounded by C I_(2−a−b+γ)(ν)<∞. For justification of these expansions, use the Gaussian integral representations of the two Bessel multipliers and the Riesz multiplier, truncate their positive mixture parameters to [1/N,N], and first apply Fubini to the integrable multipliers. Both the multipliers and their inverse kernels increase pointwise to the indicated limits, so Tonelli and monotone convergence apply. Finally the Fourier energy identity on the left gives ∫f² I_γ(K)<∞. The measures f²dA dB and f dA dB have the same null sets. Use a countable sequence of γ approaching the bound, and disintegrate the joint law to ensure the conditional distribution lives on actual compatible offsets.
 
 **Why this generalizes:** The proof depends on how pairs of hidden offsets separate in the observation coordinates, not on a linear identity or on preservation of Fourier decay under g. With m independent scalar noises and measurements A_i=X_i+g_i(Z), the identical product-kernel proof gives the budget Σ_i a_i+s−m if each g_i is lower Lipschitz on the compact carrier. The more flexible sufficient condition is finiteness of the corresponding pairwise kernel integral; critical points and folds are not covered automatically. The core Sidon construction and its priority are separate.
+
+## Astra check: a fold preserves conditional dimension but can destroy global L²
+
+Let g(z)=z^m on a compact interval, m an integer ≥2; even m folds two branches together. Put α=1−a, β=1−b. Continue to assume finite I_s(ν) and a+b+s>2.
+
+**The original conditional lower bound survives the critical point.** Finite energy implies ν({0})=0. Partition the hidden variable into countably many dyadic magnitude bands, separately on each sign, and condition on a band. Restricting ν preserves finite energy, and on the closure of each band g is bi-Lipschitz. Each branch gives an L² output density f_i and conditional laws K_i with finite γ-energy for γ<s−α−β, for f_i-almost every observation. The full density is the L¹ mixture f=Σ p_i f_i and its posterior is the mixture of K_i with weights p_i f_i/f where f>0. Any Borel subset of positive posterior mass then has positive mass in some component, so has dimension at least s−α−β. This proves the dimension claim for the mixture; it does not assert finite energy for the full mixture. More generally, this works whenever ν is concentrated on countably many subsets with a lower Lipschitz bound for g. In particular it covers a C¹ function whose derivative is nonzero ν-almost everywhere.
+
+**Sharp uniform global L² threshold in the energy model in this regime:** a+mb+s≥m+1, equivalently s≥α+mβ. For sufficiency, split the carrier by sign, where |z^m−w^m|≥|z−w|^m. At γ=0 the positive-kernel proof bounds each sign's output L² norm squared by a constant times I_(α+mβ) of its restricted law. Recombine by the triangle inequality; equality in the threshold is allowed when the endpoint energy is finite.
+
+**Counterexample below the threshold.** Choose q>s/2 with a+mb+2q<m+1. On (0,1), give X and Y densities proportional to x^(a/2−1) and y^(b/2−1). Give Z a symmetric law proportional to |z|^(q−1) on (−1,1). The noise Fourier bounds follow by splitting at |ξ|⁻¹ and integrating by parts on the remainder. Z has finite I_s: on the positive quadrant set w=zt for w<z, getting a finite beta integral times ∫₀¹ z^(2q−s−1)dz; the opposite-sign integral is no worse. The events 0<X,Y,Z with X,Z≤r and Y≤r^m put the readings in [0,2r]×[0,2r^m], with mass comparable to r^(a/2+mb/2+q). If f∈L², Cauchy–Schwarz would make this mass O(r^((m+1)/2)), a contradiction. Thus the output is absolutely continuous and the conditional ambiguity persists even though its density is not in L².
+
+**Next priority.** The product pairwise kernel quantifies the cost of flattening at the critical point. Check whether these bounds already appear in fixed nonlinear slicing or pushforward regularity. The initial co-Lipschitz result can also be viewed as repeating a pairwise slicing argument, so emphasize the critical-point distinction and the matched threshold, not a claim of a new general slicing framework.
