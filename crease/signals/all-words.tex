@@ -1,0 +1,175 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=0.91in,top=0.99in,bottom=0.94in,headheight=16pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,mathpazo,microtype,booktabs,fancyhdr,xcolor,hyperref}
+\definecolor{teal}{HTML}{00675B}
+\definecolor{ink}{HTML}{152E3B}
+\definecolor{cool}{HTML}{506673}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Folding every binary word with all layers}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{teal} CREASE\hspace{8pt}/\hspace{8pt} SIGNALS}
+\fancyhead[R]{\sffamily\small\color{cool} All-layer precreasing \quad 14 December 2026}
+\fancyfoot[L]{\sffamily\small\color{cool} Research draft \enspace $\cdot$ \enspace Internal review only}
+\fancyfoot[R]{\sffamily\small\bfseries\color{teal} \thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\linespread{1.065}\selectfont
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\newcommand{\titleline}[1]{{\Large\bfseries\color{teal}#1\par}\vspace{4pt}}
+\newcommand{\partitle}[1]{\par\vspace{3pt}\textbf{\color{teal}#1}\quad}
+\newcommand{\lgx}{\log_2}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\shift}{\mathcal H}
+\newcommand{\ceil}[1]{\lceil #1\rceil}
+\newcommand{\floor}[1]{\lfloor #1\rfloor}
+\raggedbottom
+\begin{document}
+\color{ink}
+{\LARGE\bfseries Folding every binary word with all layers\par}
+{\large\color{teal}A construction using separated subset sums and freely chosen offsets\par}
+\smallskip
+
+Let $F(n)$ be the maximum, over all words in $\{M,V\}^n$, of the minimum number of paid turns in the model below. All logarithms are to base two except $\ln$.
+
+\partitle{Claim.} There is a deterministic polynomial-time compiler with
+\[
+   (1-o(1))\,\frac{n}{\lg n}\ \le\ F(n)\
+       \le\ (1.8+o(1))\,\frac{n}{\lg n}.
+\]
+The upper bound applies to every word. The counting lower bound holds for almost all words. The sharp leading coefficient remains unresolved.
+
+\partitle{Model.} An infinite line starts flat. Integer sites $1,\ldots,n$ must end with their prescribed mountain or valley sign. A turn at an integer axis reflects a whole side of the current stack. It must bend a straight crossing. Each crossing gets the chosen sign if the material points forward, the opposite sign if reversed. No point outside the marked interval may bend. No tip made earlier in a phase may lie at a later axis in that phase. Between phases the strip reopens completely at zero cost. The last sign at each site survives.
+
+\partitle{Comparison.} Cardinal et al.\ [1, Theorem 4] give an upper coefficient $4+\eps$ using some layers and reverse unfolding, and ask whether the all-layer model admits the same bound. Every turn below uses all layers, and a complete reopening can be implemented by reversing the entire phase. Thus the upper bound here addresses that question under the end-free rules on pp.\ 2--3 of [1]. No claims about physical thickness or continuous motion are needed.
+
+\partitle{Lower bound.} Describe a turn by naming one of the $n$ material sites it bends, one of two moving sides, the sign, and a reset bit. Previous instructions determine the named site's world axis after any reset. Consequently at most $\sum_{i=0}^k(8n)^i$ words cost at most $k$. For example, take $k=\floor{(n-\sqrt n)/(\lg n+3)}$. The exceptional fraction tends to zero. This counts only the specified model. It does not identify a particular hard word.
+
+\partitle{Why a different construction helps.} Correct one residue class while letting the other two absorb unwanted creases. Write the more frequent sign cheaply. In the remaining minority set, find many translates of a common set of subset sums. The setup turns align each translate. Then one paid turn per translate writes all its requested sites simultaneously. The crucial resource is having \emph{many} usable translates for a single setup.
+
+A fixed list of $k$ offsets repeated at $2^d$ centers would cost $k+d+1$ turns. Having $k2^d\approx\lg n$ alone is insufficient. We instead choose $2^d$ on the order of $\lg n$ at constant density and select the offsets only after the translated sets are known.
+
+\newpage
+\titleline{1 \quad The geometry of a single phase}
+
+Take decreasing positive even gaps $H_1,\ldots,H_d$ and positive integer offsets $t_1,\ldots,t_r$. Write $t_0=0$, $T=t_r$ and assume
+\begin{align}
+ H_i &> \sum_{j>i} H_j+2T \quad(1\le i\le d), \label{sep}\\
+ 0 &< t_1 < t_2-t_1 < \cdots < t_r-t_{r-1}. \label{tail}
+\end{align}
+Let $\shift$ consist of all $2^d$ subset sums of the gaps, including zero, and set $D=\sum H_i$. Choose an integer $B$ with $[B-T,B+D+T]$ inside the permitted interval. In a right-to-left phase the setup pivots are
+\[
+ p_0=B+D/2,\qquad p_i=p_{i-1}-H_i/2\quad (1\le i\le d).
+\]
+Thus $p_d=B$. Follow them by turns at $B-t_1,\ldots,B-t_r$.
+
+\partitle{Phase lemma.} Setup crossings all lie on the lattice containing $B$ generated by the half-gaps. At tail $j$ the only crossings are
+\[
+ \underbrace{B+u-t_j}_{\text{forward}}\quad\text{and}\quad
+ \underbrace{B+u+t_j}_{\text{reversed}},\qquad u\in\shift .
+\]
+All turns are legal. Reflecting all coordinates about $B+D/2$ exchanges left and right and makes the plus sites forward. Orientation is unchanged by simultaneous reversal of the world and material coordinates.
+
+\partitle{Proof.} At pivot $p$, a world coordinate $x$ goes to $p-|x-p|$. The map from material to world has unit slopes between its tips. After pivot $p_0$, each positive distance $v$ below it has two straight preimages $p_0\pm v$ with the asserted orientations. The pivot preimage itself becomes a tip.
+
+Suppose a new pivot is $a=H_i/2$ below the previous maximum. For $v>0$, the two predecessor levels of the point $v$ below this new pivot are at distances $a+v$ and $a-v$ below the previous maximum. The second branch reverses orientation. As long as both distances are strictly inside the previous valid band, a center $c$ therefore splits into $c-a$ and $c+a$, with the same forward-minus and reversed-plus rule. For the pivot itself use the single predecessor distance $a$. By the strict band inequalities below, that positive distance has only straight preimages.
+
+To justify all these inversions, start with any tail distance at most $T$ after setup, or with distance zero at any setup pivot before inverting its predecessors. At stage $i$ the distance being inverted is at most $T+\sum_{j>i}H_j/2 < H_i/2$. Thus each predecessor is strictly positive, and recursively all earlier inversions work. This proves the assertion for every setup turn, with centers ultimately $B+\shift$, and for every strictly positive distance through $T$ before the tails begin.
+
+\newpage
+\titleline{2 \quad Containing the unwanted writes}
+
+For a tail pivot $p$ following maximum $q$, the moving material lands in $[2p-q,p]$. By (\ref{tail}), every later pivot lies strictly below $2p-q$. Hence a tail turn changes no later crossing or its orientation and introduces no later tip contact. All setup preimages lie in $[B,B+D]$, and the tail preimages are exactly the pairs above. This proves the phase lemma including both exterior rays. \hfill $\square$
+
+\partitle{Recursion.} In a local interval $1,\ldots,m$ finish sites $2\bmod 3$, in the two lanes $2,5\bmod 6$. Use centers $B\equiv1\bmod 3$ and gaps divisible by six. Setup crossings are then $1\bmod 3$. For a right-to-left phase use all offsets $2\bmod 6$. The forward sites are $2\bmod 3$, and their mirrors are $0\bmod 3$. For a left-to-right phase use offsets $1\bmod 6$ instead, with the same two material classes for forward and reversed sites.
+
+After both lanes, recursively solve the $0$ and $1\bmod 3$ subproblems. Embed their local coordinates by $i\mapsto3i$ and $i\mapsto3i-2$ respectively. Scaling and translating every axis preserves the local motions. A point off the chosen lattice remains off it under reflection, so it cannot be creased there. Any tip in the scaled phase arises at a lattice site. Complete resets separate all phases.
+
+\partitle{Initial signs.} In each lane, omit the last site if its coordinate plus four would exceed $m$, and repair it singly. Write $N$ for the remaining lane length. It has a majority sign occurring at least $N/2$ times. Partition the lane into consecutive blocks of lengths given by the nonzero binary digits of $N$. For a block of $2^e$ sites starting at $A$, take $B=A+2$, gaps $6\cdot2^{e-1},\ldots,6$ (none for $e=0$) and one offset 2. The gap minus the sum of smaller gaps is always six. The phase writes the chosen sign at every block site, and all mirrors fit. Each lane therefore costs $O(\lg^2 n)$ to initialize.
+
+\partitle{Parameters.} Put $L=\floor{\lg n}$, $s=\floor{\lg L}+1$, $C=L^4$ and $P=L-\floor{L/\floor{\sqrt{s}}}$. We discuss sufficiently large $n$. Recurse until the first level $b_0$ with $(2/3)^{b_0}\le L^{-2}$, then finish the remaining sites singly. There are only $O(2^{b_0})=L^{O(1)}$ nodes. At every nonterminal node, lane lengths satisfy $\lg N=L-O(s)$, by the affine embeddings and bounded rounding errors per level.
+
+\partitle{Margins.} Number lane indices $0,\ldots,N-1$. Exclude the first and last $2\ceil{N/C}+1$ indices from the upcoming search. Fix their minority requests with singletons. The search concerns the remaining minority sites only. Its density is always measured against the full $N$.
+
+\newpage
+\titleline{3 \quad A cube with many possible starting points}
+
+Let $S$ be the current set of uncorrected interior minority indices in a lane. For $\delta=|S|/N\ge L^{-2}$ and $\delta\le 1/2$, put
+\[
+ a_0=\lg(1/\delta),\qquad d=\floor{\lg(P/a_0)}.
+\]
+For large $n$ we have $1\le d\le s$. We seek positive shifts $h_1,\ldots,h_d$ in lane indices and a set $A$ with $A+\sum_{i\in I}h_i\subseteq S$ for every $I\subseteq\{1,\ldots,d\}$. These are translates of a Hilbert cube [2]. Our requirements include large separation between successive scales and many choices of base after the last shift.
+
+\partitle{One operation.} Maintain possible bases in an interval of $M$ integers. Initially these are $S$ in $[0,N-1]$. Write $m$ for their count, $\rho=m/M$ and $a=\lg(1/\rho)$. Partition into cells of width $w=\ceil{M/C}$, clipping the last. Let $J$ be a cell with the largest count $v$, so $v\ge m/C$. Its neighborhood consists of that cell and at most nine cells on either side.
+
+\textbf{Concentration.} If the neighborhood holds more than $m/s$ bases, keep just the $v$ bases of $J$ in its full width $w$. Then $v>m/(19s)$. When $M\ge C$, the new density increases by a factor at least $C/(38s)$. No shift has been used.
+
+\textbf{Pairing.} Otherwise pair all bases in $J$ with all bases outside the neighborhood. There are at least $v(1-1/s)m$ ordered pairs and at most $M+w$ signed differences. Choose a shift $h$ achieving at least the average such count, allowing additional pairs at that shift. Its absolute value is at least $8w$. Keep the lower endpoints of the matches in an interval of width $w$. This interval is $J$ translated by $\min(0,h)$. Record $|h|$ as the next gap. Each survivor with all previously recorded shifts may now also be translated by $|h|$. In particular
+\[
+ m'\ge\frac{v(1-1/s)m}{M+w},\qquad
+ \rho'\ge\frac{(1-1/s)\rho^2}{(1+C/M)(1+w/M)}.
+\]
+The code can stop at any shift of magnitude at least $8w$ reaching the same integer threshold. It need not maximize the count.
+
+\partitle{Separation.} All later subsets of shifts applied to a final base remain within the particular interval of width $w$ selected at this pairing. Thus their sum is at most $w-1$. Moreover the final bases lie within that interval. In particular the recorded gaps decrease strictly and different subset choices at each pairing belong to disjoint intervals. Consequently all $2^d|A|$ addressed indices are distinct.
+
+\newpage
+\titleline{4 \quad Why the construction cannot run out of points}
+
+We show uniformly that after $d$ pairings the logarithm of the surviving count is at least $L/(2\sqrt{s})$. Suppose instead there were a first step dropping it below that threshold. Up to and including that step all input lengths $M$ dominate every fixed power of $L$. In particular $M\gg C$, so the estimates in Section 3 hold with room for rounding.
+
+Each pairing gives $a'\le 2a+O(1/s)$ and loses at most $a+O(s)$ bits of log count. Each concentration \emph{decreases} $a$ by at least $\lg(C/(38s))=\Omega(s)$ and loses $O(\lg s)$ bits of log count. To bound their total, use the nonnegative quantity
+\[
+                       2^{d-i}a
+\]
+after $i$ pairings. It begins at most $P$. The sum of all upward increments at pairings is $O(2^d/s)$, by a geometric series. Each concentration reduces it by at least $\Omega(s)$. Thus there are $O(L/s)$ concentrations. Before pairing $i+1$, induction gives $a\le 2^i(a_0+O(1/s))$. The sum of these pre-pairing $a$ values is at most $P+O(L/s)$.
+
+The initial log count is at least $L-O(s)$. Subtracting every possible loss leaves
+\[
+ \lg m_{\rm final}\ \ge\ L-P-O\bigl(L/s+s^2+L\lg(s)/s\bigr)
+ \ \ge\ L/\sqrt{s}-o(L/\sqrt{s}).
+\]
+This contradicts the first drop. The potential also rules out infinitely many concentrations. The proof works uniformly over all lanes and all eligible densities.
+
+\partitle{Choosing the offsets.} Starting with the extreme bases in $A$, bisect the span at its integer midpoint and keep the half with more bases, breaking ties to the left. Record the discarded extreme. Repeat until a single pivot $b$ remains. At least $\lg|A|$ bisections occur, as each retains at least half. At least half of the recorded points lie on the same side of $b$.
+
+A recorded extreme from span $W$ is at distance at least $W/2$ from $b$. Three bisections later the span is at most $W/8$. Read the chosen side from nearest to farthest. With $b$ first, greedily append a point whenever its jump exceeds the preceding jump, in physical coordinates. The initial displacement is 1 or 2, and the first jump is at least 6. Within three further candidates the distance from $b$ has grown by a factor at least four, so the new jump must pass if no earlier one did. This supplies $\Omega(\lg|A|)$ offsets, hence at least $s^2$ for all sufficiently large $n$.
+
+\newpage
+\titleline{5 \quad From the selected points to a complete program}
+
+Map lane index $i$ to $X(i)=f+6i$, where $f=2$ or $5$. Scale each paired gap to $H_i=6h_i$. If the chosen points are below $b$, use $B=X(b)+2$ and $t_j=2+6|i_j-b|$, beginning at $i_1=b$. For points above $b$, take $B=X(b)-1$ and $t_j=1+6|i_j-b|$ and reflect the phase as in Section 1. Set every tail sense to the minority sign. The phase lemma gives exactly the requested forward positions $X(i_j)+u$ for each subset sum $u$ of the physical gaps. Setup and mirror writes belong to the two deferred residue classes.
+
+For a pairing in width $w$, the corresponding $H_i$ is at least $48w$, the sum of later gaps is at most $6(w-1)$ and $T\le6(w-1)+2$. This implies (\ref{sep}), and the jump rule gives (\ref{tail}). The largest possible displacement from a chosen extreme site to its opposite mirror is $2T$. By the first pairing, $w\le\ceil{N/C}$, so the excluded margin at either end of the lane protects that distance. The extreme forward sites corresponding to the largest offset and to the empty and full subset sums ensure the whole interval $[B-T,B+D+T]$ fits, in either orientation.
+
+\partitle{Accounting.} Remove the $r2^d$ selected requests. They cost exactly $d+1+r$ turns. All future phases preserve them. Recompute density and repeat while $\delta\ge L^{-2}$. Remaining requests are singletons. For any finite instance, if any selection fails, finish that lane's remaining minority sites singly. Sections 3 and 4 show that such an extra fallback disappears for sufficiently large $n$.
+
+At density $\delta$ the price per removed site is at most $(1+(s+1)/s^2)\,2^{-d}$. This factor $2^{-d}$ can only rise as the density falls. Thus a batch's cost is bounded above by integrating that price over the corresponding density decrease, multiplied by $N$. Extend the nonnegative integrand down to zero to bound the sum over batches. With $z=P/2^{\floor{\lg P}}\in[1,2)$ and $g(x)=x2^{-x}$,
+\[
+ \int_0^{1/2} P\,2^{-\floor{\lg(P/\lg(1/u))}}\,du
+   =\frac z2+\sum_{j=0}^\infty g(2^jz).
+\]
+Indeed the price starts at $z$ and doubles whenever $\lg(1/u)$ passes $2^jz$. Each jump adds $2^jz$ on an interval of length $2^{-2^jz}$. Values at isolated endpoints do not affect the integral.
+
+The lane lengths sum to at most $n$. The unprocessed bottom classes total at most $n/L^2+O(2^{b_0})$ sites, by rounding at each level. Margins and leftovers cost $O(n/C+n/L^2+2^{b_0})$ turns. Initializations and clipped endpoints cost $O(2^{b_0} L^2)$. All these terms are $o(n/L)$.
+
+\newpage
+\titleline{6 \quad The coefficient and the scope of the result}
+
+Let $G(z)=z/2+\sum_{j=0}^3 g(2^jz)$. Since $g$ decreases for $x\ge2$, the omitted tail is at most $16\cdot2^{-16}/(1-2^{-15})<0.00025$. The following upper bounds on $G$ round each positive summand upward to a thousandth.
+\[
+\begin{array}{c|ccccc}
+ z & 1&5/4&3/2&7/4&2\\ \hline
+ G(z)\ \text{at most}&1.782&1.760&1.753&1.762&1.783
+\end{array}
+\]
+They can be checked with integers by raising to the fourth power. Since $g''(x)=(\ln2)(x\ln2-2)2^{-x}$, only the first two summands can have negative second derivative on $[1,2]$. Using $0.69<\ln2<0.70$, these are bounded below by $-0.4585$ and $-0.434$ respectively, including the factor four from the chain rule. Thus $G(z)+z^2/2$ is convex. Interpolating between grid points adds at most $(1/4)^2/8=1/128$ to the larger endpoint. The full integral is below $1.792$. As $P/L\to1$, Section 5 gives the stated $1.8$ upper coefficient. \hfill $\square$
+
+\partitle{Effectivity.} The parameters use only integer operations. With lane size $N$ and $m$ remaining requests, test $N^{2^d}\le 2^P m^{2^d}$ by repeated squaring. Here $2^d=O(L)$. Cells, extreme points and integer shifts can all be scanned directly. Every localization shrinks the working interval, or stops. Every phase in the correction loop removes at least one request. All coordinates have polynomial bit length. This yields a deterministic polynomial-time construction. No near-linear running-time claim is made.
+
+\partitle{Verification boundary.} The supplied code distinguishes the asymptotic parameters, finite choices and an elementary comparison. The finite choices need not satisfy this cost proof. Lean verifies local geometry under separation hypotheses. The density, recursion, cost and correspondence between source and theorem still require mathematical review. An independent replay can certify a particular program without establishing its optimality. The result neither gives an efficient deterministic generator for the hardest words nor establishes publication priority.
+
+\partitle{Sources.} [1] J. Cardinal, E. D. Demaine, M. L. Demaine, S. Imahori, T. Ito, M. Kiyomi, S. Langerman, R. Uehara and T. Uno, \href{https://erikdemaine.org/papers/PleatFolding_GC/paper.pdf}{\emph{Algorithmic Folding Complexity}}, Graphs and Combinatorics 27 (2011), 341--351. See especially Theorems 3 and 4 and the question following Theorem 4.
+
+[2] C. S\'andor, \href{https://math.bme.hu/~csandor/Publications/1nhilbertcube.pdf}{\emph{An upper bound for Hilbert cubes}}, introduction. This gives background on cubes in dense sets. The localized counting argument and the required separation conditions are given in full here.
+\end{document}

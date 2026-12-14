@@ -2,6 +2,10 @@
 
 Independent Crease experiments in signal design and nonperiodic targets. Start with [the offline nine-mark puzzle](Crease-Signals.html), [the shared notebook](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals.md) or [the signed Thue–Morse construction](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/signals/challenger.md). Based on the Study 016 sources at 2776b5b.
 
+## Every binary word with all layers
+
+[Proof and verification](ALL.md) · [Seven-page manuscript source](all-words.tex) · [Independent lossless test](ALL-CODEC.md). The draft upper coefficient is 1.8 for the all-layer n / log₂ n question. External review remains outstanding.
+
 ## When does checkpoint planning save time?
 
 [MovieLens experiment and controls](RATINGS.md) · [Paired timings](ratings-times.csv). With eight checkpoints, the trained network took 4.66–5.05% less time than binomial scheduling. The linear model and cached features lost.

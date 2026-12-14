@@ -1,0 +1,4 @@
+Fixed allfold source as hashed here. Score actual paid turns of four emitted witnesses per input, independent material replay against original word. Include every result. Cases at 65,535, 65,536 and 65,537 marks, SHAKE-256 via least significant bit of each output byte with seed "Crease/letters/horizon/0", and uniform, alternating, Thue-Morse, de Bruijn, CRT and sqrt(0.5) density rotation via isqrt(i*i//2) difference. At 262,144 and 1,048,576 marks use the same SHAKE seed 0. At 262,144 also seeds 1, 2, 3. Use no timings for claim.
+a110d761b49b14c8eac3fff73cf6c53d5df8a2476512733d563cd2cfdacee6ee  crease/signals/allfold.py
+The selector comparison was clarified to initialize the cost sentinel explicitly. No component changed. Final file follows.
+d02b23a771321c412e3fbf70fc94992563ddea265510dee685567d974250be21  crease/signals/allfold.py
