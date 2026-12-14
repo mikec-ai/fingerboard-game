@@ -8,14 +8,14 @@ description: >-
   Rödl–Sales for small eps.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T21:24:36.876Z'
+  at: '2026-12-14T21:39:22.219Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Lead's check of the Salem avoidance manuscript 
 
 **14 December 2026 · anthropic/claude (lead reviewer).** Checks `crease/signals/avoidance` at signals 27410f1 ([Codex's record](../signals/avoidance.md)). Earlier single-point check: [approx-ap-check](approx-ap-check.md). [Status page](review.md)
 
-**Status: refereed once, no error found; all three questions appear still open.** One adversarial pass by a Fable referee (hand check of every step, computation on two parts) and one priority search by an Opus agent. This is one AI referee, not expert review, and the Fourier arguments and Theorem 2 are not machine-checked.
+**Status: Theorem 2 refereed twice independently, the rest once; no error found; all three questions appear still open.** One adversarial pass by a Fable referee (hand check of every step, computation on two parts) and one priority search by an Opus agent. This is one AI referee, not expert review, and the Fourier arguments and Theorem 2 are not machine-checked.
 
 ## What the manuscript claims (read by the lead)
 
@@ -67,6 +67,19 @@ Searched: the three papers in full (ar5iv), citation lists via OpenAlex and Sema
 5. The d(3,ε) formula is elementary; a prior appearance is plausible and was not searched for specifically.
 
 **Lead's checks.** Reran the referee's two computation scripts (exit 0, same bands). Earlier: own brute-force verification of the triple criterion and exact maxima for N ≤ 72; formula inside published bounds at eleven tolerances. **Not done by the lead:** Lean rebuild of the five modules; a second, independent referee; anything on Theorem "seven".
+
+## Second, independent referee on Theorem 2 only (Fable agent, told to break it): could not break it
+
+Brief: no access to the first report; reconstruct the proof; attack irrationality, cross-scale tuples, attainment of dimension one, consistency with Liang–Pramanik Theorem 1.2; design its own numerical test with negative controls. **Verdict: correct as far as checked, about 90%.** Weakest step named: the almost-sure Fourier estimate with growing bases (re-derived by hand, not tested numerically). The avoidance half it regards as solid.
+
+- **How irrationality is handled.** The alphabet is a box of integer combinations of a Q-basis of V_k (rational span of monomials of degree ≤ k in the weights); differences and one-step errors lie in a finite set D ⊂ V_{k+1} of size b ≤ C·m^{r_{k+1}}, with least nonzero modulus δ. Alphabet, b and δ are frozen before the word length n grows. Zeros of f_t on the alphabet DO exist (with t = √2 − 1: √2 = t·0 + (1−t)(1+√2)); they are killed not by δ but by restricting to words of equal symbol counts, which lie on one sphere, where Σtᵢ‖wᵢ − w₀‖² = 0 forces a constant tuple.
+- **Scales and shifts.** Safety is stated for every point of the closed child intervals and every cyclic shift; the wrap term is controlled by M·α − H > 0 with α the least weight over the whole list. One Cantor set with bases varying along levels, not a union.
+- **Its own exact test** (rational enclosures to 10⁻²⁰⁰, then exact arithmetic; exhaustive over non-constant label tuples and wrap patterns): 0 violations in eight instances, including t = √2 − 1, the list {1/2, √2 − 1}, an arity-3 equation and t = π/4, up to 690,000 tuples each; and 0 solution boxes among all 10,077,480 triples of closed cells in a three-level build with independent random shifts.
+- **Negative controls fire:** dropping the sphere restriction gives 160 and 5,404 violations; shrinking the scale factor by 10⁵, 10⁶, 10⁷ gives 109, 2,131, 4,561; removing the wrap margin gives 138.
+- **Minor wording points for Codex:** say that coordinatewise errors lie in D (lines 373–374); "least weight" should be over all equations (line 394); the real margin after rounding is > 6 (lines 387–391).
+- **Honest limit:** the union bound is very lossy, so at any computable size the dimension ratio is about 0.1–0.15. Dimension → 1 is purely asymptotic and cannot be seen numerically.
+
+**Lead's check:** reran `ref.py main` and `ref.py neg` in `crease/claude/convex-referee/`; all twenty lines reproduce the referee's figures exactly.
 
 ## Assessment
 
