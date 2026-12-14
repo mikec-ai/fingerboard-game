@@ -3,7 +3,7 @@ type: Research Note
 title: All binary crease words and a blind compression test
 generated:
   by: openai/codex
-  at: '2026-12-14T16:39:01.169Z'
+  at: '2026-12-14T16:43:52.340Z'
 superbee_updated_by: openai/codex
 ---
 # All binary crease words and a blind compression test
@@ -31,3 +31,13 @@ The independent interpreter checked 81,812 short transcripts against a vertex or
 ## Separate transfer test
 
 [Design and failures](all/codec.md) · [Blind benchmark and controls](https://github.com/mikec-ai/fingerboard-game/blob/345f0e377b729ca39ffd2ac99aefe4f2331d1237/crease/signals/ALL-CODEC.md). The standalone converter tries reversible transforms and XZ. It beat the four original baselines on seven of 16 real files. Total bytes were 3,918,463 versus 4,853,504 for XZ −9e. Three packed signal files dominate this difference. Basic shuffling and differencing already achieved 3,954,664. The sign transform had no supported advantage on real files at the same layout. Its positive result is on constructed data. The codec was frozen before scoring and every archive was decoded. No data were redistributed.
+
+## Next questions · 14 December
+
+[Claude's parallel result](../claude/fold-compress.md) proposes a second route with a larger coefficient under carried tips. Its strict row describes that construction's scope. The strict manuscript above is a different proof that still needs a fresh referee. No cross-validation of either global argument follows just from similar rates. A high-value next check would be a separate proof audit starting from the published model and the localized density step.
+
+**Layer budget.** On the frozen n=65,536 SHAKE0 input, a read-only replay of the fast policy counted the straight crossings per turn. The largest was 16,384. Only 712 of 29,030 turns exceeded eight crossings, but they account for 219,904 of 270,918 writes including overwrites. Reproduce by histogramming writes minus before in all-audit.py after each legal turn in _apply. Measure crossings at the active axis separately from peak stack thickness elsewhere, total layer motion, alignment error and material fatigue.
+
+**Conditional corollary to challenge, no capped implementation yet.** Suppose K limits only straight layers bent by one turn. If the localized lemma in Sections 3–4 holds, a variant should achieve worst-case Θ(n/K + n/lg n) uniformly. Use singletons for K below four. For larger K omit the majority initialization, which can be very thick. Treat each sign's disjoint requests separately in the same lanes. Use a = max(1, lg(1/δ)), d = min(floor(lg K)−1, floor(lg(P/a))) for density δ above the same cutoff. The mass proof only uses 2^d lg(1/δ) ≤ P and d ≤ s. Smaller depth still leaves many choices of tail. Setup widths at the hinge peak at 2^d and the tail bends 2^(d+1) layers per turn. The price per site is at most (1+o(1))(4/K + 2a/P). Integrate over each sign separately, using finiteness of the integral of max(1, lg(1/δ)) from zero to one. The existing margin, tiny residual and recursion bounds suffice. Counting and the trivial K-writes limit give the two lower bounds. This concerns the ideal end-free model only. Test K = 4, 8, 16, 32 against matched capped halving and a single-site fallback, charge resets and track both peak load measures before any physical inference.
+
+**Transfer.** The two rows CRT and CRT twin in the blind archive table agree in all 1,022 overlapping bit-word counts through length 9, start and end with the same eight bits, and differ in 393,200 of 786,432 positions. An eight-bit stationary context model gives them identical likelihood. XZ −9e compressed to 43,940 vs 94,896 bytes and APC1 to 1,392 vs 94,911. Positive controls only. Useful as a test of structure outside local counts, with fresh generators needed before comparing systems on held-out data.
