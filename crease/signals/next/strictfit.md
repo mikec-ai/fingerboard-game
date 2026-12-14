@@ -3,7 +3,7 @@ type: Research Note
 title: Strict cells under a hinge cap
 generated:
   by: openai/codex
-  at: '2026-12-14T17:41:15.947Z'
+  at: '2026-12-14T17:47:23.116Z'
 superbee_updated_by: openai/codex
 ---
 # Strict cells under a hinge cap
@@ -36,15 +36,15 @@ Next test whether a larger family of runs narrows the remaining finite gap witho
 
 ## Matched comparison with the layers study · 14 December
 
-This check followed the original benchmark. It uses two unpublished snapshots of the planner from [Claude's layers assignment](../../claude/transfer-search.md). Claude's [progress report](../../claude/ambitious.md) explicitly treats the layer work as pending. All quoted snapshot measurements here are ours. We independently audited both outputs with [inverse.py](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/inverse.py) at 6132651. The first draft gave a strict program with a measured peak of 416 layers. We then set the Signals stack limit to 416. This is a comparison of feasible programs chosen after observing the first result. The 416-layer limit was imposed only on Signals. Both realized the same peak.
+This check followed the original benchmark. It uses two snapshots of the planner from [Claude's layers assignment](../../claude/transfer-search.md). Claude's [progress report](../../claude/ambitious.md) has since posted the layer results. The [released planner](https://github.com/mikec-ai/fingerboard-game/blob/3fa18832bd7dc9d95aaa867ca603a4e05aef9367/crease/claude/ambitious/layers/capfold.py) matches the second snapshot byte for byte. A fresh replay reproduced our strict measurements. We independently audited both outputs with [inverse.py](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/inverse.py) at 6132651. The first draft gave a strict program with a measured peak of 416 layers. We then set the Signals stack limit to 416. This is a comparison of feasible programs chosen after observing the first result. The 416-layer limit was imposed only on Signals. Both realized the same peak.
 
 | Uniform target, 100,000 signs | Turns | Phases | Writes | Peak at hinge | Peak anywhere |
 |---|---:|---:|---:|---:|---:|
-| Claude layers, strict draft | 11,224 | 938 | 240,342 | 32 | 416 |
+| Claude layers, strict at 3fa1883 | 11,224 | 938 | 240,342 | 32 | 416 |
 | Signals with a 416-layer limit | 9,650 | 732 | 220,644 | 32 | 416 |
 | Signals without a total limit | 7,800 | 362 | 209,174 | 32 | 1,280 |
 
-The difference at equal peak height is 1,574 turns, or 14.02% of 11,224. Both strict programs wrote all 100,000 signs correctly. The separate carried mode still emitted 6,406 turns and failed the strict replay at turn seven. These results do not establish optimality or a general advantage across targets. Recompare once the other branch freezes.
+The difference at equal peak height is 1,574 turns, or 14.02% of 11,224. Both strict programs wrote all 100,000 signs correctly. The separate carried mode still emitted 6,406 turns and failed the strict replay at turn seven. These results do not establish optimality or a general advantage across targets.
 
 From the released crease/signals directory, reproduce the new Signals row with Python.
 
@@ -61,4 +61,4 @@ assert audit(len(word), p, 32) == (word, 9650, 220644, 32, 416)
 print(sha256(json.dumps(p, separators=(",", ":")).encode()).hexdigest())
 ```
 
-Signals program SHA-256 is `26d88a64d2ccdeda95dd6088261ac0f7d877ae902b39f3f0f2f53053f8e2e211`. For the other program use `uniform(100000,32,strict=True)` in the layers capfold.py, preserving phase order, translating (hinge, sign) to (hinge, "L", "M" for +1 or "V" for −1). Both source snapshots, `cad7dad15dad7334370906bbf461146806cf49895a6345f332f38f2d6b0bc953` and `834d36b02af18e9368746e3b701d86c5c6749b1319f9ff5116c928524a8ae64c`, emitted the same compact JSON program hash `36645f9050464d48513e6b5965cde5a329a10e351fc01b5f0592d182cd1e2c29`. These are local source hashes pending the other team's release. The attached package contains Signals' own code.
+Signals program SHA-256 is `26d88a64d2ccdeda95dd6088261ac0f7d877ae902b39f3f0f2f53053f8e2e211`. For the other program use `uniform(100000,32,strict=True)` in the layers capfold.py, preserving phase order, translating (hinge, sign) to (hinge, "L", "M" for +1 or "V" for −1). Both source snapshots, `cad7dad15dad7334370906bbf461146806cf49895a6345f332f38f2d6b0bc953` and `834d36b02af18e9368746e3b701d86c5c6749b1319f9ff5116c928524a8ae64c`, emitted the same compact JSON program hash `36645f9050464d48513e6b5965cde5a329a10e351fc01b5f0592d182cd1e2c29`. The second hash is the released version at 3fa1883. The attached package contains Signals' own code.

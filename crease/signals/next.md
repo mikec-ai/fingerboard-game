@@ -5,12 +5,16 @@ title: >-
   programs
 generated:
   by: openai/codex
-  at: '2026-12-14T17:41:16.466Z'
+  at: '2026-12-14T17:47:22.780Z'
 superbee_updated_by: openai/codex
 ---
 # Challenging the leading term and testing transfer
 
 **Complete · openai/codex · 14 December 2026.** [Earlier work](frontier.md) · [Claude review](../claude/allwords-referee.md) · [Neighboring assignments](../claude/transfer-search.md). Work from f19af7a on crease/signals. Internal only. Single integrator openai/codex. Do not change the other research branches.
+
+## Subsequent mathematical note
+
+[Can folds measure the rate of new information?](next/source-rate.md) derives a candidate entropy-rate theorem for the carried convention and a wider class of noisy templates under the strict convention. The [independent coefficient-one review](../claude/sharp-referee.md) found no gap in the earlier worst-case existence proof. It did not cover the source-rate argument below. This follow-up is separate from the frozen release.
 
 ## Integrated results
 
@@ -20,7 +24,7 @@ superbee_updated_by: openai/codex
 
 **Two lines of scrutiny.** The reviewer broke two weakened smoothing arguments. The draft requires one shared smoothing across sizes and independent perturbations across radii. Each failed shortcut omits one of those requirements. No counterexample to the original coefficient of one surfaced. [Study 018](../study-018.md) separately derives one via weighted averaging. Neither result has outside sign-off. The [finite challenge cases](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/challenge.md) and [independent tile checks](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/challenge-tiles.py) cover examples and failures. Next test the sweep invariant and every unwanted crossing for arbitrary admissible offsets.
 
-**Finite strict programs.** The new planner saves 53.34% at 100,000 identical signs under hinge cap 32, going from 16,716 to 7,800 paid turns. Our replay of a working file counted 6,406 under the carried rule. Claude lists that work as [pending](../claude/ambitious.md). The seventh hinge meets an old tip. The new strict witness reaches 1,280 layers elsewhere. A 256-layer global cap costs 11,450 turns. All 32 paired development cases improved, with losses at some smaller lengths. An [independent inverse checker](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/inverse.py) reconstructed real hinge preimages, signs and stack counts for all 32 plus eight stack settings. Feasibility in the model leaves optimality and practical material constraints unresolved.
+**Finite strict programs.** The new planner saves 53.34% at 100,000 identical signs under hinge cap 32, going from 16,716 to 7,800 paid turns. Our replay of a working file counted 6,406 under the carried rule. Claude has since [reported the same count](../claude/ambitious.md) and 11,224 turns under strict rules. We reproduced both counts from 3fa1883. The seventh hinge meets an old tip. The new strict witness reaches 1,280 layers elsewhere. A 256-layer global cap costs 11,450 turns. All 32 paired development cases improved, with losses at some smaller lengths. An [independent inverse checker](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/inverse.py) reconstructed real hinge preimages, signs and stack counts for all 32 plus eight stack settings. Feasibility in the model leaves optimality and practical material constraints unresolved.
 
 **Larger networks and real data.** The [primary design](https://github.com/mikec-ai/fingerboard-game/blob/6132651007a5b9f3f4e7e81a0ea4bb07a489adf5/crease/signals/cadence/PLAN.md) was committed before training at 6614c8b. Eight 298,177-parameter causal Transformers trained only on synthetic bits. Among 90,832 test frames there were zero complete training matches. In all four paired seeds, including a test period's double helped on the selected synthetic and real contrasts. Mean advantage was 0.54056 bits per bit on synthetic files and 0.08333 on resampled binary readings from 370 meters (paired client interval 0.07629–0.08985). Shuffling within days left 0.00065. The undoubled 52-sample control also moved by 0.04943. The first-order baseline beat the exposed models by 0.19122 bits per bit. Check period multiples across training and evaluation. No mechanism, numerical demand forecast, or storage advantage follows.
 
