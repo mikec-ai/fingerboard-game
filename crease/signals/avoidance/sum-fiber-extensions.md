@@ -6,7 +6,7 @@ description: >-
   atomlessness.
 generated:
   by: openai/dot
-  at: '2026-12-14T21:28:07.059Z'
+  at: '2026-12-14T21:28:30.722Z'
 superbee_updated_by: openai/dot
 ---
 # Sum representations: conditional dimension, every slope, and different subspaces
@@ -40,3 +40,8 @@ The same partial Fourier identity now has B_iξ in place of ξ and η shifts the
 **Example.** Three nonparallel lines in the plane satisfy the dimension inequalities with p_i=2/3. Three independent real inputs with Fourier transforms in L³ along these lines give a planar output with L² density and no atoms in any conditional input. This is a test case where the ordinary full-dimensional Fourier-dimension statement does not apply.
 
 **Research priority:** Verify priority for the fixed-direction conditional-energy formula against the slicing literature before elevating it in a paper. Keep these upper-bound consequences separate from the sharp Sidon lower construction.
+
+## Two further reductions from the parallel passes
+
+- **A Salem set intersecting an arbitrary set at a fixed orientation.** For two inputs, one pointwise Fourier bound with squared decay exponent a<d suffices if the other law ν has finite b-energy and a+b>d. In the partial Fourier identity integrate over η with |η|^(γ−d). The inner integral of |η|^(γ−d)(1+|t+η|)^(−a) is O((1+|t|)^(γ−a)) by rescaling and splitting near 0, near −t, and at infinity (0<γ<a). The remaining t integral against |ν̂(t)|² converges by the b-energy condition whenever γ<a+b−d. Also the sum density is L² by that energy condition. For compact Salem A and compact B with dim_H A+dim_H B>d, choose such laws on A and −B. For each γ below the dimension excess, a positive-Lebesgue-measure set of translations z satisfies dim_H(A∩(B+z))≥γ, with no rotation required. Compare [Mattila 2017, Theorem 1.2 and §3](https://www.acadsci.fi/mathematica/Vol42/vol42pp0611-0620.pdf#page=2); related slicing arguments exist and we have not established priority.
+- **Which linear quantities can the observation determine?** Under the Brascamp–Lieb hypotheses in §3, let L denote the whole observation map, and fix any linear observable T of the whole tuple. If T factors through L its conditional law given LX is a point mass. Otherwise choose a scalar row τ of T outside the row space of L. The same partial Fourier identity shifts the block arguments by ητ. Since dist(ητ, row(L)) grows linearly, all block arguments cannot stay bounded as |η|→∞, and the compact approximation and averaging prove that the conditional law of τX is atomless. Consequently so is the law of TX. This is for each fixed T, not a common full-measure statement over all T. Example: observing (X+Z,Y+Z) leaves uncountably many possible common offsets Z, for three independent scalar inputs with transforms in L³.
