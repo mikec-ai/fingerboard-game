@@ -1,5 +1,9 @@
 # Can you hear a fold?
 
+## How much height does fast folding need?
+
+[Stack bounds, proof review and reproducible programs](stack/README.md). At 100,000 identical marks, the new planner uses 9,248 turns with at most 32 bends at a hinge and 256 layers anywhere. The exact threshold for arbitrary targets remains open.
+
 ## How much structure can a short test miss?
 
 [Four results and reproduction](NEXT.md) · [Hidden structure](entropy-tiles.md) · [Proof challenge](challenge.md) · [Strict programs](strictfit.md) · [Electricity prediction](cadence/README.md). The mathematics is open for review. Independent replay checks the finite programs.
