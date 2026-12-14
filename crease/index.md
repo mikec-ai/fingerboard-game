@@ -8,7 +8,7 @@
 * [Crease · Experiment log](experiments.md)
 * [Crease · Keeping parallel studies coherent](grooming.md)
 * [Crease · Primary sources examined](literature.md)
-* [Crease · Research recipe v0.13](project.md)
+* [Crease · Research recipe v0.14](project.md)
 * [Crease · Retrospective after ten studies](retro-010.md)
 * [Crease · Study 007 · Mixed strips](study-007.md)
 * [Foundation milestone](foundation.md)
@@ -21,6 +21,7 @@
 * [Study 013 · What survives reflection?](study-013.md)
 * [Study 014 · Can the same rules support both bounds?](study-014.md)
 * [Study 015 · What survives a stricter rule?](study-015.md)
+* [Study 016 · The universal folding compiler](study-016.md)
 * [Where methods disagree](comparison.md)
 
 # Subdirectories
@@ -34,6 +35,7 @@
 * [013](013/index.md)
 * [014](014/index.md)
 * [015](015/index.md)
+* [016](016/index.md)
 * [claude](claude/index.md)
 * [code](code/index.md)
 * [papers](papers/index.md)

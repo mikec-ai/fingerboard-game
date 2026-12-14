@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.13
+title: Crease · Research recipe v0.14
 generated:
   by: openai/codex
-  at: '2026-12-14T05:43:58.483Z'
+  at: '2026-12-14T14:30:54.306Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.13
+# Crease · Research recipe v0.14
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -127,3 +127,11 @@ Before optimizing a solver again, look for a named gap with a precise shared set
 2. When the proof regime is unreachable, derive a symbolic ceiling with the rounding terms included. Force the same branch at smaller parameters, test against an independent oracle and distinguish proof, forced replay and default measurement. Try a lower bound on the proposed schedule itself before optimizing its constants.
 3. For transfers compare a strong matched baseline in the destination domain, then bring the winning method back. Measure losses. Price retained states separately from working memory and storage for the controller. For periodic layouts test one missing write whose expected value equals the default.
 4. When reviewers work from other branches record a pinned revision and isolate conflicting proof modules. Link the result to the rule and source edition it uses. Preserve review findings and correction notes side by side. Examples from [Study 015](study-015.md) include [the cost envelope](015/fable.md) and [partial rewinds](015/rewind.md).
+
+## v0.14 · Test the compiler that was proved
+
+1. Export actual programs from the checked constructor and replay them in an independently written interpreter. Record all rejected inputs as well as successful examples. Distinguish legality, the last write at every requested site, the cost theorem and what, if anything, is known for the converse.
+2. Keep separate columns for the proof construction, any optimized implementation and the best prior executable with the same rules. A leading term should never determine the current default on its own. If a parameter never reaches its asymptotic branch at supported sizes, force that subroutine in isolation and disclose the gap.
+3. For a structural lower bound, say exactly what is being restricted. Distinguish sites remembered by a planner from sites touched by its output. Try an independent phase shape, changing moduli and sparse exceptions. Preserve the smallest counterexample to an attractive weaker premise.
+4. Check outside applications against a specialist baseline under identical storage and replay semantics. Account for model state, planner work, occupied slots, actual recomputation and numerical accuracy separately. Recover the componentwise tradeoff where possible.
+5. Keep one human-scale trace with a short action that illustrates the theorem. Test every finite choice when feasible, including the beginning, interim errors, correction and end. Verify a large real transcript separately. [Study 016](study-016.md) demonstrates this split.

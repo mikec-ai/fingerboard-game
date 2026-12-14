@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-14T05:43:58.053Z'
+  at: '2026-12-14T14:30:57.867Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -37,3 +37,7 @@ A solver may count straight crossings at an axis where a different implementatio
 [Independent critique](015/review.md) · [Grid responses](015/fable.md) · [Unfold rules](015/rewind.md) · [Recipe](project.md)
 
 Small forced Grid runs can emit only singleton corrections. An earlier external stack checker stopped at 58, before contact at 116. The normal Chunks width never recurses throughout the supported interface. In future runs record the triggered mechanism, supply forced smaller parameters when the real threshold is unreachable, and keep both the production-mode and forced-mode witness. We have applied this gate to the forced-width sweeps, contact counts and three- and four-level nested tests. The ISAAC and journal Theorem 1 have different model and exponent. Always bind a claim to its actual edition.
+
+## 016 · Preserve the audit boundary
+
+[Independent review](016/review.md) checked neighboring phase geometry, whether lowering the Grid coefficient was justified by the earlier referee's finite counts, the three-preparation refinement, the strict lift and the single-class construction. [Claude's final agent report](claude/grid-referee.md) supersedes the earlier in-progress status for Grid. Its scope ends at the old carried-tip argument. The updated [recipe](project.md) adds export and replay of real Lean programs, independent comparison columns, observed support versus retained state, application accounting and the small trace. Record the candidate beyond the paper as unconfirmed until its geometric reduction is audited.

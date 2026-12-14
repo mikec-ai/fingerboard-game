@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T05:45:10.236Z'
+  at: '2026-12-14T14:30:55.715Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -190,3 +190,9 @@ Next challenge the interpretation and formalize the remaining induction. The swi
 Source bd1ab9f and the external review at 232f869. The proposed optimal order for fixed motifs depends on whether both parities contain both signs. The complete tip ban leaves only the two constant parity case unresolved up to an iterated-log factor. Packet's median ratio on the frozen seven development cases was 2.342×. Separately partial rewinds allow 346 turns at 32,767, versus 439 in the other branch's window test. Exact write coverage transferred to WAVE. The matched binomial controller won the heat task by 713 calls at 1,024 steps and lost in Grid at 2^50−1.
 
 The clean archive checks passed including 138 Lean dependency reports, 65 Node tests, 8 Python tests, exercised recursion, independent full sign validation, proof widths, saved browser files and checksums. The review branch added a separate 42 dependency reports in its own build. Distribution SHA-256 ca862f6190ad0c1f60775aebafdbad7a1f34e6a655db81af374d15c723a81934. Recipe v0.13 now records the actual branch reached by each experiment. Next seek a joint transfer and grid refinement or a kernel proof for the fast periodic schedule.
+
+## 016 · The last writer
+
+[Preregistration and reproduction](study-016.md) and [source 2776b5b](https://github.com/mikec-ai/fingerboard-game/tree/2776b5b/crease/universal). Baseline bd1ab9f. Upper coefficients compare paid turns on the same integer, whole-side reset model. For a=ceil(log₂ n) treating small lengths separately, the carried-tip hand upper is now 3a²+O(a²/log a). The executable four-preparation variant gives 3.5a²+O(a^1.75). The earlier Grid coefficient was 40. Lower T_m+m/2−25 at n≥2^m−1, with stronger small-m rounding in [the review](016/review.md). Strict uniform and pleat schedules retain the 015 order gap, with a new theorem limiting repeated concentration. The [formal results](016/lean.md) include both directions of a cost decision theorem for every fixed repeating word.
+
+At 2^50−1, strict MMVV uses 2,751 vs 14,630 in 015. The independent Lean compiler uses 14,738. Earlier strict Packet at 11,287 beats adaptive carried paired at 11,945 on M. Earlier carried Grid at the proof width recovered all 139,212,613 turns. The old unsharded Set failed at 2^44−1. Reverse differentiation, periodic gradient workload, eight saves, identical gradients, 5,952 forward examples versus 10,200 with specialized binomial, with higher planning cost. See the [application](016/weighted.md) for cases that tie or lose.

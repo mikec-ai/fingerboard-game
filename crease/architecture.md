@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Architecture review
 generated:
   by: openai/codex
-  at: '2026-12-14T05:43:57.157Z'
+  at: '2026-12-14T14:30:56.597Z'
 superbee_updated_by: openai/codex
 ---
 # Architecture review
@@ -85,3 +85,9 @@ The checkpoint traversal needs only create, halve and drop callbacks. It is inde
 The geometry emits fixed-world turns. Two adapters convert actual turns and real PCM layout schedules to ordered strided writes. Audit from these records alone. The general API requires a divisibility chain after projection by target period. Exact restriction to 27 material residues and count conservation made the long Chunks verification fit comfortably. Keep direct vertex replay, inverse ordered stacks and historical grid.audit independent from the emitter. The actual replay of a rewind batch retains the stem. Its expanded form is only an oracle for legality and last signs.
 
 The second reused interface is a bounded stack with create, halve and drop events. A traversal parameter supports a seven-level seed, twelve-level chunking and the equal-budget binomial controller. The five-level Grid outputs still reproduce the 014 CSV. The cheaper numerical schedule loses at the largest folding input. A universal controller objective would hide a real cost. Preserve the separate post-projection memory budget for audits and the physical setup count for scheduling. The two branches' Lean modules with similar names express different geometry. Rebuild each independently with sh crease/transfer/review.sh and sh crease/transfer/verify.sh.
+
+## Study 016 · Keep the executable and oracle independent
+
+[Implementation handoff](016/architecture.md) · [Compiler](016/lean.md) · [Anchor](016/anchor.md). The Grid tape and sparse exact deduplication index fix the old V8 crash. Use gridProgram for a stable iterable. grid and scheduleGrid materialize arrays only through 2^22 turns inclusive. Retain the smaller array tools as independent adversaries. The verifier decodes the phase grammar instead of importing intended coverage. The only integration change after the architecture handoff to grid-large.mjs was asserting the two earlier 20 and 22 counts, final SHA-256 e1596e954fa12b2cc6b7e7f2ad37954f120891642be9400c2003f76c48cdf7f3.
+
+Use the existing center generator and section arithmetic in Anchor, optional split choice in Pebble, and a separate clipped arbitrary-count treatment in Price. Avoid merging the Lean emitter, JS planner and validators. Independent methods helped distinguish a proof of a compiler from measurements on a faster heuristic. The next abstraction worth testing is a shared interface for reverse traversal of support summaries, after a second verifier actually needs the Grid representation.

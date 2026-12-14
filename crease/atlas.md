@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T05:43:56.401Z'
+  at: '2026-12-14T14:30:54.993Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -150,6 +150,16 @@ Seek a fresh review of the signed representative argument and the exact exposed-
 
 Two mixed parities suffice to change the optimum under complete resets to Θ(log² n / log log n). With exactly one mixed parity the written order remains Θ(log² n) even banning old tips. With neither, a strict recursive construction comes within an iterated logarithm of the lower bound. The [audit](015/review.md) proves this factor is inherent to that schedule. The [separate model review](claude/models.md) also motivated a simple shifted construction when partial rewinds are allowed. These are model-specific written results supported by formal components and checked programs.
 
-### Current decision
+### Decision at the end of 015
 
 The highest-value proof task is composition of the Lean mixed block over every clipped boundary. The algorithmic task is to combine outer transfer with inner refinement, since rescheduling the present recursion cannot remove its overhead. For comparison across papers check endpoints, the unfolding rule, allowance for carried tips and visibility separately. No external priority claim or outreach.
+
+## Study 016 · The last writer
+
+[Study and release](study-016.md) · [Lean theorem](016/lean.md) · [One residue](016/anchor.md) · [Carried upper](016/price.md) · [Strict obstruction](016/alternate.md) · [Review and lower](016/review.md) · [Stress test](016/architecture.md) · [Checkpointing](016/weighted.md)
+
+The end-to-end Lean compiler and converse now settle exactly when a fixed motif admits cost o(log² n) in either whole-side complete-reset model. Both parities must contain both signs. The universal window floor gives the matching order for that branch. The hand upper on uniform or alternating targets with carried tips now has leading coefficient 3, against the lower coefficient 1/2. Neither is a claim about selecting individual layers. The strict zero-mixed case still has the iterated-log gap. A new obstruction rules out concentrating the entire suffix history on a few regular classes at a positive fraction of middle scales.
+
+### Current decision
+
+Attack the strict gap by tracking the entire touched support in reverse, counting how a dispersed support can double. Challenge the new mirror-pair lower bound and the three-preparation construction under separate review. The candidate stronger linear correction at the end of 016/review is exploratory. Formalize the paired batch before its scheduler. Preserve Packet as the uniform practical control. Do not infer priority, physical validity or an all-model result.

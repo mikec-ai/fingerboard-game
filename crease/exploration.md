@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T05:43:57.596Z'
+  at: '2026-12-14T14:30:57.190Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -85,3 +85,7 @@ Counting all the marks of one parity with a common target preserves the reflecti
 The folding traversal reproduces gradients at 1,024 nonlinear time steps, with 15 saved inputs versus 1,023 on a full tape. The matched binomial controller uses 713 fewer forward calls. Its direct substitution in Grid increases charged turns from 65,866 to 107,570 at 2^50−1. For a future weighted controller, count how long a record must live across physical period changes. A tiny independent optimal-control test should precede claims about general schedulers.
 
 A positive transfer uses the same exact ordered-write checker for fold programs and audio buffers. A missing silent sample escapes comparison with the materialized zero but fails coverage. Further work on arbitrary affine strides needs a concrete nonchain workload and a comparison with an existing dependence tool. Resist generalizing from the virtual-file demo.
+
+## 016 · Weighted checkpointing and the return to paper
+
+[Full evidence](016/weighted.md). The Monge interval optimization and the persistence argument apply to equal saved-state sizes with nonnegative advance and occupancy prices under the specified one-register rules. Variable sizes break the cut shortcut. At eight saves weighted scheduling paid for 5,952 forward examples instead of 10,200 periodic binomial, taking more steps with cheaper inputs. Planning took more than the one-run replay savings. The return experiment improves Pebble from 31,338 to 30,568 at 2^50−1, losing to Packet's 11,287. Optimizing only Pebble splits retains a logarithmic overhead. Try repeated workloads with drifting prices, charging replanning and maximum actual bytes, before adopting the method elsewhere.
