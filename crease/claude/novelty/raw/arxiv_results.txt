@@ -1,0 +1,11 @@
+== all:"folding complexity"
+  no feed: Rate exceeded.
+== all:pleat AND all:fold
+  no feed: Rate exceeded.
+== abs:"simple folds"
+  no feed: Rate exceeded.
+== all:precreasing
+== all:"mountain-valley" AND all:strip
+   2025 | The Stamp Folding Problem From a Mountain-Valley Perspective | http://arxiv.org/abs/2503.23661v4
+   2014 | Folding a Paper Strip to Minimize Thickness | http://arxiv.org/abs/1411.6371v1
+== all:"paper strip" AND all:folds AND all:"lower bound"
