@@ -9,14 +9,14 @@ const rays = process.argv[2] !== 'finite', nmax = Number(process.argv[3] ?? 6)
 const optA = [0, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 9, 10, 10, 11, 11]
 const pop = m => { let c = 0; for (; m; m &= m - 1) c++; return c }
 for (let n = 1; n <= nmax; n++) {
-  const cap = Number(process.argv[4] ?? Math.min(optA[n], 7))
+  const cap = Number(process.argv[4] ?? Math.max(1, optA[n] - 1))  // a phase as long as the model-A optimum cannot be part of anything cheaper
   const eff = new Map()                                  // good|bad -> min cost
   let phases = 0, best = { imb: -9 }, perFoldImb = 0, capOK = true
   const seen = new Set()
   const s = new Strip(n, { rays })
   ;(function grow(depth, good, bad, trail) {
     if (depth === cap) return
-    const key = s.x.slice(s.pad, s.pad + n + 2).join(',') + '|' + [...s.lay].filter(([k]) => true).sort((a, b) => a[0] - b[0]).map(([k, l]) => k + ':' + l.filter(p => p >= s.pad - 1 && p <= s.pad + n).join('.')).join(';') + '|' + good + '|' + bad + '|' + depth
+    const key = s.x.join(',') + '|' + [...s.lay].sort((a, b) => a[0] - b[0]).map(([k, l]) => l.length > 1 ? k + ':' + l.join('.') : '').join(';') + '|' + good + '|' + bad + '|' + depth
     if (seen.has(key)) return; seen.add(key)
     const hs = new Set(); for (let i = 1; i <= n; i++) if (s.straight(s.site(i))) hs.add(s.pos(i))
     for (const h of hs) {

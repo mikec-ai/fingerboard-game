@@ -1,0 +1,9 @@
+symbolic: n=1048575 wide M uniform turns=1394005 verdict=ACCEPT
+direct:   n=1048575 turns=1394005 verdict=ACCEPT (turns with an old tip at the hinge: 140630)
+symbolic: n=1048575 wide V pleat turns=1394005 verdict=ACCEPT
+direct:   n=1048575 turns=1394005 verdict=ACCEPT (turns with an old tip at the hinge: 140630)
+symbolic: n=1048575 wide M uniform mutation=hinge turns=1394005 verdict=REJECT (wrong final sign in progression 464095+0k (phase 243021))
+direct:   n=1048575 verdict=REJECT (site 464095 wrong)
+symbolic: n=1048575 wide M uniform mutation=drop turns=1394004 verdict=REJECT (wrong final sign in progression 464088+337522k (phase 243021))
+direct:   n=1048575 verdict=REJECT (site 801610 wrong)
+symbolic: n=1048575 wide M uniform mutation=sense turns=1394005 verdict=REJECT (wrong final sign in progression 801610+0k (phase 243021))

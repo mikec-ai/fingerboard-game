@@ -1,0 +1,27 @@
+{"n":67108863,"lg":26,"wide":true,"goal":{},"ok":true,"cost":6936308,"phases":1498888,"fast":5810924,"slow":1125384,"maxAP":2,"empty":0,"writes":253915836,"wrongWrites":126208474,"periods":7,"points":1911963,"genMs":691,"checkMs":6199}
+        7.00 real         7.66 user         0.21 sys
+          1842774016  maximum resident set size
+{"n":268435455,"lg":28,"wide":true,"goal":{},"ok":true,"cost":8254754,"phases":1764343,"fast":6847868,"slow":1406886,"maxAP":2,"empty":0,"writes":931281059,"wrongWrites":464758358,"periods":9,"points":2184028,"genMs":741,"checkMs":9473}
+       10.34 real        10.92 user         0.25 sys
+          2468134912  maximum resident set size
+{"n":1073741823,"lg":30,"wide":true,"goal":{},"ok":true,"cost":10507056,"phases":2002454,"fast":8818674,"slow":1688382,"maxAP":2,"empty":0,"writes":4162052054,"wrongWrites":2080024800,"periods":11,"points":2423787,"genMs":1024,"checkMs":13977}
+       15.15 real        15.97 user         0.42 sys
+          4078616576  maximum resident set size
+{"n":8589934591,"lg":33,"wide":true,"goal":{},"ok":true,"cost":13286881,"phases":2433447,"fast":11035436,"slow":2251445,"maxAP":2,"empty":0,"writes":31480456649,"wrongWrites":15739011601,"periods":14,"points":2855261,"genMs":1495,"checkMs":23760}
+       25.44 real        26.40 user         0.58 sys
+          5549473792  maximum resident set size
+{"n":68719476735,"lg":36,"wide":true,"goal":{},"ok":true,"cost":73164713,"phases":13059734,"fast":60703561,"slow":12461152,"maxAP":2,"empty":0,"writes":348821485970,"wrongWrites":174404213118,"periods":15,"points":15006357,"genMs":9868,"checkMs":237568}
+      247.79 real       254.19 user         2.97 sys
+         20173373440  maximum resident set size
+RangeError: Set maximum size exceeded
+      484.17 real       488.61 user         3.72 sys
+         31616352256  maximum resident set size
+RangeError: Set maximum size exceeded
+       12.78 real        13.22 user         0.59 sys
+          5916606464  maximum resident set size
+RangeError: Set maximum size exceeded
+       14.62 real        16.41 user         0.46 sys
+          5219008512  maximum resident set size
+RangeError: Set maximum size exceeded
+       14.00 real        15.13 user         0.39 sys
+          5499535360  maximum resident set size

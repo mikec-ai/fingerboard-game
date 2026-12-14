@@ -1,0 +1,13 @@
+{"model":"A","unfold":"reverse","n":1,"optimum":1,"optimumAllUnfold":1,"costCap":1,"searchNodes":3,"effects":2,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":2,"optimum":2,"optimumAllUnfold":2,"costCap":1,"searchNodes":5,"effects":4,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":3,"optimum":3,"optimumAllUnfold":3,"costCap":2,"searchNodes":15,"effects":10,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":4,"optimum":4,"optimumAllUnfold":4,"costCap":3,"searchNodes":33,"effects":16,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":5,"optimum":5,"optimumAllUnfold":5,"costCap":4,"searchNodes":119,"effects":34,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":6,"optimum":6,"optimumAllUnfold":6,"costCap":5,"searchNodes":261,"effects":52,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":7,"optimum":6,"optimumAllUnfold":6,"costCap":5,"searchNodes":795,"effects":106,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":8,"optimum":7,"optimumAllUnfold":7,"costCap":6,"searchNodes":1685,"effects":160,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":9,"optimum":8,"optimumAllUnfold":8,"costCap":7,"searchNodes":5943,"effects":322,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":10,"optimum":9,"optimumAllUnfold":9,"costCap":8,"searchNodes":11745,"effects":484,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":11,"optimum":9,"optimumAllUnfold":9,"costCap":8,"searchNodes":31761,"effects":970,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":12,"optimum":10,"optimumAllUnfold":10,"costCap":9,"searchNodes":62317,"effects":1456,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
+{"model":"A","unfold":"reverse","n":13,"optimum":10,"optimumAllUnfold":10,"costCap":9,"searchNodes":162253,"effects":2914,"maxCorrectMinusWrong":1,"writtenAtMost2kMinus1":true}
