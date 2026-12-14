@@ -1,0 +1,36 @@
+{"family": "uniform", "n": 100, "K": 4, "turns": 74, "lb": 57, "maxStraight": 4, "phases": 16, "writes": 224}
+{"family": "pleat", "n": 100, "K": 4, "turns": 74, "lb": 57, "maxStraight": 4, "phases": 16, "writes": 224}
+{"family": "random", "n": 100, "K": 4, "turns": 62.0, "seeds": 3, "maxStraight": 4}
+{"family": "uniform", "n": 1000, "K": 4, "turns": 536, "lb": 510, "maxStraight": 4, "phases": 22, "writes": 2042}
+{"family": "pleat", "n": 1000, "K": 4, "turns": 536, "lb": 510, "maxStraight": 4, "phases": 22, "writes": 2042}
+{"family": "random", "n": 1000, "K": 4, "turns": 592.6666666666666, "seeds": 3, "maxStraight": 4}
+{"family": "uniform", "n": 10000, "K": 4, "turns": 5052, "lb": 5014, "maxStraight": 4, "phases": 30, "writes": 20066}
+{"family": "pleat", "n": 10000, "K": 4, "turns": 5052, "lb": 5014, "maxStraight": 4, "phases": 30, "writes": 20066}
+{"family": "random", "n": 10000, "K": 4, "turns": 5653.0, "seeds": 3, "maxStraight": 4}
+{"family": "uniform", "n": 100, "K": 8, "turns": 62, "lb": 38, "maxStraight": 8, "phases": 21, "writes": 243}
+{"family": "pleat", "n": 100, "K": 8, "turns": 62, "lb": 38, "maxStraight": 8, "phases": 21, "writes": 243}
+{"family": "random", "n": 100, "K": 8, "turns": 55.333333333333336, "seeds": 3, "maxStraight": 6}
+{"family": "uniform", "n": 1000, "K": 8, "turns": 302, "lb": 269, "maxStraight": 8, "phases": 24, "writes": 2088}
+{"family": "pleat", "n": 1000, "K": 8, "turns": 302, "lb": 269, "maxStraight": 8, "phases": 24, "writes": 2088}
+{"family": "random", "n": 1000, "K": 8, "turns": 532.6666666666666, "seeds": 3, "maxStraight": 8}
+{"family": "uniform", "n": 10000, "K": 8, "turns": 2576, "lb": 2527, "maxStraight": 8, "phases": 32, "writes": 20144}
+{"family": "pleat", "n": 10000, "K": 8, "turns": 2576, "lb": 2527, "maxStraight": 8, "phases": 32, "writes": 20144}
+{"family": "random", "n": 10000, "K": 8, "turns": 4926.666666666667, "seeds": 3, "maxStraight": 8}
+{"family": "uniform", "n": 100, "K": 16, "turns": 59, "lb": 30, "maxStraight": 12, "phases": 23, "writes": 243}
+{"family": "pleat", "n": 100, "K": 16, "turns": 59, "lb": 30, "maxStraight": 12, "phases": 23, "writes": 243}
+{"family": "random", "n": 100, "K": 16, "turns": 50.333333333333336, "seeds": 3, "maxStraight": 12}
+{"family": "uniform", "n": 1000, "K": 16, "turns": 199, "lb": 152, "maxStraight": 16, "phases": 33, "writes": 2159}
+{"family": "pleat", "n": 1000, "K": 16, "turns": 199, "lb": 152, "maxStraight": 16, "phases": 33, "writes": 2159}
+{"family": "random", "n": 1000, "K": 16, "turns": 500.3333333333333, "seeds": 3, "maxStraight": 12}
+{"family": "uniform", "n": 10000, "K": 16, "turns": 1350, "lb": 1289, "maxStraight": 16, "phases": 36, "writes": 20284}
+{"family": "pleat", "n": 10000, "K": 16, "turns": 1350, "lb": 1289, "maxStraight": 16, "phases": 36, "writes": 20284}
+{"family": "random", "n": 10000, "K": 16, "turns": 4701.666666666667, "seeds": 3, "maxStraight": 16}
+{"family": "uniform", "n": 100, "K": 32, "turns": 57, "lb": 28, "maxStraight": 32, "phases": 38, "writes": 162}
+{"family": "pleat", "n": 100, "K": 32, "turns": 57, "lb": 28, "maxStraight": 32, "phases": 38, "writes": 162}
+{"family": "random", "n": 100, "K": 32, "turns": 50.333333333333336, "seeds": 3, "maxStraight": 12}
+{"family": "uniform", "n": 1000, "K": 32, "turns": 155, "lb": 96, "maxStraight": 32, "phases": 41, "writes": 2279}
+{"family": "pleat", "n": 1000, "K": 32, "turns": 155, "lb": 96, "maxStraight": 32, "phases": 41, "writes": 2279}
+{"family": "random", "n": 1000, "K": 32, "turns": 492.3333333333333, "seeds": 3, "maxStraight": 24}
+{"family": "uniform", "n": 10000, "K": 32, "turns": 762, "lb": 675, "maxStraight": 32, "phases": 52, "writes": 20524}
+{"family": "pleat", "n": 10000, "K": 32, "turns": 762, "lb": 675, "maxStraight": 32, "phases": 52, "writes": 20524}
+{"family": "random", "n": 10000, "K": 32, "turns": 4638.0, "seeds": 3, "maxStraight": 24}

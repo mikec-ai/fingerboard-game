@@ -17,3 +17,5 @@ ambitious/sorting/shuffle_min
 ambitious/sorting/shuffle_bfs
 ambitious/sorting/psmeasure
 **/__pycache__/
+ambitious/layers/phasecap
+ambitious/layers/exactK

@@ -1,0 +1,157 @@
+== 1. exhaustive K-capped tables (existing tables are reused; sh exact_all.sh N 8 --fresh recomputes) ==
+n=11 K=8: hardest F=9 (8 words e.g. MMMMMMMMMMM, MMMMMVMMMMM, MVMVMMMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 2048 of 2048 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x32 e.g. VVVMMMVVMMM
+n=12 K=2: hardest F=12 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 172 of 4096 (4.2%); mean F_K/F_inf = 1.224; easiest F=7 x648 e.g. VVVVVMMMMMMM
+n=12 K=4: hardest F=10 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 3508 of 4096 (85.6%); mean F_K/F_inf = 1.023; easiest F=5 x64 e.g. VVVMMMVVMMMM
+n=12 K=6: hardest F=10 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 4096 of 4096 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x128 e.g. VVVMMMVVMMMM
+n=12 K=8: hardest F=10 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 4096 of 4096 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x128 e.g. VVVMMMVVMMMM
+n=13 K=2: hardest F=13 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 132 of 8192 (1.6%); mean F_K/F_inf = 1.275; easiest F=7 x128 e.g. VVVVVVMMMMMMM
+n=13 K=4: hardest F=11 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 5244 of 8192 (64.0%); mean F_K/F_inf = 1.055; easiest F=5 x72 e.g. VVVVMMMVVMMMM
+n=13 K=6: hardest F=10 (8 words e.g. MMMMMMMMMMMMM, MMMMMMVMMMMMM, MVMVMVMVMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 8192 of 8192 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x16 e.g. VVMVVMMVMMVMM
+n=13 K=8: hardest F=10 (8 words e.g. MMMMMMMMMMMMM, MMMMMMVMMMMMM, MVMVMVMVMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 8192 of 8192 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x16 e.g. VVMVVMMVMMVMM
+n=14 K=2: hardest F=14 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 144 of 16384 (0.9%); mean F_K/F_inf = 1.279; easiest F=8 x1884 e.g. VVVVVVMMMMMMMM
+n=14 K=4: hardest F=12 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 9640 of 16384 (58.8%); mean F_K/F_inf = 1.058; easiest F=6 x540 e.g. VVVVMMMVVMMMMM
+n=14 K=6: hardest F=11 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 16384 of 16384 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x64 e.g. VVMVVMMVMMVMMM
+n=14 K=8: hardest F=11 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 16384 of 16384 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x64 e.g. VVMVVMMVMMVMMM
+n=15 K=2: hardest F=15 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 76 of 32768 (0.2%); mean F_K/F_inf = 1.339; easiest F=8 x256 e.g. VVVVVVVMMMMMMMM
+n=15 K=4: hardest F=12 (8 words e.g. MMMMMMMMMMMMMMM, MMMMMMMVMMMMMMM, MVMVMVMMMVMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 13912 of 32768 (42.5%); mean F_K/F_inf = 1.080; easiest F=5 x32 e.g. VVVVMMMMVVVMMMM
+n=15 K=6: hardest F=12 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 24320 of 32768 (74.2%); mean F_K/F_inf = 1.037; easiest F=5 x112 e.g. VVVVMMMMVVVMMMM
+n=15 K=8: hardest F=11 (8 words e.g. MMMMMMMMMMMMMMM, MMMMMMMVMMMMMMM, MVMVMVMMMVMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 32768 of 32768 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x16 e.g. VVMVVMMMVVMMVMM
+n=16 K=2: hardest F=16 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 136 of 65536 (0.2%); mean F_K/F_inf = 1.339; easiest F=9 x3840 e.g. VVVVVVVMMMMMMMMM
+n=16 K=4: hardest F=13 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 27176 of 65536 (41.5%); mean F_K/F_inf = 1.076; easiest F=6 x128 e.g. VVVVMMMMVVVMMMMM
+n=16 K=6: hardest F=12 (28 words e.g. MMMMMMMMMMMMMMMM, MMMMVMMMMMMMMMMM, MMMMMVMMMMMMMMMM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 47764 of 65536 (72.9%); mean F_K/F_inf = 1.036; easiest F=6 x572 e.g. VVVVMMMMVVVMMMMM
+n=16 K=8: hardest F=12 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 65536 of 65536 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x64 e.g. VVMVVMMMVVMMVMMM
+
+== K = 2 (one mirror pair per turn): F_2 against the number of antisymmetric pairs ==
+n=10: F_2 = n only for words with no antisymmetric same-parity pair: True;  min F_2 = 6 = ceil((n+1)/2) = 6;  corr(F_2, #antisym pairs) = -0.927
+n=12: F_2 = n only for words with no antisymmetric same-parity pair: True;  min F_2 = 7 = ceil((n+1)/2) = 7;  corr(F_2, #antisym pairs) = -0.890
+n=14: F_2 = n only for words with no antisymmetric same-parity pair: True;  min F_2 = 8 = ceil((n+1)/2) = 8;  corr(F_2, #antisym pairs) = -0.914
+
+== thickness cap T (crease cap off), carried:  min / mean / max, U = uniform ==
+  6 | T= 4:  4  4.625  6 U= 6 | T= 6:  4  4.500  6 U= 6 | T= 8:  4  4.500  6 U= 6 | T=12:  4  4.500  6 U= 6 | T=16:  4  4.500  6 U= 6
+  7 | T= 4:  5  5.344  7 U= 7 | T= 6:  5  5.281  7 U= 7 | T= 8:  3  4.562  6 U= 6 | T=12:  3  4.562  6 U= 6 | T=16:  3  4.562  6 U= 6
+  8 | T= 4:  6  6.188  8 U= 8 | T= 6:  5  5.922  8 U= 8 | T= 8:  4  5.141  7 U= 7 | T=12:  4  5.141  7 U= 7 | T=16:  4  5.141  7 U= 7
+  9 | T= 4:  6  6.648  9 U= 9 | T= 6:  6  6.523  9 U= 9 | T= 8:  5  5.859  8 U= 8 | T=12:  4  5.648  8 U= 8 | T=16:  4  5.648  8 U= 8
+ 10 | T= 4:  7  7.367 10 U=10 | T= 6:  6  7.160 10 U=10 | T= 8:  5  6.359  9 U= 9 | T=12:  5  6.168  9 U= 9 | T=16:  5  6.168  9 U= 9
+ 11 | T= 4:  8  8.178 11 U=11 | T= 6:  7  7.789 11 U=11 | T= 8:  6  6.973  9 U= 9 | T=12:  4  6.266  9 U= 9 | T=16:  4  6.266  9 U= 9
+ 12 | T= 4:  8  8.614 12 U=12 | T= 6:  8  8.474 12 U=12 | T= 8:  6  7.310 10 U=10 | T=12:  5  6.757 10 U=10 | T=16:  5  6.757 10 U=10
+ 13 | T= 4:  9  9.349 13 U=13 | T= 6:  8  9.103 13 U=13 | T= 8:  6  7.770 11 U=11 | T=12:  6  7.357 11 U=11 | T=16:  4  6.961 10 U=10
+ 14 | T= 4: 10 10.181 14 U=14 | T= 6:  9  9.681 14 U=14 | T= 8:  6  8.143 12 U=12 | T=12:  6  7.825 12 U=12 | T=16:  5  7.384 11 U=11
+ 15 | T= 4: 10 10.539 15 U=15 | T= 6:  9 10.296 15 U=15 | T= 8:  7  8.702 12 U=12 | T=12:  7  8.288 12 U=12 | T=16:  4  7.526 11 U=11
+ 16 | T= 4: 11 11.285 16 U=16 | T= 6: 10 10.882 16 U=16 | T= 8:  8  9.230 13 U=13 | T=12:  7  8.691 13 U=13 | T=16:  5  7.956 12 U=12
+ 17 | 
+== 2. kill tests: Lemma S, referee agreement, planted violations, bounds vs exhaustive data ==
+1. Lemma S: 800 random parallel phases behave as N copies of the single-centre phase
+2. referees agree on 1034 random legal programs (turns, writes, max layers; cap-1 rejected for 927; flipped target rejected) and on 166 illegal ones, windowed and --full
+3. 40 planted violations (flipped sense, moved hinge, dropped turn) all rejected; cap-1, strict tips, ray hinge, wrong target rejected; strict program accepted under --strict
+4. 161 exhaustive rows: game bound <= exact F_K(M^n) <= construction; pleat = uniform; F_2(M^n) = n
+5. closed-form bound <= game optimum <= planned cost of the construction (carried and strict) on a grid of (n, K)
+ALL KILL TESTS PASSED
+== 3. practical table (uniform, pleat, random), every program replayed by check.mjs with the cap ==
+family   n       K   turns   turns/n  saving  n/floor(K/2)  game-LB  maxLayers  phases
+uniform     100   4      74  0.7400    1.35        50.0       57      4      16
+pleat       100   4      74  0.7400    1.35        50.0       57      4      16
+random      100   4      62  0.6200    1.61                           4  (mean of 3 seeds)
+uniform    1000   4     536  0.5360    1.87       500.0      510      4      22
+pleat      1000   4     536  0.5360    1.87       500.0      510      4      22
+random     1000   4     593  0.5927    1.69                           4  (mean of 3 seeds)
+uniform   10000   4    5052  0.5052    1.98      5000.0     5014      4      30
+pleat     10000   4    5052  0.5052    1.98      5000.0     5014      4      30
+random    10000   4    5653  0.5653    1.77                           4  (mean of 3 seeds)
+uniform     100   8      62  0.6200    1.61        25.0       38      8      21
+pleat       100   8      62  0.6200    1.61        25.0       38      8      21
+random      100   8      55  0.5533    1.81                           6  (mean of 3 seeds)
+uniform    1000   8     302  0.3020    3.31       250.0      269      8      24
+pleat      1000   8     302  0.3020    3.31       250.0      269      8      24
+random     1000   8     533  0.5327    1.88                           8  (mean of 3 seeds)
+uniform   10000   8    2576  0.2576    3.88      2500.0     2527      8      32
+pleat     10000   8    2576  0.2576    3.88      2500.0     2527      8      32
+random    10000   8    4927  0.4927    2.03                           8  (mean of 3 seeds)
+uniform     100  16      59  0.5900    1.69        12.5       30     12      23
+pleat       100  16      59  0.5900    1.69        12.5       30     12      23
+random      100  16      50  0.5033    1.99                          12  (mean of 3 seeds)
+uniform    1000  16     199  0.1990    5.03       125.0      152     16      33
+pleat      1000  16     199  0.1990    5.03       125.0      152     16      33
+random     1000  16     500  0.5003    2.00                          12  (mean of 3 seeds)
+uniform   10000  16    1350  0.1350    7.41      1250.0     1289     16      36
+pleat     10000  16    1350  0.1350    7.41      1250.0     1289     16      36
+random    10000  16    4702  0.4702    2.13                          16  (mean of 3 seeds)
+uniform     100  32      57  0.5700    1.75         6.2       28     32      38
+pleat       100  32      57  0.5700    1.75         6.2       28     32      38
+random      100  32      50  0.5033    1.99                          12  (mean of 3 seeds)
+uniform    1000  32     155  0.1550    6.45        62.5       96     32      41
+pleat      1000  32     155  0.1550    6.45        62.5       96     32      41
+random     1000  32     492  0.4923    2.03                          24  (mean of 3 seeds)
+uniform   10000  32     762  0.0762   13.12       625.0      675     32      52
+pleat     10000  32     762  0.0762   13.12       625.0      675     32      52
+random    10000  32    4638  0.4638    2.16                          24  (mean of 3 seeds)
+all programs accepted by check.mjs with the cap enforced
+== 4. strict rule ==
+     n    K  kappa2  strict turns  turns/n  saving  n/kappa2  carried turns  maxLayers  tipContacts
+    1000   4     2        1000   1.0000    1.00       500         536        1       0   replayed --strict
+   10000   4     2        7094   0.7094    1.41      5000        5052        4       0   replayed --strict
+    1000   8     4         752   0.7520    1.33       250         302        8       0   replayed --strict
+   10000   8     4        4286   0.4286    2.33      2500        2576        8       0   replayed --strict
+    1000  16     8         547   0.5470    1.83       125         199       16       0   replayed --strict
+   10000  16     8        2816   0.2816    3.55      1250        1350       16       0   replayed --strict
+    1000  32    16         395   0.3950    2.53        62         155       32       0   replayed --strict
+   10000  32    16        2016   0.2016    4.96       625         762       32       0   replayed --strict
+== 5. arbitrary words: layer profile of the O(n/lg n) construction, majority heuristic ==
+(a) straight layers creased per turn by foldlib.universal (random word)
+     n   G  kmax   turns  turns/n  max layers in one turn   turns over 8 / 32 layers   accepted at K=32?
+  3000   4   64    2883  0.961      256     349 /    37   NO (cap exceeded: 46 straight layers > K=32)
+  3000   5   64    2828  0.943      128     232 /    12   NO (cap exceeded: 34 straight layers > K=32)
+  3000   4    2    3000  1.000        8       0 /     0   yes
+  3000   5    2    2886  0.962        8       0 /     0   yes
+ 12000   4   64   11312  0.943      912    2037 /   359   NO (cap exceeded: 40 straight layers > K=32)
+ 12000   5   64   10794  0.899      592    1515 /   171   NO (cap exceeded: 42 straight layers > K=32)
+ 12000   4    2   12000  1.000        8       0 /     0   yes
+ 12000   5    2   11371  0.948        8       0 /     0   yes
+
+(b) random words, crease cap K: capped majority heuristic (turns/n), 3 seeds, n = 4000
+  K= 2: 0.752 n
+  K= 4: 0.574 n
+  K= 8: 0.507 n
+  K=16: 0.486 n
+  K=32: 0.483 n
+
+(c) lower bounds on max_w F_K(w):  uniform-word bound n/floor(K/2) vs counting bound (n-1)/lg(4n)
+  n=1000: counting 83;  K=4: 500  K=8: 250  K=16: 125  K=32: 62  K=64: 31
+  n=100000: counting 5374;  K=4: 50000  K=8: 25000  K=16: 12500  K=32: 6250  K=64: 3125
+  n=10000000: counting 395985;  K=4: 5000000  K=8: 2500000  K=16: 1250000  K=32: 625000  K=64: 312500
+== 6. thickness: budgeted constructions and the single-phase exhaustive study ==
+uniform word, n = 4000; single folds: 4000 turns at thickness 2
+ tau | best turns  turns/n  saving | N  rho | measured peak | max layers creased | writes/n | 4n/tau (lower bd) | model 2(rho+1)(rho+1+lgN)/(rho tau) n
+    8 |     4000   1.0000    1.00 |  1   1 |      2 |    1 | 1.000 |      2000 |      4000
+   16 |     3356   0.8390    1.19 |  2   3 |     16 |    4 | 2.499 |      1000 |      3333
+   32 |     2024   0.5060    1.98 |  4   3 |     32 |    8 | 2.584 |       500 |      2000
+   64 |     1192   0.2980    3.36 |  8   3 |     64 |   16 | 2.626 |       250 |      1167
+  128 |      706   0.1765    5.67 | 16   3 |    128 |   32 | 2.644 |       125 |       667
+  256 |      458   0.1145    8.73 | 32   3 |    256 |   64 | 2.648 |        62 |       375
+  512 |      350   0.0875   11.43 | 32   6 |    448 |   64 | 2.364 |        31 |       219
+ 1024 |      302   0.0755   13.25 | 32  12 |    832 |   64 | 2.238 |        16 |       152
+
+peak thickness of group phases as measured:  (N, rho) -> peak
+  (4,1)->16  (4,3)->32  (4,8)->72  (16,1)->64  (16,3)->128  (16,8)->288
+R=16  (cap T: max sites written W by a phase with peak thickness <= T; turns; W/T; best owned-per-turn)
+  T= 2: W=  1 turns= 1 W/T=0.50 rate=1.00
+  T= 4: W=  3 turns= 2 W/T=0.75 rate=1.00
+  T= 6: W=  5 turns= 3 W/T=0.83 rate=1.00
+  T= 8: W= 11 turns= 5 W/T=1.38 rate=1.33
+  T=10: W= 17 turns= 7 W/T=1.70 rate=1.50
+  T=12: W= 23 turns= 8 W/T=1.92 rate=1.75
+  T=14: W= 27 turns= 9 W/T=1.93 rate=1.83
+  T=16: W= 27 turns= 7 W/T=1.69 rate=2.00
+  T=18: W= 29 turns= 7 W/T=1.61 rate=2.40
+  T=20: W= 31 turns= 8 W/T=1.55 rate=2.40
+  T=22: W= 31 turns= 8 W/T=1.41 rate=2.40
+  T=24: W= 31 turns= 8 W/T=1.29 rate=2.60
+  T=26: W= 31 turns= 8 W/T=1.19 rate=2.60
+  T=28: W= 31 turns= 7 W/T=1.11 rate=2.80
+  T=30: W= 31 turns= 7 W/T=1.03 rate=3.00
+  T=32: W= 31 turns= 5 W/T=0.97 rate=3.20
+  T=34: W= 33 turns= 6 W/T=0.97 rate=3.20
+  T=36: W= 33 turns= 6 W/T=0.92 rate=3.20
+  T=38: W= 33 turns= 6 W/T=0.87 rate=3.20
+  T=40: W= 33 turns= 6 W/T=0.82 rate=3.20
+ALL DONE
+exit 0

@@ -1,0 +1,6 @@
+1. Lemma S: 800 random parallel phases behave as N copies of the single-centre phase
+2. referees agree on 1034 random legal programs (turns, writes, max layers; cap-1 rejected for 927; flipped target rejected) and on 166 illegal ones, windowed and --full
+3. 40 planted violations (flipped sense, moved hinge, dropped turn) all rejected; cap-1, strict tips, ray hinge, wrong target rejected; strict program accepted under --strict
+4. 161 exhaustive rows: game bound <= exact F_K(M^n) <= construction; pleat = uniform; F_2(M^n) = n
+5. closed-form bound <= game optimum <= planned cost of the construction (carried and strict) on a grid of (n, K)
+ALL KILL TESTS PASSED

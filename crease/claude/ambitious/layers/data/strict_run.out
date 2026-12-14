@@ -1,0 +1,17 @@
+     n    K  kappa2  strict turns  turns/n  saving  n/kappa2  carried turns  maxLayers  tipContacts
+    1000   4     2         858   0.8580    1.17       500         536        4       0   replayed --strict
+   10000   4     2        7094   0.7094    1.41      5000        5052        4       0   replayed --strict
+  100000   4     2       58498   0.5850    1.71     50000       50064        4       0   replayed --strict
+ 1000000   4     2      538706   0.5387    1.86    500000      500076                    planned cost only (not replayed)
+    1000   8     4         736   0.7360    1.36       250         302        8       0   replayed --strict
+   10000   8     4        4286   0.4286    2.33      2500        2576        8       0   replayed --strict
+  100000   8     4       32404   0.3240    3.09     25000       25094        8       0   replayed --strict
+ 1000000   8     4      282554   0.2826    3.54    250000      250112                    planned cost only (not replayed)
+    1000  16     8         547   0.5470    1.83       125         199       16       0   replayed --strict
+   10000  16     8        2816   0.2816    3.55      1250        1350       16       0   replayed --strict
+  100000  16     8       18214   0.1821    5.49     12500       12624       16       0   replayed --strict
+ 1000000  16     8      149480   0.1495    6.69    125000      125148                    planned cost only (not replayed)
+    1000  32    16         395   0.3950    2.53        62         155       32       0   replayed --strict
+   10000  32    16        2016   0.2016    4.96       625         762       32       0   replayed --strict
+  100000  32    16       11224   0.1122    8.91      6250        6406       32       0   replayed --strict
+ 1000000  32    16       80446   0.0804   12.43     62500       62686                    planned cost only (not replayed)

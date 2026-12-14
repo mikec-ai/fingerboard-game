@@ -1,0 +1,84 @@
+R=12  (cap T: max sites written W by a phase with peak thickness <= T; turns; W/T; best owned-per-turn)
+  T= 2: W=  1 turns= 1 W/T=0.50 rate=1.00
+  T= 4: W=  3 turns= 2 W/T=0.75 rate=1.00
+  T= 6: W=  5 turns= 3 W/T=0.83 rate=1.00
+  T= 8: W= 11 turns= 5 W/T=1.38 rate=1.33
+  T=10: W= 17 turns= 7 W/T=1.70 rate=1.50
+  T=12: W= 19 turns= 7 W/T=1.58 rate=1.75
+  T=14: W= 21 turns= 6 W/T=1.50 rate=1.83
+  T=16: W= 23 turns= 7 W/T=1.44 rate=2.00
+  T=18: W= 23 turns= 7 W/T=1.28 rate=2.00
+  T=20: W= 23 turns= 7 W/T=1.15 rate=2.00
+  T=22: W= 23 turns= 7 W/T=1.05 rate=2.20
+  T=24: W= 23 turns= 5 W/T=0.96 rate=2.40
+  T=26: W= 25 turns= 5 W/T=0.96 rate=2.60
+  T=28: W= 25 turns= 5 W/T=0.89 rate=2.60
+  T=30: W= 25 turns= 5 W/T=0.83 rate=2.60
+  T=32: W= 25 turns= 5 W/T=0.78 rate=2.60
+  T=34: W= 25 turns= 5 W/T=0.74 rate=2.60
+  T=36: W= 25 turns= 5 W/T=0.69 rate=2.60
+  T=38: W= 25 turns= 5 W/T=0.66 rate=2.60
+  T=40: W= 25 turns= 5 W/T=0.62 rate=2.60
+R=18  (cap T: max sites written W by a phase with peak thickness <= T; turns; W/T; best owned-per-turn)
+  T= 2: W=  1 turns= 1 W/T=0.50 rate=1.00
+  T= 4: W=  3 turns= 2 W/T=0.75 rate=1.00
+  T= 6: W=  5 turns= 3 W/T=0.83 rate=1.00
+  T= 8: W= 11 turns= 5 W/T=1.38 rate=1.33
+  T=10: W= 17 turns= 7 W/T=1.70 rate=1.50
+  T=12: W= 25 turns= 9 W/T=2.08 rate=1.75
+  T=14: W= 29 turns=10 W/T=2.07 rate=1.83
+  T=16: W= 31 turns= 9 W/T=1.94 rate=2.00
+  T=18: W= 31 turns= 8 W/T=1.72 rate=2.40
+  T=20: W= 35 turns= 9 W/T=1.75 rate=2.60
+  T=22: W= 35 turns= 9 W/T=1.59 rate=2.60
+  T=24: W= 35 turns= 8 W/T=1.46 rate=2.67
+  T=26: W= 35 turns= 8 W/T=1.35 rate=2.67
+  T=28: W= 35 turns= 8 W/T=1.25 rate=2.80
+  T=30: W= 35 turns= 8 W/T=1.17 rate=3.00
+  T=32: W= 35 turns= 7 W/T=1.09 rate=3.20
+  T=34: W= 35 turns= 7 W/T=1.03 rate=3.20
+  T=36: W= 35 turns= 6 W/T=0.97 rate=3.20
+  T=38: W= 37 turns= 6 W/T=0.97 rate=3.20
+  T=40: W= 37 turns= 6 W/T=0.93 rate=3.20
+R=24  (cap T: max sites written W by a phase with peak thickness <= T; turns; W/T; best owned-per-turn)
+  T= 2: W=  1 turns= 1 W/T=0.50 rate=1.00
+  T= 4: W=  3 turns= 2 W/T=0.75 rate=1.00
+  T= 6: W=  5 turns= 3 W/T=0.83 rate=1.00
+  T= 8: W= 11 turns= 5 W/T=1.38 rate=1.33
+  T=10: W= 17 turns= 7 W/T=1.70 rate=1.50
+  T=12: W= 27 turns=10 W/T=2.25 rate=1.75
+  T=14: W= 33 turns=11 W/T=2.36 rate=1.83
+  T=16: W= 37 turns=11 W/T=2.31 rate=2.00
+  T=18: W= 41 turns=10 W/T=2.28 rate=2.40
+  T=20: W= 43 turns=10 W/T=2.15 rate=2.60
+  T=22: W= 43 turns=10 W/T=1.95 rate=2.67
+  T=24: W= 43 turns= 9 W/T=1.79 rate=2.86
+  T=26: W= 45 turns= 8 W/T=1.73 rate=3.17
+  T=28: W= 47 turns= 9 W/T=1.68 rate=3.17
+  T=30: W= 47 turns= 9 W/T=1.57 rate=3.17
+  T=32: W= 47 turns= 9 W/T=1.47 rate=3.33
+  T=34: W= 47 turns= 9 W/T=1.38 rate=3.33
+  T=36: W= 47 turns= 9 W/T=1.31 rate=3.33
+  T=38: W= 47 turns= 9 W/T=1.24 rate=3.50
+  T=40: W= 47 turns= 9 W/T=1.18 rate=3.50
+R=28  (cap T: max sites written W by a phase with peak thickness <= T; turns; W/T; best owned-per-turn)
+  T= 2: W=  1 turns= 1 W/T=0.50 rate=1.00
+  T= 4: W=  3 turns= 2 W/T=0.75 rate=1.00
+  T= 6: W=  5 turns= 3 W/T=0.83 rate=1.00
+  T= 8: W= 11 turns= 5 W/T=1.38 rate=1.33
+  T=10: W= 17 turns= 7 W/T=1.70 rate=1.50
+  T=12: W= 27 turns=10 W/T=2.25 rate=1.75
+  T=14: W= 37 turns=13 W/T=2.64 rate=1.83
+  T=16: W= 43 turns=11 W/T=2.69 rate=2.00
+  T=18: W= 45 turns=11 W/T=2.50 rate=2.40
+  T=20: W= 47 turns=11 W/T=2.35 rate=2.60
+  T=22: W= 51 turns=12 W/T=2.32 rate=2.67
+  T=24: W= 51 turns=11 W/T=2.12 rate=2.86
+  T=26: W= 51 turns=11 W/T=1.96 rate=3.17
+  T=28: W= 51 turns= 9 W/T=1.82 rate=3.33
+  T=30: W= 53 turns= 8 W/T=1.77 rate=3.50
+  T=32: W= 55 turns= 9 W/T=1.72 rate=3.67
+  T=34: W= 55 turns= 9 W/T=1.62 rate=3.67
+  T=36: W= 55 turns= 9 W/T=1.53 rate=3.67
+  T=38: W= 55 turns= 9 W/T=1.45 rate=3.67
+  T=40: W= 55 turns= 9 W/T=1.38 rate=3.83

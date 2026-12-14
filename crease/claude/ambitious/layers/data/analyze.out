@@ -1,0 +1,91 @@
+
+== carried: min / mean / max of F_K over all 2^n words; U = F_K(M^n) ==
+  n | K=  2: min  mean  max   U | K=  4: min  mean  max   U | K=  6: min  mean  max   U | K=  8: min  mean  max   U | K=inf: min  mean  max   U
+  4 |         3  3.250   4   4 |         3  3.250   4   4 |         3  3.250   4   4 |         3  3.250   4   4 |         3  3.250   4   4
+  5 |         3  3.875   5   5 |         3  3.875   5   5 |         3  3.875   5   5 |         3  3.875   5   5 |         3  3.875   5   5
+  6 |         4  4.500   6   6 |         4  4.500   6   6 |         4  4.500   6   6 |         4  4.500   6   6 |         4  4.500   6   6
+  7 |         4  5.156   7   7 |         3  4.562   6   6 |         3  4.562   6   6 |         3  4.562   6   6 |         3  4.562   6   6
+  8 |         5  5.781   8   8 |         4  5.141   7   7 |         4  5.141   7   7 |         4  5.141   7   7 |         4  5.141   7   7
+  9 |         5  6.398   9   9 |         4  5.648   8   8 |         4  5.648   8   8 |         4  5.648   8   8 |         4  5.648   8   8
+ 10 |         6  6.969  10  10 |         5  6.168   9   9 |         5  6.168   9   9 |         5  6.168   9   9 |         5  6.168   9   9
+ 11 |         6  7.609  11  11 |         4  6.414   9   9 |         4  6.266   9   9 |         4  6.266   9   9 |         4  6.266   9   9
+ 12 |         7  8.234  12  12 |         5  6.900  10  10 |         5  6.757  10  10 |         5  6.757  10  10 |         5  6.757  10  10
+ 13 |         7  8.819  13  13 |         5  7.321  11  11 |         4  6.961  10  10 |         4  6.961  10  10 |         4  6.961  10  10
+ 14 |         8  9.407  14  14 |         6  7.796  12  12 |         5  7.384  11  11 |         5  7.384  11  11 |         5  7.384  11  11
+ 15 |         8 10.009  15  15 |         5  8.102  12  12 |         5  7.784  12  12 |         4  7.526  11  11 |         4  7.526  11  11
+ 16 |         9 10.607  16  16 |         6  8.541  13  13 |         6  8.227  12  12 |         5  7.956  12  12 |         5  7.956  12  12
+ 17 |         9 11.206  17  17 |         6  8.947  14  14 |                          |                          |                         
+
+== strict: min / mean / max of F_K over all 2^n words; U = F_K(M^n) ==
+  n | K=  2: min  mean  max   U | K=  4: min  mean  max   U | K=  6: min  mean  max   U | K=  8: min  mean  max   U | K=inf: min  mean  max   U
+  4 |         3  3.250   4   4 |         3  3.250   4   4 |         3  3.250   4   4 |         3  3.250   4   4 |         3  3.250   4   4
+  5 |         4  4.125   5   5 |         4  4.125   5   5 |         4  4.125   5   5 |         4  4.125   5   5 |         4  4.125   5   5
+  6 |         4  4.625   6   6 |         4  4.625   6   6 |         4  4.625   6   6 |         4  4.625   6   6 |         4  4.625   6   6
+  7 |         5  5.281   7   7 |         3  4.625   6   6 |         3  4.625   6   6 |         3  4.625   6   6 |         3  4.625   6   6
+  8 |         6  6.156   8   8 |         4  5.203   7   7 |         4  5.203   7   7 |         4  5.203   7   7 |         4  5.203   7   7
+  9 |         6  6.641   9   9 |         5  5.859   8   8 |         5  5.859   8   8 |         5  5.859   8   8 |         5  5.859   8   8
+ 10 |         7  7.328  10  10 |         5  6.414   9   9 |         5  6.414   9   9 |         5  6.414   9   9 |         5  6.414   9   9
+ 11 |         7  8.102  11  11 |         6  6.990   9   9 |         6  6.990   9   9 |         6  6.990   9   9 |         6  6.990   9   9
+ 12 |         8  8.560  12  12 |         6  7.385  10  10 |         6  7.385  10  10 |         6  7.385  10  10 |         6  7.385  10  10
+ 13 |         9  9.294  13  13 |         6  7.788  11  11 |         6  7.788  11  11 |         6  7.788  11  11 |         6  7.788  11  11
+ 14 |         9 10.018  14  14 |         6  8.174  12  12 |         6  8.174  12  12 |         6  8.174  12  12 |         6  8.174  12  12
+ 15 |         9 10.434  15  15 |         7  8.620  12  12 |         7  8.608  12  12 |         4  7.902  11  11 |         4  7.902  11  11
+ 16 |        10 11.121  16  16 |         8  9.150  13  13 |         7  9.088  13  13 |         5  8.265  12  12 |         5  8.265  12  12
+ 17 |                          |                          |                          |                          |                         
+
+== carried: who is hardest, who gains, who loses nothing ==
+n= 8 K=2: hardest F=8 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 92 of 256 (35.9%); mean F_K/F_inf = 1.129; easiest F=5 x96 e.g. VVVMMMMM
+n= 8 K=4: hardest F=7 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 256 of 256 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x32 e.g. VVMMVMMM
+n= 8 K=6: hardest F=7 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 256 of 256 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x32 e.g. VVMMVMMM
+n= 8 K=8: hardest F=7 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 256 of 256 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x32 e.g. VVMMVMMM
+n= 9 K=2: hardest F=9 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 128 of 512 (25.0%); mean F_K/F_inf = 1.139; easiest F=5 x32 e.g. VVVVMMMMM
+n= 9 K=4: hardest F=8 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 512 of 512 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x24 e.g. VVVMMVMMM
+n= 9 K=6: hardest F=8 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 512 of 512 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x24 e.g. VVVMMVMMM
+n= 9 K=8: hardest F=8 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 512 of 512 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x24 e.g. VVVMMVMMM
+n=10 K=2: hardest F=10 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 204 of 1024 (19.9%); mean F_K/F_inf = 1.132; easiest F=6 x304 e.g. VVVVMMMMMM
+n=10 K=4: hardest F=9 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 1024 of 1024 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x148 e.g. VVVMMVMMMM
+n=10 K=6: hardest F=9 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 1024 of 1024 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x148 e.g. VVVMMVMMMM
+n=10 K=8: hardest F=9 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 1024 of 1024 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x148 e.g. VVVMMVMMMM
+n=11 K=2: hardest F=11 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 152 of 2048 (7.4%); mean F_K/F_inf = 1.224; easiest F=6 x64 e.g. VVVVVMMMMMM
+n=11 K=4: hardest F=9 (8 words e.g. MMMMMMMMMMM, MMMMMVMMMMM, MVMVMMMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 1744 of 2048 (85.2%); mean F_K/F_inf = 1.027; easiest F=4 x16 e.g. VVVMMMVVMMM
+n=11 K=6: hardest F=9 (8 words e.g. MMMMMMMMMMM, MMMMMVMMMMM, MVMVMMMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 2048 of 2048 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x32 e.g. VVVMMMVVMMM
+n=11 K=8: hardest F=9 (8 words e.g. MMMMMMMMMMM, MMMMMVMMMMM, MVMVMMMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 2048 of 2048 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x32 e.g. VVVMMMVVMMM
+n=12 K=2: hardest F=12 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 172 of 4096 (4.2%); mean F_K/F_inf = 1.224; easiest F=7 x648 e.g. VVVVVMMMMMMM
+n=12 K=4: hardest F=10 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 3508 of 4096 (85.6%); mean F_K/F_inf = 1.023; easiest F=5 x64 e.g. VVVMMMVVMMMM
+n=12 K=6: hardest F=10 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 4096 of 4096 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x128 e.g. VVVMMMVVMMMM
+n=12 K=8: hardest F=10 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 4096 of 4096 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x128 e.g. VVVMMMVVMMMM
+n=13 K=2: hardest F=13 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 132 of 8192 (1.6%); mean F_K/F_inf = 1.275; easiest F=7 x128 e.g. VVVVVVMMMMMMM
+n=13 K=4: hardest F=11 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 5244 of 8192 (64.0%); mean F_K/F_inf = 1.055; easiest F=5 x72 e.g. VVVVMMMVVMMMM
+n=13 K=6: hardest F=10 (8 words e.g. MMMMMMMMMMMMM, MMMMMMVMMMMMM, MVMVMVMVMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 8192 of 8192 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x16 e.g. VVMVVMMVMMVMM
+n=13 K=8: hardest F=10 (8 words e.g. MMMMMMMMMMMMM, MMMMMMVMMMMMM, MVMVMVMVMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 8192 of 8192 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x16 e.g. VVMVVMMVMMVMM
+n=14 K=2: hardest F=14 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 144 of 16384 (0.9%); mean F_K/F_inf = 1.279; easiest F=8 x1884 e.g. VVVVVVMMMMMMMM
+n=14 K=4: hardest F=12 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 9640 of 16384 (58.8%); mean F_K/F_inf = 1.058; easiest F=6 x540 e.g. VVVVMMMVVMMMMM
+n=14 K=6: hardest F=11 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 16384 of 16384 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x64 e.g. VVMVVMMVMMVMMM
+n=14 K=8: hardest F=11 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 16384 of 16384 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x64 e.g. VVMVVMMVMMVMMM
+n=15 K=2: hardest F=15 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 76 of 32768 (0.2%); mean F_K/F_inf = 1.339; easiest F=8 x256 e.g. VVVVVVVMMMMMMMM
+n=15 K=4: hardest F=12 (8 words e.g. MMMMMMMMMMMMMMM, MMMMMMMVMMMMMMM, MVMVMVMMMVMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 13912 of 32768 (42.5%); mean F_K/F_inf = 1.080; easiest F=5 x32 e.g. VVVVMMMMVVVMMMM
+n=15 K=6: hardest F=12 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 24320 of 32768 (74.2%); mean F_K/F_inf = 1.037; easiest F=5 x112 e.g. VVVVMMMMVVVMMMM
+n=15 K=8: hardest F=11 (8 words e.g. MMMMMMMMMMMMMMM, MMMMMMMVMMMMMMM, MVMVMVMMMVMVMVM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 32768 of 32768 (100.0%); mean F_K/F_inf = 1.000; easiest F=4 x16 e.g. VVMVVMMMVVMMVMM
+n=16 K=2: hardest F=16 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 4; words with F_K = F_inf (cap costs nothing): 136 of 65536 (0.2%); mean F_K/F_inf = 1.339; easiest F=9 x3840 e.g. VVVVVVVMMMMMMMMM
+n=16 K=4: hardest F=13 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 27176 of 65536 (41.5%); mean F_K/F_inf = 1.076; easiest F=6 x128 e.g. VVVVMMMMVVVMMMMM
+n=16 K=6: hardest F=12 (28 words e.g. MMMMMMMMMMMMMMMM, MMMMVMMMMMMMMMMM, MMMMMVMMMMMMMMMM); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 47764 of 65536 (72.9%); mean F_K/F_inf = 1.036; easiest F=6 x572 e.g. VVVVMMMMVVVMMMMM
+n=16 K=8: hardest F=12 (exactly uniform+pleat classes); words with F_K = n (no gain over single folds): 0; words with F_K = F_inf (cap costs nothing): 65536 of 65536 (100.0%); mean F_K/F_inf = 1.000; easiest F=5 x64 e.g. VVMVVMMMVVMMVMMM
+
+== K = 2 (one mirror pair per turn): F_2 against the number of antisymmetric pairs ==
+n=10: F_2 = n only for words with no antisymmetric same-parity pair: True;  min F_2 = 6 = ceil((n+1)/2) = 6;  corr(F_2, #antisym pairs) = -0.927
+n=12: F_2 = n only for words with no antisymmetric same-parity pair: True;  min F_2 = 7 = ceil((n+1)/2) = 7;  corr(F_2, #antisym pairs) = -0.890
+n=14: F_2 = n only for words with no antisymmetric same-parity pair: True;  min F_2 = 8 = ceil((n+1)/2) = 8;  corr(F_2, #antisym pairs) = -0.914
+
+== thickness cap T (crease cap off), carried:  min / mean / max, U = uniform ==
+  6 | T= 4:  4  4.625  6 U= 6 | T= 6:  4  4.500  6 U= 6 | T= 8:  4  4.500  6 U= 6 | T=12:  4  4.500  6 U= 6 | T=16:  4  4.500  6 U= 6
+  7 | T= 4:  5  5.344  7 U= 7 | T= 6:  5  5.281  7 U= 7 | T= 8:  3  4.562  6 U= 6 | T=12:  3  4.562  6 U= 6 | T=16:  3  4.562  6 U= 6
+  8 | T= 4:  6  6.188  8 U= 8 | T= 6:  5  5.922  8 U= 8 | T= 8:  4  5.141  7 U= 7 | T=12:  4  5.141  7 U= 7 | T=16:  4  5.141  7 U= 7
+  9 | T= 4:  6  6.648  9 U= 9 | T= 6:  6  6.523  9 U= 9 | T= 8:  5  5.859  8 U= 8 | T=12:  4  5.648  8 U= 8 | T=16:  4  5.648  8 U= 8
+ 10 | T= 4:  7  7.367 10 U=10 | T= 6:  6  7.160 10 U=10 | T= 8:  5  6.359  9 U= 9 | T=12:  5  6.168  9 U= 9 | T=16:  5  6.168  9 U= 9
+ 11 | T= 4:  8  8.178 11 U=11 | T= 6:  7  7.789 11 U=11 | T= 8:  6  6.973  9 U= 9 | T=12:  4  6.266  9 U= 9 | T=16:  4  6.266  9 U= 9
+ 12 | T= 4:  8  8.614 12 U=12 | T= 6:  8  8.474 12 U=12 | T= 8:  6  7.310 10 U=10 | T=12:  5  6.757 10 U=10 | T=16:  5  6.757 10 U=10
+ 13 | T= 4:  9  9.349 13 U=13 | T= 6:  8  9.103 13 U=13 | T= 8:  6  7.770 11 U=11 | T=12:  6  7.357 11 U=11 | T=16:  4  6.961 10 U=10
+ 14 | T= 4: 10 10.181 14 U=14 | T= 6:  9  9.681 14 U=14 | T= 8:  6  8.143 12 U=12 | T=12:  6  7.825 12 U=12 | T=16:  5  7.384 11 U=11
+ 15 | T= 4: 10 10.539 15 U=15 | T= 6:  9 10.296 15 U=15 | T= 8:  7  8.702 12 U=12 | T=12:  7  8.288 12 U=12 | T=16:  4  7.526 11 U=11
+ 16 | T= 4: 11 11.285 16 U=16 | T= 6: 10 10.882 16 U=16 | T= 8:  8  9.230 13 U=13 | T=12:  7  8.691 13 U=13 | T=16:  5  7.956 12 U=12
+ 17 | 

@@ -1,0 +1,22 @@
+(a) straight layers creased per turn by foldlib.universal (random word)
+     n   G  kmax   turns  turns/n  max layers in one turn   turns over 8 / 32 layers   accepted at K=32?
+  3000   4   64    2883  0.961      256     349 /    37   NO (cap exceeded: 46 straight layers > K=32)
+  3000   5   64    2828  0.943      128     232 /    12   NO (cap exceeded: 34 straight layers > K=32)
+  3000   4    2    3000  1.000        8       0 /     0   yes
+  3000   5    2    2886  0.962        8       0 /     0   yes
+ 12000   4   64   11312  0.943      912    2037 /   359   NO (cap exceeded: 40 straight layers > K=32)
+ 12000   5   64   10794  0.899      592    1515 /   171   NO (cap exceeded: 42 straight layers > K=32)
+ 12000   4    2   12000  1.000        8       0 /     0   yes
+ 12000   5    2   11371  0.948        8       0 /     0   yes
+
+(b) random words, crease cap K: capped majority heuristic (turns/n), 3 seeds, n = 4000
+  K= 2: 0.752 n
+  K= 4: 0.574 n
+  K= 8: 0.507 n
+  K=16: 0.486 n
+  K=32: 0.483 n
+
+(c) lower bounds on max_w F_K(w):  uniform-word bound n/floor(K/2) vs counting bound (n-1)/lg(4n)
+  n=1000: counting 83;  K=4: 500  K=8: 250  K=16: 125  K=32: 62  K=64: 31
+  n=100000: counting 5374;  K=4: 50000  K=8: 25000  K=16: 12500  K=32: 6250  K=64: 3125
+  n=10000000: counting 395985;  K=4: 5000000  K=8: 2500000  K=16: 1250000  K=32: 625000  K=64: 312500
