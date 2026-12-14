@@ -1,0 +1,29 @@
+Running arity.py
+net factor for 5 samples: 59049/65536, for 4: 6561/4096
+204228 nonconstant label triples checked by rotation classes
+Running challenge.py
+(0, 1, 2) eps=1/6 original minimum=1/6 at (0, 1, 3)
+  23760 shifts, 3 classes, minimum=95/504 > 661/3960, shift=0, translated row=(0, 156, 504)
+No padding: exact AP at shift 152, translated row=(0, 156, 312)
+One-sided: minimum=83/504 < 1/6 at row=(0, 168, 504)
+(0, 1, 4) eps=1/4 original minimum=15/44 at (2, 39, 90)
+  32000 shifts, 3 classes, minimum=67/176 > 801/3200, shift=0, translated row=(0, 156, 352)
+(0, 1, 3, 5, 7) eps=3/4 original minimum=47/49 at (0, 0, 41, 137, 139)
+  32400 shifts, 3 classes, minimum=195/196 > 1201/1600, shift=0, translated row=(0, 0, 156, 548, 548)
+Running checks.py
+templates, zero margin, touching 16282 15395 3475
+nonconstant terms, union factors at 15 and 14 15624 14348907/16777216 4782969/4194304
+Running convex.py
+|B|=41, residual vectors=68920, weights=[9872, 1101, 9525]/10007
+factor=64, digits=[0, 9199, 315819, 338027, 548335, 561344], M=1355207, translation classes=6
+padding removed, M=570543, shift=9199, exact AP=[0, 9199, 18398]
+padding removed, M=567848, shift=6504, irrational hit=[0, 6504, 15703]
+Running fixture.py
+Counter({'unwrapped': 63744, 'mixed': 1536, 'wrapped': 256})
+Running fourier.py
+Shared shifts, depth 5: 1024 choices. Modulus zero at 4^k, above 0.68 at 2*4^k for 0<=k<4.
+Running selection.py
+{'greedy_gain': 14277, 'grid_gate': 9825, 'multisite': 15079, 'nonempty': 93270, 'rich4': 15093, 'rich8': 66, 'rich_gain': 775, 'rich_multi': 778, 'sets': 8275, 'short_mod_failure': 28, 'tests': 99300}
+{'gain': ((0, 1, 2, 3, 4, 5, 6, 7), 1, 4, 2, (1, 2, 3, 4, 5, 6), (1, 5), 1), 'short': ((0, 2, 4, 7, 9, 11, 14, 16), 2, 4, 2, (2, 4, 7, 9, 11, 14), (2, 11))}
+structured 256 224 3 8
+Finite tests only. Pass --mathlib PATH for the Lean build.
