@@ -1,0 +1,45 @@
+381 of 381 lengths in [511,2^50]: referee planner and Codex compiler emit identical phase multisets, stages in order
+cost at n=2^j-1 (turns, centers, stages, turns/log2(n+1)^2, turns/n):
+  j= 9 turns=     511 centers=     0 stages= 0 ratio=    6.3 turns/n=1
+  j=10 turns=    4310 centers=   469 stages= 2 ratio=   43.1 turns/n=4.21
+  j=11 turns=    8974 centers=   926 stages= 3 ratio=   74.2 turns/n=4.38
+  j=12 turns=   15652 centers=  1601 stages= 5 ratio=  108.7 turns/n=3.82
+  j=13 turns=   21020 centers=  1752 stages= 6 ratio=  124.4 turns/n=2.57
+  j=14 turns=   30022 centers=  2324 stages= 7 ratio=  153.2 turns/n=1.83
+  j=15 turns=   37099 centers=  2449 stages= 9 ratio=  164.9 turns/n=1.13
+  j=16 turns=   53265 centers=  3330 stages=10 ratio=  208.1 turns/n=0.813
+  j=17 turns=   56916 centers=  3096 stages=12 ratio=  196.9 turns/n=0.434
+  j=18 turns=   80093 centers=  4245 stages=13 ratio=  247.2 turns/n=0.306
+  j=19 turns=   92800 centers=  4565 stages=15 ratio=  257.1 turns/n=0.177
+  j=20 turns=   96621 centers=  4514 stages=16 ratio=  241.6 turns/n=0.0921
+  j=21 turns=  129078 centers=  5832 stages=18 ratio=  292.7 turns/n=0.0615
+  j=22 turns=  127951 centers=  5158 stages=19 ratio=  264.4 turns/n=0.0305
+  j=23 turns=  172978 centers=  6705 stages=20 ratio=  327.0 turns/n=0.0206
+  j=24 turns=  164631 centers=  5878 stages=22 ratio=  285.8 turns/n=0.00981
+  j=25 turns=  217638 centers=  7563 stages=23 ratio=  348.2 turns/n=0.00649
+  j=26 turns=  203556 centers=  6404 stages=25 ratio=  301.1 turns/n=0.00303
+  j=27 turns=  275223 centers=  8624 stages=26 ratio=  377.5 turns/n=0.00205
+  j=28 turns=  293850 centers=  9199 stages=28 ratio=  374.8 turns/n=0.00109
+  j=29 turns=  272608 centers=  7927 stages=29 ratio=  324.1 turns/n=0.000508
+  j=30 turns=  358619 centers= 10063 stages=30 ratio=  398.5 turns/n=0.000334
+  j=31 turns=  324321 centers=  8589 stages=32 ratio=  337.5 turns/n=0.000151
+  j=32 turns=  422295 centers= 10930 stages=33 ratio=  412.4 turns/n=9.83e-05
+  j=33 turns=  381969 centers=  9278 stages=35 ratio=  350.8 turns/n=4.45e-05
+  j=34 turns=  501028 centers= 11960 stages=36 ratio=  433.4 turns/n=2.92e-05
+  j=35 turns=  520890 centers= 11952 stages=38 ratio=  425.2 turns/n=1.52e-05
+  j=36 turns=  472792 centers= 10788 stages=39 ratio=  364.8 turns/n=6.88e-06
+  j=37 turns=  611567 centers= 13559 stages=41 ratio=  446.7 turns/n=4.45e-06
+  j=38 turns=  538459 centers= 11336 stages=42 ratio=  372.9 turns/n=1.96e-06
+  j=39 turns=  693425 centers= 14301 stages=43 ratio=  455.9 turns/n=1.26e-06
+  j=40 turns=  612953 centers= 12043 stages=45 ratio=  383.1 turns/n=5.57e-07
+  j=41 turns=  793794 centers= 15304 stages=46 ratio=  472.2 turns/n=3.61e-07
+  j=42 turns=  689568 centers= 12705 stages=48 ratio=  390.9 turns/n=1.57e-07
+  j=43 turns=  887237 centers= 16216 stages=49 ratio=  479.8 turns/n=1.01e-07
+  j=44 turns=  928535 centers= 16542 stages=51 ratio=  479.6 turns/n=5.28e-08
+  j=45 turns=  805505 centers= 14118 stages=52 ratio=  397.8 turns/n=2.29e-08
+  j=46 turns= 1032340 centers= 17805 stages=54 ratio=  487.9 turns/n=1.47e-08
+  j=47 turns=  895202 centers= 14757 stages=55 ratio=  405.3 turns/n=6.36e-09
+  j=48 turns= 1152063 centers= 18669 stages=56 ratio=  500.0 turns/n=4.09e-09
+  j=49 turns=  988816 centers= 15468 stages=58 ratio=  411.8 turns/n=1.76e-09
+  j=50 turns= 1263330 centers= 19522 stages=59 ratio=  505.3 turns/n=1.12e-09
+largest turns/log2(n+1)^2 over all tested lengths: (1106693796905054, 1263381, 19529, 59) 505.85453765319244

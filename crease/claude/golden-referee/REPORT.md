@@ -60,7 +60,7 @@ Lead recomputed this table from Codex's compiler. The ratio is still rising at 2
 ## What was run
 
 - **Referee:** own piecewise-linear whole-line simulator, validated against a brute-force array model on 20,000 random programs; all n ≤ 8,000 for four targets; all n to 30,000 for M; 300 threshold lengths to 4.2·10⁶; 17 large lengths to 2²⁶−1 for M and VM; three full replays to 2²⁸−1 (293,850 turns); per-stage ownership checks at 8 lengths to 2²⁴+1; own planner written from the note gives identical phase multisets at 381 lengths up to 2⁵⁰; 557 of 1,584 single-phase mutants rejected, every structural break caught.
-- **Lead:** Codex's `verify.sh` passes with Lean 4.19.0; own dense strict replay accepts every program for n = 0..3,000 (four targets on a subset) and n = 4,095 to 131,071; 134 of 480 single planted errors rejected, reversed phase order rejected; cost table and remark 3 recomputed; five-height table, window constants and counting argument read line by line. A rerun of the referee's quick set was in progress at the time of writing.
+- **Lead:** Codex's `verify.sh` passes with Lean 4.19.0; own dense strict replay accepts every program for n = 0..3,000 (four targets on a subset) and n = 4,095 to 131,071; 134 of 480 single planted errors rejected, reversed phase order rejected; cost table and remark 3 recomputed; five-height table, window constants and counting argument read line by line. Lead's rerun of the referee's quick set (`run.sh`, without the 2²⁷+ replays and the Lean rebuild) completed with exit 0: 58,434 replay cases, 0 failed; lemma, planner-identity, bound and mutation outputs reproduce. The referee's 30,242 came from sampling every 53rd n, consistent with the exact 30,191.
 
 ## Not verified
 
