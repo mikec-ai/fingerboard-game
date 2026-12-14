@@ -1,0 +1,29 @@
+---
+type: Project Plan
+title: Crease · Keeping parallel studies coherent
+generated:
+  by: openai/codex
+  at: '2026-12-14T01:01:52.536Z'
+superbee_updated_by: openai/codex
+---
+# Keeping parallel studies coherent
+
+[Recipe](project.md) · [Atlas](atlas.md) · [Experiments](experiments.md) · [Milestone](foundation.md)
+
+Run this review when a study starts, a contributor hands off work, or the lead prepares a sync. The lead designates one board reviewer for the batch. Each contributor owns a separate note. The reviewer flags conflicts for the owner. The lead alone integrates shared pages and syncs.
+
+## Review loop
+
+1. **Claim the question.** Record study ID, model and objective, owner, falsifiable prediction, smallest deciding test, stop condition and next handoff. Search the atlas and experiment log first. Merge duplicates and preserve conflicting evidence. Separate a new model from a new solver for an existing model.
+2. **Check the evidence.** For a paper, pin the section or theorem and state assumptions. For code, pin a commit, source lines and license. Mark abstract-only leads. For results, record revision, command, input order or corpus hash, limits, verifier and failures. Label conjecture, checked example, bounded search and theorem separately. Replay demonstrates feasibility. An optimality claim needs its own justification.
+3. **Challenge a live example.** Recompute one positive and one adversarial case. Check labels, defaults, counts, downloaded moves and written claims against the same revision. Compare the regenerated census with the frozen report before changing either. Preserve the smallest disagreement and assign it to an owner. A changed definition gets a new comparison table.
+4. **Reconcile status.** At handoff flag active work with no owner or next test, completed experiments still listed as proposed, superseded source maps, broken links and results whose code or assumptions changed. Recheck affected claims or label them historical with a link forward. Append corrections to the log and keep a single current decision in the milestone.
+5. **Close the batch.** The lead regenerates the index, checks Superbee status, resolves unexpected changes and missing targets, syncs, then confirms a clean board with zero unresolved links. Record any remaining blocker and who can resolve it. Board sync and source publication are separate events.
+
+## Opportunity triage
+
+Fix invalid evidence first. Next prefer a direct baseline or a small test that could overturn an assumption used by several solvers. Then consider high-impact extensions with a clear verifier. A shared label in the comparison table starts a question. Compare state, legal moves and goal before sharing an implementation. Park unmatched ideas with a reason and an explicit condition for reopening.
+
+## Calibration · 14 December 2026
+
+A fresh A1 census matched the frozen report across 8,190 strips. Of 90,114 candidate hinge positions some admit no completion. Leftmost ties lost 1,104 times, optimal tie handling at every step lost 956 times and constraining only the opening lost 448 times. On `MMMMVVM`, forcing hinge 6 costs five folds against four at 1. On `MMVVMVMM`, hinges 2 and 7 tie for largest overlap but cost five and four respectively. Check both when editing the viewer. Longer presets sit outside this census.

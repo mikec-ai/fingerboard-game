@@ -1,14 +1,14 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.2
+title: Crease · Research recipe v0.3
 generated:
   by: openai/codex
-  at: '2026-12-14T00:47:11.281Z'
+  at: '2026-12-14T01:05:54.335Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.2
+# Crease · Research recipe v0.3
 
-Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [source map](literature.md) and an append-only [experiment record](experiments.md).
+Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
 ## Run this loop for each study
 
@@ -23,3 +23,17 @@ Make the shortest valid folding program legible to a human. Long-term success me
 ## Changes and next gate
 
 v0.1 aimed to find a valid sequence. v0.2 switches to shortest programs because every unit strip here admits end folds. Keep all 8,190 examples as visible regressions. Never use them as unseen evidence. The [first study](experiments.md) gates the next one. A future compiler can share a small trace of hinge, side and bend with the renderer while keeping the verifier separate from search.
+
+## v0.3 · Scrutinize, compare, disprove, simplify
+
+Parallel batches have a [grooming reviewer](grooming.md) and an [architecture reviewer](architecture.md) with separate document and code ownership. Assign paper and implementation reviewers by problem family. Reconcile findings before publishing. The [foundation](foundation.md) gives the first handoff. Bring these roles back at integration during active work.
+
+- Pin a source. Record the precise section or lines, model, objective, license for code, what transfers and what fails. Keep abstracts distinct from examined proofs. Follow citations across fields before making any originality claim. The second review found earlier work missed by the initial survey.
+- Add the technique to the [comparison](comparison.md). State what two approaches treat differently. Try removing one difference. Construct the smallest case on which the simplification must fail. Keep the negative example. In particular, an interval alone fails under capacity constraints.
+- Challenge a positive result with an independently written oracle. For an important mathematical rule, write the smallest precise theorem in Lean and compare the executable predicate with the reference implementation. State the gap between proof and code. A bound on tested lengths and a universal theorem are different evidence.
+- Measure each simplification separately. Separate compiler runtime, memory, emitted move count, cached decisions and witness validity. Compare languages only with the same algorithm, corpus and evidence standard. Keep the browser in TypeScript, use Python for experiments or independent tools, and trial Rust on a profiled bottleneck. NumPy fits regular batches. A versioned program can cross these language boundaries.
+- Before claiming generalization, group by the strongest established symmetry. For unrestricted A1 keep reversals and independent flips of odd and even signs in one split. Do not reuse this reduction for a policy that privileges the leftmost move.
+
+Update the recipe when a failure or demonstrated improvement shows a better way to work. At review, state which evidence changed a decision and retire any ritual that added no signal. No unmonitored recurring jobs are implied.
+
+For the early bibliography see the original [source map](literature.md).

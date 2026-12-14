@@ -3,10 +3,12 @@ type: Project Plan
 title: Crease · Primary sources examined
 generated:
   by: openai/codex
-  at: '2026-12-14T00:47:11.703Z'
+  at: '2026-12-14T01:05:54.695Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Primary sources examined
+
+Historical first pass. See the [current atlas](atlas.md) and [shortest sequence review](papers/related.md). The initial pass missed the optimization observation in Arkin §8 and the two-choice precedent in Hu §3.
 
 Scope of the first pass is simple folding and pleat complexity. This is a starting bibliography for the [recipe](project.md). Current evidence does not settle novelty.
 

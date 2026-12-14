@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T00:47:12.118Z'
+  at: '2026-12-14T01:06:17.264Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -20,6 +20,41 @@ All 8,190 patterns with 1–12 bends passed. There were 7,086 ties and 1,104 one
 
 The phone-width long-strip layout initially overflowed. After the fix, touch emulation passed at 390 and 1200 pixels including play, pause, seek by step, presets, completion and edits. No physical device test.
 
-## 002 · Proposed
+## 002 · Original proposal (completed below)
 
 Does maximum overlap still lose when every tied choice receives the best possible continuation? Compare the minimum over maximum-overlap branches against unrestricted A1. First check all shorter examples, then enumerate through length 16 or stop at the first failing length after completing it. Save the smallest witness and independently verify its optimum and every tied first move. If none fail, report only the tested bound. The visual should let the reader choose a first fold and see its exact remaining cost. In parallel with that question, finish the citation search before setting any external performance goal.
+
+## 002 · Is it only a tie-breaking mistake?
+
+Completed 14 December 2026. Discovery stopped after all 254 cases through length 7. Eight at length 7 fail with optimal tie handling. For MMMMVVM the only maximum viable opening is 6. Even unrestricted choices from there cost five total moves. Hinge 1 allows four. On MMVVMVMM there really is a tie. Choosing 2 costs five and 7 costs four. The viewer lets a reader choose a hinge and replay either path.
+
+Across the separate, previously seen 8,190 cases, greedy leftmost loses 1,104 times, optimal ties at every step lose 956 times, and forcing a maximum only at the start loses 448 times. The independent vertex graph confirms unrestricted and constrained costs and all 90,114 possible first-hinge slots including dead ends. Source from 1ccd9ad, Node 24, `node crease/census.mjs`. Frozen SHA-256 of outcome rows is `f0601f584b3625795e6aa15be12f72eae502308968f3ff45e58730938b214a0d`.
+
+## 003 · Can two choices replace every hinge?
+
+Yes under unrestricted A1. The largest viable fold on each end leaves a nested survivor compared with smaller folds on that end. Compare both sides. A [proof and prior art](papers/related.md) explain the quadratic sweep. The original cubic scan after radius preprocessing remains the reference. All 8,190 costs match the independent oracle. A separate 524,286-word exploratory subinterval check shares assumptions with the solver. No external speed record is established.
+
+## 004 · How many viable openings can one end have?
+
+[Spacing](papers/spacing.md) and [word algorithms](papers/strings.md) motivated a candidate bound. For any three increasing viable left overlaps a, b, c the last is at least a+b. A three-reflection cycle would otherwise complement a binary mark three times and return it unchanged. Lean 4.19.0 verifies spacing, the Fibonacci lower bound on successive sizes and correctness of the executable viability predicate. All 8,190 masks match the two computational methods. An independent direct enumeration of 131,070 words through 16 signs checked 44,952 triples, of which 23,496 attain equality. A construction realizes the extremal counts for lengths 1–64. Its existence proof is separate from Lean. Novelty remains unresolved.
+
+## 005 · Which distinctions do we need?
+
+For equal length words record whether the two outer marks differ in every three-mark window. Equal bit strings imply the sign change between words is constant on each parity class. The mirrored marks about an integer hinge have identical parity, so viability transfers. Conversely each bit is visible by peeling down to that four-panel window and testing its center. This characterizes the viable choices for all subintervals, keeping the orientation fixed. For the unrestricted cost one may also reverse the strip and swap left with right. Recover world bend sense from the original strip at the stationary hinge.
+
+On the full batch in order of length then M before V, a cache of one best step per nonempty representative needed the following counts.
+
+| Canonicalization | Distinct cached decisions |
+| --- | ---: |
+| Raw word | 8,190 |
+| Reversal only | 4,221 |
+| Independent flips by parity only | 2,048 |
+| Both | 1,087 |
+
+All four produce feasible witnesses with the same costs. The combined variant matches BFS on every case. This is an 86.7% reduction in entries under this enumeration. Runtime and byte savings require separate measurement. Lean checks the parity implication and left-opening transfer. It does not verify the complete compiler. Try Flip odd bends in the studio.
+
+## 006 · What if a tool can make only K bends?
+
+[Capacity note](papers/physical.md). The smallest interval collision found is MMMVVM at K=2 after three turns. Both histories reach the same interval. One can finish at hinge 6. The other exceeds K and cannot finish. A signed count of still-straight marks per hinge agreed with a full vertex model on all 18,434 input and limit combinations through ten marks. The first doubling saving was MMV from three to two moves. This model has no empirical calibration to paper.
+
+Studies 003–006 are exploratory. Reproduce with `npm run test:crease` and `npm run test:crease:lean`. These tests cover counters, certificates, failures and proof checks. See the [atlas](atlas.md) for limits and next priorities.

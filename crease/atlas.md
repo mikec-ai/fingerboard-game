@@ -1,0 +1,31 @@
+---
+type: Project Plan
+title: Research atlas · Crease
+generated:
+  by: openai/codex
+  at: '2026-12-14T01:06:40.620Z'
+superbee_updated_by: openai/codex
+---
+# Research atlas · Crease
+
+[Recipe](project.md) · [Results](experiments.md) · [Comparison matrix](comparison.md) · [Architecture](architecture.md) · [Grooming](grooming.md) · [Foundation](foundation.md)
+
+## What changed our decisions
+
+| Contrast | Experiment and consequence |
+| --- | --- |
+| [FOLD and Rabbit Ear](code/formats.md) vs [precise plan checking](code/verification.md) | M and V can give identical coordinates. Keep signed turns as the program, regenerate frames from checked moves, and corrupt a sign in negative tests. |
+| [Animation and physics](code/simulation.md) vs [physical constraints](papers/physical.md) | Endpoint poses do not establish clearance. Sample from immutable snapshots. Preserve stack information only for questions that need it. |
+| [Published substring search](papers/simple.md) vs [fold-and-cut](papers/related.md) | Credit Erickson for the DP observation and Hu et al. for closely related two-choice pruning. Compare both ends in a quadratic table. |
+| [Search implementations](code/algorithms.md) vs [precreasing and parity](papers/precrease.md) | Symmetry caching from a construction solver and integer parity suggest sharing across strips. Four ablations reduced 8,190 decisions to 1,087. |
+| [Prefix algorithms](papers/strings.md) vs [spacing and three squares](papers/spacing.md) | A related inequality has a different predicate. Prove A1 spacing directly and check the bridge to the solver. |
+| [Motion and layer order](code/algorithms.md) vs [thickness](papers/physical.md) | An external checker accepted 32,760 final stacks across four solver configurations counting repeated solutions separately and rejected the same number of deliberately corrupted ranks. This evidence covers final order only. |
+
+The [initial survey](literature.md) is historical. Primary notes identify examined sections, algorithm assumptions, pinpoints, reproduction probes and missing evidence. The matrix compares hand-coded techniques, without automatic review of whole repositories. No priority or state-of-the-art claim.
+
+## Next opportunities, in order
+
+1. **Prove the capacity reduction or break it.** Review the smallest failure and the proof obligation that every merge of coincident straight marks persists until all bend together. Try to disprove equal future costs for two histories with the same signed loads. Include lost feasibility. Keep this model separate from physical claims.
+2. **Measure costs of reuse.** Compare cold single inputs, repeated families, and a frozen unseen mixture. Measure solved fraction, exact cost, elapsed time and peak bytes including key construction. Reject any claim of faster code from entry counts alone. Archive adversarial uniform, alternating and Fibonacci cases.
+3. **Continue the literature search.** Follow Hu et al. §3 and Arkin et al. §8 forward, plus complementary word symmetry and center-exempt antipalindrome references. Seek an equivalent or faster published bound before claiming novelty. Test one external solver under matching rules if found.
+4. **Defer a language front end.** The checked move program already connects search to replay. Revisit syntax when a second validated model or repeated human task makes concrete demands on it. Never infer continuous feasibility from this certificate.
