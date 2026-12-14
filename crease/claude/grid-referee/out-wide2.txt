@@ -1,0 +1,10 @@
+{"n":1099511627775,"lg":40,"wide":true,"goal":{},"ok":true,"cost":93073404,"phases":16169745,"fast":77496336,"slow":15577068,"maxAP":2,"empty":0,"writes":5867913024821,"wrongWrites":2933948427538,"periods":19,"points":18116581,"genMs":15582,"checkMs":757509}
+         31674777600  maximum resident set size
+RangeError: Set maximum size exceeded
+          5648351232  maximum resident set size
+{"n":17592186044415,"lg":44,"wide":true,"goal":{},"ok":true,"cost":114164741,"phases":19041968,"fast":95471629,"slow":18693112,"maxAP":2,"empty":0,"writes":88301182647690,"wrongWrites":44150581802861,"periods":23,"points":20988818,"genMs":15019,"checkMs":759398}
+         35801464832  maximum resident set size
+{"n":140737488355327,"lg":47,"wide":true,"goal":{},"ok":true,"cost":126454127,"phases":21149274,"fast":104645090,"slow":21809037,"maxAP":2,"empty":0,"writes":715627920473614,"wrongWrites":357813949662170,"periods":26,"points":23096147,"genMs":19798,"checkMs":1072297}
+         41799745536  maximum resident set size
+{"n":1125899906842623,"lg":50,"wide":true,"goal":{},"ok":true,"cost":139212613,"phases":23219957,"fast":115845087,"slow":23367526,"maxAP":2,"empty":0,"writes":5821515816780425,"wrongWrites":2910757896780234,"periods":29,"points":25166839,"genMs":23694,"checkMs":1276370}
+         41319055360  maximum resident set size

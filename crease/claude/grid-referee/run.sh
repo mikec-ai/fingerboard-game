@@ -2,8 +2,8 @@
 # One-command rerun (about 8 minutes on 12+ cores).  LONG=1 adds the long runs (about 1.5 hours, 60 GB).
 cd "$(dirname "$0")"
 set -e
-echo "== 1. symbolic checker vs explicit simulation, every n <= ${N:-1000}, default and wide, plus mutations"
-node crosscheck.mjs ${N:-1000}
+echo "== 1. symbolic checker vs explicit simulation, every n <= ${N:-600}, default and wide, plus mutations"
+node crosscheck.mjs ${N:-600}
 echo "== 2. explicit C simulation vs symbolic checker on forced-wide transcripts (n ~ 2^20..2^21) and mutations"
 ./direct-wide.sh
 echo "== 3. symbolic verification of forced-wide transcripts"
@@ -20,5 +20,6 @@ if [ "$LONG" = 1 ]; then
   node crosscheck.mjs 2000
   python3 cost.py table
   LONG=1 ./direct-wide.sh
-  for a in 36 40 44 47 50; do node --max-old-space-size=90000 big.mjs wide $a; done
+  for a in 36 40; do node --max-old-space-size=90000 big.mjs wide $a; done
+  for a in 44 47 50; do SHIM=1 node --max-old-space-size=100000 big.mjs wide $a; done
 fi

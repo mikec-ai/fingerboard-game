@@ -7,3 +7,13 @@ direct:   n=1048575 verdict=REJECT (site 464095 wrong)
 symbolic: n=1048575 wide M uniform mutation=drop turns=1394004 verdict=REJECT (wrong final sign in progression 464088+337522k (phase 243021))
 direct:   n=1048575 verdict=REJECT (site 801610 wrong)
 symbolic: n=1048575 wide M uniform mutation=sense turns=1394005 verdict=REJECT (wrong final sign in progression 801610+0k (phase 243021))
+direct:   n=1048575 verdict=REJECT (site 801610 wrong)
+symbolic: n=1500000 wide M uniform turns=1535057 verdict=ACCEPT
+direct:   n=1500000 turns=1535057 verdict=ACCEPT (turns with an old tip at the hinge: 246097)
+symbolic: n=2097151 wide M uniform turns=2244030 verdict=ACCEPT
+direct:   n=2097151 turns=2244030 verdict=ACCEPT (turns with an old tip at the hinge: 492194)
+symbolic: n=4194303 wide M pleat turns=3081736 verdict=ACCEPT
+direct:   n=4194303 turns=3081736 verdict=ACCEPT (turns with an old tip at the hinge: 914062)
+symbolic: n=3000001 default V uniform turns=6364 verdict=ACCEPT
+direct:   n=3000001 turns=6364 verdict=ACCEPT (turns with an old tip at the hinge: 1096)
+LONG=1 TMPDIR=/private/tmp/claude-501/s/471589488978/scratchpad   10256.48s user 18.51s system 807% cpu 21:12.14 total

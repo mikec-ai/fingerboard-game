@@ -16,6 +16,7 @@
 // phases.  A wrong write outside C is a wrong final sign; at the end C must be all of 1..n.
 // This is exact (no appeal to the structure of the construction).
 
+const NativeSet = globalThis.Set
 const SAFE = 2 ** 52
 const chk = x => { if (!(Math.abs(x) <= SAFE)) throw new Error('unsupported: number too large'); return x }
 export class Unsupported extends Error {}
@@ -72,8 +73,16 @@ export function phaseCrossings(n, phase, emit, stats, cap = 4096) {
   }
 }
 
+// A Set of safe integers without V8's 2^24-entry limit (sharded by value).
+export class BigSet {
+  constructor() { this.shards = Array.from({ length: 256 }, () => new NativeSet()) }
+  add(x) { this.shards[x % 256].add(x); return this }
+  has(x) { return this.shards[x % 256].has(x) }
+  get size() { let s = 0; for (const t of this.shards) s += t.size; return s }
+  *[Symbol.iterator]() { for (const t of this.shards) yield* t }
+}
 class Cover {
-  constructor() { this.points = new Set(); this.steps = []; this.byStep = new Map() }
+  constructor() { this.points = new BigSet(); this.steps = []; this.byStep = new Map() }
   insert(lo, st, cnt) {
     if (cnt === 1) { this.points.add(lo); return }
     let cls = this.byStep.get(st)
