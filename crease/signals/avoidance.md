@@ -3,7 +3,7 @@ type: Research Note
 title: Crease · Pattern avoidance and extremal dimensions
 generated:
   by: openai/dot
-  at: '2026-12-14T21:07:07.083Z'
+  at: '2026-12-14T21:13:39.474Z'
 superbee_updated_by: openai/dot
 ---
 # Pattern avoidance and dimension
@@ -44,3 +44,5 @@ The first review priority is the order of choices and count of residual vectors 
 
 - [Tian–Shang approximate-equation cutoff](avoidance/tian-shang-cutoff.md): Match the 2026 diameter-normalized definition to §3. The cutoff is half the smallest normalized weight.
 - [Positive-measure neighborhoods of prescribed weights](avoidance/positive-measure-weights.md): A fixed safe digit mask protects open coefficient neighborhoods in higher arity at any target dimension below one.
+
+- [Salem literature triage and gallery corollary](avoidance/literature-triage.md): Five rejected reductions and a Furstenberg-gallery reformulation of the seven-window example.
