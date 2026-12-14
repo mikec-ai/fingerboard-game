@@ -12,6 +12,7 @@
 * [Crease · Retrospective after ten studies](retro-010.md)
 * [Crease · Study 007 · Mixed strips](study-007.md)
 * [Foundation milestone](foundation.md)
+* [Parallel research · Signal design, aperiodic targets and information](signals.md)
 * [Research atlas · Crease](atlas.md)
 * [Study 008 · Publication review](study-008.md)
 * [Study 009 · From decisions to provable optima](study-009.md)
