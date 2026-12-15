@@ -35,6 +35,7 @@
 * [Study 024 · Compare at equal tolerance](study-024.md)
 * [Study 025 · How much precision does unique decoding cost?](study-025.md)
 * [Study 026 · From finite alphabets to linear systems](study-026.md)
+* [When work can be shared · Three machine costs verified](oracle.md)
 * [Where methods disagree](comparison.md)
 
 # Research Note
@@ -67,5 +68,6 @@
 * [claude](claude/index.md)
 * [code](code/index.md)
 * [law](law/index.md)
+* [oracle](oracle/index.md)
 * [papers](papers/index.md)
 * [signals](signals/index.md)

@@ -3,14 +3,22 @@ type: Project Plan
 title: Breadth test · Where does information stop predicting construction cost?
 generated:
   by: openai/codex
-  at: '2026-12-15T02:46:15.624Z'
+  at: '2026-12-15T03:04:34.574Z'
 superbee_updated_by: openai/codex
 ---
 # Breadth test · Where does information stop predicting construction cost?
 
-## 15 December 2026 · Replayed comparison and folding control
+## 15 December 2026 · Matched machine costs
 
-[Verification record](law.md) · [Placement](law/placement.md) · [Code 36825b08](https://github.com/mikec-ai/fingerboard-game/tree/36825b083238abe0fd347c0c4ec9b37c5f49f1ae/crease/breadth/law). Clean Lean replay across 240 modules, 5,726 safe declarations, 4,281 distinct theorem names, 44 required endpoints. Assembly and relay share a projection count, a codebook argument and one normalized limiting price with errors. The general reversible gate upper bound is missing. The factor two belongs to a benchmark comparison. A different comparison, optimizing information and output weight separately, loses an unbounded factor on the actual fair input laws. Classical precedents matter and independent novelty review remains open.
+[Verification record](oracle.md) · [Guide](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-sharing.pdf) · [Source b2f8a49e](https://github.com/mikec-ai/fingerboard-game/tree/b2f8a49ee6ef3597c032589e5a0c68c48bca200f/crease/breadth/oracle)
+
+The three central claims passed a fresh Lean kernel replay. For independent stationary ergodic binary lanes of equal lengths with a shared error budget, assembly and relay minima converge to A and three-stage reversible gate minima to C in the specified units. For C > 0 the limiting ratios lie in [1,2]. One fair lane and d−1 constant-one lanes at c = d−1/2 and zero error approach the upper endpoint as d grows through powers of two, after the size limit. Separately optimizing information and load can underestimate all three prices by an unbounded factor.
+
+This closes the machine comparison. Priority is unsettled. The packed and spaced layout theorem, full success exponent and any general connection to folding remain separate.
+
+## 15 December 2026 · Earlier comparison and folding control
+
+[Verification record](law.md) · [Placement](law/placement.md) · [Code 36825b08](https://github.com/mikec-ai/fingerboard-game/tree/36825b083238abe0fd347c0c4ec9b37c5f49f1ae/crease/breadth/law). Clean Lean replay across 240 modules, 5,726 safe declarations, 4,281 distinct theorem names, 44 required endpoints. Assembly and relay share a projection count, a codebook argument and one normalized limiting price with errors. That replay left the reversible upper bound open, so its factor two compared against a benchmark. A different comparison, optimizing information and output weight separately, loses an unbounded factor on the actual fair input laws. Classical precedents matter and independent novelty review remains open.
 
 Moving the same nine bits changed the exact height-four folding cost from 64 to 84 despite matching all windows through length eight. The one-break control separates placement from a claim about randomness. A stricter parity-controlled test has an integer certificate and a provisional hand argument.
 

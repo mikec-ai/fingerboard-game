@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Research recipe v0.24
 generated:
   by: openai/codex
-  at: '2026-12-15T02:02:48.643Z'
+  at: '2026-12-15T03:04:36.509Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Research recipe v0.24
@@ -200,4 +200,10 @@ For a cross-domain claim, state the operations, cost unit, required output and f
 
 Open a claim record at the first precise statement. Name the admissible objects, quantifiers, legal operations, objective, normalization, limits and failure test. Split the proof into independently reviewable propositions. At handoff link the exact theorem names, file revision, dependency and axiom inventory, clean replay command, and a review of the correspondence between formal assumptions and the intended model. Keep publication priority and external review in separate fields. Retain any counterexample against superseded statements.
 
-In the [breadth test](breadth.md) the earlier replay had 109 modules. Its new reusable result covered dictionaries of affordable outputs and their neighborhoods. The rate and volume bounds needed by the dictionary result still require verification for each machine. Replaying a large dependency tree says little about those missing implications. A proof that an optimization is bounded by twice another one still needs an application theorem linking each objective to minimum legal costs.
+In the [breadth test](breadth.md) the earlier replay had 109 modules. Its new reusable result covered dictionaries of affordable outputs and their neighborhoods. At that point the rate and volume bounds needed by the dictionary result still required verification for each machine. Replaying a large dependency tree says little about those missing implications. A proof that an optimization is bounded by twice another one still needs an application theorem linking each objective to minimum legal costs.
+
+## v0.25 · Compare legal minima on matched inputs
+
+Before comparing limits, exhibit one common input size for all models, write down the raw operation counts and their different multipliers, and check that legal programs actually exist eventually. State a ratio only for a positive denominator. Record which parameter is fixed at each limit. Use a control that would falsify a shortcut used to pass from random inputs to a typical realized sample.
+
+The [three-machine replay](oracle.md) used these tests to remove the last construction premise. It exposed two traps. Relay pins carry half the logarithmic multiplier of gates. Independent periodic streams need not be jointly ergodic. The aligned compiler shares an offset within a row and counts missed windows separately. The resulting proof works on the same sample in all three models.

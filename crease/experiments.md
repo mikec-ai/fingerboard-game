@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-15T02:46:14.820Z'
+  at: '2026-12-15T03:04:35.740Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -299,8 +299,16 @@ For balanced targets of length 65,536 and 32,256 errors, some fixed list of 65,5
 
 The Lean extension replays 109 modules including earlier work, with 3,303 safe declarations, 2,526 distinct theorems, 858 omitted code-generation declarations and only propext, Classical.choice and Quot.sound in the axiom report. It checks the two dictionary steps. The new pricing theorems are written arguments. Archive SHA-256 is 1f098a96845a0f869f4c5d16adca8ce116dd3cdbea6013ad3fc2eb8f7484d8ff.
 
-## 15 December 2026 · Replayed comparison and folding control
+## 15 December 2026 · Earlier comparison and folding control
 
-[Verification record](law.md) · [Placement](law/placement.md) · [Code 36825b08](https://github.com/mikec-ai/fingerboard-game/tree/36825b083238abe0fd347c0c4ec9b37c5f49f1ae/crease/breadth/law). Clean Lean replay across 240 modules, 5,726 safe declarations, 4,281 distinct theorem names, 44 required endpoints. Assembly and relay share a projection count, a codebook argument and one normalized limiting price with errors. The general reversible gate upper bound is missing. The factor two belongs to a benchmark comparison. A different comparison, optimizing information and output weight separately, loses an unbounded factor on the actual fair input laws. Classical precedents matter and independent novelty review remains open.
+[Verification record](law.md) · [Placement](law/placement.md) · [Code 36825b08](https://github.com/mikec-ai/fingerboard-game/tree/36825b083238abe0fd347c0c4ec9b37c5f49f1ae/crease/breadth/law). Clean Lean replay across 240 modules, 5,726 safe declarations, 4,281 distinct theorem names, 44 required endpoints. Assembly and relay share a projection count, a codebook argument and one normalized limiting price with errors. That replay left the reversible upper bound open, so its factor two compared against a benchmark. A different comparison, optimizing information and output weight separately, loses an unbounded factor on the actual fair input laws. Classical precedents matter and independent novelty review remains open.
 
 Moving the same nine bits changed the exact height-four folding cost from 64 to 84 despite matching all windows through length eight. The one-break control separates placement from a claim about randomness. A stricter parity-controlled test has an integer certificate and a provisional hand argument.
+
+## 15 December 2026 · Matched machine costs
+
+[Verification record](oracle.md) · [Guide](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-sharing.pdf) · [Source b2f8a49e](https://github.com/mikec-ai/fingerboard-game/tree/b2f8a49ee6ef3597c032589e5a0c68c48bca200f/crease/breadth/oracle)
+
+The three central claims passed a fresh Lean kernel replay. For independent stationary ergodic binary lanes of equal lengths with a shared error budget, assembly and relay minima converge to A and three-stage reversible gate minima to C in the specified units. For C > 0 the limiting ratios lie in [1,2]. One fair lane and d−1 constant-one lanes at c = d−1/2 and zero error approach the upper endpoint as d grows through powers of two, after the size limit. Separately optimizing information and load can underestimate all three prices by an unbounded factor.
+
+This closes the machine comparison. Priority is unsettled. The packed and spaced layout theorem, full success exponent and any general connection to folding remain separate.
