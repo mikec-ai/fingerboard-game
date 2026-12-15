@@ -4,11 +4,61 @@ on:
     branches: ['crease/study-025']
     paths:
       - 'crease/balance/**'
-      - 'crease/receiver/**'
+      - 'crease/receiver/verify.sh'
+      - 'crease/receiver/*.py'
+      - 'crease/receiver/Receiver.*'
+      - 'crease/receiver/check-receiver.mjs'
 permissions:
   contents: read
 jobs:
+  changes:
+    runs-on: ubuntu-latest
+    outputs:
+      lean: ${{ steps.files.outputs.lean }}
+      paper: ${{ steps.files.outputs.paper }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 2
+      - id: files
+        run: |
+          git diff --name-only HEAD^ HEAD > "$RUNNER_TEMP/paths"
+          if grep -Eq '^crease/(balance/|receiver/(verify\.sh|.*\.py))' "$RUNNER_TEMP/paths"; then echo 'lean=1' >> "$GITHUB_OUTPUT"; fi
+          if grep -Eq '^crease/receiver/(Receiver\.|check-receiver)' "$RUNNER_TEMP/paths"; then echo 'paper=1' >> "$GITHUB_OUTPUT"; fi
+  reader:
+    needs: changes
+    if: needs.changes.outputs.paper == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the receiver in Chromium
+        run: |
+          npm ci --ignore-scripts
+          CHROMIUM="$(command -v google-chrome)" node crease/receiver/check-receiver.mjs
+      - name: Typeset the research note
+        working-directory: crease/receiver
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-pictures texlive-fonts-recommended poppler-utils
+          pdflatex -halt-on-error -interaction=nonstopmode Receiver.tex
+          pdflatex -halt-on-error -interaction=nonstopmode Receiver.tex
+          pdfinfo Receiver.pdf
+          pdftotext -layout Receiver.pdf - | awk 'BEGIN {RS="\f"} {print "Page", NR, substr($0,1,140), " ... ", substr($0,length($0)-140)}'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Crease-025
+          path: |
+            crease/receiver/Receiver.pdf
+            crease/receiver/Receiver.html
+            crease/receiver/Receiver.tex
+            crease/receiver/*.py
   replay:
+    needs: changes
+    if: needs.changes.outputs.lean == '1'
     runs-on: ubuntu-latest
     timeout-minutes: 35
     steps:
