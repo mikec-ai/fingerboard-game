@@ -1,0 +1,180 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.88in,headheight=23pt,headsep=14pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,mathpazo,microtype,fancyhdr,booktabs,xcolor}
+\definecolor{ink}{HTML}{0D3031}
+\definecolor{teal}{HTML}{086957}
+\definecolor{rust}{HTML}{A04518}
+\definecolor{mist}{HTML}{E6F4EC}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={When the same information costs twice as much}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} CREASE\enspace / \enspace BREADTH TEST}
+\fancyhead[R]{\small\sffamily\color{ink} Information and construction cost}
+\fancyfoot[L]{\footnotesize\sffamily\color{teal} RESEARCH DRAFT\enspace / \enspace 15 DECEMBER 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{teal}\leaders\hrule height .4pt\hfill}}
+\newcommand{\hd}[2]{\newpage{\large\sffamily\bfseries\color{teal}#1}\enspace{\LARGE\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\lead}[1]{\par\textbf{\color{teal}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{8pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\src}[2]{\href{https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/#1}{#2}}
+\newcommand{\board}[2]{\href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/breadth/#1.md}{#2}}
+\newcommand{\wt}{\operatorname{wt}}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\ex}{\mathbb E}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.8pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\begin{document}\color{ink}
+{\LARGE\bfseries When the same information costs twice as much}\par
+{\large\color{teal}A test of where counting stops predicting construction cost}\par\smallskip
+Take four two-bit messages. Keep them in order and put eight fixed ones in the gaps. Read the result, row by row, as a list of requests from four clients for four records.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule & Spaced & Packed\\\midrule
+Message bits & \multicolumn{2}{c}{\texttt{10\ \ 10\ \ 11\ \ 10}}\\
+Requests & \texttt{1101 1101 1111 1101} & \texttt{1101 1011 1110 1111}\\
+Minimum pins, three records per relay & \textbf{9} & \textbf{15}\\
+\bottomrule
+\end{tabular}
+\end{center}
+A relay sends a set of records to a set of clients. Pay one pin for each record and each client on it. Serve each request exactly once. This small example uses two-bit chunks and one-bit guards. Both layouts agree in all counts of single bits and adjacent pairs. The offline example solves both partitions exactly and also shows cases in which the packed layout wins.
+
+\panel{\textbf{The effect survives at large sizes.} For every fixed power of two $d\ge2$, two layouts of the same $N/d$ fair bits and $N-N/d$ fixed ones agree on all substring counts through a length tending to infinity. Under the specified caps, the ratio of their typical costs in both string assembly and relay distribution tends to
+\[
+ 1+\frac{d-1}{d-1/2}.
+\]
+This approaches two as $d$ grows. A reversible circuit with a bound on the effect of a missing readout gate can avoid the entire penalty.}
+\lead{Try to break it.}At the three-record cap, exhaustive search over the 256 possible messages finds 143 wins for spacing, 88 ties and 25 wins for packing. The theorem instead puts a probability law on messages and lets their length grow. A four-lane instance has limiting ratio $13/7$. Page 4 bounds the penalty for separate payment by two even when errors are allowed.
+
+\lead{The second test.}Allow errors. A counting bound limits the number of outputs. A resource bound limits the number of ones in each output. Optimizing the two separately can underestimate cost by an \emph{unbounded factor}. A joint optimization predicts the asymptotic price in three restricted models. The limits concern minima, with no claim about efficient search.
+\lead{The distinction.}The source-coding ingredients are classical. The questions for each model are whether it can realize the selected binary word under its stated mathematical rules and whether a resource can be shared across positions. Folding enters the unconstrained comparison only. This work gives no corresponding cap theorem for folds.
+\lead{Status.}New proofs here are written arguments. Lean checks a shared probabilistic lower-bound step. Page 10 lists controls and prior work. Internal review only.
+\hd{01}{Three models with a common test}
+All logarithms are binary except $\ln$. A task has $N$ output bits. Write $L=\log N$ except for an $m\times m$ request matrix where $N=m^2$ and $L=\log m$. Price means operations times $L/N$. Fix $c>0$ and $B=\lfloor cL\rfloor$. Each model counts its own resources.
+\lead{A. Assembly.}Start from $0,1$. One join concatenates two existing strings. A gate producing more than $B$ ones may supply only one input slot. Separate copies cost separate gates. The output is a single string. In a used graph with $t$ joins, depth-first expansion from the root uses $t$ expansion flags and $t+1$ references naming earlier results or letters. This costs at most $t\log(t+2)+O(t+1)$ bits. In the expanded tree stop a branch at its first part of weight at most $B$. Higher joins are unique since all their ancestors exceed the cap. There are at most $t+1$ stopped parts, so output weight is at most $(t+1)B$ for large $N$.
+\lead{B. Distribution.}A relay connects at most $B$ records to any set of clients. The union of these rectangles must equal the request matrix. Either require disjointness or permit repeated deliveries. A list of $t$ pins takes $tL+O(t+\log N)$ bits including delimiters. Each client pin supplies at most $B$ ones. The upper construction always uses disjoint rectangles.
+\lead{C. Reversible oracle.}For $N=2^n$, implement $(x,z,0)\mapsto(x,z\mathbin{\oplus}f(x),0)$ with NOT, controlled NOT and Toffoli gates. Prepare wires without touching $z$, toggle $z$ using only prepared wires or inputs as controls, then reverse the preparation. Charge every gate. Omitting any one toggle may change answers at at most $B$ addresses. Equivalently its support has size at most $B$. This is a restriction on the readout stage. General reversible circuits can interleave these stages.
+\lead{Common requirements.}For any fixed $a\ge0$, price $\le a$ permits at most $2^{aN+o(N)}$ outputs, each of weight $\le caN+o(N)$. Conversely fix a tile width $b$ and positive integer fees $\ell(v)$ for binary tiles with
+\[
+ \sum_v2^{-\ell(v)}\le1,\qquad \ell(v)\ge \wt(v)/c .
+\]
+For a word tiled at any fixed alignment, we can realize it with price at most $\sum\ell(v)/N+o(1)$ including end fragments. Only listed tiles are used. All errors are uniform over words for fixed fees.
+\lead{How A and B achieve it.}Pack whole tiles greedily up to $S=\lfloor L-8\log L\rfloor$ fee per phrase. Each nonfinal phrase uses more than $S-\max\ell$. There are fewer than $2^{S+1}$ phrases by reading concatenated prefix codes. Each has $O_b(L)$ bits and weight $\le B$. A builds them literally once and joins their occurrences in order. B packs within rows, grouping identical phrases at the same starting column. Record pins cost $O_b(m L2^S)$ in total. Pay one client pin per occurrence. Broken tiles cost $O_b(m)$ literal pins. In both models all overhead is $o(N/L)$.
+\hd{02}{Checking the cost of computation}
+\lead{C, counting.}Let the preparation have $p$ gates and readout $q$ toggles, with $2p+q=t=O(N/n)$. Rename all touched wires in width $W=n+1+3t$. Put preparation gates one layer after the last previous use of any of their wires. Gates within a layer are disjoint and commute. Every gate after the first layer intersects the preceding layer. With sizes $s_i$ and $s_0=W$, the choices per layer are bounded by
+\[
+ (C s_{i-1}W^2)^{s_i}/s_i!\ \le (CW^2)^{s_i}\exp(s_{i-1}).
+\]
+Summing over compositions costs at most $2^p$. Identical toggles cancel and all toggles commute, so a readout is a subset of at most $q$ from $O(W^2)$ choices. Its count is at most $N^q\exp(O(W^2/N))$ by weighting each term of the binomial expansion by $N^{-1}$ per selection. Together the log count is at most $(2p+q)n+o(N)$. Every positive answer needs a toggle.
+\lead{C, construction.}Use rows of length $T=2^{\lceil 2\log n\rceil}$. Compute all high-address row indicators by a binary tree in $O(N/T)$ gates. Precompute on the low address a mask for every allowed phrase and column offset, zero elsewhere. A truth table on the low bits costs $O(T\log T)$ gates by minterms with clean scratch. There are $O(T2^S)$ masks including offsets. Both preparation costs remain $o(N/n)$ even when doubled for cleanup. A single Toffoli per phrase uses row and mask to toggle its interval. It fires at most $B$ times. Edge fragments use singletons.
+\lead{Two uncapped controls.}Drop the weight test and write $c=\infty$. Ordinary fan-in-two Boolean circuits use the same masks, OR the chosen masks inside each row, then select rows at $O(N/T)$ additional gates. Deleting dead or duplicate gates, a labeled ordered-input circuit with $t$ gates has $t!$ distinct relabelings since no nonidentity automorphism fixes the ordered inputs and root. Thus at most $(n+t+2)(16(n+t+2)^2)^t/t!$ functions for that size. Its log is at most $tn+o(N)$ when $t=O(N/n)$.
+\lead{Carried folds.}Use Study 020's whole-side model with free complete resets, integer hinges and carried tips. The transcript count gives $t\log N+O(t+\log N)$ bits. The \src{entropy/Upper20.lean\#L54}{sliding theorem} charges the average fee over every window of fixed width $K$, plus $4$ per window, divided by $K$, with arbitrarily small relative slack. To price an aligned tiling, encode a $K$-window by its best phase, literal ends and complete $b$-tile codes. Give unrepresented tiles literal fallback with a flag on the whole window. This prefix code costs at most the sum plus $2b+\lceil\log b\rceil+1$. In the sliding total each aligned tile occurs at most $K$ times. Pay $O(K)$ boundary windows separately. Take $N$ large, then $K$ large, then slack to zero. This proves the aligned upper bound. No strict no-contact claim follows.
+\hd{03}{When can spare capacity be shared?}
+Take a fixed number $d$ of independent stationary ergodic binary streams, one per lane. The target is the concatenation of prefixes of length $s=N/d$, in order. Use powers of two for $d$ and $N=m^2$, with $m$ a large power of two. Count Hamming errors on the final $N$ bits. Require at most $DN$ errors, $0\le D\le1$. All conclusions are almost sure. For one stream the same proof works at every admissible length.
+\lead{The quantities being compared.}At block size $k$, let $X_j$ have the true $k$-bit marginal of stream $j$. Choose any separate conditional laws $Y_j\mid X_j$ on binary $k$-words. Put
+\[
+ i_j=I(X_j;Y_j)/k,\quad b_j=\ex\wt(Y_j)/(ck),\quad
+ \delta_j=\ex d_H(X_j,Y_j)/k .
+\]
+Write bars for averages over lanes. When uncapped put $b_j=0$. Define two block prices, minimizing under $\bar\delta\le D$,
+\[
+ A_k=\min\frac1d\sum_j\max(i_j,b_j),\qquad
+ C_k=\min\max(\bar i,\bar b).
+\]
+\panel{\textbf{Claim.} With the prices on pages 2--3, assembly and distribution converge to $\inf_k A_k$. The reversible oracle converges to $\inf_k C_k$. The uncapped Boolean and carried-fold models converge to the same common value when $b_j=0$.}
+Both infima are limits. Concatenating conditional laws independently given successive source blocks adds expected errors and weights. Mutual information is subadditive under this operation by subadditivity of output entropy and additivity of conditional entropy. The maximum of two sums is bounded by the sum of maxima. Thus $kA_k,kC_k$ are subadditive, using stationarity for the marginals. At $D=0$ these expressions use just entropy rates $h_j$ and one-densities $p_j$ in the limit.
+\lead{An exact penalty at zero error.}Set $u_j=h_j-p_j/c$. The difference between the two limiting prices is
+\[
+ \min\left\{d^{-1}\sum_j (u_j)_+,\quad d^{-1}\sum_j (-u_j)_+\right\}.
+\]
+Matching the two budgets on each lane separately loses precisely the smaller total surplus. The gap vanishes if the same constraint dominates everywhere. With errors the optimizers can differ. Still $C_k\le A_k\le 2C_k$ since the mean maximum is bounded by $\bar i+\bar b$ for each choice. This factor is sharp already for one fair lane and $d-1$ constant-one lanes with $c=d-1/2$, as $d$ grows.
+\lead{Why this is a test.}All three models have the same elementary lower bounds. All can pack an ordinary dictionary of low-weight words. These facts do not determine the answer for heterogeneous sources. The next two pages prove which combinations each model can realize and which savings its operations forbid.
+\hd{04}{Converse by deleting paid work}
+Fix $k$ and $a\ge0$. Suppose we have a target and a particular approximation of price $\le a$. For each lane take the empirical joint law of source and output $k$-blocks using all $s$ cyclic starts. Denote the information, weight and distortion under these laws by $i_j',b_j',\delta_j'$. Weight and distortion average exactly. The input marginals tend almost surely to the true laws by the one-step ergodic theorem. There are at most $(s+1)^{d4^k}$ joint profiles.
+\lead{How many targets fit one output?}Fix an output lane and joint profile. For a uniform target lane $U$ in its compatibility class, the chain rule gives
+\[
+ k H(U)\le\sum_{r=1}^s H(U_{r:r+k-1})
+ \le s\,H(X'_j\mid Y'_j).
+\]
+For the first inequality order bits by their original positions and condition each bit on all earlier positions. Each bit occurs $k$ times. For the second choose a uniform start. Conditioning on that start is stronger than conditioning on its fixed output block. This argument includes wrapped windows.
+\lead{Deleting a subset of lanes.}Fix $G\subseteq\{1,\ldots,d\}$. In A and B the set of possible \emph{output projections onto $G$} with the given profile has size at most
+\[
+ 2^{N(a-d^{-1}\sum_{j\notin G} b'_j+o(1))}.
+\]
+A negative limiting exponent means no such output. For B delete all client pins outside $G$. These rows need at least their total weight divided by $B$ pins. Discard empty relays. For A use the stopped tree on page 2. Keep whole stopped pieces meeting $G$. At most $2d$ straddling pieces can carry any outside ones into the retained word. Delete the other outside pieces and contract unary nodes. Dropping $t$ leaves removes $t$ distinct over-budget joins when any leaf remains. Record retained lane offsets in $O(d\log N)$ bits. All retained subgraphs remain valid. Count descriptions at the reduced budget, keeping the original cap and scale. For empty $G$ use just the weight bound. For C use only all lanes and the separate total-weight bound.
+\lead{Combining.}On almost every stream the prefix probability is eventually at most $2^{-s(h_j-\eta)}$ by Shannon--McMillan--Breiman. By independence multiply these bounds on $G$. Multiply also by the two display counts and sum over profiles. For any fixed positive slack, violations of
+\[
+ a\ \ge\ \frac{1}{d}\Big(\sum_{j\in G}i'_j+\sum_{j\notin G}b'_j\Big)
+ - \frac1d\sum_{j\in G}\big(H(X'_j)/k-h_j\big)
+\]
+by more than that slack have summably small probability on the typical event for small enough $\eta$. Take all subsets for A and B, both extremes for C. Pass to subsequential joint limits by compactness. Then $k\to\infty$ removes the marginal entropy errors. Countably many rational budgets and slacks suffice.
+\hd{05}{Attainment without a free decoder}
+Fix $k$ and conditional laws from page 4. At positive $D$ introduce strict distortion slack if necessary by mixing slightly with the identity channel. This changes the information and the load continuously. At $D=0$ use the identity throughout.
+\lead{Local codebook.}A type is an empirical frequency table on a finite alphabet. Given a joint type of $M$ pairs, fix an input of the prescribed marginal type and draw an output uniformly from its prescribed type. The probability of that joint type is
+\[
+ \pi=\frac{\prod_x {M_x!\big/\prod_y M_{xy}!}}
+                {M!\big/\prod_y M_y!}
+     =2^{-M I(X;Y)+O_k(\log M)} .
+\]
+The formula follows by assigning the output letters at each input letter. At most $\lceil(1+M k\ln 2)/\pi\rceil$ draws suffice for some list to cover every such input, by the union bound over $2^{Mk}$ inputs. For any input type close to the desired marginal, round the specified conditional proportions in each row preserving its integer count. Joint errors tend to zero with the type tolerance and $1/M$. Use the identity for zero error. Combining nearby types costs a polynomial factor.
+\lead{Periodic sources.}Tiling at one phase of the $k$-step shift may be biased. Make a long tile of length $K=k(tk+1)$ from $k$ runs of $t$ consecutive $k$-blocks, with one copied bit after each run. Use $M=kt$ blocks. The $k$ spacers add at most $k$ bits to log-list size and weight. Each run samples a different residue. By Birkhoff for the $k$-step shift its frequencies tend to that residue's conditional limit. The run is a difference of two prefix sums at that residue, each of length $O_k(t)$. The average across residues tends to the true marginal by one-step ergodicity. Thus the probability of a bad tile goes to zero. Fix $t$ large. The average fraction of bad tiles over all $K$ starting offsets tends to this probability, again by one-step ergodicity. Choose a good offset in each lane. End bits cost $O(K)$ per lane.
+\lead{Native realization.}In lane $j$ good tiles can now be replaced by one of at most $2^{K(i_j+\eta)}$ output tiles of weight at most $cK(b_j+\eta)$ when capped. Their distortion is at most $\delta_j+\eta$ per site, exactly zero when required. Copy bad tiles verbatim. Give good outputs a fixed length equal to the ceiling of the larger log-list size and weight charge, plus two bits. Give exceptions $O_c(K)$ bits, enough for the raw word, its weight and a flag. This satisfies the two fee tests. Apply the compilers separately to finitely many segments for A and B. For assembly, only single-use final joins connect segments. For distribution use the original $m$ columns. For uncapped folds and Boolean circuits restart at lane boundaries. Tag lanes and use literal fallback for the $O(dK'+dK)$ sliding windows of width $K'$ near boundaries. Take $K'$ large after fixing $K$.
+\hd{06}{Pooling and the price of exceptions}
+\lead{C, finishing the proof.}Form one supertile by taking one $K$-tile from every lane. Match tiles by index up to the shortest lane count, leaving only $O(dK)$ end bits outside these groups. The fraction of supertiles with any bad member is at most the sum of the bad fractions. On good supertiles the logarithm of the product list is at most $dK(\bar i+\eta)$ and the weight divided by $c$ at most $dK(\bar b+\eta)$. Charge the larger of these two amounts, rounded up with two extra bits. Otherwise use raw tiles at price $O_c(dK)$. Pack the supertiles by the reversible construction.
+
+Indexing is part of the price. From the original address compute a virtual address for the same position in supertile order. Lane, offset and tile number follow by comparison, division with remainder by $K$ and affine arithmetic. Concatenate the boundedly many exceptional end intervals at the end. This is a permutation on valid addresses. The fixed alignment constants and ordinary binary arithmetic require only polynomially many gates in $\log N$ for fixed $K,d$. Compute each Boolean intermediate into fresh scratch with NOT, CNOT and Toffoli gates and reverse the computation after use. No support changes under a permutation. Hence the readout cap still holds. Let the bad fraction, overhead and distortion slack tend to zero after the large-$N$ limit. This proves the claim.
+\lead{How many shortcuts exist?}There is also a fixed-composition statement without a random source. Use $M=\lfloor N/k\rfloor$ disjoint $k$-blocks and ignore any residual bits in defining type. Fix a law $P$ on these blocks, a price $a\ge0$ and an error fraction $D$. Count $F_N(\tau)$ targets with type within $\tau$ of $P$ in total variation, admitting price $\le a+\tau$ and distortion $\le D+\tau$. In any single model of pages 2--3, both upper and lower limits of $N^{-1}\log F_N(\tau)$ tend as $\tau\downarrow0$ to
+\[
+ \frac{H(P)}{k}-
+ \min_{\substack{X\sim P,\ \ex d_H(X,Y)\le kD\\ \ex\wt(Y)\le kca}}
+ \left[\frac{I(X;Y)}k-a\right]_+ .
+\]
+Omit the weight condition when uncapped. An infeasible minimum gives exponent $-\infty$.
+
+The upper bound follows by joint types as on page 5 and the trivial input count, then compactness. For the lower bound approximate an optimizing joint law by a rational type on $t$ blocks. Draw $\lceil 2^{tka}\rceil$ words of its output type. Some list covers at least $1-(1-\pi)^{\lceil 2^{tka}\rceil}$ of the input type. This is at least half the smaller of one and $2^{tka}\pi$. Concatenating arbitrary covered tiles multiplies their counts. The output list fits fixed fees of $tk(a+o_t(1))$ by both budgets. Include a flag for any fallback literals. Copy any final fragment. Choose $t$ large for the prescribed slack, then take $N$ large. This is an exponential count, not a claim of high probability at equality.
+\hd{07}{Same windows, different costs}
+Let $m$ run through powers of two, $N=m^2$, $d\ge2$ a fixed power of two and $c=d-\tfrac12$. Set $r$ to the largest power of two at most $\sqrt{\log m}$ and $g=\lfloor\sqrt r\rfloor$. Use the first $N/d$ bits of a single infinite fair coin stream in both layouts, in consecutive chunks of length $r$. Start with $g$ fixed ones. Place the following gaps after the chunks.
+\begin{itemize}\setlength{\itemsep}{1pt}
+\item \textbf{Spaced.} Put $(d-1)r$ ones after each chunk, subtracting $g$ from the last gap.
+\item \textbf{Packed.} Put $g$ ones after every chunk and place all remaining ones at the end.
+\end{itemize}
+For all large $m$ every gap contains at least $g$ ones. A window of length $\le g+1$ meets at most one data chunk. Every window meeting a specified chunk is determined by its relative start, that chunk and fixed ones. The remaining all-one windows agree in number by subtraction. Hence substring counts agree exactly. Both ensembles are uniform on $2^{N/d}$ strings.
+\begin{center}
+\begin{tabular}{lcc}
+\toprule Almost sure limiting price & Spaced & Packed\\\midrule
+A. Reusable joins & $1/d$ & $1/d+(1-1/d)/c$\\
+B. Relay pins & $1/d$ & $1/d+(1-1/d)/c$\\
+C. Reversible gates & $1/d$ & $1/d$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{A and B, packed.}The final pure suffix has $(1-1/d)N-o(N)$ sites. Deleting it by page 5 removes at least its length divided by $B$ minus $O(1)$ joins, or the corresponding client pins except for one partial row. The retained prefix still determines every fair bit. Counting its descriptions and summing exponentially small probabilities forces the first term as well. For the upper bound take arbitrary literal data phrases of length $\lfloor(1-\eta)L\rfloor$ in the packed prefix. Their entire dictionary costs $o(N/L)$ since $c>1$. The suffix repeats a block of $B$ ones in A. In B partition records into buckets of size at most $B$ shared by all suffix rows. Literal repairs at the row cut have negligible price.
+\lead{A and B, spaced.}Use intervals of length $\lfloor d(1-\eta)L\rfloor$, within rows in B. Repair remainders literally at $O(L)$ joins or $O(mL)$ pins. Each full interval contains $(1-\eta)L+O_d(r+1)$ variable bits. Even allowing all $dr$ phases, the dictionaries cost $o(N/L)$ including every start column in B. Expected interval weight is $(1-\eta)cL+o(L)$. Hoeffding bounds overflow probability by $2^{-\Omega_\eta(L)}$. The expected fraction of overflow sites times $L$ is summable over dyadic $m$. Thus literal repair costs vanish almost surely. Take $\eta\downarrow0$. Counting gives the matching lower bound.
+\lead{C.}Reindex either layout to one fair lane and $d-1$ constant lanes, by chunk rank and gap rank. Division by $r$, $r+g$ or $dr$ and comparisons with the ends cost $\operatorname{poly}(\log N)$ gates including cleanup. Page 4 gives $\max(1/d,(1-1/(2d))/c)=1/d$. This use of address arithmetic is specific to C.
+\hd{08}{Separate estimates can fail arbitrarily badly}
+For independent fair bits the block optimization reduces to one bit. For any block channel,
+$I(X^k;Y^k)\ge\sum_i I(X_i;Y_i)$ by input independence. Averaging its coordinate channels can only decrease mutual information by convexity and preserves both constraints. Repeating a one-bit channel proves the opposite direction.
+
+Take $D=1/2-\varepsilon$ and $c=1/\varepsilon$ with $\varepsilon>0$ small. First let $N$ grow, then let $\varepsilon$ decrease. Without the cap the answer is $1-H_2(D)$ by the binary symmetric test channel and the entropy bound on errors. Weight alone requires $\pr(Y=1)\ge\varepsilon$, attainable by marking only true ones. The larger separate estimate is therefore
+\[
+ \max\{1-H_2(D),\varepsilon^2\}\sim \frac{2\varepsilon^2}{\ln 2}.
+\]
+\lead{Joint price.}Set $q=\pr(Y=1)$, $t=\ex[(2X-1)Y]\ge\varepsilon$. Conditional biases at $Y=1$ and $Y=0$ have magnitudes $t/q$ and $t/(1-q)$. With $f(z)=1-H_2((1+z)/2)$, convexity and $f''(z)=1/((1-z^2)\ln 2)$ give
+\[
+ I=q f(t/q)+(1-q)f(t/(1-q))
+ \ \ge\ \frac{\varepsilon^2}{2\ln 2\,q(1-q)} .
+\]
+The geometric mean of this lower bound and $\varepsilon q$ is at least $\varepsilon^{3/2}/\sqrt{2\ln 2}$. Choose $t=\varepsilon$ and $q=\sqrt{\varepsilon/(2\ln 2)}$. These posteriors are feasible for small $\varepsilon$. Taylor expansion at zero gives equality to relative error $O(\sqrt\varepsilon)$.
+\panel{In A, B and C the ratio of the true limiting price to the larger separate estimate is asymptotic to $\sqrt{\ln 2/(8\varepsilon)}$. The two lower bounds ask for different reconstructions.}
+\lead{A finite diagnostic.}Choose uniformly among balanced words of length 65,536. Allow 32,256 errors. A fixed list of 65,536 arbitrary outputs can cover more than $7/8$ of these targets by independent uniform sampling. The exact ball probability times the list size exceeds 2.1. A weight cap of 2,048 alone permits every balanced target, by marking 512 true ones.
+
+Together these limits cover less than $2^{-76}$ of the targets. Generate a balanced word by randomly pairing positions and independently orienting each pair to 01 or 10. Against a fixed output the gain over 32,768 errors is a sum of fair signs on pairs where the output differs. At most 2,048 signs contribute. The probability of gain at least 512 is at most $\exp(-512^2/(2\cdot2048))=e^{-64}$. Multiply by $2^{16}$. This is a finite list bound, separate from the asymptotic costs of implementing a list.
+\hd{09}{What would falsify this interpretation?}
+\lead{Counting is insufficient.}A writer that emits any literal prefix followed by zeros, charging the prefix in $\log N$-bit units, has the optimal worst-case price and the right transcript count. A periodic alternating stream with uniformly random phase has entropy rate zero but forces limiting price one. This abstract writer fails the tile test. With a free external decoder the answer could change again.
+\lead{A charged output stage.}Modify ordinary circuits. Require a separate binary OR tree whose leaves are core outputs of support at most $B$. If a result of density $q$ is wanted, the tree needs at least $qN/B$ distinct nonzero leaf functions. Its gates alone cost at least $q/c-o(1)$ in normalized units. The core must supply that many leaves up to free inputs. Its selected subset of wires costs only $O(t+n)$ extra description bits for $t$ core gates. Thus it retains the information lower bound even before paying for the final tree. For exact independent bits with entropy $h$ and density $p$ the total is at least $\max(h,p/c)+p/c$. Row selection by one AND per packed mask and final OR achieves $2\max(h,p/c)$, sharp if $p/c\ge h$. This is a different circuit model. See the \src{breadth/circuits.md}{gate calculation} and the \src{breadth/assembly.md}{separate assembly depth argument}.
+\lead{What is borrowed.}Kraft codes, entropy inequalities, the ergodic theorem, the method of types and the algebra of the two maxima are classical. \href{https://arxiv.org/abs/1601.06094}{Jitsumatsu and Oohama, Theorem 1}, recall the Csisz\'ar--K\"orner correct-decoding exponent. \href{https://arxiv.org/abs/1309.2915}{Saldi, Linder and Y\"uksel, Theorem 7}, treat a prescribed output distribution with randomized coding. \href{https://arxiv.org/abs/2511.11855}{Krapivin et al., Theorems 1 and 6}, attribute the uncapped bipartite partition and fixed-density results to Lupanov and Nechiporuk. The \href{https://zbmath.org/850402}{1994 Boolean approximation work} is a further reason to avoid priority claims.
+
+The candidates for scrutiny are the native implementation of the joint price, the projection bound under lossy reconstruction and the layout separation with identical growing-window counts. These are internal deductions under explicit rules. The search for prior work was limited. Neither a universal construction law nor a new lower bound for unrestricted circuits follows.
+\lead{Verification.}The \src{breadth/Architecture.lean}{Lean extension} proves that sufficiently small dictionaries eventually miss almost every source prefix, including sparse lengths, and gives a covering corollary. The replay includes 109 modules with the earlier folding proof. The model-specific laws, entropy estimates, arrangement proof and numerical application on page 9 are written mathematics. Small exact checks can detect implementation errors, not prove limits. See the \href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/breadth.md}{review record} and \src{breadth/README.md}{reproduction guide}.
+\end{document}

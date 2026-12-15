@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Same information, different price · Crease</title>
+<style>
+*{box-sizing:border-box}body{--ink:#162e2a;--green:#00634e;font:16px/1.45 system-ui,sans-serif;color:var(--ink);margin:0;background:#f6f5ee}main{max-width:860px;padding:20px clamp(12px,4vw,36px) 46px;margin:auto}header,.line,.names,.score{display:flex;align-items:center;justify-content:space-between;gap:8px}header{font-size:.7rem;font-weight:750;letter-spacing:.11em;color:var(--green);border-bottom:1px solid #9ab3a7;padding-bottom:12px}h1,h2,p{margin:0}h1{font:normal clamp(32px,5.2vw,51px)/1 Georgia,serif;letter-spacing:-.04em;margin:24px 0 12px}h2{font:normal clamp(20px,3vw,28px)/1.05 Georgia,serif}.intro{max-width:665px;color:#41564f}.panel{background:#fffefa;border:1px solid #d6d9ce;border-radius:14px;padding:clamp(12px,2.8vw,20px)}button,select{background:transparent;color:inherit;font:inherit;cursor:pointer;border:1px solid #a0afa8;border-radius:7px;min-height:42px;padding:5px 10px}button:focus-visible,select:focus-visible{outline:3px solid #da7223;outline-offset:3px}button:hover{border-color:var(--green)}.label{font-size:.78rem;font-weight:700;letter-spacing:.025em}#bits{display:flex;gap:4px}#bits button{min-width:25px;flex:1;padding:4px;font:bold 20px ui-monospace,monospace;background:white}#bits button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}#bits button:nth-child(2n+3){margin-left:6px}.control{display:grid;grid-template-columns:1fr auto;align-items:end;gap:14px;margin-top:19px}.control .label{display:block;margin-bottom:7px}.presets{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 13px}.presets button{font-size:.8rem;border:0;padding:4px 8px;text-decoration:underline;text-underline-offset:3px;color:var(--green);min-height:36px}.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.figure{padding:clamp(8px,2.5vw,19px)}.score{gap:2px;margin-top:9px;line-height:1.05;font-variant-numeric:tabular-nums}.score strong{font-size:clamp(29px,5vw,43px);font-weight:630;letter-spacing:-.04em}.score small{text-align:right;color:#53685e}.bits{font:clamp(11px,2.7vw,17px) ui-monospace,monospace;margin:12px 0;text-align:center;letter-spacing:.02em}.bits b{color:var(--green);background:#d0f0df;border-radius:2px}.grid{display:grid;gap:4px;grid-template-columns:repeat(4,1fr)}.cell{aspect-ratio:1.5;border-radius:6px;display:grid;place-items:center;background:#ebede6;color:#83948d;font-size:clamp(.86rem,3vw,1.12rem);font-weight:620}.cell[data-r]{background:var(--clr);color:white}.key{margin:10px 0 0;padding:0;list-style:none;display:grid;gap:4px}.key li{font-size:clamp(11px,2.9vw,14px);display:flex;align-items:center;gap:6px}.key span{background:var(--clr);color:white;min-width:1.5em;text-align:center;border-radius:4px;font-weight:650}.key b{margin-left:auto}.result{padding:16px 0 10px;color:var(--green);font-size:1.05rem;font-weight:680}#counts{font:14px ui-monospace,monospace;line-height:1.7}.caption{font-size:.86rem;color:#53685e;margin-top:8px}details{border-top:1px solid #bdc6ba;margin-top:17px;padding-top:12px}summary{font-weight:680;cursor:pointer}details p{margin-top:9px;max-width:685px}.bar{height:9px;background:#dfe7df;margin:7px 0 11px;border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}.bar:last-of-type i{background:#ac5422}#lanes{accent-color:var(--green);width:100%;margin:14px 0}#limits{margin:8px 0 14px;font-size:1.05rem}#limits b{color:var(--green)}@media(max-width:570px){main{padding-top:13px}.control{display:block}.control label{display:flex;align-items:center;justify-content:space-between;margin-top:10px}.control label .label{margin:0}.duo{gap:6px}.score small{font-size:.7rem}.key li{gap:3px}.grid{gap:3px}.presets{gap:0}.presets button{font-size:.76rem;padding:6px}.score strong{font-size:26px}.bits{letter-spacing:0}.panel{border-radius:10px}.intro{font-size:.92rem}}@media(max-width:370px){.bits{font-size:10px}.score small{max-width:36px}.key b{font-size:10px}.key li{font-size:10px}.cell{aspect-ratio:1}}
+</style>
+<main>
+<header><span>CREASE &nbsp; / &nbsp; 01</span><span>INTERACTIVE PROOF NOTE</span></header>
+<h1>Same bits, different bill.</h1>
+<p class="intro">Four clients request four records. A relay sends the same records to several clients. Pay one pin for each record and each client on that relay. Can moving only the fixed ones change the cheapest plan?</p>
+<div class="control"><div><span class="label">Tap the eight message bits</span><div id="bits"></div></div>
+<label><span class="label">Records per relay</span><select id="cap"><option>1</option><option>2</option><option selected>3</option><option>4</option></select></label></div>
+<div class="presets"><button data-sample="10101110">Spaced wins</button><button data-sample="01101111">Packed wins</button><button data-sample="11111111">Tie</button><button id="rand">New bits</button></div>
+<div class="duo"><section class="panel figure" id="fine"></section><section class="panel figure" id="packed"></section></div>
+<p class="caption">Each row is one client, each column one record. Letters name the relays. Dots mean no request. Highlighted bits come from your message.</p>
+<div role="status"><p class="result" id="verdict"></p><div id="counts"></div></div>
+<details><summary>How can I check the minimum?</summary>
+<p>In the spaced layout, two fixed ones separate each pair of message bits from the next. In the packed layout, one separates the pairs and the spare ones go at the end. Both start and end with a fixed one. Count overlapping pairs, including those across row boundaries.</p>
+<p>To solve a board, take the first remaining request. Try every valid rectangle of clients and records containing that cell. Pay for its pins, remove its requests and solve the rest. The minimum covers each request exactly once. The page remembers each solved board.</p>
+</details>
+<details open><summary>What happens as the job grows?</summary>
+<p>This is a separate calculation for large random messages. Choose how much of the data is fixed. With one random lane among <b id="d">4</b> lanes, the cap grows logarithmically with coefficient <span id="c"></span>.</p>
+<label for="lanes" class="label">Total lanes</label><input type="range" min="1" max="8" value="2" id="lanes">
+<div class="line"><span>Spaced</span><b id="fineprice"></b></div><div class="bar"><i id="fbar"></i></div>
+<div class="line"><span>Packed</span><b id="packprice"></b></div><div class="bar"><i id="pbar"></i></div>
+<div id="limits"></div>
+<p class="caption">Prices are limiting costs in units of the spaced layout. They apply to the specific relay and assembly rules in the paper. In the reversible model, a circuit can compute a new address for each bit and pay the spaced price for either layout. The 4 × 4 solver above makes no asymptotic approximation.</p>
+</details>
+</main>
+<script>
+'use strict';
+const elem=id=>document.getElementById(id);
+const pop=x=>x.toString(2).split('1').length-1;
+const colors=['#006954','#915024','#515798','#9c3958','#236484','#5f6725','#65416d','#217878'];
+const books=new Map();
+function planner(cap){
+ if (books.has(cap))return books.get(cap);
+ const tiles=[];
+ for(let i=1;i<=15;i++)for(let j=1;j<=15;j++){
+  if(pop(i)>cap)continue;
+  let mask=0;
+  for(let k=0;k<4;k++)if((j>>k)&1)mask|=i<<(4*k);
+  tiles.push({mask,records:pop(i),clients:pop(j),pins:pop(i)+pop(j)});
+ }
+ const memo=new Map([[0,{total:0,parts:[]}]]);
+ function solve(word){
+  if(memo.has(word))return memo.get(word);
+  let total=Infinity,parts;
+  for(const tile of tiles)if((tile.mask & (word&-word)) && (word&tile.mask)===tile.mask){
+   const tail=solve(word^tile.mask);
+   if(tail.total+tile.pins<total){total=tail.total+tile.pins;parts=[tile,...tail.parts]}
+  }
+  let answer={total,parts};memo.set(word,answer);return answer
+ }
+ books.set(cap,solve);return solve
+}
+function layout(bits,gap){
+ const columns=[null];
+ for(let i=0;i<8;i+=2)columns.push(bits[i],bits[i+1],...Array(gap).fill(null));
+ while(columns.length<16)columns.push(null);
+ return columns.slice(0,16)
+}
+function evaluate(bits,cap,gap){
+ const columns=layout(bits,gap), word=columns.map(x=>x??'1').join('');
+ const mask=parseInt([...word].reverse().join(''),2);
+ return {...planner(cap)(mask),word,columns,mask}
+}
+function pairCounts(w){
+ let counts=[0,0,0,0];for(let i=1;i<w.length;i++)counts[parseInt(w.slice(i-1,i+1),2)]++;
+ return counts
+}
+function draw(where,name,item){
+ const {columns,parts,total}=item;
+ const letters=i=>String.fromCharCode(65+i);
+ const cells=columns.map((v,i)=>{
+  const p=parts.findIndex(a=>a.mask&(1<<i));
+  return p<0?'<span class="cell">·</span>':'<span class="cell" data-r="'+p+'" style="--clr:'+colors[p%8]+'">'+letters(p)+'</span>';
+ }).join('');
+ const key=parts.map((p,j)=>'<li style="--clr:'+colors[j%8]+'"><span>'+letters(j)+'</span>'+p.records+' in + '+p.clients+' out <b>'+p.pins+'</b></li>').join('');
+ elem(where).innerHTML='<h2>'+name+'</h2><div class="score"><strong>'+total+' pins</strong><small>'+parts.length+' relays</small></div><div class="bits">'+columns.map((x,i)=>(i&&i%4===0?' ':'')+(x===null?'1':'<b>'+x+'</b>')).join('')+'</div><div class="grid">'+cells+'</div><ul class="key">'+key+'</ul>'
+}
+let message='10101110';
+function refresh(){
+ const cap=+elem('cap').value;
+ [...elem('bits').children].forEach((button,i)=>{button.setAttribute('aria-pressed',message[i]==='1');button.textContent=message[i]});
+ const a=evaluate(message,cap,2),b=evaluate(message,cap,1),delta=b.total-a.total;
+ draw('fine','Spaced',a);draw('packed','Packed',b);
+ elem('verdict').textContent=delta===0?'Both layouts cost the same.':(delta>0?'Spaced':'Packed')+' saves '+Math.abs(delta)+' pin'+(Math.abs(delta)===1?'':'s')+'.';
+ elem('counts').textContent='Both layouts · '+pop(a.mask)+' ones · '+pairCounts(a.word).map((v,i)=>i.toString(2).padStart(2,'0')+' × '+v).join(' · ');
+}
+for(let i=0;i<8;i++){
+ let button=document.createElement('button');button.setAttribute('aria-label','Bit '+(i+1));
+ button.onclick=()=>{message=message.slice(0,i)+(message[i]==='1'?0:1)+message.slice(i+1);refresh()};
+ elem('bits').append(button)
+}
+elem('cap').onchange=refresh;
+for(const button of document.querySelectorAll('[data-sample]'))button.onclick=()=>{message=button.dataset.sample;elem('cap').value='3';refresh()};
+elem('rand').onclick=()=>{message=Math.floor(256*Math.random()).toString(2).padStart(8,'0');refresh()};
+function prices(){
+ const d=2**elem('lanes').value,r=1+(d-1)/(d-.5);
+ elem('d').textContent=d;elem('c').textContent=d-.5;
+ elem('fineprice').textContent='1.000×';elem('packprice').textContent=r.toFixed(3)+'×';
+ elem('fbar').style.width='50%';elem('pbar').style.width=(r*50)+'%';
+ elem('limits').innerHTML='Packing the same bits costs <b>'+((r-1)*100).toFixed(1)+'% more</b> in this limit.'
+}
+elem('lanes').oninput=prices;refresh();prices()
+</script></html>

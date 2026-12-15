@@ -12,7 +12,11 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 | Regenerate the method comparison | `node crease/research/compare.mjs` or add `--json` |
 | Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
 
-The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 026 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 026 and the breadth test also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+
+## Breadth test · Where does information stop predicting cost?
+
+[Guide](breadth/README.md) · [Paper](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-breadth.pdf) · [Offline relay solver](breadth/Layout.html). Independent lanes can incur separate resource charges in restricted assembly and distribution models. A three-stage reversible circuit can pool its readout capacity. The new proofs are written arguments, with a shared dictionary lower bound in Lean.
 
 ## Study 026 · One bit of history
 
