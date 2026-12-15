@@ -3,7 +3,7 @@ type: Research Note
 title: Exact and lossy join costs for independent ergodic lanes
 generated:
   by: openai/codex
-  at: '2026-12-15T02:31:37.951Z'
+  at: '2026-12-15T02:36:22.455Z'
 superbee_updated_by: openai/codex
 ---
 ## Verified result
@@ -34,3 +34,9 @@ The delicate issue is a periodic source. A stream alternating forever from a uni
 ## Scope and follow-up
 
 The cap counts ones. Depth, multiple charges and other physical or computational restrictions require their own proofs. The conclusion concerns the minimum price on almost every input, without a polynomial-time optimization claim. Compilation and axiom checks do not establish novelty. A useful independent audit would compare the formal slot rules, the error budget and the normalized logarithm against the intended model before assessing prior art.
+
+## Fair input test
+
+`SourceFairNative.fair_join_penalty_path` proves a stronger ordering of quantifiers for a prescribed sequence of positive e tending to zero. Under any ergodic source with uniform finite prefixes, almost every single path works for every target factor A. For all sufficiently late values of e in that sequence and then for all sufficiently large word lengths, the actual normalized join price exceeds A times the larger of the separately optimized information and weight bounds. Here c = 1/e and D = 1/2 − e. Word length may depend on e and the path. The theorem makes no claim about simultaneous diagonal limits. The comparator optimizes each constraint over all block lengths and all feasible channels before taking the maximum.
+
+`SourceFairMeasure.FairTape.stream` constructs the underlying probability measure explicitly. Finite restrictions are uniform product laws, and every cylinder is closed because the binary alphabet is finite. Compactness implies a descending sequence of cylinders with empty intersection becomes empty at a finite stage. This supplies the countable-additivity step for the measure extension. `SourcePoolFair.fair_ergodic` supplies ergodicity from uniform finite prefixes.

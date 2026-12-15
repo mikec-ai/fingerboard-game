@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-15T01:56:06.238Z'
+  at: '2026-12-15T02:46:14.820Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -298,3 +298,9 @@ The offline solver replayed 2,048 optimal partitions against a separately implem
 For balanced targets of length 65,536 and 32,256 errors, some fixed list of 65,536 unrestricted outputs covers over 7/8 of the shell. A weight cap of 2,048 alone allows all of it. Both conditions together cover less than 2^−76 of the shell. Exact binomial arithmetic and the paired-sign bound are in architecture_pairing.py. This is a statement about output lists. The large-size native bounds need their own proofs.
 
 The Lean extension replays 109 modules including earlier work, with 3,303 safe declarations, 2,526 distinct theorems, 858 omitted code-generation declarations and only propext, Classical.choice and Quot.sound in the axiom report. It checks the two dictionary steps. The new pricing theorems are written arguments. Archive SHA-256 is 1f098a96845a0f869f4c5d16adca8ce116dd3cdbea6013ad3fc2eb8f7484d8ff.
+
+## 15 December 2026 · Replayed comparison and folding control
+
+[Verification record](law.md) · [Placement](law/placement.md) · [Code 36825b08](https://github.com/mikec-ai/fingerboard-game/tree/36825b083238abe0fd347c0c4ec9b37c5f49f1ae/crease/breadth/law). Clean Lean replay across 240 modules, 5,726 safe declarations, 4,281 distinct theorem names, 44 required endpoints. Assembly and relay share a projection count, a codebook argument and one normalized limiting price with errors. The general reversible gate upper bound is missing. The factor two belongs to a benchmark comparison. A different comparison, optimizing information and output weight separately, loses an unbounded factor on the actual fair input laws. Classical precedents matter and independent novelty review remains open.
+
+Moving the same nine bits changed the exact height-four folding cost from 64 to 84 despite matching all windows through length eight. The one-break control separates placement from a claim about randomness. A stricter parity-controlled test has an integer certificate and a provisional hand argument.

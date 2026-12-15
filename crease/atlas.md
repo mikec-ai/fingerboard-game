@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-15T01:56:05.636Z'
+  at: '2026-12-15T02:46:14.131Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -249,3 +249,9 @@ One prefix question per digit preserves balanced solutions under passage from in
 [Verdict and review handoff](breadth.md) · [Assembly](breadth/assembly.md) · [Distribution](breadth/distributed.md) · [Reversible logic](breadth/reversible.md) · [Circuit controls](breadth/circuits.md) · [Shared proof](breadth/architecture.md)
 
 The key test is what can be deleted or shared. Three capped models agree on one stationary ergodic source. Across independent contiguous lanes, assembly joins and relay pins pay a separate maximum per lane. The three-stage reversible oracle can pool across lanes. The price ratio is bounded by two and approaches two in the example. Layout effects persist with identical counts of all windows through an increasing length. These are written deductions, pending external and literature review. The generic entropy principle alone was retired. Work on the Fourier converse remains paused.
+
+## 15 December 2026 · Replayed comparison and folding control
+
+[Verification record](law.md) · [Placement](law/placement.md) · [Code 36825b08](https://github.com/mikec-ai/fingerboard-game/tree/36825b083238abe0fd347c0c4ec9b37c5f49f1ae/crease/breadth/law). Clean Lean replay across 240 modules, 5,726 safe declarations, 4,281 distinct theorem names, 44 required endpoints. Assembly and relay share a projection count, a codebook argument and one normalized limiting price with errors. The general reversible gate upper bound is missing. The factor two belongs to a benchmark comparison. A different comparison, optimizing information and output weight separately, loses an unbounded factor on the actual fair input laws. Classical precedents matter and independent novelty review remains open.
+
+Moving the same nine bits changed the exact height-four folding cost from 64 to 84 despite matching all windows through length eight. The one-break control separates placement from a claim about randomness. A stricter parity-controlled test has an integer certificate and a provisional hand argument.

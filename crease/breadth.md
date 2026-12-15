@@ -3,12 +3,20 @@ type: Project Plan
 title: Breadth test · Where does information stop predicting construction cost?
 generated:
   by: openai/codex
-  at: '2026-12-15T02:02:49.716Z'
+  at: '2026-12-15T02:46:15.624Z'
 superbee_updated_by: openai/codex
 ---
 # Breadth test · Where does information stop predicting construction cost?
 
-**15 December 2026 · Provisional pending Lean.** The investigation below produced a written argument. The initial replay at 23e6ee6 checks the [dictionary and covering steps](breadth/architecture.md). The [independent review](law/referee.md) records what still needs to be connected. In particular, the native operation prices, the sharp ratio for those prices, and the unbounded joint penalty each require their own verification. Smaller theorems can be checked independently without changing the status of the applications.
+## 15 December 2026 · Replayed comparison and folding control
+
+[Verification record](law.md) · [Placement](law/placement.md) · [Code 36825b08](https://github.com/mikec-ai/fingerboard-game/tree/36825b083238abe0fd347c0c4ec9b37c5f49f1ae/crease/breadth/law). Clean Lean replay across 240 modules, 5,726 safe declarations, 4,281 distinct theorem names, 44 required endpoints. Assembly and relay share a projection count, a codebook argument and one normalized limiting price with errors. The general reversible gate upper bound is missing. The factor two belongs to a benchmark comparison. A different comparison, optimizing information and output weight separately, loses an unbounded factor on the actual fair input laws. Classical precedents matter and independent novelty review remains open.
+
+Moving the same nine bits changed the exact height-four folding cost from 64 to 84 despite matching all windows through length eight. The one-break control separates placement from a claim about randomness. A stricter parity-controlled test has an integer certificate and a provisional hand argument.
+
+
+
+**Opening snapshot before full verification.** The investigation below produced a written argument. The initial replay at 23e6ee6 checks the [dictionary and covering steps](breadth/architecture.md). The [independent review](law/referee.md) records what still needs to be connected. In particular, the native operation prices, the sharp ratio for those prices, and the unbounded joint penalty each require their own verification. Smaller theorems can be checked independently without changing the status of the applications.
 
 ## Written result at the start of verification
 

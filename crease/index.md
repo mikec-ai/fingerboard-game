@@ -4,12 +4,13 @@
 # Project Plan
 
 * [Breadth test · Where does information stop predicting construction cost?](breadth.md)
+* [Breadth verification · Native cost and constrained information](law.md)
 * [Crease · Architecture review](architecture.md)
 * [Crease · Cross-domain exploration](exploration.md)
 * [Crease · Experiment log](experiments.md)
 * [Crease · Keeping parallel studies coherent](grooming.md)
 * [Crease · Primary sources examined](literature.md)
-* [Crease · Research recipe v0.23](project.md)
+* [Crease · Research recipe v0.24](project.md)
 * [Crease · Retrospective after ten studies](retro-010.md)
 * [Crease · Study 007 · Mixed strips](study-007.md)
 * [Foundation milestone](foundation.md)
@@ -65,5 +66,6 @@
 * [breadth](breadth/index.md)
 * [claude](claude/index.md)
 * [code](code/index.md)
+* [law](law/index.md)
 * [papers](papers/index.md)
 * [signals](signals/index.md)

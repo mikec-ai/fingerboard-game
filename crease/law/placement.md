@@ -3,7 +3,7 @@ type: Research Note
 title: What moving the same nine signs does to folding cost
 generated:
   by: openai/codex
-  at: '2026-12-15T02:33:41.219Z'
+  at: '2026-12-15T02:46:13.784Z'
 superbee_updated_by: openai/codex
 ---
 # Does moving the complicated part of a strip change the price?
@@ -28,8 +28,12 @@ For N=3L and 1≤s≤L/4, insert the same 2s+1 signs into an alternating backgro
 
 In the middle layout each triple j,j+L,j+2L has opposite outside signs. Fold at j+L, then at j+2L. Each triple costs two. At height four no third strict turn fits and two can write at most three signs. In the late layout, use three singles on columns with equal ends. The number of turns is exactly the alternating agreement count. This proves optimality over every legal program, even those that overwrite.
 
-**Control.** Flip every sign after position a in an otherwise alternating strip. The four-layer optimum is exactly max(2L,a,3L−a). Moving one break already gives the full curve, without a message or an entropy change. This rules out attributing the example to high information density. A useful next test is to fix both agreement counts and every short-window histogram, then ask for a linear cost separation. Additional applications should change a prediction or remove a proof obligation.
+**Control.** Flip every sign after position a in an otherwise alternating strip. The four-layer optimum is exactly max(2L,a,3L−a). Moving one break already gives the full curve, without a message or an entropy change. This rules out attributing the example to high information density. The follow-up below fixes both agreement counts and every short-window histogram. Additional applications should change a prediction or remove a proof obligation.
 
 ## Verification
 
 The Lean endpoints are Strip.placement, Strip.low_exact, Strip.late_exact and Strip.seam_price under Crease.Law. See [verification status](../law.md) for the current clean replay. The independent Python test check_strip.py compares 8,184 pairs, replays 420 targets, and computes 584 finite optima by working backwards so that earlier writes to overwritten positions are allowed. No priority claim or extension to unconstrained folding follows.
+
+## Stronger control · provisional
+
+Compare 110111100 with 111101100. Exact shortest costs 6 and 7 by reverse search. Repeat each bit 12t times. The pair still has equal counts of ones on each parity and equal counts of windows through 24t+1. A [weighted certificate](https://github.com/mikec-ai/fingerboard-game/blob/36825b083238abe0fd347c0c4ec9b37c5f49f1ae/crease/breadth/law/Parity.md) predicts a growing separation, 72t against at least ⌈291t/4⌉. The interval rounding check has 3,888 integer inequalities and rejects a sum-preserving corruption. The all-t extension and phase accounting are outside the Lean replay.
