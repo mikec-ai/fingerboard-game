@@ -1,0 +1,139 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[letterpaper,hmargin=1.04in,vmargin=1in,headheight=15pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,mathpazo,microtype,xcolor,fancyhdr}
+\definecolor{sea}{HTML}{00665E}
+\definecolor{slate}{HTML}{344963}
+\usepackage[colorlinks=true,allcolors=sea,pdftitle={What a sum remembers}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\FF}{\dim_{\mathrm F}}
+\newcommand{\W}{\mathcal W}
+\newcommand{\note}[1]{\smallskip\noindent\textcolor{sea}{\textbf{#1}}\enspace}
+\setlength{\emergencystretch}{1em}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{slate}{What a sum remembers}}
+\fancyhead[R]{\small\textcolor{sea}{\textsc{Internal research draft}}}
+\fancyfoot[R]{\small\thepage}
+\fancyfoot[L]{\small\textcolor{slate}{Crease \quad / \quad December 2026}}
+\renewcommand{\headrulewidth}{.3pt}
+\raggedbottom
+\begin{document}
+\newcommand{\hd}[1]{\par\smallskip\noindent\textcolor{sea}{\textbf{#1}}\enspace}
+\newcommand{\sect}[2]{\par\noindent{\color{sea}\small\bfseries #1}\quad{\color{slate}\Large\bfseries #2}\par\medskip}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4pt}
+{\color{slate}\huge\bfseries What a sum remembers}\par
+{\large How much Fourier decay is compatible with unique recovery?}\par
+\medskip
+Fix $d\ge1$ and $h\ge2$. In a $B_h$ set $E\subset\R^d$, a sum of $h$ elements determines its summands up to permutation, including repetitions. The maximum Fourier dimension of a compact $B_h$ set is $d/h$ according to the following arguments. Two refinements are the focus of this note.
+
+\hd{1 \quad What is lost above the threshold?}
+For nonempty Borel sets $E_i\subset\R^d$, $1\le i\le h$, write $D_i(\theta)$ for the Fourier spectrum, capped at $d$. In particular $D_i(0)=\FF E_i$ and $D_i(1)=\HH E_i$. For any $\theta_i\ge0$ with $\sum\theta_i=1$, put $S=\sum D_i(\theta_i)$. If $S>d$, then for every $0<a<S-d$ there are independent inputs on these sets whose sum has an $L^2$ density and whose conditional joint law given the sum has finite $a$-energy almost surely. In particular the fibers have Hausdorff dimension at least $a$ on a set of sums of positive Lebesgue measure.
+
+Consequently, if every sum has at most countably many representations in $\prod E_i$, then $S\le d$. Taking all $E_i=E$ and the parameters $1,0,\dots,0$ yields
+\[
+ \boxed{\quad\HH E+(h-1)\FF E\le d\quad}\qquad(E\text{ Borel }B_h).
+\]
+Indeed there are at most $h!$ orderings. Since $\HH E\ge\FF E$, this gives the desired upper bound. It also says any maximizer must be Salem. Page 2 gives a critical-energy version, excluding $\widehat\mu\in L^{2h}$ for a probability on such a set.
+
+\hd{2 \quad How close can a single example get?}
+There is a compact $B_h$ set in $[0,1]^d$ carrying one probability with
+\[
+ \boxed{\quad|\widehat\mu(\xi)|\le R^{-d/(2h)}
+ \exp\!\big(O_{d,h}(\sqrt{\log R\,\log\log R})\big),\qquad R=|\xi|\to\infty.\quad}
+\]
+Thus it achieves every strictly smaller power simultaneously. We choose one random vector per level and fresh letter, even when a letter follows many histories. The letters also transmit a deterministic bit. Swapping tails preserves both columns of $00+11=01+10$. A later bit asking whether a path started with $11$ breaks that tie. Page 3 schedules enough bits for every tie, with a delay bound. Page 4 proves the rate by averaging over many levels together.
+
+\hd{Scope and credit.}
+These AI-assisted written proofs are provisional. The real Sidon lower bound at the level of dimension appears in \href{https://arxiv.org/pdf/2411.06302v1#page=2}{Cruz, Theorem 2}. For all $h$ on the line, see also \href{https://doi.org/10.14288/1.0449173}{Cruz's thesis, Proposition 6.3.2} and \href{https://www.acadsci.fi/mathematica/Vol42/vol42pp0611-0620.pdf\#page=7}{Mattila, Theorem 4.1(a)} for upper bounds. We make no priority claim. The companion files separate earlier arguments, the Lean results, independent internal review, literature and controls. Neither the full spectrum bound nor the new rate has been checked end to end in Lean.
+\newpage
+\sect{01}{The dimension of a typical fiber}
+Use $\widehat\nu(\xi)=\int e^{-2\pi i\xi\cdot x}\,d\nu(x)$. At $\theta>0$ take the supremum of $t\in(0,d)$ for which a probability giving the set full mass satisfies
+$\int_{|\xi|>1}|\widehat\nu|^{2/\theta}|\xi|^{t/\theta-d}<\infty$.
+At zero require bounded $|\xi|^t|\widehat\nu|^2$. Include zero by convention. We use \href{https://arxiv.org/pdf/2210.07019#page=20}{Fraser's spectrum and weighted H\"older argument}, with the full-mass convention. The endpoint at one follows by Fourier energy and Frostman's lemma.
+
+Choose $0\le t_i<d$ with $T=\sum t_i>d+a$ and corresponding probabilities $\nu_i$. For a zero dimension take $t_i=0$ and a point mass. On $A_n=\{2^n\le|\xi|<2^{n+1}\}$, $n\ge0$, let
+\[
+ g_i=|\widehat\nu_i|^2,\quad p_i=1/\theta_i,\quad
+ c_{i,n}=2^{n(t_i-d\theta_i)}\|g_i\|_{L^{p_i}(A_n)} .
+\]
+Use $p_i=\infty$ at zero. All $c_i$ are bounded. They belong to $\ell^{p_i}$ when the stated energies are finite. A point mass at $t_i=0$ only requires boundedness here.
+
+\hd{Independent modulations.}
+Let $u_i$ be independent uniform points of the radius $R$ ball in $\R^d$, $R\ge2$. Then
+\[
+ \E_u\int_{\R^d}\prod_i g_i(\xi-u_i)\,d\xi\ \lesssim\ R^{d-T}.
+ \tag{1}
+\]
+On $|\xi|>2R$, each translated shell portion lies in three neighboring shells. H\"older bounds each shell integral by $C2^{n(d-T)}\prod_i\sum_{|l-n|\le1}c_{i,l}$. Sum geometrically. On $|\xi|\le2R$, independence bounds the average by the product of $CR^{-d}\int_{B_{3R}}g_i\lesssim R^{-t_i}$, since each shell integral is $O(2^{n(d-t_i)})$. Integrate over this ball. With zero shifts the tail estimate gives an $L^2$ density $f$ of the sum by Plancherel.
+
+Disintegrate $\prod\nu_i$ over the sum into probabilities $\lambda_y$ on its actual fibers for $f(y)dy$ almost every $y$. Modulating each input by $e^{2\pi i u_i\cdot x_i}$ gives a convolution with density $f(y)\widehat\lambda_y(-u)$. The product of balls contains the $hd$-ball. Plancherel turns (1) into a bound $CR^{hd+d-T}$ for the integral of $f(y)^2|\widehat\lambda_y(u)|^2$ over $y$ and $|u|\le R$ in $\R^{hd}$. Multiplying on dyadic shells by $|u|^{a-hd}$ gives a convergent series since $a+d<T$. At zero the weight is locally integrable since $0<a<hd$. The Riesz energy identity gives $\int f^2 I_a(\lambda_y)\,dy<\infty$, where $I_a$ integrates $|x-x'|^{-a}$ against two copies. Such conditional probabilities give zero mass to sets of dimension less than $a$.
+
+\hd{At equality.}
+If $T=d$, all $t_i<d$ and $c_i\in\ell^{p_i}$, the left of (1) tends to zero. Sequence H\"older controls the tail. The ball estimate gains little-$o$ by splitting off finitely many shells for one finite $p_i$. Yet averaging $|\widehat\lambda_y(-u)|^2$ tends to the diagonal mass of $\lambda_y\otimes\lambda_y$ by expanding and averaging the ball characters. Dominated convergence against $f^2dy$ contradicts countable fibers. Take $\theta_i=1/h$, $t_i=d/h$ for the $L^{2h}$ obstruction. The condition $t_i<d$ matters. A cube with Lebesgue measure and $h-1$ singleton sets at $\theta=(1,0,\ldots,0)$ have singleton fibers even at equality.
+\newpage
+\sect{02}{Building the set and recovering the paths}
+Choose primes $h(i+1)^i<p_i<2h(i+1)^i$ by Bertrand's postulate for $i\ge1$. Put
+\[
+ N_i=(hp_i)^h,\qquad C=2h+1,\qquad M_i=CN_i,\qquad Q_j=\prod_{i\le j}M_i.
+\]
+The box $\{0,\ldots,N_i-1\}^d$ contains a $B_h$ alphabet of size $p_i^d$. Over $\F_{p_i^d}$ take the vectors $(x,x^2,\ldots,x^h)$. Newton's identities recover the monic polynomial with all $h$ roots including multiplicities, since $p_i>h$. In an $\F_{p_i}$-basis, pack the $h$ entries of each coordinate as digits of one base-$hp_i$ integer. Adding $h$ of them has no carries. This uses the classical power-sum construction, see \href{https://arxiv.org/pdf/1302.0071#page=3}{Ruiz and Trujillo, Theorem 1}.
+
+\hd{One extra bit.}
+Take independent uniform letters $a_i$ from sets of size $L_i=\lfloor p_i^d/2\rfloor$. Encode the pair of $a_i$ and a bit about the past injectively into the alphabet as $s_i$. Choose independent uniform vectors $U_i(b)$ in $[0,1]^d$ for each level and letter, independently of the path. The map
+\[
+ X(a)=\sum_{i\ge1}\frac{C s_i+U_i(a_i)}{Q_i}
+\]
+is continuous for every realization. Each numerator lies in $[0,M_i-1]^d$, so the tail after $j$ lies in $[0,1/Q_j]^d$ by telescoping. Its image is compact.
+
+If two lists of $h$ paths yield equal sums, their encoded symbol multisets agree at every level. Indeed, previous matches cancel all earlier terms, including the displacements. At level $i$ multiply by $Q_i$. The current displacements and remaining tails have combined difference at most $2h$ in sup norm. Any nonzero integer discrepancy costs at least $C>2h$. The alphabet therefore forces a match, proving the induction.
+
+\hd{Scheduling the bits.}
+Asking about every possible prefix in order of length gives every prefix count, enough to separate any two finite lists. There is a faster option. Write $W(t)=\sum_{i\le t}\lceil\log_2 L_i\rceil$ for the total binary width. Consider the first $n$ raw bits as $x\in\F_{2^n}$ in a fixed basis. The receiver knows the column sums of these bits. Transmit each bit of $x^3,x^5,\ldots,x^{2h-1}$ in later levels. This uses a \href{https://arxiv.org/pdf/2207.06495#page=3}{BCH parity-check construction} for a binary adder channel.
+
+If multiplicity differences $c_x$ are nonzero, divide by their largest common power of two. Reducing modulo two leaves a nonempty support of at most $2h$ elements. Its power sums vanish for degree zero by the list sizes and for odd degrees up to $2h-1$ by the bit counts. Squaring recovers all intervening degrees. The Vandermonde matrix on this support forbids such a nonzero vector.
+
+Reserve level one, then concatenate blocks for $n=1,2,4,\ldots$. Before block $n$ at least $n$ levels have passed. The first $n\ge W(t)$ suffices by level $4(h-1)W(t)$. Conversely fix two choices at level $t$ and a common continuation. Two earlier prefixes with identical tags at each of those choices and identical later tag differences permit a swap. Hence $\prod_{i<t}L_i\le4\cdot3^{m-t}$ for recovery by $m$. This gives order $W(t)$ for our widths.
+
+\newpage
+\sect{03}{Averaging over many levels at once}
+For a fixed table let $\mu$ be the law of $X$. It has full support on the image. Write $P_j=\prod_{i\le j}L_i$. As $k\to\infty$,
+\[
+ \log Q_k\asymp_h k^2\log k,\quad
+ \log M_k=O_h(k\log k),\quad
+ \log P_k=(d/h)\log Q_k+O_{d,h}(k).
+\]
+The $P_k$ prefix cubes of side $1/Q_k$ give the Hausdorff upper bound $d/h$.
+
+\hd{Cube displacements.}
+At dyadic scale $R$ take $Q_k\le R<Q_{k+1}$, $b=\lfloor d/(2h)\rfloor+1$, $j=k-b$. On $R/2\le|\xi|\le3R$ and $i\le j$, the characteristic function of a uniform cube gives
+\[
+ \delta_i=\big|\widehat{\mathbf1}_{[0,1]^d}(\xi/Q_i)\big|
+ \le 2\sqrt d\,Q_i/(\pi R),\qquad
+ \delta_i\sqrt{L_i}\lesssim_d p_j^{d/2-hb}=o(1).
+\]
+Use a coordinate of largest modulus and $Q_k/Q_j\ge p_j^{hb}$. The cutoff depends on dimension.
+
+\hd{A weighted count.}
+Expand $|\widehat\mu(\xi)|^{2m}$ with $2m$ independent paths, half conjugated. Freeze the paths and all displacements after level $j$. Integrating a letter occurring just once in column $i$ gives a factor of modulus $\delta_i$. Every other averaged phase costs at most one. The table entries are independent and the encoding reads no random vector. After taking absolute values the bound factors over independent fresh columns, even though encoded symbols depend on history. Bounded phases justify the exchanges of integrals.
+
+In one column with $L$ letters, a word of length $2m$ with $r$ different letters has $q\ge2r-2m$ singletons. Choosing positions of first occurrences gives at most $\binom{2m}r L^r r^{2m-r}$ words. If $r\le m$, then $L^r r^{2m-r}=L^m r^m(r/L)^{m-r}\le L^m(2m)^m$. For $r>m$, $L^r\delta_i^q\le L^m$ and $r^{2m-r}\le(2m)^m$. Summing over $r$ and dividing by $L^{2m}$ gives $(8m/L)^m$. Thus uniformly in the positive integer $m$,
+\[
+ \E|\widehat\mu(\xi)|^{2m}\le (8m)^{mj}P_j^{-m}.
+\]
+
+\hd{One table, all large frequencies.}
+Set $m=k$ and fix $D>d(d+2)$. Test the enlarged annulus on a grid of mesh $R^{-(d+1)}$. At each of $O_d(R^{d(d+2)})$ points Markov's inequality bounds the chance of exceeding
+\[
+ (8k)^{j/2}P_j^{-1/2}R^{D/(2k)}
+\]
+by $R^{-D}$. The union bound is summable over dyadic scales. Start late enough to make the total less than one and fix a successful table. The transform is $2\pi\sqrt d$-Lipschitz, so the net extends to the annulus $R\le|\xi|\le2R$ at constant cost. As $\log(R/Q_j)=O_{d,h}(k\log k)$, the logarithm of the bound is
+$-\frac{d}{2h}\log R + O_{d,h}(k\log k)$. Since $k\log k=O_h(\sqrt{\log R\,\log\log R})$, this proves the displayed rate on page 1. Fourier energy gives the matching Hausdorff lower bound. The subpower factor remains.
+\end{document}

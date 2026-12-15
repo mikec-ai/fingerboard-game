@@ -1,0 +1,55 @@
+H2 text matches the snapshot. Comparison adds one premise.
+Running adversary.py
+Standard j=4 cube and five, distinct pair/triple sums (27, 64, 15, 34)
+Standard j=27 cube and five, distinct pair/triple sums (30, 80, 15, 35)
+Standard j=64 cube and five, distinct pair/triple sums (36, 120, 15, 35)
+Cap 2 j=64 cube and five, distinct pair/triple sums (27, 64, 15, 34)
+Joint read at level 5 restores the repeated triple at level 64
+One-bit successes among 256 subsets, pairs 159, triples 151
+Cycling through single letters leaves 27 pair and 64 triple sums
+Running averages.py
+276 of 310 dilations retained, n=8, p=7
+Maximum nonzero means Q=2503/276, R=370/276
+All 276 fail on their own nonzero differences, excess 36..414
+The averaged drift bound passes, 192 individual sets violate it
+Running bridge.py
+h=2, n=1..8, 43945 multisets, 510 with repeats
+h=3, n=1..6, 52704 multisets, 5460 with repeats
+h=4, n=1..5, 56606 multisets, 18755 with repeats
+XOR control (2, 2, 2, 0, 0, 2, 2, 2) (2, 2, 4, 0, 4, 2, 2, 2)
+L=(3,2), paired, separate, past-only [24, 12, 0]
+L=(4,2), paired, separate, past-only [24, 0, 0]
+L=(5,2), paired, separate, past-only [0, 0, 0]
+L=(3,3), paired, separate, past-only [48, 12, 0]
+L=(3,4), paired, separate, past-only [0, 0, 0]
+L=(2,5), paired, separate, past-only [192, 0, 2]
+t=2, m=4, L1=18, 10440 pairs
+t=2, m=4, L1=36, 41616 pairs
+t=3, m=8, 73920 pairs
+Full prefix control separates the crossed pair at 27
+Wider tags, depth 64 block finishes at 157
+Wider tags, depth 4096 block finishes at 23021
+Running moments.py
+m=1, four distinct words. Independent signs give 1/4. Pairwise independence gives 1/2.
+96 exact weighted moments through m=12 and L=10000. At L=25, m=2: 152569/9765625
+Running shift.py
+Shift inequality, B3 sets in [0,15] of sizes 1..6: 736
+Coefficient 3 fails. Four-letter family has ratio 4 - 5/N.
+Distinct two-cell witnesses: 43680
+Lean (version 4.19.0, x86_64-unknown-linux-gnu, commit 6caaee842e94, Release)
+mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b
+'SidonMoment.range_card_le' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonMoment.column_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonMoment.tuple_count' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonMoment.expansion_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonMoment.moment_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonMoment.normalized_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonMoment.product_factors' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonMoment.product_moment' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonMoment.frequency_union' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonDrift.missing_mass' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonDrift.ordered_slots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonDrift.ordered_fibers' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SidonDrift.off_difference' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OMA.R_Erdos241_erdos_241_R3_H4_R1.h2_iff_withDrift' depends on axioms: [propext, Classical.choice, Quot.sound]
+14 reports verified against the allowlist.
