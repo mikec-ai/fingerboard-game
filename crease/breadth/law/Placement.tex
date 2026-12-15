@@ -1,0 +1,68 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,headheight=20pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,mathpazo,microtype,fancyhdr,booktabs,xcolor}
+\definecolor{ink}{HTML}{143935}
+\definecolor{gr}{HTML}{006951}
+\definecolor{clay}{HTML}{A33D17}
+\definecolor{mist}{HTML}{E9EFE7}
+\usepackage[colorlinks=true,urlcolor=gr,pdftitle={Where a fold costs more}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{gr} CREASE\enspace / \enspace RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink} Placement and construction cost}
+\fancyfoot[L]{\small\sffamily\color{gr} INTERNAL RESULT\enspace / \enspace 15 DECEMBER 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gr}\leaders\hrule height .4pt\hfill}}
+\newcommand{\lead}[1]{\par\textbf{\color{gr}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\src}[2]{\href{https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/breadth/law/#1}{#2}}
+\newcommand{\msg}{\textcolor{clay}{\textbf{011100101}}}
+\newcommand{\bigtitle}[1]{{\fontsize{28}{32}\selectfont\bfseries #1}\par}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\begin{document}\color{ink}
+\bigtitle{Where a fold costs more}
+Start with 87 alternating crease signs, beginning with zero. Insert \texttt{\msg} after sign 32 or sign 80. Every pattern up to eight bits long occurs equally often in both strips. Under a four-layer limit, moving the insertion adds \textbf{20 turns}.
+\begin{center}
+\large\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}ll@{\qquad}r@{}}
+\toprule
+Insertion & \multicolumn{1}{l}{Three consecutive rows of the same strip} & Minimum\\
+\midrule
+After 32 & \texttt{01010101010101010101010101010101} & \\
+ & \texttt{\msg{}01010101010101010101010} & \textcolor{gr}{\Large\bfseries 64}\\
+ & \texttt{10101010101010101010101010101010} & \\
+\midrule
+After 80 & \texttt{01010101010101010101010101010101} & \\
+ & \texttt{01010101010101010101010101010101} & \textcolor{clay}{\Large\bfseries 84}\\
+ & \texttt{0101010101010101\msg{}0101010} & \\
+\bottomrule
+\end{tabular}
+\end{center}
+\lead{How to read the table.}Each turn reflects a whole side of an ideal, infinitely extended strip. A turn costs one. A complete reset flattens the paper for free and keeps the signs. Later ink overwrites earlier ink. Every turn must cross paper, miss every old tip and leave all sites outside the target unmarked. No step may put more than four layers over a unit interval.
+\lead{Why 64 is optimal.}Fold through the middle entry of a column, then through the coincident outer entries. Their orientations are opposite, so the outer signs must differ. In the first layout they always do. Each of the 32 columns takes two turns. A third strict turn before resetting would create at least six layers, and two turns write at most three signs. Thus 96 sites require at least 64 turns.
+\lead{Why 84 is optimal.}The first turn of a phase pairs sites of equal parity. The next turn writes opposite signs on the pair. At most one can agree with the alternating reference. The second layout has 80 initial matches, four in the insertion and none after it. This forces at least 84 turns, even allowing overwrites. Use two turns where the outside signs differ and three single turns where they agree. This attains the bound.
+\panel{\textbf{A control with no complicated message.} Flip every bit after position $a$ of an otherwise alternating strip. The exact optimum is $\max(64,a,96-a)$. The same kind of gap occurs with a single break. Placement matters. This experiment gives no evidence that complexity itself causes the extra cost.}
+\lead{Try changing the nine signs.}The middle still takes 64 turns. The later placement costs 80 plus one for each inserted bit agreeing with \texttt{010101010}. This gives every price from 80 to 89. The two words agree on their window counts in all 512 cases.
+
+{\small\src{Placement.html}{Interactive example}\enspace $\cdot$\enspace \src{SourceSeam.lean}{Exact cost curve}\enspace $\cdot$\enspace \src{check_strip.py}{Independent finite checks}}
+\newpage
+\bigtitle{What transfers between problems?}
+\lead{The placement family.}Take $N=3L$ sites and an integer $1\le s\le L/4$. Insert any $2s+1$ signs after $L$ or $3L-4s$ signs of the same alternating background. Under the four-layer rule, the first costs exactly $2L$. The second costs the number of matches with the alternating reference, at least $3L-4s$. Taking $L=8s$ gives at least 25\% extra work with identical counts through length $N/12$.
+\lead{Why those counts agree.}Number the window starts from one. Leave the starts through $L-2s$ and after $3L-2s+1$ in place. Exchange the two adjacent runs of starts between them, of lengths $4s+1$ and $2L-4s$. The first run follows the insertion by an even shift. The other moves from after the first insertion to before the second. Its odd shift cancels the parity change caused by the odd-length insertion. Every window of length at most $2s$ retains its contents, including windows overlapping the insertion.
+\lead{Two different limits.}If the only cap is two straight crossings per hinge, the parity argument still applies. The late price is unchanged, while the first price is at most $2L$. Longer phases can be legal. The height lower bound would be unjustified here. Neither experiment concerns uncapped folding.
+\medskip
+\hrule
+\medskip
+{\Large\bfseries A separate result for two construction models}\par
+Consider joining binary strings while limiting the number of ones in reusable parts. Separately consider distributing requested records via relays that can carry only a limited number of records. Pay for each join, or for each record and client pin on a relay. For independent stationary ergodic streams of equal length, both optimized costs converge almost surely to the same normalized price.
+\[
+\text{Exact price}=\frac1d\sum_{i=1}^d\max\{h_i,p_i/c\}.
+\]
+Here $h_i$ is the entropy rate in bits, $p_i$ the fraction of ones and $c>0$ a fixed coefficient. Multiply cost by $L'/N$, with $L'=\log_2 N$ for joins and $L'=\log_2\sqrt N$ for a square relay matrix. The respective caps are $\lfloor cL'\rfloor$. The raw costs have different units. An assembly lane is a segment of one long word. The corresponding relay lane is a band of rows. Overlaps between relays can be allowed or forbidden without changing the limit.
+\lead{Where the proof is shared.}With an allowed fraction of wrong bits, a common coding argument and a common counting argument still yield one optimized price. Each machine needs its own proof of which plans its rules permit. For fair bits with error $1/2-\varepsilon$ and $c=1/\varepsilon$, separately minimizing information and load can miss the actual price by an arbitrarily large factor as $\varepsilon$ decreases, after the large-size limit.
+\lead{Boundary.}The general reversible-circuit upper bound remains unverified. The folding argument above uses reflection and parity. No theorem here derives folding from the two construction models. Priority and external review are open.
+{\small\src{SourcePlacement.lean}{Placement}\enspace $\cdot$\enspace \src{SourceEndpoint.lean}{Late optimum}\enspace $\cdot$\enspace \src{SourceRelayAggregate.lean}{Common price}\enspace $\cdot$\enspace \src{FairConcrete.lean}{Fair source}}
+\end{document}

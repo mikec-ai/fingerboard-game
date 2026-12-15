@@ -20,7 +20,9 @@ See pages 4–7 for the conditional-law optimization when errors are allowed. Th
 
 ## Proof status
 
-The new price, layout, distortion, and exceptional-count arguments are written proofs under internal review. Connections with existing local coding and rate-distortion theory are substantial. The paper and the separate track notes identify sources checked and gaps. Priority has not been established.
+[The subsequent Lean campaign](law/README.md) verifies a common price for assembly and relays with a shared Hamming budget, the fair-source penalty, and a separate placement effect in constrained folding. It gives partial results for reversible gates and exceptional counts. Try [the folding demonstration](law/Placement.html).
+
+The original manuscript remains under internal review. Connections with existing local coding and rate-distortion theory are substantial. The paper and the separate track notes identify sources checked and gaps. Priority has not been established.
 
 [Architecture.lean](Architecture.lean) proves two reusable lower-bound steps, `dictionary_lower` and `covering_lower`. These require no ability to prepend bits on the device. The [audit](audit.json) includes the prior folding work. Its 109 modules include 3,303 replayed safe declarations with 2,526 distinct theorem names and 858 omitted code-generation declarations. Only propext, Classical.choice and Quot.sound occur in the dependency report. The model-specific constructions do not follow from the Lean statements alone.
 

@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Where a fold costs more · Crease</title>
+<style>
+:root{--ink:#143935;--muted:#52635f;--paper:#f7f6ef;--teal:#006951;--rust:#ac4019;--rule:#cbd3c7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.53 system-ui,sans-serif}
+main{width:min(1010px,92%);margin:auto;padding:24px 0}
+header,.line,.label,.bottom,.options{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{border-bottom:1px solid var(--ink);padding-bottom:13px}
+small,.tag,button{font:700 12px/1.38 system-ui,sans-serif;letter-spacing:.07em;text-transform:uppercase}
+.tag{color:var(--teal)}
+h1,h2,p{margin:0}
+h1,h2,.big{font:normal clamp(36px,6vw,64px)/1.06 Georgia,serif;letter-spacing:-.036em}
+h1{margin:26px 0 14px}
+h2{font-size:clamp(26px,4vw,37px);margin:8px 0 10px}
+p{max-width:73ch;color:var(--muted)}
+strong,b{color:var(--ink)}
+.picker{background:#e6ece1;padding:18px 22px;margin:22px 0 19px}
+.options{justify-content:flex-start;flex-wrap:wrap;margin:10px 0 0}
+#bits{display:flex;gap:4px}
+button{background:none;color:var(--ink);border:none;cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #c14e18;outline-offset:3px}
+#bits button{font:600 20px/1 ui-monospace,monospace;height:44px;width:clamp(25px,7vw,43px);border-radius:3px;background:#fffef8;border:1px solid #b9bfb0}
+#bits button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(--ink)}
+.reset{padding:10px 0;border-bottom:1px solid;}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.card{border-top:3px solid currentColor;padding-top:12px;color:var(--teal)}
+.card+section{color:var(--rust)}
+.big{font-size:48px;font-variant-numeric:tabular-nums}
+.price{white-space:nowrap;font-size:14px}
+.tiles{margin:12px 0}
+.band{display:flex;gap:2px;padding:4px 0}
+.bit{flex:1 1 0;display:block;height:27px;min-width:0;background:#fffefa;border:1px solid #a3b4a8;color:transparent}
+.bit.one{background:var(--ink);border-color:var(--ink)}
+.bit.insert{border-color:currentColor;color:inherit;background:#ffdeae;box-shadow:0 -3px 0 var(--rust),0 3px 0 var(--rust)}
+.bit.one.insert{background:var(--rust)}
+.card p{font-size:15px}
+.result{border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr;gap:34px;padding:18px 0;margin:24px 0}
+.result p{font-size:15px}
+.result strong{display:block;font-size:19px;line-height:1.3;margin-bottom:5px;font-variant-numeric:tabular-nums}
+details{margin:12px 0}
+summary{cursor:pointer;font-weight:650;color:var(--teal)}
+details p{margin-top:9px}
+.control{margin:32px 0 18px;padding:26px;background:#103530;color:white}
+.control p,.control .tag{color:#d2e9d9}
+.control strong{color:#fddaa4}
+.plot{margin:15px auto 0;max-width:780px}
+svg{display:block;width:100%;height:auto;overflow:visible}
+input[type=range]{width:100%;margin:0;height:40px;cursor:ew-resize;accent-color:#fddaa4}
+.bottom{font-size:14px;color:#d2e9d9}
+output{font:600 16px/1.4 ui-monospace,monospace;color:#fddaa4}
+footer{font-size:14px;padding:20px 0;border-top:1px solid var(--rule);margin-top:30px}
+a{color:var(--teal)}
+@media(max-width:690px){body{font-size:15px}.cards,.result{grid-template-columns:1fr;gap:20px}.picker,.control{padding:15px}.big{font-size:38px}.bit{height:20px}.band{gap:1.5px}.tiles{margin:8px 0}.tag,small,button{font-size:11px}.card p,.result p{font-size:14px}#bits{gap:3px}.label{flex-wrap:wrap}.options{gap:8px}.bottom{font-size:13px}output{font-size:14px}}
+</style>
+<main>
+<header><strong>CREASE</strong><small>Research note &nbsp; / &nbsp; Placement</small></header>
+<h1>Where a fold costs more</h1>
+<p>Move nine bits along an alternating strip. Both versions contain exactly the same short patterns, down to how often each appears. Yet one always takes at least <b>25% more turns</b> to make under a four-layer limit.</p>
+<section class="picker">
+<div class="label"><span class="tag">Choose the nine inserted bits</span><span>Tap a bit to flip it</span></div>
+<div class="options"><div id="bits" role="group" aria-label="Inserted bits"></div>
+<button class="reset" id="low">Smallest gap</button><button class="reset" id="high">Largest gap</button><button class="reset" id="reset">Reset</button></div>
+</section>
+<div class="cards">
+<section class="card">
+<div class="line"><small>After site 32</small><span class="price"><span class="big" id="cm">64</span> turns</span></div>
+<div id="m" class="tiles"></div>
+<p>The outer rows disagree in every column. Two turns per column write all three signs. The middle row accepts any inserted bits.</p>
+</section>
+<section class="card">
+<div class="line"><small>After site 80</small><span class="price"><span class="big" id="ce"></span> turns</span></div>
+<div id="e" class="tiles"></div>
+<p>The first 80 signs match the alternating reference. Each turn can write at most one matching sign. <span id="extra"></span></p>
+</section>
+</div>
+<div class="result" aria-live="polite">
+<p><strong id="delta"></strong>Both numbers are exact minima. Read each strip left to right, one row at a time. Orange marks the insertion. Dark cells are ones.</p>
+<p><strong id="check"></strong>Each change recounts all overlapping windows of lengths 1 through 8 on both strips, including windows that cross a row boundary.</p>
+</div>
+<details><summary>Why two turns can write three signs</summary>
+<p>Start flat. Fold through the middle site of a column. The two outside sites now coincide, one facing each way. A second turn there writes opposite signs at those two sites. Unfold for free, keeping the marks. When both outside signs agree, use three separate turns for that column instead.</p>
+<p>With a four-layer ceiling, a third legal turn before unfolding would stack at least six layers. Two turns therefore write at most three signs. For the later strip, the number of alternating matches gives an even stronger bound. The first fold pairs sites of equal parity, which need the same reference sign. A second fold gives them opposite signs. At most one can match, even if earlier ink is overwritten.</p></details>
+<section class="control">
+<div class="tag">A control with no message to learn</div>
+<h2>Move one break in alternation</h2>
+<p>Start with 0101… and invert every bit after a cut. Only the cut position varies. The minimum is the largest of <strong>64, the left length and the right length.</strong></p>
+<div class="plot">
+<svg viewBox="0 0 600 130" role="img" aria-label="Turns decline from 96 to 64, remain at 64 across the middle third and rise again to 96">
+<path d="M 0 12 L 200 108 L 400 108 L 600 12 V 126 H 0Z" fill="#225349"/>
+<path d="M 200 12 V 122 M 400 12 V 122" stroke="#95af9d" stroke-dasharray="3 5"/>
+<path d="M 0 12 L 200 108 L 400 108 L 600 12" fill="none" stroke="#fddaa4" stroke-width="3"/>
+<g fill="#d2e9d9" font-size="16"><text x="33" y="17">96</text><text x="300" y="93" text-anchor="middle">64 turns</text><text x="545" y="17">96</text></g>
+<line id="guide" x1="0" x2="0" y1="5" y2="126" stroke="white" stroke-width="1.2"/>
+<circle id="mark" r="6.5" fill="white" stroke="#143935" stroke-width="2"/></svg>
+<input type="range" min="0" max="96" value="80" id="cut" aria-label="Position of the break">
+<div class="bottom"><span id="lengths"></span><output id="cost" for="cut"></output></div></div>
+</section>
+<p>The control shows how placement alone can change the price of an easily described pattern. It leaves open whether the location of high-entropy material adds a separate cost.</p>
+<footer>Exact for an ideal infinite strip with signed creases, strict hinges, free complete resets and at most four layers at every step. The two-crossing rule alone also gives the 25% comparison. It can allow cheaper middle layouts. <a href="https://github.com/mikec-ai/fingerboard-game/tree/crease/research-lab/crease/breadth/law">Read the Lean proofs</a>.</footer>
+</main>
+<script>
+const byId=id=>document.getElementById(id), original='011100101', base='01'.repeat(48);
+let data=original;
+function draw(id,at){
+ const word=base.slice(0,at)+data+base.slice(at,87), grid=byId(id);
+ grid.replaceChildren();grid.setAttribute('aria-label',word);grid.setAttribute('role','img');
+ for(let row=0;row<3;row++){
+   const band=document.createElement('div');band.className='band';grid.append(band);
+   for(let j=0;j<32;j++){
+     const i=32*row+j, bit=document.createElement('span');
+     bit.className='bit'+(word[i]==='1'?' one':'')+(i>=at&&i<at+9?' insert':'');
+     bit.title='Site '+(i+1)+' · '+word[i];band.append(bit);
+   }
+ }
+ return word;
+}
+function histogram(w){
+ const h=new Map();
+ for(let k=1;k<=8;k++)for(let i=0;i<=w.length-k;i++){
+  const s=w.slice(i,i+k);h.set(s,(h.get(s)||0)+1);
+ }
+ return h;
+}
+function turns(w){
+ let c=0;
+ for(let i=0;i<32;i++)c+=w[i]===w[i+64]?3:2;
+ return c;
+}
+function update(){
+ [...byId('bits').children].forEach((btn,i)=>{btn.textContent=data[i];btn.setAttribute('aria-pressed',data[i]==='1');});
+ const m=draw('m',32),e=draw('e',80),a=turns(m),b=turns(e),hm=histogram(m),he=histogram(e);
+ const match=hm.size===he.size&&[...hm].every(([s,n])=>he.get(s)===n);
+ byId('cm').textContent=a;byId('ce').textContent=b;
+ byId('delta').textContent=(b-a)+' extra turns · '+Number((100*(b/a-1)).toFixed(2))+'% more';
+ byId('extra').textContent=(b-80)+' of the inserted bits also match.';
+ byId('check').textContent=match?'740 windows per strip · counts match':'Window mismatch';
+}
+for(let i=0;i<9;i++){
+ const btn=document.createElement('button');btn.setAttribute('aria-label','Bit '+(i+1));byId('bits').append(btn);
+ btn.onclick=()=>{data=data.slice(0,i)+(data[i]==='1'?'0':'1')+data.slice(i+1);update();};
+}
+byId('high').onclick=()=>{data='010101010';update()};
+byId('low').onclick=()=>{data='101010101';update()};
+byId('reset').onclick=()=>{data=original;update()};
+function slide(){
+ const p=+byId('cut').value,c=Math.max(64,p,96-p),x=p*600/96;
+ byId('guide').setAttribute('x1',x);byId('guide').setAttribute('x2',x);
+ byId('mark').setAttribute('cx',x);byId('mark').setAttribute('cy',108-(c-64)*3);
+ byId('lengths').textContent=p+' left · '+(96-p)+' right';byId('cost').value=c+' turns';
+}
+byId('cut').oninput=slide;slide();update();
+</script>
+</html>

@@ -1,0 +1,4 @@
+SourceFairMeasure.lean specializes parts of Mathlib.Probability.ProductMeasure
+to finite binary cylinders, using compactness for continuity. The upstream
+file is Copyright (c) 2025 Etienne Marion and licensed under Apache 2.0.
+https://github.com/leanprover-community/mathlib4/blob/v4.19.0/Mathlib/Probability/ProductMeasure.lean
