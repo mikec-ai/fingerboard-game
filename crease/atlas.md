@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-15T00:52:17.000Z'
+  at: '2026-12-15T01:29:43.187Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -237,3 +237,9 @@ The largest Hausdorff dimension of a subset of the line missing at least one of 
 The largest alphabet giving unit separation for a weighted sum has an ordinary limiting exponent. A single compact carrier of that dimension decodes uniquely and carries all strictly subcritical Fourier powers on one measure. The sharp Fourier dimension and the code exponent coincide at 1/h for h rationally independent weights, and at 1/2 for every nondegenerate two-input slope. The sharp theorem concerns ordered inputs. The general equality and the precise three-input value for (1,2,5) remain open in this study. A new code reaches 0.322903 against a ceiling of 1/3.
 
 Next audit the prefix-tagged unordered Sidon candidate and try to close the (1,2,5) gap. A columnwise symmetrization alone loses the pairing of prefixes and suffixes.
+
+## Study 026 · One bit of history
+
+[Proof and handoff](study-026.md) · [Referee](026/referee.md) · [Sharp examples](026/converse.md) · [Claude’s review of the predecessor](claude/balance-referee.md)
+
+One prefix question per digit preserves balanced solutions under passage from integer alphabets to compact sets. Lean constructs a witness at the finite exponent with every subcritical Fourier power on a single full-support probability. This proves the lower direction of corrected Conjecture C, including simultaneous systems, and gives an unconditional unordered Sidon example at dimension 1/2. There are ordered examples at each rational dimension in (0,1]. The matching obstruction for paired systems is a written proof. The general reverse inequality remains open. The [two-row test](026/grooming.md) explains why splitting a simultaneous system into single rows cannot establish it.

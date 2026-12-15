@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-15T00:52:17.000Z'
+  at: '2026-12-15T01:29:43.778Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -278,3 +278,13 @@ For x+√2 y on a shared alphabet from 1 to 100, exact decoding permits all 100 
 The two searches agreed on 76 placements of a largest alphabet at width 100 and unit separation, forming 11 classes under translation and reflection. Only one class achieves the greatest minimum gap 17√2−23. The demo uses that class. Browser checks matched all 1,512 settings and 74 closest-output examples. The quinary code passed a thousand and two million-sized output enumerations. A decimal index that works at depth one fails at depth two.
 
 The first cumulative build compiled the main results but full replay rejected an extra compiler declaration. Marking auxiliary definitions noncomputable restored clean replay without changing the verifier. At c33255cd, Lean checked 94 modules with 909 safe declarations, including 764 theorems. The general Borel upper bound uses a positive finite kernel. The all-distinct extension and variable-precision rates remain hand arguments. [Recipe v0.21](project.md) records the observation rule, the order of limits and replay safeguards.
+
+## 026 · One bit of history · 15 December 2026
+
+[Study and archive](study-026.md) · [Finite controls](026/systems.md) · [Analytic tests](026/moment.md) · [Rank attack](026/converse.md) · [Review](026/referee.md)
+
+For weights (1,1,2), the number of unbalanced ordered zeros fell from 30,240 to zero among 16,777,216 six-tuples when pair tests were added. The moment check compared two exact computations across 65,536 independent grid tables and nine identities. A fourth moment of 9/64 became 1 with tied shifts. An aliased example exceeded the matching-only bound with 5/32 > 1/8. The modular test checked 1,004 bases and 1,004 masks, saw 1,010,410 distinct outputs over five examples, and found collisions after each of three deliberate defects. The 2/3 example used 81 symbols per input at width 729, with 531,441 distinct outputs.
+
+The offline browser oracle checked 65,808 tag subsets, 113 comparisons and 452 corner checks with keyboard, touch and five layouts. The four Python programs and browser suite reproduced from the ZIP. Standard Crease tests, UI and the 8,190-mask baseline passed. The dedicated Lean replay covers 47 modules, 358 safe declarations and 284 theorems. The complete Lean replay from a fresh extraction matched the archived report after normalizing trailing whitespace. Three damaged scratch builds were rejected. Counts include the shared Wave module. The paired Fourier upper bound remains a written argument.
+
+Archive SHA-256 `361eff7ac8c1cf7e0c9436f1ee28be5289f56b9a5c6895ccb5d6ccf440c51904`. PDF SHA-256 `c15a2f98a74c2acef1c4d504649c0c3ffdfc80bfd5506730145b75cde56bc38a`.
