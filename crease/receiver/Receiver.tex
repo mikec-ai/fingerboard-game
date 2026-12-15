@@ -1,0 +1,253 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,headheight=20pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,mathpazo,microtype,tikz,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{0D3031}
+\definecolor{teal}{HTML}{086957}
+\definecolor{rust}{HTML}{A04518}
+\definecolor{mist}{HTML}{E6F4EC}
+\definecolor{line}{HTML}{A9C6BD}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={Two inputs, one signal. Precision and weighted Sidon sets}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} CREASE\enspace / \enspace STUDY 025}
+\fancyhead[R]{\small\sffamily\color{ink} Precision and weighted Sidon sets}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} RESEARCH NOTE\enspace / \enspace 15 DECEMBER 2026}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .45pt\hfill}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\FF}{\dim_{\mathrm F}}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\hd}[2]{\par{\large\sffamily\bfseries\color{teal}#1}\enspace
+ {\LARGE\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\lead}[1]{\par\textbf{\color{teal}#1}\enspace}
+\newcommand{\rulebox}[1]{\par\smallskip\noindent\begingroup
+  \setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\begin{document}
+{\Huge\bfseries\color{ink} Two inputs, one signal\par}
+\medskip
+{\large Send $x$ and $y$ as a single number $x+\sqrt2\,y$. Which values can both senders use if every pair must be distinguishable?\par}
+
+Let both choose integers from 1 to 100. With infinite precision all 10,000 messages are distinct. Yet $(1,71)$ and $(100,1)$ differ in output by just $99-70\sqrt2 \simeq 0.005051$. If distinct outputs must stay at least one unit apart, the largest shared alphabet has only ten values. One optimal choice is
+\[
+   B=\{1,7,18,24,41,54,71,77,88,94\}.
+\]
+\begin{center}
+\begin{tikzpicture}[x=.145cm,y=1cm]
+\foreach \yy/\lab in {0/7,1/10}{
+\draw[line] (0,\yy)--(99,\yy);
+\node[anchor=east,font=\small\sffamily,color=ink] at (-2,\yy){\lab};
+}
+\foreach \x in {1,7,18,24,41,54,71,77,88,94}{
+ \draw[teal,line width=2pt] (\x-1,.81)--(\x-1,1.19);
+ \node[above,font=\scriptsize\sffamily,color=teal] at (\x-1,1.20){\x};
+}
+\foreach \x in {1,17,33,49,65,81,97}{
+ \draw[rust,line width=2pt] (\x-1,-.19)--(\x-1,.19);
+ \node[below,font=\scriptsize\sffamily,color=rust] at (\x-1,-.20){\x};
+}
+\end{tikzpicture}
+\end{center}
+The top alphabet delivers 100 messages. Equal spacing delivers at most 49.
+Two searches found 76 optimal ten-point placements in 11 classes up to reflection and translation. Only the displayed class achieves the largest minimum gap, $17\sqrt2-23\simeq1.04163$. These are finite computational findings.
+
+\lead{The question at larger scales.}
+Fix $h\ge2$ and nonzero real weights $a_1,\ldots,a_h$. A receiver reads
+$L(x)=\sum_i a_i x_i$. Use the same set in every position. Messages are ordered vectors and entries may repeat. Let $r_\beta(N)$ maximize $|B|$ for $B\subset\{1,\ldots,N\}$ with
+\[
+  |L(x)-L(y)|\ge N^{-\beta}\qquad (x\ne y\in B^h), \quad \beta\ge0.
+\]
+Write $\delta_\beta=\limsup \log r_\beta(N)/\log N$. Write $\delta_{\rm exact}$ for the analogous exponent requiring only injectivity. Let $F$ be the supremum of Fourier dimensions of Borel $E\subset\R$ on which $L$ is injective on $E^h$.
+
+\rulebox{\textbf{Main result.} The unit-gap exponent $\delta_0$ is a limit and
+$\delta_0\le F\le1/h$. Both bounds meet for \emph{every} rationally independent vector and for every slope $(1,t)$ with $t\notin\{0,1,-1\}$. A single compact set and measure attain the common dimension. For independent weights $\delta_{\rm exact}=1$, so exact integer counting can miss the Fourier exponent by almost one.}
+
+The core results have Lean proofs. The variable-precision law and the three-input code later in this note are written arguments. No claim of priority or external review is made.
+\newpage
+
+\hd{01}{Why integer codes give real sets}
+Use the convention $\widehat\mu(\xi)=\int e^{-2\pi i\xi x}\,d\mu(x)$. A set has Fourier dimension at least $s$ if one probability on it satisfies
+$|\widehat\mu(\xi)|\le C_t\max(1,|\xi|)^{-t}$ for each $0\le 2t<s$. For the upper bound even a different probability for each $t$ is allowed.
+
+\lead{Protect the code against rotation.}
+Set $A=\sum |a_i|$ and choose an integer $C>A$. Let $m$ be the least positive $|a\cdot e|$ for $e\in\{-1,0,1\}^h$. Choose an integer $R>C$ with $Rm>CA+A$. Translate a unit-gap alphabet into $[0,N)$ and multiply by $C$. Use those digits modulo $M=RN$.
+
+Take two digit vectors and give corresponding digits the same rotation. Rotations may differ between positions. The new vector difference is $C(x-y)+Me$. For $x\ne y$ its reading has magnitude at least $C$ if $a\cdot e=0$, and otherwise at least $Mm-CNA>A$. The strict gap absorbs the full error at closed endpoints.
+
+\lead{The induction.}
+A parent interval has an integer label $p$. Its children have labels $Mp+r$ for the retained residues $r$. At every depth, two label vectors whose readings differ by at most $A$ agree coordinate by coordinate. This holds at the root. A child gap at most $A$ forces a parent gap at most $(A+(M-1)A)/M=A$. The induction hypothesis now makes the corresponding parents agree. Only at this point do we know that their rotations match, and the digit test applies. Passing to the intersection, equal readings force corresponding points to be within one cell width at every depth, hence equal.
+
+\lead{Why a limit exists.}
+Fix $0<d<\delta_0$. Some padded mask has $K>M^d$ symbols, since the fixed factor $R$ is absorbed by the slack in the exponent. At level $n$ this gives $K^n$ integer labels of gap greater than $A$. A fixed integer dilation at least $1/A$ restores unit separation. Interpolating between consecutive geometric widths proves the lower exponent at least $d$. The upper exponent is $\delta_0$ by definition.
+
+\lead{One measure at the limit.}
+Write $P_n,N_n$ for the products of the first $n$ moduli and symbol counts. The previously verified \texttt{measure\_tower} theorem selects one history of rotations and one full-support probability. It gives decay power $t$ if $2t<d$ and $P_{n+1}^d\le N_n$ eventually. Increasing the modulus too quickly can fail this one-level lag test.
+
+Take $0<d_k\uparrow D=\delta_0$. At stage $k$ use a mask with $M_k^{d_{k+1}}<K_k\le M_k^D$, thinning a sufficiently large code if needed. Repeat until $N_n/P_n^{d_{k+1}}\ge M_{k+1}^{d_{k+1}}$. This terminates by geometric growth and pays for every step of the next stage. Hence every subcritical power works. The covers have $N_n\le P_n^D$. Conversely a set of diameter between $1/P_{n+1}$ and $1/P_n$ meets at most three level-$n$ cells, each of mass $1/N_n$ apart from null endpoints. This proves $\HH=D$. At zero take a singleton.
+\newpage
+
+\hd{02}{A construction for every independent vector}
+Suppose no nonzero integer vector $b$ satisfies $a\cdot b=0$. Even a very short integer combination can give a reading extremely close to zero. We can isolate that cost before choosing the message length.
+
+\lead{Choose a radix first.}
+For $k\ge2$, choose a positive integer $L_0$ so
+$|L_0\,a\cdot b|\ge 2$ for every nonzero integer column $b$ with entries in $[-k,k-1]$. Only finitely many columns occur. There is no requirement that $L_0$ grow reasonably with $k$.
+
+Encode a word $d\in\{0,\ldots,k-1\}^n$ by $L_0\sum_{j=1}^n u_jd_j$. Two distinct $h$-tuples of words determine a nonzero $h\times n$ difference matrix, with columns $b_j$. We need
+\[
+   \left|\sum_{j=1}^n u_j L_0(a\cdot b_j)\right|\ge 1.
+\]
+Choose the $u_j$ successively. For each matrix whose last nonzero column is $j$, the earlier terms are fixed. Its slope has magnitude at least two, so at most one integer $u_j$ can put the sum strictly between $-1$ and $1$. There are at most $(2k)^{hn}$ matrices. Thus $0\le u_j\le (2k)^{hn}$ always leaves a choice.
+
+Every distinct tuple survives and in particular different words encode different integers. Since $n<2^n$, the $k^n$ symbols fit in width $L_0 k(4k)^{hn}$. First send $n$ to infinity with $k$ fixed. Then let $k$ grow. This yields $\delta_0\ge1/h$. Packing $|B|^h$ outputs into length $A(N-1)$ gives the reverse bound.
+
+\rulebox{\textbf{Order matters.} An arbitrarily expensive dilation $L_0$ disappears from the exponent because it is paid once per alphabet. Choosing $k$ and $n$ together would require control of its growth.}
+
+\lead{Two rational inputs.}
+Let $t=p/q$ be reduced, $q>0$, $p\ne0$, $|p|\ne q$. Choose $b=|p|$ if $|p|>1$, otherwise $b=q$. One coefficient in $(q,p)$ is a unit modulo $b$, the other is $b$ times a unit. Use the $b^n$ integers whose base-$b$ digits are arbitrary at positions $0,2,\ldots,2n-2$ and zero elsewhere. Any nonzero difference has first nonzero position even. The two weighted differences start in opposite parities, so cannot cancel, even for composite $b$. Multiply the alphabet by $q$ for unit separation. This reaches exponent $1/2$.
+
+For rational weights a common denominator always converts exact decoding to unit separation at constant cost. If the subset sums are distinct, the only Ruzsa-trivial equal readings are identical ordered vectors. This proves the lower direction of Claude's revised conjecture for this class of paired equations. Equal weights and unordered Sidon sums require different conventions.
+\newpage
+\hd{03}{Why a larger Fourier dimension is impossible}
+This argument tests an arbitrary Borel set of positive mass. Write
+$e(v)=\exp(-2\pi i v)$. Suppose a probability $\mu$ decays at power $t$ with $2t>1/h$. For every $b\ne 0$,
+\[
+    \sum_{k\in\Z}|\widehat\mu(bk)|^{2h}<\infty .
+\]
+\lead{Pass to a compact set without losing summability.}
+The finite kernel
+\[
+    P_N(v)=\left|\sum_{j=0}^{N-1} e(jv)\right|^2
+          =\sum_{i,j<N} e((i-j)v)
+\]
+is nonnegative. For $\nu\le\mu$, integrate it at $b\sum_{r=1}^h(x_r-y_r)$ against $2h$ copies of $\nu$. This integral increases upon replacing $\nu$ by $\mu$. Dividing by $N$ shows that the triangular averages
+$\sum_{|k|<N}(1-|k|/N)|\widehat\nu(bk)|^{2h}$
+are uniformly bounded. Thus the full sum converges. Choose a compact subset $K$ of positive mass in the given Borel set and normalize the restriction to give $\sigma$. It retains summability for every nonzero spacing. No pointwise decay assumption on the restriction is needed.
+
+\lead{What unique decoding forces.}
+Pick $\lambda>0$ so $|v|<1$ for $v=\lambda L(x-y)$ on $K^h\times K^h$. Put $b_r=\lambda a_r$. Choose one marked coordinate $\ell$ and any integer $T$. Injectivity makes $x=y$ whenever $e(v)=1$. By compactness the real part of $e(T b_\ell(x_\ell-y_\ell))$ is at least $1/2$ throughout some neighborhood of this locus. On the complement $P_N(v)$ is bounded independently of $N$ by the geometric series formula. Consequently for some sufficiently large $N$,
+\[
+ P_N(v)\operatorname{Re}e(T b_\ell(x_\ell-y_\ell))
+     \ge \tfrac12 P_N(v)-N/4.
+\]
+Integrate with independent entries from $\sigma$. The unmodulated integral is at least $N$ by the diagonal terms $i=j$ and positivity of every integrated term. With $f_r(k)=|\widehat\sigma(b_r k)|^2$ this implies
+\[
+  \tfrac14\le \frac1N\sum_{i,j<N}f_\ell(i-j+T)\prod_{r\ne\ell}f_r(i-j)
+      \le\sum_{k\in\Z} f_\ell(k+T)\prod_{r\ne\ell} f_r(k).
+\]
+Each $f_r$ lies in $\ell^h$. The last expression tends to zero as $T$ grows. Indeed, truncate the sequences to finite supports, where the translated sum eventually vanishes, and bound the errors uniformly by H\"older. This contradicts the lower bound. The order of choices is essential. The tail estimate chooses $T$ first and the geometric estimate is then free to take $N$ as large as needed.
+
+\rulebox{The proof excludes powers \emph{above} $1/(2h)$. The construction attains Fourier dimension $1/h$ using a single law with every smaller power. It makes no assertion at the limiting power itself.}
+\newpage
+
+\hd{04}{How much does extra precision buy?}
+\textit{Written results.} With $\tau=N^{-\beta}$ and rationally independent $a$, count the small integer differences
+\[
+ R_N=\#\{b\in[-N,N]^h\cap\Z^h: |a\cdot b|<\tau\},
+ \qquad D_N=1-\frac{\log R_N}{h\log N}.
+\]
+Then at each sufficiently large scale,
+\[
+ \min\left(D_N,\frac1{h-1}\right)-o(1)
+ \le \frac{\log r_\beta(N)}{\log N}
+ \le D_N+O(1/\log N).
+\]
+For two inputs this identifies the logarithmic rate even when it oscillates. For larger $h$ the bounds also agree up to $o(1)$ when $\beta\le1/(h-1)$. Indeed, bin the readings of $\{0,\ldots,N\}^h$ into $O(N/\tau)$ half-open intervals of width $\tau$. Differences from one vector in the fullest bin show $R_N\gtrsim N^{h-1}\tau$.
+
+\lead{Upper bound.}
+At least half the counted vectors have reading in $[0,\tau)$. Their translates of $B^h$ are disjoint, since any overlap would violate separation. They fit in a box of side $3N$ integer positions. Hence $R_N|B|^h\le 2(3N)^h$.
+
+\lead{Lower bound.}
+Fix a radix $k\ge2$, put $H=2k-1$ and take small $\epsilon>0$. Let
+\[
+ s=\min(D_N,1/(h-1))-\epsilon,\quad
+ n=\lfloor s\log N/\log H\rfloor,\quad M=\lfloor(N-1)/(n(k-1))\rfloor.
+\]
+Here $R_N=O(N^{h-1})$ by fixing all but one coordinate, so $n$ is of order $\log N$. Take independent uniform integers $U_j$ in $[1,M]$ and encode each word as $1+\sum d_jU_j$. Failure for a nonzero difference matrix $B'$ means $|a\cdot B'U|<\tau$.
+
+For rank $j<h$, choose $j$ spanning column types from the fixed finite list. Some $j$ coordinates determine a vector in this space, giving at most $H^j$ choices per column. Thus there are $O_{k,h}(H^{jn})$ such matrices. After fixing all multipliers except one with a nonzero column, at most a bounded number of its choices fail, by rational independence on the fixed digit box. The failure probability per matrix is $O_{k,a}(1/M)$.
+
+For full rank, vary the multipliers of $h$ independent columns. The resulting $M^h$ vectors $B'U$ are all distinct, so at most $R_N$ fail. The total failure probability is at most a constant times
+\[
+ H^{(h-1)n}/M+H^{hn} R_N/M^h
+ \ll (\log N)N^{-(h-1)\epsilon}+(\log N)^h N^{-h\epsilon}.
+\]
+It tends to zero. The successful encoder gives $k^n$ symbols. Send $N$ to infinity first, then $\epsilon$ to zero and $k$ to infinity.
+\newpage
+\hd{05}{When the exponent oscillates}
+\textit{Written results.} For independent $a$ and $\beta\ge0$, the sharp bounds across choices of the weights are
+\[
+ \min\left(\frac{1+\beta}{h},\frac1{h-1}\right)
+ \le\delta_\beta\le
+ \min\left(\frac{1+\beta}{h},1\right).
+\]
+The upper bound follows from output packing. To get the lower bound, use the irrational ratio $t=a_2/a_1$. There are arbitrarily large $q$ for which
+$|u+tv|\ge1/(2q)$ whenever $u,v$ are integers and $0<|v|<q$. Otherwise, at all large consecutive $q,q+1$ choose violating pairs $(u,v),(u',v')$. Their determinant has magnitude at most
+$|v'|/(2q)+|v|/(2(q+1))<1$, hence is zero. This forces the rational slopes $u/v$ eventually constant while their errors tend to zero, a contradiction.
+
+Take $N=\lfloor q/3\rfloor$. With the last $h-2$ entries of an integer difference fixed, the first two entries give readings separated by at least $|a_1|/(2q)$. Thus $R_N=O(N^{h-2}(1+N^{1-\beta}))$. The preceding counting theorem along these widths gives the stated lower bound.
+
+\lead{Attaining the upper curve.}
+Let $\alpha=2^{1/h}$ and $a=(1,\alpha,\ldots,\alpha^{h-1})$. For a nonzero integer column $b$ of height below $K$, the algebraic integer $a\cdot b$ is nonzero by Eisenstein. Its norm has magnitude at least one. Its other $h-1$ conjugates have magnitude below $2hK$. Thus $|a\cdot b|\ge(2hK)^{1-h}$. Use $K$ consecutive multiples of $\lfloor N/K\rfloor$ with $K=\lfloor cN^{\min(1,(1+\beta)/h)}\rfloor$. Their output separation is at least $N/(2(2h)^{h-1}K^h)$, sufficient for small fixed $c$. This is a true limit.
+
+The same limit holds almost everywhere. In a bounded coefficient box, at dyadic scale $Q$ each nonzero $b$ of height at most $Q$ cuts out a bad slab $|a\cdot b|<Q^{1-h-\epsilon}$ of volume $O(Q^{1-h-\epsilon}/\|b\|_\infty)$. Summing gives $O(Q^{-\epsilon})$. Apply Borel--Cantelli and the progression construction with an arbitrarily small loss in exponent.
+
+\lead{Attaining the lower curve.}
+Use $a_1=1$ and $h-1$ decimals. Place a single digit 1 at each position $k!$, $k\ge3$, cycling through those decimals. All other digits are zero. In a putative integer relation multiply by $10^{(k-1)!}$ just before a digit with nonzero coefficient. The remaining tail is nonzero and tends to zero, contradicting integrality.
+
+For large $N$, take the largest $k$ with $k!\le(\beta+2)\log_{10}N$. Freeze the coordinate with this digit. The other weights are rational up to $O(N^{-\beta-2})$ with common denominator $10^{(k-1)!}=N^{o(1)}$. Distinct messages must remain distinct after truncation. Thus $r_\beta^{h-1}\le N^{1+o(1)}$. Along $\log_{10}N\sim k!/(\beta+3)$ truncate all coordinates to get $\liminf \log r_\beta/\log N=1/h$. For every $\beta>0$ the upper and lower limits differ.
+\newpage
+
+\hd{06}{Three senders with weights 1, 2 and 5}
+\textit{Written construction and finite checks.} The weights have distinct subset sums but satisfy integer relations. Integer outputs make exact and unit-gap decoding equivalent. The current interval is
+\[
+ \frac{\log 2}{\log 9}\simeq0.315465
+ \quad<\quad \frac{\log 10}{\log 1250}\simeq0.322903
+ \quad\le\quad \delta_0\le F\le\frac13.
+\]
+
+\lead{Why moving the binary place values cannot help.}
+Consider a full box of $2^n$ distinct integers $c+\sum_j \epsilon_jt_j$ with binary choices. The possible one-position readouts are
+$S=\{0,1,2,3,5,6,7,8\}$. The differences $S-S$ contain every integer from $-8$ to $8$. If all words on $S$ read uniquely, so must all words on \emph{nine} digits, since a collision could be reproduced difference by difference. Hence $9^n\le 8\,\mathrm{diam}(B)+1$. Base nine is optimal in this class.
+
+\lead{Change the alphabet.}
+In $(\Z/5)^3$ take $D$ consisting of 000 and the cyclic rotations of 001, 112 and 122. A direct check gives 100 distinct $x+2y$ for the 100 ordered pairs. A symbol is a word of $n$ such letters. Record its $3n$ coordinates modulo five and also its index modulo $Q=10^n+1$. The first coordinates of $x+2y+5z$ recover $x,y$ because $5z$ vanishes. After subtraction, the index determines $z$ since $5$ is invertible modulo $Q$.
+
+\lead{Make it an integer.}
+Stack $d$ levels by storing each coordinate in its own radix, five or $Q$. At the first differing level, cancel the previous terms, divide by the appropriate radix power and reduce in the group. Unique decoding forces that level to agree too. Each quinary coordinate is at most $(5^d-1)/2$. Pack these $3n$ coordinates into one integer using radix $4\cdot5^d-3$, with the index above them. The packed low-coordinate sums cannot carry. After translation, $10^{nd}$ inputs fit in width
+\[
+    W=(4\cdot5^d-3)^{3n}(10^n+1)^d.
+\]
+Send $d$ to infinity and then $n$ to infinity to get the bound shown above.
+The width estimate actually gives $r_0(N)\gtrsim N^{\log 10/\log 1250}/(\log N)^{1+3\log 4/\log 1250}$. Take $n=\lceil\log_{10}\log N\rceil$ and $d=\lfloor(\log N-3n\log 4-1)/(n\log 1250)\rfloor$.
+
+\rulebox{\textbf{A control that needs two levels.} Replacing $Q=11$ with 10 when $n=1$ still gives 1,000 different outputs at depth one. At depth two the symmetric alphabet in the scripts gives 915,300 instead of a million. The correct modulus passes both million-output checks.}
+\newpage
+
+\hd{07}{What the proof covers}
+\lead{Formal statements.}
+The code uses $[0,N)$ for finite inputs. Translation gives the same counts on $[1,N]$. The three checkpoints below track different obligations.
+\begin{itemize}
+\item \texttt{code\_limit} and \texttt{code\_transfer} give an ordinary limiting exponent and one compact carrier of that Hausdorff dimension with a full-support law and all strictly subcritical powers.
+\item \texttt{no\_compact\_reading} excludes injectivity under sampled summability. \texttt{restrict\_powers} carries that hypothesis to a compact subset of a Borel set of positive mass. In particular power decay above the threshold is impossible even if the receiver only has to work on a set of positive probability.
+\item \texttt{independent\_exponent}, \texttt{independent\_receiver}, \texttt{slope\_exponent} and \texttt{slope\_receiver} handle, respectively, all rationally independent coefficient vectors and all nondegenerate two-input slopes. See \texttt{SharpReceiver.lean} for the combined statements and the quadratic example.
+\end{itemize}
+
+\lead{A stronger written convention.}
+Even forbidding just collisions with all $2h$ entries distinct gives the same $1/h$ upper bound. Here is a separate argument. Suppose $X_i$ are independent with law $\mu$ of decay power $t>1/(2h)$. Put $Z=\sum a_i X_i$ and $\phi_i(\xi)=\widehat\mu(a_i\xi)$. By H\"older and Plancherel, $Z$ has an $L^2$ density $f$. Disintegrate the joint law given $Z=z$ and let $k_{i,z}(s)$ be the conditional characteristic function of $a_iX_i$. Modulating just that coordinate gives
+\[
+ \int f(z)^2|k_{i,z}(s)|^2\,dz
+   =\int |\phi_i(\xi+s)|^2\prod_{j\ne i}|\phi_j(\xi)|^2\,d\xi\longrightarrow0.
+\]
+Use compact truncation in the conjugate spaces $L^h,L^{h/(h-1)}$. Average in $s$ over $[-T,T]$. Bounded convergence on pairs of conditional samples identifies the limit with their marginal coincidence probability integrated against $f^2$. Every conditional marginal is therefore atomless almost surely. The original measure is atomless as its $h$-fold convolution has a density. Within-tuple repeats have probability zero before conditioning, hence also almost surely after conditioning. Two independent conditional tuples at a common reading now avoid every cross equality. This argument is separate from the formal ordered result.
+
+\lead{Prior work and open questions.}
+\href{https://arxiv.org/abs/2101.01034}{Nathanson} gives the ordered linear-form Sidon convention and the distinct-subset-sum criterion. Compare his \href{https://arxiv.org/abs/2608.07416}{separated sums}, \href{https://arxiv.org/abs/2411.06302}{Cruz} on four variables and \href{https://arxiv.org/abs/2609.13972}{Hametner--Solymosi} on lifting finite groups. For signal separation see \href{https://arxiv.org/abs/0901.1695}{Etkin--Ordentlich} and \href{https://arxiv.org/abs/0908.2282}{Motahari et al.}
+The general equality $F=\delta_0$ and the precise answer for $(1,2,5)$ remain open in this study. The \href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/study-025.md}{research record} separates checks from conjectures.
+\end{document}

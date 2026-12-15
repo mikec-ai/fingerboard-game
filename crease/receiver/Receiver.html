@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f5ed">
+<title>Two inputs, one signal · Crease 025</title>
+<style>
+*{box-sizing:border-box}
+:root{
+  --paper:#f7f5ed;--white:#fffef9;--ink:#122f30;--green:#00695b;--faded:#47605f;
+  --line:#c9d3cb;--scope:#092b2e;--first:#6aefd2;--second:#ffbd79;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --serif:Georgia,"Times New Roman",serif;
+  --gap:clamp(16px,2vw,24px)
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif}
+main{width:min(1090px,92%);margin:auto;padding:14px 0 34px}
+button,input,summary{color:inherit;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;font:inherit}
+button{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;min-height:44px;padding:0}
+button:focus-visible,input:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #de7029;outline-offset:2px}
+button:active{transform:translateY(1px)}
+a{color:inherit;text-underline-offset:.25em}
+p,h1,h2,h3,figure{margin:0}
+.row,header,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.label,header,.pair,footer{font:600 12px/1.4 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+header{padding-bottom:10px;border-bottom:1px solid var(--ink)}
+#logo{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.14em}
+#logo span{color:var(--faded);font-size:12px;letter-spacing:.06em}
+#reset{gap:7px;font:500 15px system-ui,sans-serif;text-transform:none;letter-spacing:0}
+#reset:hover,footer a:hover{color:var(--green);text-decoration:underline;text-underline-offset:4px}
+h1,h2{font:normal clamp(43px,6.2vw,78px)/1 var(--serif);letter-spacing:-.05em}
+h1 i{color:var(--green)}
+.intro{padding:clamp(24px,3vw,36px) 0 clamp(20px,2.4vw,30px)}
+.intro p{font-size:clamp(16px,1.65vw,20px);margin-top:12px;max-width:60em}
+.formula{font:italic 1.17em var(--serif);white-space:nowrap}
+.lab{display:grid;grid-template-areas:"scope alphabet" "scope threshold";grid-template-columns:minmax(0,1.68fr) minmax(342px,1fr);gap:16px}
+.panel{padding:var(--gap);background:var(--white);border:1px solid var(--line);border-radius:16px;min-width:0}
+#alphabet{grid-area:alphabet}
+#threshold{grid-area:threshold}
+#alphabet p,#threshold p,.footnote{color:var(--faded);font-size:15px}
+h3,label{font-weight:600;letter-spacing:-.015em;font-size:18px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:14px 0}
+.options button{padding:11px 3px;display:grid;gap:9px;justify-items:center;font:600 15px system-ui,sans-serif;border-radius:9px;border:1px solid var(--line);background:#f6f7f2}
+.options svg{width:84px;max-width:92%;height:16px;color:var(--green)}
+.options button:hover{border-color:var(--green)}
+.options button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}
+.options button[aria-pressed=true] svg{color:#a5f5de}
+#symbols{display:block;font:600 14px/1.5 var(--mono);letter-spacing:-.015em;color:var(--ink);margin-top:3px}
+#threshold{display:flex;flex-direction:column;justify-content:space-between;gap:7px}
+#resolution{font:600 22px/1.3 var(--mono);letter-spacing:-.05em;color:var(--green)}
+#tuner{padding-top:5px}
+#limit{border-radius:8px;font:600 15px system-ui,sans-serif;color:var(--green);background:#e4f2ec;margin-top:3px}
+#limit:hover{background:#d3eae0}
+#limit:disabled{cursor:default;color:var(--ink);background:#e9eee9}
+@media(max-width:1050px){#legend{min-height:2.96em}}
+#symbols{overflow-wrap:anywhere}
+#scope{justify-content:space-between}
+#dial{--fill:40%;-webkit-appearance:none;appearance:none;display:block;width:calc(100% - 24px);margin:0 12px;height:38px;touch-action:pan-y;background:transparent}
+#dial::-webkit-slider-runnable-track{height:6px;background:linear-gradient(to right,var(--green) var(--fill),#d5dfd6 var(--fill));border-radius:9px}
+#dial::-moz-range-track{height:6px;background:linear-gradient(to right,var(--green) var(--fill),#d5dfd6 var(--fill));border-radius:9px}
+#dial::-webkit-slider-thumb{appearance:none;width:26px;height:26px;border-radius:50%;background:var(--green);border:3px solid var(--white);outline:1px solid var(--green);margin-top:-10px}
+#dial::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--green);border:3px solid var(--white);outline:1px solid var(--green)}
+.stops{display:flex;justify-content:space-between;margin-top:-5px}
+.stops button{font:600 13px var(--mono);width:50px;color:var(--faded)}
+.stops button[aria-pressed=true],.stops button:hover{color:var(--green);text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+#scope{grid-area:scope;display:flex;flex-direction:column;color:#f5f6ec;border-radius:16px;min-width:0;
+  padding:calc(var(--gap) - 5px) var(--gap) var(--gap);background:var(--scope)}
+#scope .label{color:#bdd5d0}
+#pager{display:flex;align-items:center;gap:4px}
+#pager button{min-width:44px;border:1px solid #426765;border-radius:50%}
+#pager button:hover{background:#27514f}
+#pager button:focus-visible{outline-color:var(--second)}
+#cursor{font:14px var(--mono);min-width:68px;text-align:center}
+.channels{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0 8px}
+.channel{color:var(--first)}
+.channel + .channel{text-align:right;color:var(--second)}
+.pair{font-size:14px;letter-spacing:.035em}
+.pair b{display:inline-block;text-align:center;border:1px solid currentColor;width:22px;line-height:20px;border-radius:4px}
+.readout{font:500 clamp(21px,2.8vw,34px)/1.35 var(--mono);letter-spacing:-.05em;margin-top:2px}
+#bands{width:100%;min-height:180px;flex:1;position:relative}
+#chart{position:absolute;display:block;width:100%;height:100%;inset:0;overflow:visible}
+figcaption{padding:8px 0 18px;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:6px;color:#cee2de;font-size:14px}
+figcaption b{font:600 15px var(--mono);color:white}
+#compare{font:600 19px var(--mono);color:var(--second);margin:0 2px}
+#scope[data-clear=true] #compare{color:var(--first)}
+.verdict{border-top:1px solid #426765;padding-top:17px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#status{font-size:clamp(18px,1.8vw,22px);font-weight:600;color:var(--second);letter-spacing:-.025em}
+#scope[data-clear=true] #status{color:var(--first)}
+#clear{font-size:15px;color:#d4e7e4}
+#legend{font-size:14px;margin-top:5px;color:#c5d9d6}
+.study{margin-top:clamp(34px,5vw,60px)}
+.study .label{color:var(--green)}
+h2{font-size:clamp(34px,4vw,49px);margin:10px 0 12px}
+.study p{max-width:76ch}
+.try{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:24px 0 18px;gap:12px}
+.try button{background:var(--white);border:1px solid var(--line);border-radius:12px;flex-direction:column;align-items:stretch;text-align:left;padding:18px;position:relative;gap:4px}
+.try button:hover{border-color:var(--green)}
+.try button[aria-pressed=true]{box-shadow:0 0 0 2px var(--green) inset}
+.try button strong{font-weight:600;font-size:17px}
+.try button span{font-size:15px;color:var(--faded)}
+.try button .result{color:var(--green);font:normal clamp(30px,3vw,40px)/1.25 var(--serif);letter-spacing:-.03em}
+.try button:first-child .result{color:#a13c14}
+.try button svg{position:absolute;right:13px;top:15px;color:var(--green)}
+details{margin-top:26px;border-block:1px solid var(--line)}
+summary{padding:16px 0;font-weight:600}
+details p{margin:0 0 1em}
+footer{margin-top:20px;flex-wrap:wrap;line-height:2;color:var(--faded)}
+@media(max-width:850px){
+  main{max-width:650px}
+  .lab{grid-template-columns:1fr;grid-template-areas:"alphabet" "scope" "threshold";gap:12px}
+  #alphabet p{display:block}
+  #symbols{display:inline}
+  #symbols{margin:0}
+  .options{margin:10px 0}
+  .try{grid-template-columns:1fr}
+  .try button{display:grid;grid-template-columns:1fr auto;padding:14px 38px 14px 14px;column-gap:6px;align-items:center}
+  .try button svg{top:calc(50% - 12px);right:9px}
+  .try button .result{grid-row:1/3;grid-column:2}
+}
+@media(max-width:540px){
+  :root{--gap:14px}
+  main{padding-top:5px}
+  header{padding-bottom:4px}
+  #logo{gap:6px;font-size:14px}
+  .intro{padding:17px 0}
+  .intro p{font-size:15px;margin-top:8px}
+  h1{font-size:clamp(32px,9.2vw,44px)}
+  #alphabet,.panel,#scope{border-radius:12px}
+  #alphabet p{min-height:2.96em}
+  #alphabet h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #alphabet{padding:0;border:0;background:none}
+  #alphabet p,#threshold p,#legend,#symbols{font-size:13px}
+  .options{margin:0 0 7px}
+  .options button{font-size:14px;padding:7px 2px;gap:4px}
+  .options svg{height:12px}
+  .channels{margin:9px 0 5px}
+  .pair{font-size:13px;letter-spacing:0}
+  #scope .label{font-size:11px;letter-spacing:.05em}
+  #pager button{min-width:40px;min-height:40px}
+  #cursor{min-width:57px;font-size:12px}
+  #bands{min-height:133px}
+  figcaption{font-size:12px;gap:4px;padding:3px 0 9px}
+  figcaption b{font-size:13px}
+  .verdict{padding-top:9px;gap:4px}
+  #status{font-size:16px}
+  #limit{font-size:14px}
+  #clear{font-size:13px}
+  #threshold{gap:1px}
+  .try button strong{font-size:15px}
+  .try button .result{font-size:25px}
+  .try button span{font-size:13px}
+}
+@media(max-width:370px){
+  #pager{gap:1px}
+  .readout{font-size:18px}
+  .pair{font-size:12px}
+  .options svg{width:66px}
+  #resolution{font-size:17px}
+  #clear{font-size:12px}
+  #status{font-size:14px}
+  .try button{display:flex}
+  .try button svg{top:14px}
+}
+@media(min-width:640px) and (max-height:530px){
+  :root{--gap:12px}
+  main{width:min(1090px,96%);max-width:none;padding-top:0}
+  header{padding-bottom:0}
+  h1{font-size:37px}
+  .intro{padding:12px 0}
+  .intro p{font-size:15px;margin-top:5px}
+  .lab{grid-template-columns:minmax(0,1fr) minmax(277px,.8fr);grid-template-areas:"scope alphabet" "scope threshold";gap:10px}
+  #scope{padding:6px 14px 12px}
+  #scope .label{font-size:11px}
+  #pager button{min-width:40px;min-height:40px}
+  #cursor{min-width:56px;font-size:12px}
+  .channels{margin:7px 0}
+  .readout{font-size:20px}
+  .pair{font-size:13px}
+  #bands{min-height:110px}
+  figcaption{font-size:12px;gap:4px;padding:3px 0 9px}
+  figcaption b{font-size:13px}
+  .verdict{padding-top:9px;gap:4px}
+  #status{font-size:15px}
+  #clear{font-size:12px}
+  #alphabet,#threshold{padding:9px}
+  #alphabet h3{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .options{margin:0 0 5px;gap:4px}
+  .options button{font-size:13px;gap:4px;padding:3px 1px}
+  .options svg{width:66px;height:12px}
+  #alphabet p,#threshold p,#symbols,#legend{font-size:13px}
+  #symbols{display:inline}
+  #alphabet p{min-height:3.1em}
+  #threshold{gap:1px}
+  #tuner{padding:0}
+  .stops button,#dial{min-height:36px;height:36px}
+  #resolution,label{font-size:17px}
+  #limit{min-height:40px;font-size:14px}
+}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div id="logo">
+    <svg width="35" height="28" viewBox="0 0 35 28" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+      <path d="M1 23H5L13 5L21 23H34"/><path stroke="#00977a" d="M1 23H14L22 5L30 23H34"/>
+    </svg>
+    Crease <span>/ Study 025</span>
+  </div>
+  <button id="reset"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 4v7h7M4 10a8.5 8.5 0 1 1 1 7"/></svg>Reset</button>
+</header>
+<div class="intro">
+  <noscript>Enable JavaScript to adjust the receiver or read the comparison below.</noscript>
+  <h1>Two inputs, <i>one signal.</i></h1>
+  <p>Send a pair of integers as <span class="formula">x + √2 y</span>. How precise must the receiver be to tell every pair apart?</p>
+</div>
+
+<div class="lab" id="lab">
+  <section id="alphabet" class="panel" aria-labelledby="inputs">
+    <h3 id="inputs">Choose the input values</h3>
+    <div class="options" role="group" aria-label="Allowed values for both inputs">
+      <button id="all" data-code="all">All 100</button>
+      <button id="picked" data-code="picked">Chosen 10</button>
+      <button id="even" data-code="even" aria-label="7 evenly spaced numbers">Even 7</button>
+    </div>
+    <p>Both x and y can use <span id="symbols"></span></p>
+  </section>
+  <figure id="scope" aria-labelledby="closest">
+    <div class="row">
+      <span class="label" id="closest">Closest readings</span>
+      <div id="pager">
+        <button id="prev" aria-label="Previous example of the smallest gap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M12 4L6 10L12 16"/></svg></button>
+        <span id="cursor" aria-live="polite"></span>
+        <button id="next" aria-label="Next example of the smallest gap"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M8 4L14 10L8 16"/></svg></button>
+      </div>
+    </div>
+    <div class="channels">
+      <div class="channel">
+        <div class="pair"><b>A</b> <span id="pairA"></span></div><div class="readout" id="valueA"></div>
+      </div>
+      <div class="channel">
+        <div class="pair"><b>B</b> <span id="pairB"></span></div><div class="readout" id="valueB"></div>
+      </div>
+    </div>
+    <div id="bands">
+      <svg id="chart" role="img" aria-describedby="legend">
+        <defs>
+          <pattern id="grid" x="0" y="0" width="5%" height="20%">
+            <path d="M0 100V0H100" fill="none" stroke="#abd9d1" stroke-opacity=".17"/>
+          </pattern>
+          <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)">
+            <rect width="1.4" height="6" fill="#ffe5af" opacity=".55"/>
+          </pattern>
+          <linearGradient id="sea" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#51f9d1" stop-opacity=".58"/><stop offset="1" stop-color="#51f9d1" stop-opacity=".05"/></linearGradient>
+          <linearGradient id="sun" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#ffa142" stop-opacity=".6"/><stop offset="1" stop-color="#ffa142" stop-opacity=".06"/></linearGradient>
+          <clipPath id="clipA"><path id="cut"/></clipPath>
+        </defs>
+        <g id="traces"></g>
+      </svg>
+    </div>
+    <figcaption>
+      Gap <b id="distance"></b><span id="compare"></span><b id="required"></b> required
+    </figcaption>
+    <div class="verdict" aria-live="polite"><strong id="status"></strong><span id="clear"></span></div>
+    <p id="legend"></p>
+  </figure>
+  <section id="threshold" class="panel" aria-label="Receiver precision">
+    <div class="row">
+      <label for="dial">Required gap</label>
+      <output id="resolution" for="dial"></output>
+    </div>
+    <div id="tuner">
+      <input type="range" id="dial" min="0" max="500" step="1" value="200" aria-describedby="rule">
+      <div class="stops" role="group" aria-label="Gap presets">
+        <button data-pos="0">Exact</button><button data-pos="100">.001</button>
+        <button data-pos="200">.01</button><button data-pos="300">.1</button>
+        <button data-pos="400">1</button><button data-pos="500">10</button>
+      </div>
+    </div>
+    <p id="rule">A message is clear if its reading is at least this far from every other reading. Slide left for finer precision.</p>
+    <button id="limit">Set largest safe gap</button>
+  </section>
+</div>
+
+<section class="study" aria-labelledby="test">
+  <div class="label">The one-unit test</div>
+  <h2 id="test">From 49 to 100 messages</h2>
+  <p>Suppose the receiver needs a gap of one. Even spacing lets you use at most seven numbers from 1 to 100. Choose the numbers more carefully and ten work. Try each set at the same precision.</p>
+  <div class="try" role="group" aria-label="Try a set with a required gap of one">
+    <button id="unitAll" data-unit="all"><strong>All 100</strong><span class="result">2 clear</span><span>10,000 messages</span></button>
+    <button id="unitPicked" data-unit="picked"><strong>Chosen 10</strong><span class="result">100 clear</span><span>100 messages</span></button>
+    <button id="unitEven" data-unit="even"><strong>7 evenly spaced</strong><span class="result">49 clear</span><span>49 messages</span></button>
+  </div>
+  <p class="footnote">A message is an ordered pair, and the two numbers can be equal. To use a set reliably, every one of its messages must be clear. The chosen ten are optimal at a gap of one. Other gaps can have different optima.</p>
+  <details>
+    <summary>How the receiver works</summary>
+    <p>In exact arithmetic two different pairs can never give the same reading. Otherwise the difference in their x values would equal √2 times an integer difference in y. Since √2 is irrational, both differences must be zero.</p>
+    <p>Each peak sits at a reading. Its base spans the required gap, half on each side. If two bases overlap, those messages are ambiguous. Touching at just one edge is allowed. The peak shape simply marks that interval. The horizontal scale adapts to show the closest readings.</p>
+    <p>The smallest gap with this set is <b id="radical"></b>. Each input set can have several examples of this same gap. Use the arrows to cycle through them.</p>
+    <p>The receiver sorts the readings and tests adjacent gaps. Only the display is rounded. All decisions use integer arithmetic by comparing squares after checking signs. The slider runs from zero to 0.001 in equal steps and then by powers of ten. Each set adds a stop at its exact minimum gap. A leading ≈ marks a rounded stop.</p>
+    <p>An exhaustive search rules out eleven symbols at a gap of one. It checks which integer differences can coexist, so it can discard a partial set as soon as a forbidden difference appears. Exactly 76 ten-number sets work. Moving every number by the same amount or reflecting the set preserves every gap. Grouping sets by these symmetries leaves 11 classes.</p>
+    <p>The chosen ten give the <b>largest possible minimum gap</b> among all ten-number sets in this range. Only one of the 11 classes reaches 17√2 − 23 ≈ 1.041631. Try the chosen ten, then press <b>Set largest safe gap</b>. Increasing the gap even a little further rules out every ten-number set.</p>
+  </details>
+</section>
+<footer>
+  <a href="https://github.com/mikec-ai/fingerboard-game/blob/board/crease/025/receiver.md">Evidence ↗</a>
+  <a href="https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/receiver/finite.py">Exact search ↗</a>
+  <a href="https://github.com/mikec-ai/fingerboard-game/blob/board/crease/study-025.md">Study 025 ↗</a>
+</footer>
+</main>
+<script>
+'use strict'
+const $ = id => document.getElementById(id)
+const fmt = n => n.toLocaleString('en-US')
+const scale = 100000
+
+// Sign of a + b√2. The largest scaled coefficient is 198·10⁵, so both
+// squares and their difference fit inside the integer range of Number.
+function sign(a,b) {
+  if (!a || !b || Math.sign(a) === Math.sign(b)) return Math.sign(a+b)
+  return Math.sign(a) * Math.sign(a*a - 2*b*b)
+}
+const compare = (a,b) => sign(a.x-b.x, a.y-b.y)
+const value = p => p.x + Math.SQRT2 * p.y
+
+function alphabet(symbols) {
+  const messages = symbols.flatMap(x => symbols.map(y => ({x,y}))).sort(compare)
+  const gaps = messages.slice(1).map((p,i) => ({x:p.x-messages[i].x,y:p.y-messages[i].y}))
+  const min = gaps.reduce((a,b) => compare(a,b) < 0 ? a : b)
+  const closest = []
+  gaps.forEach((gap,i) => {
+    if (!compare(gap,min)) closest.push([messages[i],messages[i+1]])
+  })
+  // Group by nearest-neighbor gap once to keep dragging responsive.
+  const counts = new Map()
+  messages.forEach((_,i) => {
+    const l = gaps[i-1], r = gaps[i]
+    const near = !l || r && compare(l,r) > 0 ? r : l
+    const key = near.x + ',' + near.y
+    if (!counts.has(key)) counts.set(key, {...near,n:0})
+    counts.get(key).n++
+  })
+  return {symbols,min,closest,total:messages.length,counts:[...counts.values()]}
+}
+const codes = {
+  all:alphabet(Array.from({length:100},(_,i) => i+1)),
+  picked:alphabet([1,7,18,24,41,54,71,77,88,94]),
+  even:alphabet([1,17,33,49,65,81,97])
+}
+// The slider has ordinary decimal steps plus one exact threshold per alphabet.
+// Store every stop as (x+y√2)/scale so changing the alphabet preserves the gap.
+const scaled = p => ({x:p.x*scale, y:p.y*scale})
+const stops = Array.from({length:501},(_,p) => ({
+  p, x: p<=100 ? p : Math.round(Number((10**((p-400)/100)).toPrecision(3))*scale), y:0
+}))
+for (const {min} of Object.values(codes)) stops.push(scaled(min))
+stops.sort(compare)
+$('dial').max = stops.length-1
+const indexAt = p => stops.findIndex(s=>s.p===p)
+const setting = () => stops[Number($('dial').value)]
+const gapSign = (g,s) => compare(scaled(g),s)
+let name = 'all', page = 0
+
+function scope() {
+  const {closest,min} = codes[name]
+  const [a,b] = closest[page], width = value(setting())/scale
+  const w = $('bands').clientWidth, h = $('bands').clientHeight, floor = h-24
+  const span = 1.16*(width + value(min))
+  const center = (value(a)+value(b))/2
+  const x = z => w*(.5+(z-center)/span)
+  const radius = w*width/(2*span)
+  const top = 12, X = x(value(a)), Y = x(value(b))
+  function peak(cx) {
+    // The projected base of each raised cosine is a single open interval.
+    if (!radius) return 'M'+cx+' '+floor+'V'+top
+    const pts = []
+    for (let i=-48;i<=48;i++) {
+      const t = i/48, y = floor-(floor-top)*(1+Math.cos(Math.PI*t))/2
+      pts.push((cx+t*radius).toFixed(3)+' '+y.toFixed(3))
+    }
+    return 'M'+pts.join('L')
+  }
+  const pathA=peak(X), pathB=peak(Y)
+  $('cut').setAttribute('d',pathA+'Z')
+  let marks = ''
+  for (let i=0;i<=40;i++) {
+    const x = i*w/40
+    marks += '<path stroke="#7eaca6" d="M'+x+' '+floor+'v'+(i%4?3:6)+'"/>'
+  }
+  for (const i of [0, .5, 1]) {
+    const reading = (center+(i-.5)*span).toFixed(span<.02?4:span<1?3:2)
+    marks += '<text x="'+i*w+'" y="'+(h-2)+'" text-anchor="'+(i===0?'start':i===1?'end':'middle')+'" fill="#b8d6d0" font-family="monospace" font-size="12">'+reading+'</text>'
+  }
+  function trace(cx,path,color,fill) {
+    return '<path fill="url(#'+fill+')" stroke="'+color+'" stroke-width="2.4" stroke-linejoin="round" d="'+path+'"/>'+
+      '<path stroke="'+color+'" stroke-dasharray="3 4" d="M'+cx+' '+top+'V'+floor+'"/>'+
+      '<circle cx="'+cx+'" cy="'+top+'" r="4" stroke="#092b2e" stroke-width="1.5" fill="'+color+'"/>'+
+      '<path stroke="'+color+'" stroke-width="3" d="M'+(cx-radius)+' '+floor+'h'+(2*radius)+'"/>'
+  }
+  $('traces').innerHTML =
+    '<rect width="'+w+'" height="'+floor+'" fill="url(#grid)"/>'+
+    '<path stroke="#84aba7" d="M0 '+floor+'H'+w+'"/>'+marks+
+    trace(X,pathA,'#6aefd2','sea')+trace(Y,pathB,'#ffbd79','sun')+
+    (gapSign(min,setting())<0?'<path clip-path="url(#clipA)" d="'+pathB+'Z" fill="url(#stripe)"/>':'')
+}
+
+function render() {
+  const {symbols,min,counts,total,closest} = codes[name]
+  const size = setting(), gap = value(size)/scale, relative = gapSign(min,size)
+  const label = size.y ? '≈ '+gap.toFixed(6) : gap ? String(gap) : 'Exact'
+  const code = symbols.join(', ')
+  $('symbols').textContent = name==='all' ? 'any integer from 1 to 100.' : code+'.'
+  $('resolution').value = label
+  $('dial').setAttribute('aria-valuetext',gap ? 'Minimum gap '+label : 'Exact readings')
+  $('dial').style.setProperty('--fill',(100*Number($('dial').value)/(stops.length-1))+'%')
+  for (const b of document.querySelectorAll('[data-code]')) b.setAttribute('aria-pressed',b.dataset.code===name)
+  for (const b of document.querySelectorAll('[data-unit]')) b.setAttribute('aria-pressed',b.dataset.unit===name && gap===1)
+  for (const b of document.querySelectorAll('[data-pos]')) b.setAttribute('aria-pressed',Number(b.dataset.pos)===size.p)
+  const [a,b] = closest[page]
+  $('cursor').textContent = (page+1)+' / '+closest.length
+  for (const [id,p] of [['A',a],['B',b]]) {
+    $('pair'+id).textContent = '('+p.x+', '+p.y+')'
+    $('value'+id).textContent = value(p).toFixed(6)
+  }
+  const bad = counts.reduce((s,g) => s+(gapSign(g,size)<0 ? g.n : 0),0)
+  $('scope').dataset.clear = String(!bad)
+  $('distance').textContent = value(min).toFixed(6)
+  $('compare').textContent = relative<0 ? '<' : relative>0 ? '>' : '='
+  $('required').textContent = size.y ? gap.toFixed(6) : gap
+  $('limit').disabled = relative===0
+  $('limit').textContent = relative===0 ? 'Largest safe gap selected' : 'Set largest safe gap'
+  $('chart').setAttribute('aria-label', 'Readings '+value(a).toFixed(6)+' and '+value(b).toFixed(6)+
+    (relative<0 ? ' overlap.' : relative===0 ? ' just touch.' : ' are separated.'))
+  $('status').textContent = bad ? fmt(bad)+' ambiguous' : 'All clear'
+  $('clear').textContent = fmt(total-bad)+' of '+fmt(total)+' clear'
+  $('legend').textContent = bad ? 'The striped area marks where the two readings overlap.' :
+    relative===0 ? 'The two peaks just touch. Any wider and they overlap.' :
+    gap ? 'Each peak spans the required gap. Even the closest two stay apart.' :
+    'With exact readings, any positive separation is enough.'
+  $('radical').textContent = min.x>0 ? min.x+' − '+(-min.y)+'√2' : min.y+'√2 − '+(-min.x)
+  scope()
+}
+
+function select(code,index=$('dial').value) {
+  name = code
+  page = 0
+  $('dial').value = index
+  render()
+}
+for (const b of document.querySelectorAll('[data-code]')) {
+  const code = b.dataset.code
+  const cuts = codes[code].symbols.map(s=>'M'+s+' 0v15').join(' ')
+  b.insertAdjacentHTML('beforeend','<svg viewBox="0 0 101 15" preserveAspectRatio="none" aria-hidden="true"><path stroke="currentColor" stroke-width="'+(code==='all' ? .65 : 2)+'" d="'+cuts+'"/></svg>')
+  b.onclick = () => select(code)
+}
+for (const b of document.querySelectorAll('[data-unit]')) {
+  b.insertAdjacentHTML('beforeend','<svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 17L17 5M5 5H17V17"/></svg>')
+  b.onclick = () => {
+    select(b.dataset.unit,indexAt(400))
+    $('dial').focus({preventScroll:true})
+    $('lab').scrollIntoView({block:'center'})
+  }
+}
+for (const b of document.querySelectorAll('[data-pos]')) {
+  b.onclick = () => { $('dial').value = indexAt(Number(b.dataset.pos)); render() }
+}
+for (const [id,delta] of [['prev',-1],['next',1]]) {
+  $(id).onclick = () => {
+    const n = codes[name].closest.length
+    page = (page+n+delta)%n
+    render()
+  }
+}
+$('limit').onclick = () => {
+  $('dial').value = stops.findIndex(s=>gapSign(codes[name].min,s)===0)
+  $('dial').focus({preventScroll:true})
+  render()
+}
+$('reset').onclick = () => select('all',indexAt(200))
+$('dial').oninput = render
+new ResizeObserver(scope).observe($('bands'))
+select('all',indexAt(200))
+</script>
+</body>
+</html>
