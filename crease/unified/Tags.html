@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f7f6ee">
+<title>The missing bit · Crease 026</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f6ee;--ink:#123533;--muted:#465f59;--deep:#092f30;--teal:#006657;--a:#7ff1d0;--b:#ffbf83;--rule:#c9d3cc;--mono:ui-monospace,Menlo,Consolas,"Liberation Mono",monospace}
+body{background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,sans-serif;margin:0}
+main{width:min(1050px,92%);margin:auto;padding:12px 0 36px}
+header,.row,.tools,.mark,.pager{display:flex;gap:10px;align-items:center;justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding-bottom:8px}
+.mark,.label{font:600 12px/1.35 var(--mono);text-transform:uppercase;letter-spacing:.09em}
+.mark strong{font-size:16px;letter-spacing:.16em}
+.mark span,.muted{color:var(--muted)}
+button{cursor:pointer;color:inherit;background:none;font:inherit;border:0;min-height:44px;min-width:44px;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button:focus-visible,summary:focus-visible{outline:3px solid #df6615;outline-offset:3px}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+#reset{font-size:15px}
+#reset:hover,summary:hover{text-decoration:underline;text-underline-offset:.25em}
+h1,h2,h3,p,figure{margin:0}
+h1,h2{font:400 clamp(44px,6.1vw,76px)/1 Georgia,serif;letter-spacing:-.052em}
+h1 em{color:var(--teal)}
+.intro{padding:clamp(20px,3vw,34px) 0 clamp(18px,2vw,24px)}
+.intro p{font-size:clamp(16px,1.7vw,20px);margin-top:12px;max-width:48em}
+.lab{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(336px,1fr);gap:16px}
+figure,aside{padding:clamp(16px,2vw,24px);border-radius:16px;min-width:0}
+figure{background:var(--deep);color:var(--paper);display:flex;flex-direction:column;align-self:start;width:100%}
+figure .label{color:#c3dfd7}
+.pager{gap:6px}
+.pager button{border:1px solid #567a74;border-radius:50%;font-size:21px}
+.pager button:enabled:hover{background:#245152}
+.pager span{font:14px var(--mono);text-align:center;min-width:56px}
+.board{position:relative;isolation:isolate;margin:8px 0 15px;background:radial-gradient(#51726b66 .75px,transparent 1px) center / 15px 15px}
+.board svg{display:block;width:100%;height:clamp(180px,19vw,225px);overflow:visible}
+.board path{vector-effect:non-scaling-stroke;fill:none}
+.point{display:flex;align-items:center;justify-content:center;position:absolute;transform:translate(-50%,-50%);min-width:clamp(68px,10vw,110px);height:clamp(44px,5vw,54px);font:600 clamp(21px,2.5vw,30px) var(--mono);letter-spacing:.045em;border-radius:9px;border:1.5px solid currentColor;background:var(--deep)}
+.point{transition:background .18s,color .18s}
+.point:active{transform:translate(-50%,-48%)}
+.point:hover{box-shadow:0 0 0 4px #ffffff24}
+.point[data-tag=true]{color:var(--deep);background:var(--tone);border-color:var(--tone)}
+.point[data-tag=true]:after{content:'✓';position:absolute;top:-9px;right:-9px;line-height:22px;font-size:15px;border-radius:50%;width:22px;text-align:center;background:var(--tone);box-shadow:0 0 0 3px var(--deep)}
+#state{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:55px;height:55px;border-radius:50%;border:1px solid #7a9d92;background:var(--deep);font:34px/1 Georgia,serif}
+.a{--tone:var(--a);color:var(--a)}.b{--tone:var(--b);color:var(--b)}
+.ledger{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:6px clamp(9px,2vw,26px);text-align:center;padding:10px 0 16px}
+.ledger b{font:600 clamp(15px,1.7vw,19px) var(--mono);white-space:nowrap}
+.ledger .label{font-size:11px}
+.ledger :nth-child(3n+1){text-align:left}
+figcaption{border-top:1px solid #53756f;padding-top:14px}
+#verdict{font-size:20px;font-weight:600;letter-spacing:-.025em}
+#why{color:#c3dfd7;font-size:15px;min-height:3em;margin-top:4px}
+aside{background:#fffef9;border:1px solid var(--rule)}
+h3{font-size:18px;font-weight:630;letter-spacing:-.03em}
+#lengths,#keys,.tools{display:grid;gap:7px}
+#lengths{grid-template-columns:repeat(3,1fr);margin:10px 0 18px}
+#keys{grid-template-columns:repeat(4,1fr);margin:12px 0}
+aside button{border:1px solid var(--rule);border-radius:8px;background:#f7f8f3;font-weight:550;font-size:15px}
+aside button:enabled:hover{border-color:var(--teal)}
+aside button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+#keys button{font:600 16px var(--mono);position:relative}
+#keys button[aria-pressed=true]:after{content:'✓';position:absolute;top:0;right:3px;font-size:11px}
+#selected{font:600 14px var(--mono);color:var(--teal)}
+aside p{color:var(--muted);margin-top:4px;font-size:15px}
+.tools{grid-template-columns:1fr 1fr}
+.tools button{background:transparent}
+.tally{margin-top:20px;padding-top:16px;border-top:1px solid var(--rule)}
+#count{font:normal 46px/1 Georgia,serif;letter-spacing:-.04em;color:var(--teal)}
+.tally .row{align-items:baseline;justify-content:start}
+#bar{height:6px;background:#e4e8df;overflow:hidden;border-radius:4px;margin:11px 0}
+#used{display:block;height:100%;background:var(--teal);transition:width .3s}
+#find{color:var(--teal);border:0;background:none;font-size:15px}
+#find:enabled:hover{text-decoration:underline;text-underline-offset:.25em}
+section{margin-top:32px;padding-top:22px;border-top:1px solid var(--ink)}
+h2{font-size:clamp(33px,4.2vw,48px)}
+.note{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:16px}
+.note strong{display:block;margin-bottom:5px}
+details{border-top:1px solid var(--rule);margin-top:22px}
+summary{cursor:pointer;padding:14px 0;font-weight:600}
+details p{max-width:75ch;margin-bottom:.7em}
+@media(max-width:760px){
+  main{max-width:540px}.lab,.note{grid-template-columns:1fr}.note{gap:14px}
+  .mark{gap:7px}.mark strong{font-size:14px}.intro p{margin-top:8px}
+  .board svg{height:165px}.point{min-width:78px}.ledger{padding-top:0}
+  #state{height:44px;width:44px;font-size:28px}.board{margin:4px 0 12px}
+  .pager span{font-size:13px}.pager{gap:4px}figure .label{font-size:11px}
+}
+@media(max-width:360px){.mark span{font-size:10px}.point{min-width:70px}.ledger .label{font-size:10px}.ledger b{font-size:14px}#keys button{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="mark"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path fill="#006657" d="M1 5h26L10 24z"/><path fill="#e39d61" d="M1 5l17 19 9-19-13 8z"/><path stroke="#fffef9" stroke-width="1.4" fill="none" d="M1 5l13 8 13-8M14 13l-4 11"/></svg><strong>Crease</strong><span>Study 026</span></div><button id="reset">↺ Reset</button></header>
+<div class="intro"><h1>The missing <em>bit</em></h1>
+<p>You see only the column sums of two binary paths. Can you tell which pair sent them?</p></div>
+<div class="lab">
+<figure aria-label="Two competing pairs of paths">
+  <div class="row"><span class="label">Tag any corner</span><div class="pager">
+    <button id="prev" aria-label="Previous example">←</button><span id="page"></span><button id="next" aria-label="Next example">→</button>
+  </div></div>
+  <div class="board" role="group" aria-label="Toggle a tag for any of the four paths">
+    <svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none">
+      <path d="M21 19H79V81H21Z" stroke="#688580" stroke-width="1.2" stroke-dasharray="5 6"/>
+      <path d="M21 19L79 81" stroke="var(--a)" stroke-width="3"/>
+      <path d="M21 81L79 19" stroke="var(--b)" stroke-width="3"/>
+    </svg>
+    <button class="point a" style="top:19%;left:21%"></button><button class="point a" style="top:81%;left:79%"></button>
+    <button class="point b" style="top:19%;left:79%"></button><button class="point b" style="top:81%;left:21%"></button>
+    <div id="state" aria-hidden="true"></div>
+  </div>
+  <div class="ledger">
+    <span class="label">Paths</span><span class="label">Sum</span><span class="label" id="query"></span>
+    <b class="a" id="pairA"></b><b class="a" id="sumA"></b><b class="a" id="tagA"></b>
+    <b class="b" id="pairB"></b><b class="b" id="sumB"></b><b class="b" id="tagB"></b>
+  </div>
+  <figcaption aria-live="polite"><div id="verdict"></div><p id="why"></p></figcaption>
+</figure>
+<aside aria-label="Try prefix tags">
+  <h3>Path length</h3>
+  <div id="lengths" role="group" aria-label="Bits per path">
+    <button data-n="2">2 bits</button><button data-n="3">3 bits</button><button data-n="4">4 bits</button>
+  </div>
+  <div class="row"><h3>Tag a path</h3><span id="selected"></span></div>
+  <p>Select a path here or in the diagram. Each sender adds 1 for a match or 0 otherwise. You see the total.</p>
+  <div id="keys" role="group" aria-label="Toggle a separate tag for each path"></div>
+  <div class="tools"><button id="all">Tag all</button><button id="clear">Clear tags</button></div>
+  <div class="tally" aria-live="polite">
+    <div class="row"><span id="count"></span><strong id="noun"></strong></div>
+    <div id="bar" aria-hidden="true"><span id="used"></span></div>
+    <p id="caption"></p>
+  </div>
+  <button id="find">Show an unresolved pair →</button>
+</aside>
+</div>
+<section><h2>How far does one bit go?</h2>
+  <div class="note"><p><strong>In this experiment</strong>A tag asks about one exact path. Try four bits and tag 0000. That one question settles some comparisons. Others still give identical answers.</p>
+  <p><strong>In the infinite construction</strong>A path keeps growing. Each stage can test one earlier beginning, called a prefix. Eventually every finite prefix gets a turn. A separate probability argument handles Fourier decay. The experiment only tests finite sums.</p></div>
+  <details><summary>How the count works</summary>
+    <p>Each column is added without carrying. For example, 00 + 11 and 01 + 10 both give 11. The first pair contains 00 and the second does not. Asking about 00 gives a total of 1 for the first pair and 0 for the second.</p>
+    <p>We list every pair, including two copies of the same path. Swapping the two senders counts as the same pair. A clash is a comparison between two different pairs with identical sums in every column and identical totals for every enabled tag. Three pairs sharing one reading give three clashes.</p>
+    <p>Each selected path adds a separate question. The table shows one distinguishing tag when possible. The arrows browse all the original clashes, even after you resolve them.</p>
+  </details>
+</section>
+</main>
+<script>
+const $ = id => document.getElementById(id)
+const selected = new Set()
+let clashes, total, index
+const answer = (pair, tag) => pair.filter(x => x === tag).length
+const different = ([a,b]) => [...selected].find(t => answer(a,t) !== answer(b,t))
+
+function toggle(word) {
+  if (!selected.delete(word)) selected.add(word)
+  render()
+}
+for (const p of document.querySelectorAll('.point')) p.onclick = () => toggle(p.textContent)
+
+function start(n) {
+  selected.clear()
+  index = total = 0
+  clashes = []
+  const groups = new Map()
+  $('keys').replaceChildren()
+  for (const b of $('lengths').children) b.setAttribute('aria-pressed', +b.dataset.n === n)
+  const words = Array.from({length:2**n}, (_,i) => i.toString(2).padStart(n,'0'))
+  for (const [i,x] of words.entries()) {
+    const key = document.createElement('button')
+    key.textContent = x
+    key.onclick = () => toggle(x)
+    $('keys').append(key)
+    for (const y of words.slice(i)) {
+      const sum = [...x].map((c,j) => +c + +y[j]).join('')
+      if (!groups.has(sum)) groups.set(sum, [])
+      const prior = groups.get(sum)
+      for (const pair of prior) clashes.push([pair,[x,y],sum])
+      prior.push([x,y])
+      total++
+    }
+  }
+  render()
+}
+
+function render() {
+  const e = clashes[index], [a,b,sum] = e
+  const cut = different(e), query = cut ?? [...selected].at(-1)
+  const left = clashes.filter(t => !different(t)).length
+  const paths = [...a,...b]
+  for (const [i,p] of [...document.querySelectorAll('.point')].entries()) {
+    p.textContent = paths[i]
+    p.dataset.tag = selected.has(paths[i])
+    p.setAttribute('aria-pressed',p.dataset.tag)
+    p.setAttribute('aria-label','Tag '+paths[i])
+  }
+  $('page').textContent = (index+1)+' / '+clashes.length
+  $('prev').disabled = $('next').disabled = clashes.length === 1
+  $('state').textContent = cut ? '≠' : '='
+  $('query').textContent = query ? 'Tag '+query : 'Tag'
+  for (const [suffix,pair] of [['A',a],['B',b]]) {
+    $('pair'+suffix).textContent = pair.join(' + ')
+    $('sum'+suffix).textContent = sum
+    $('tag'+suffix).textContent = query ? answer(pair,query) : '—'
+  }
+  $('verdict').textContent = cut ? 'Different readings' : 'Same reading'
+  $('why').textContent = cut ? 'The tag for '+cut+' separates the pairs. Only one pair contains that path.'
+    : query ? 'Both pairs give zero for every selected tag. Try '+a[0]+' instead.'
+    : 'The diagonals give the same sum. Try tagging '+a[0]+'.'
+  $('selected').textContent = selected.size+' of '+$('keys').childElementCount
+  for (const b of $('keys').children) b.setAttribute('aria-pressed',selected.has(b.textContent))
+  $('all').disabled = selected.size === $('keys').childElementCount
+  $('clear').disabled = !selected.size
+  $('count').textContent = left
+  $('noun').textContent = left===1 ? 'clash left' : 'clashes left'
+  $('used').style.width = (100*left/clashes.length)+'%'
+  $('caption').textContent = 'Comparing all '+total+' possible pairs. '+(clashes.length-left)+' of '+clashes.length+' resolved.'
+  $('find').disabled = left===0
+  $('find').hidden = clashes.length===1
+}
+$('reset').onclick = () => start(2)
+for (const b of $('lengths').children) b.onclick = () => start(+b.dataset.n)
+$('all').onclick = () => { for (const b of $('keys').children) selected.add(b.textContent); render() }
+$('clear').onclick = () => { selected.clear(); render() }
+function step(by,skip) {
+  if (skip && $('find').disabled) return
+  do { index = (index+by+clashes.length)%clashes.length } while (skip && different(clashes[index]))
+  render()
+}
+$('prev').onclick = () => step(-1,false)
+$('next').onclick = () => step(1,false)
+$('find').onclick = () => {
+  step(1,true)
+  if (matchMedia('(max-width:760px)').matches) {
+    document.querySelector('.point').focus({preventScroll:true})
+    document.querySelector('figure').scrollIntoView({block:'center'})
+  }
+}
+start(2)
+</script>
+</body>
+</html>
