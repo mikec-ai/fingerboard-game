@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-15T01:10:16.142Z'
+  at: '2026-12-15T01:43:56.605Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -75,3 +75,11 @@ A successful axiom inventory can coexist with an incomplete replay. Omitting a t
 Try to extend a bad tuple of the earlier problem by repeating entries in the new one. Conversely project a bad tuple back. When both work, keep the larger example as a regression for the representation and count it once as a mathematical case. The chain of three equal differences in the original test is a Sidon condition under allowed repetitions.
 
 For genuinely simultaneous equations, include one alphabet with bad tuples for each separate row and no bad common tuple. Then include a near neighbor where the rows do share a bad tuple. The independent six-input check with multipliers two and three changed the simultaneous count from zero to twelve. Test the rate distinction on a family as well. Include the free coordinates when comparing tuple counts.
+
+## Breadth · Separate reuse of a technique from a common law
+
+[Investigation](breadth.md) · [Independent challenge](breadth/grooming.md) · [Recipe](project.md)
+
+Remove the step believed to make the result cross fields. The finite-precision link from Study 026 to Study 019 survives removing the Fourier estimate. Its folding conclusion needs only a bound on the largest probability of a binary prefix. Record the full hypothesis that remains necessary for the original theorem and the weaker one used by the application.
+
+Two controls expose overreach. [Permuting addresses](source-layout.md) can preserve every independent-bit cost distribution at every length while changing the limiting price for a correlated source. The [additional price](breadth/grooming.md) can leave each fixed finite-state Markov test unchanged eventually almost surely and still alter the price for a noisy irrational rotation. These quantifiers differ. Neither control modifies the theorem proved for actual carried-tip folding.

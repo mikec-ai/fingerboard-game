@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.22
+title: Crease · Research recipe v0.23
 generated:
   by: openai/codex
-  at: '2026-12-15T01:10:16.572Z'
+  at: '2026-12-15T01:43:57.037Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.22
+# Crease · Research recipe v0.23
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -185,3 +185,9 @@ Record which inputs share an alphabet, which permutations are trivial, whether r
 Before counting additional equations as progress, project a violating tuple to the earlier model and try extending it back. Allow repetitions exactly where the model permits them. For simultaneous constraints, find a case where each row separately has a witness yet no common witness exists. Record the change in a growing family when possible.
 
 [Study 026](study-026.md) found that one proposed rank-two challenge reduces to Sidon while [another system](026/grooming.md) beats both individual row exponents. For a randomized proof, list the independently sampled inputs and the quantities computed from them. Freeze everything except the variables whose cancellation is being used and name any later term that can read those variables. A proof about encoded symbols can have different dependencies from one about fresh indices. Check both under the [actual construction](026/referee.md).
+
+## v0.23 · Show what crosses between models
+
+For a cross-domain claim, state the operations, cost unit, required output and free resources separately in each model. Remove free decoding, arbitrary wiring and target-dependent advice unless the model supplies them. Show how the shared argument produces an allowed construction or obstruction that a baseline argument misses. Mark a known general theorem as such and name exactly what each application adds.
+
+[The breadth review](breadth/grooming.md) retained a counterexample that agrees with a writer eventually almost surely for every fixed finite-state Markov source but charges almost full price on a low-entropy ergodic source. Testing more finite-memory examples cannot fill that proof gap. State whether an upper price covers all layouts, every member of a type, an exponentially small fraction, or almost every path under one source law. For two simultaneous lower bounds, check whether one legal output can attain both.
