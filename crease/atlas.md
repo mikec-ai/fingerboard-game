@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-15T01:29:43.187Z'
+  at: '2026-12-15T01:56:05.636Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -243,3 +243,9 @@ Next audit the prefix-tagged unordered Sidon candidate and try to close the (1,2
 [Proof and handoff](study-026.md) · [Referee](026/referee.md) · [Sharp examples](026/converse.md) · [Claude’s review of the predecessor](claude/balance-referee.md)
 
 One prefix question per digit preserves balanced solutions under passage from integer alphabets to compact sets. Lean constructs a witness at the finite exponent with every subcritical Fourier power on a single full-support probability. This proves the lower direction of corrected Conjecture C, including simultaneous systems, and gives an unconditional unordered Sidon example at dimension 1/2. There are ordered examples at each rational dimension in (0,1]. The matching obstruction for paired systems is a written proof. The general reverse inequality remains open. The [two-row test](026/grooming.md) explains why splitting a simultaneous system into single rows cannot establish it.
+
+## Breadth · What is the price of separate work?
+
+[Verdict and review handoff](breadth.md) · [Assembly](breadth/assembly.md) · [Distribution](breadth/distributed.md) · [Reversible logic](breadth/reversible.md) · [Circuit controls](breadth/circuits.md) · [Shared proof](breadth/architecture.md)
+
+The key test is what can be deleted or shared. Three capped models agree on one stationary ergodic source. Across independent contiguous lanes, assembly joins and relay pins pay a separate maximum per lane. The three-stage reversible oracle can pool across lanes. The price ratio is bounded by two and approaches two in the example. Layout effects persist with identical counts of all windows through an increasing length. These are written deductions, pending external and literature review. The generic entropy principle alone was retired. Work on the Fourier converse remains paused.

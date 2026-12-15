@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Cross-domain exploration
 generated:
   by: openai/codex
-  at: '2026-12-14T19:52:39.136Z'
+  at: '2026-12-15T01:56:06.836Z'
 superbee_updated_by: openai/codex
 ---
 # Cross-domain exploration
@@ -119,3 +119,7 @@ A fixed permutation of addresses can preserve the entire cost distribution at ev
 A counting bound on cheap prefixes alone leaves a dependence problem. A parser may choose the next starting position based on the past. Instead of estimating costs at those chosen starts, pay an extra log 4 nats at *every* starting position where none of the retained words fits. This has finite Kraft mass even for overlapping dictionaries. Stationarity controls its expected cost. The verified argument needs neither independence of the starts nor the full pointwise equipartition theorem.
 
 A reusable test for another length-indexed cost is to bound its low-cost dictionary size, then check whether prepending any fixed finite prefix changes its normalized cost by o(1). Without the latter bridge, positive probability does not automatically give the full-measure dictionary hypothesis. A deterministic and fair source mixed together also shows why exponential counting alone cannot replace ergodicity in the source law.
+
+## Breadth follow-up · A machine need not be able to prepend bits
+
+The [new Lean argument](breadth/architecture.md) removes the proposed prerequisite at the end of Study 020. Prefix a cheap dictionary with all possible short headers inside the proof and charge them in its growth bound. This makes the original ergodic argument apply even if the native machine cannot prepend a single bit or accepts only a sparse sequence of lengths. The resulting lower bound passes across models. Matching upper constructions still require a separate check under each set of legal operations. See the [pooling test](breadth.md).

@@ -3,12 +3,42 @@ type: Project Plan
 title: Breadth test · Where does information stop predicting construction cost?
 generated:
   by: openai/codex
-  at: '2026-12-15T01:41:52.403Z'
+  at: '2026-12-15T01:56:05.283Z'
 superbee_updated_by: openai/codex
 ---
 # Breadth test · Where does information stop predicting construction cost?
 
-15 December 2026 · Active study following [026](study-026.md) and [the earlier synthesis test](signals/synthesis.md). Suspend the proposed Fourier converse. Fable’s objection is part of the stopping rule. Counting lower bounds, a worst-case writer, or a free common decoder do not earn credit as a new principle.
+**15 December 2026 · Test complete.** Retire “information determines construction cost” as a proposed discovery. The surviving claim concerns when work can be shared across tasks. There is a quantitative prediction across three different models, with a separating example and an exact sharp factor. The new derivation has passed internal challenges. Priority and independent expert review remain open.
+
+[Ten-page paper](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-breadth.pdf) · [Archive with offline solver](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-breadth.zip) · [Guide and frozen source](https://github.com/mikec-ai/fingerboard-game/tree/23e6ee62d7fd246fd37e977b1de59b7fb98d22c6/crease/breadth) · [Experiment record](experiments.md)
+
+## The test that made a difference
+
+Feed each model a contiguous set of independent stationary ergodic binary sources of equal length. A lane’s information demand is its entropy rate h. Its other demand is its frequency p of ones divided by a cap coefficient c. Cap the number of ones in a reusable subassembly, input records per relay, or addresses affected by a single missing reversible readout gate at floor(c L). Normalize operations by L/N where N is the bit count. Use L = log₂ N for assembly and reversible gates, log₂ m for an m by m request matrix.
+
+* In [reusable assembly](breadth/assembly.md) and [relay partition or cover](breadth/distributed.md), take the larger demand **within each lane**, then average. The lower bound deletes work paid for on a subset of lanes and counts what remains. In assembly retain whole shared boundary pieces.
+* In the [three-stage reversible model](breadth/reversible.md), average each demand and take the larger average. Use address arithmetic to pack across lanes and include the gates to compute, read and uncompute. The sharp proof assumes the stated gate order, free choice of clean scratch width, a charged readout and the support test for each readout toggle.
+* The difference at zero error is the smaller of the mean positive and mean negative parts of h−p/c. With errors choose block reconstruction laws jointly. The two prices are at most a factor of two apart, including with distortion. The sharp factor arises already without errors. [Ordinary Boolean circuits](breadth/circuits.md) and [carried folding](study-020.md) enter only the uncapped comparison. An extra final OR tree costs real gates and can double the answer.
+* A fixed numerical contrast is available in the offline solver. Among all 256 messages at cap three, the spaced layout wins 143 times, ties 88 and loses 25. A larger paired construction preserves every substring count through an increasing length. The packed and spaced cost ratio approaches two in the first two models, and one in the reversible model. The asymptotic statements are about typical draws, not every word.
+
+The second effect concerns two simultaneous constraints. Fair bits, error allowance 1/2−ε and c=1/ε force limiting price asymptotic to ε^(3/2)/√(2 ln 2). Estimating the two minima separately gives order ε². The ratio diverges as ε decreases after taking the large-size limit. Page 7 also gives the exponential count of unusually cheap words with prescribed block frequencies, with vanishing tolerance taken last.
+
+## What this establishes
+
+The generic counting argument, local coding, source entropy, type covering and optimization at prescribed output distributions have extensive precedents. The stronger candidates are (i) the native deletion bound for arbitrary subsets of lossy lanes, (ii) the charged reversible pooling construction, and (iii) the separation with exactly matching growing-window counts. No evidence was found that generic counting alone gives those implementation steps. We have not established publication priority or solved an unrestricted circuit lower bound. Abstract sequence models are mathematical here. No claim about a physical assembly line is included.
+
+The [architecture proof](breadth/architecture.md) gives a Lean converse for cheap dictionaries along sparse lengths and arbitrary covered sets with given volume bounds. The model-specific counting, gate preparation, rate-distortion calculation, layout theorem, type exponent and resource caps are written proofs. The [cross-study review](breadth/grooming.md) explains why the earlier connection back to folding is too weak to count toward this goal. The [recipe](project.md) now requires removing purported transfer ingredients and trying to optimize two lower bounds using the same output.
+
+## Challenge handoff for Fable or another independent reviewer
+
+1. Attack page 5 for a subset of nonadjacent lanes. Can a legal shared part or an output reconstruction leak information around the charge for the discarded lanes? The allowance covers whole boundary pieces, even when a zero run makes one very long. Check that the model counts terminal multiplicity and uses the original size threshold.
+2. Attack pages 3 and 7 in a completely separate encoding. Try breaking the reversible layer count by commuting gates, check the clean scratch convention, mask support at each selected address, and the marginal cost of the computed permutation. The full unrestricted reversible problem is outside this result.
+3. Test pages 6 and 7 on periodic stationary sources where the k-step shift is nonergodic. Try forcing an error at a spacer or at the juncture of two different alignment choices. Attack the limiting order and strict slack at D = 0 separately.
+4. Check the literature for an exact analogue under limited reuse, side-limited biclique weight and deletions restricted to the readout. Start with the prior work on page 10 and in each lane note. If the operation-level theorems are known or reduce to a routine specialization, record it and retire the corresponding novelty candidate. This is a review handoff on the board. No external outreach or new task has been initiated.
+
+## Original test
+
+15 December 2026 · Original objective following [026](study-026.md) and [the earlier synthesis test](signals/synthesis.md). Suspend the proposed Fourier converse. Fable’s objection is part of the stopping rule. Counting lower bounds, a worst-case writer, or a free common decoder do not earn credit as a new principle.
 
 ## Test before release
 

@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-15T01:29:43.778Z'
+  at: '2026-12-15T01:56:06.238Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -288,3 +288,13 @@ For weights (1,1,2), the number of unbalanced ordered zeros fell from 30,240 to 
 The offline browser oracle checked 65,808 tag subsets, 113 comparisons and 452 corner checks with keyboard, touch and five layouts. The four Python programs and browser suite reproduced from the ZIP. Standard Crease tests, UI and the 8,190-mask baseline passed. The dedicated Lean replay covers 47 modules, 358 safe declarations and 284 theorems. The complete Lean replay from a fresh extraction matched the archived report after normalizing trailing whitespace. Three damaged scratch builds were rejected. Counts include the shared Wave module. The paired Fourier upper bound remains a written argument.
 
 Archive SHA-256 `361eff7ac8c1cf7e0c9436f1ee28be5289f56b9a5c6895ccb5d6ccf440c51904`. PDF SHA-256 `c15a2f98a74c2acef1c4d504649c0c3ffdfc80bfd5506730145b75cde56bc38a`.
+
+## Breadth test · 15 December 2026
+
+[Verdict, scopes and independent challenges](breadth.md) · [Code and replay guide](https://github.com/mikec-ai/fingerboard-game/tree/23e6ee62d7fd246fd37e977b1de59b7fb98d22c6/crease/breadth) · [Archive](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-breadth.zip)
+
+The offline solver replayed 2,048 optimal partitions against a separately implemented row oracle, plus keyboard and touch controls at four sizes. All 256 paired layouts agree through two-bit counts. Of those, 202 disagree at three. A separate check covered 1,428,480 positions across 120 larger permutations. Assembly checked 1,530 exact optima and 3,294,720 tree projections. Ignoring boundary spill failed in 796,372 projections. Gate checks covered 17,544 ordinary netlists and 20,736 reversible preparation schedules. The relay program replayed 3,072 parser outputs. All seven Python controls, the browser checks and the manuscript reproduced from the ZIP. All 21 standard tests, UI regression and 8,190-mask proof baseline passed.
+
+For balanced targets of length 65,536 and 32,256 errors, some fixed list of 65,536 unrestricted outputs covers over 7/8 of the shell. A weight cap of 2,048 alone allows all of it. Both conditions together cover less than 2^−76 of the shell. Exact binomial arithmetic and the paired-sign bound are in architecture_pairing.py. This is a statement about output lists. The large-size native bounds need their own proofs.
+
+The Lean extension replays 109 modules including earlier work, with 3,303 safe declarations, 2,526 distinct theorems, 858 omitted code-generation declarations and only propext, Classical.choice and Quot.sound in the axiom report. It checks the two dictionary steps. The new pricing theorems are written arguments. Archive SHA-256 is 1f098a96845a0f869f4c5d16adca8ce116dd3cdbea6013ad3fc2eb8f7484d8ff.
