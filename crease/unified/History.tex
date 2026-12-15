@@ -1,0 +1,293 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.91in,headheight=23pt,headsep=17pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,mathpazo,microtype,tikz,fancyhdr,booktabs}
+\definecolor{ink}{HTML}{0D3031}
+\definecolor{teal}{HTML}{086957}
+\definecolor{rust}{HTML}{A04518}
+\definecolor{mist}{HTML}{E6F4EC}
+\definecolor{line}{HTML}{A9C6BD}
+\usepackage[colorlinks=true,allcolors=teal,pdftitle={One bit of history. From integer alphabets to Salem sets}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{teal} CREASE\enspace / \enspace STUDY 026}
+\fancyhead[R]{\small\sffamily\color{ink} From integer alphabets to Salem sets}
+\fancyfoot[L]{\footnotesize\sffamily\color{ink} RESEARCH NOTE\enspace / \enspace 15 DECEMBER 2026}
+\fancyfoot[R]{\small\sffamily\color{teal}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height .45pt\hfill}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\FF}{\dim_{\mathrm F}}
+\newcommand{\HH}{\dim_{\mathrm H}}
+\newcommand{\hd}[2]{\par{\large\sffamily\bfseries\color{teal}#1}\enspace
+ {\LARGE\bfseries\color{ink}#2}\par\smallskip}
+\newcommand{\lead}[1]{\par\textbf{\color{teal}#1}\enspace}
+\newcommand{\rulebox}[1]{\par\smallskip\noindent\begingroup
+  \setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4.2pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert #1\right\rVert}
+\newcommand{\e}{\mathrm{e}}
+\newcommand{\bb}{\mathbb B}
+\newcommand{\E}{\mathbb E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cs}{\mathcal A}
+\newcommand{\blue}[1]{\textbf{\color{teal}#1}}
+\newcommand{\src}[2]{\href{https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/unified/#1}{#2}}
+\begin{document}
+{\Huge\bfseries\color{ink} One bit of history\par}
+\smallskip
+{\large How to preserve arithmetic identities and still get Fourier decay\par}
+\medskip
+
+Two people send two-digit messages. The receiver sees only the sum of each column. Can it tell which two messages were sent?
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm]
+\foreach \x/\topmsg/\bottommsg/\bit/\name in {0/00/11/1/A,7.4/01/10/0/B}{
+\fill[mist,rounded corners=4pt] (\x,0) rectangle +(6.7,2.15);
+\node[anchor=west,text=teal,font=\sffamily\bfseries] at (\x+.18,1.82){PAIR \name};
+\node[font=\Large\ttfamily] at (\x+1,1.16){\topmsg};
+\node[font=\Large\ttfamily] at (\x+1,.52){\bottommsg};
+\draw[line] (\x+1.9,.26)--(\x+1.9,1.85);
+\node[font=\small\sffamily] at (\x+3,1.48){column sums};
+\node[font=\Large] at (\x+3,.73){$(1,1)$};
+\draw[line] (\x+4.12,.26)--(\x+4.12,1.85);
+\node[font=\small\sffamily] at (\x+5.4,1.48){starts with 11};
+\node[font=\Large\bfseries,text=rust] at (\x+5.4,.73){\bit};
+}
+\end{tikzpicture}
+\end{center}
+A later digit can ask whether the message began with 11. One bit per message resolves this ambiguity. Scheduling a different question at each step lets us handle all finite prefixes, even when no single digit can store a long prefix. The remaining choices supply randomness.
+
+\lead{Which solutions count?}
+A system is a finite real matrix $A$ with $k$ columns $A_i$ summing to zero. Call a tuple $x$ \emph{balanced} if
+\[
+       \sum_{i:x_i=v} A_i=0\qquad\text{for every value }v.
+\]
+These are the Ruzsa-trivial solutions. A set is admissible if $Ax=0$ implies balance for tuples from that set, with repetitions allowed. For a family $\cs$ the requirement applies to each matrix separately. In one matrix all rows act on the same tuple.
+
+For $N\ge2$ let $r(N)$ be the largest size of $S\subset\{0,\dots,N-1\}$ such that every unbalanced tuple from $S$ has $\norm{Ax}_\infty\ge1$ for its matrix. Put $D=\limsup\log r(N)/\log N$. For integer matrices this just counts admissible alphabets. For real matrices a nonzero residual need not reach one.
+
+\rulebox{\blue{Transfer theorem.} For any family with uniformly bounded absolute row sums, there is a compact admissible $E\subset[0,1]$ with $\HH E=\FF E=D$. One full-support probability $\mu$ on $E$ satisfies $|\widehat\mu(\xi)|\lesssim_s(1+|\xi|)^{-s/2}$ for every $0<s<D$.}
+
+Here $\widehat\mu(\xi)=\int\exp(-2\pi i\xi x)\,d\mu(x)$. Fourier dimension is the supremum of the $s\in[0,1]$ supported by such a power estimate for some probability giving the set full mass. Equality with Hausdorff dimension defines a Salem set. We make no endpoint estimate.
+
+\lead{Consequences.} Write $F$ for the supremum of Fourier dimensions over admissible Borel sets. Thus $F\ge D$, in particular for finite integer systems. We prove equality for unordered sums and exhibit systems realizing \emph{every rational} $0<r/h<1$. The general converse remains open here. The last page separates Lean theorems from written arguments. This is an internal research draft.
+\newpage
+\hd{01}{Separating arithmetic from randomness}
+
+\lead{Choose the scales.}
+If $D=0$ take a singleton. Otherwise take a sequence of good alphabets with widths tending to infinity, sizes at least four and log ratios tending to $D$. Choose an integer $C\ge2$ strictly larger than every sum of absolute entries in a row. We reindex the sequence, with repeats and omissions, as $S_n$, $n\ge0$. Write
+\[
+ K_n=|S_n|,\quad L_n=\lfloor K_n/2\rfloor,\quad M_n=C N_n,\qquad
+ Q_n=\prod_{i<n}M_i,\quad P_n=\prod_{i<n} L_i .
+\]
+At step $n$ take the last original index $k\le n$ with log base at most $n$, using index zero if necessary. Every fixed $k$ eventually qualifies. Thus the selected indices tend to infinity, $\log M_n\to\infty$ and eventually $\log M_n\le n$. Since $\log L_n=\log K_n+O(1)$, summing the estimates gives
+\[
+  n=o(\log Q_n),\quad \log M_n=o(\log Q_n),\quad
+  \log P_n=(D+o(1))\log Q_n. \tag{1}
+\]
+The first assertion follows by averaging the diverging log bases. The last is the weighted average of $\log L_i/\log M_i$ with weights $\log M_i$.
+
+\lead{One tag per symbol.}
+Use the product of the finite index sets $0\le a_n<L_n$, with independent uniform choices. List all finite prefixes. Give each prefix a different test time $n$ at least its length. The test bit tells whether the path begins with that prefix. Unused slots have bit zero. Encode $(a_n,\mathrm{bit})$ injectively in $S_n$, yielding $b_n(a)$. This is possible since $2L_n\le K_n$. Each $b_n$ depends only on $a_0,\dots,a_n$.
+
+For any table of numbers $0\le U_{ni}(v)\le1$ with $i<n$, define
+\[
+ T_0=0,\qquad T_n(a)=\frac1n\sum_{i<n}U_{ni}(a_i)\ (n>0),\qquad
+ X(a)=\sum_{n\ge0}\frac{C b_n(a)+T_n(a)}{Q_{n+1}} . \tag{2}
+\]
+Every digit lies in $[0,M_n-1]$, so telescoping bounds the tail starting at $n$ by $1/Q_n$. The image $E$ is compact by continuity. Its $P_n$ cylinders have diameters at most $1/Q_n$, giving $\HH E\le D$ by (1). The pushforward of the path law has full support, since all nonempty cylinders have positive probability.
+
+\lead{Recover the paths.}
+Balance of a tuple $x$ is equivalent to $Af(x)=0$ for every scalar function $f$ applied entrywise. Group equal values in one direction and use indicators in the other. In particular any relabeling preserves balance.
+
+Choose paths for an $A$-solution in $E$. Assume all earlier symbol tuples are balanced. They reveal the respective fresh indices, so every translation up to and including $T_n$ cancels by the relabeling identity. Multiplying by $Q_{n+1}$ leaves $C A b_n$ plus a tail bounded in each row by its absolute row sum. The unit gap forces $b_n$ balanced. This starts and closes induction. Each scheduled test therefore has zero column sum on its yes answers. A long enough prefix isolates any particular path among the finitely many distinct paths in the tuple. Its total column sum is zero. Relabeling paths by $X$ gives balance of the points. This holds simultaneously for all matrices and all tables.
+\newpage
+\hd{02}{A finite Fourier estimate}
+
+It remains to select the table in (2). We use only finite averaging. For $n>0$ put $H_n=Q_{n+1}^2$. Each entry $U_{ni}(v)$ is the average of $n$ numbers in the grid
+$\{0,1/H_n,\dots,(H_n-1)/H_n\}$. The table space consists of the underlying grid choices with the product topology. Each row is finite.
+
+\lead{Freeze all rows except one.}
+Fix $n>0$ and frequency $\xi$. In a path starting with a given word $w=(a_i)_{i<n}$, the contribution of row $n$ to $X$ is constant. Removing it and averaging the remaining phase over this cylinder gives a complex number $c_w$ of modulus at most one. The cylinder has probability $1/P_n$. Crucially, future symbols depend on fresh indices alone, never on table values. Thus the same coefficients work for every replacement of this row. Writing $g_{iva}$ for the grid numerators in that row,
+\[
+ \widehat\mu(\xi)=\frac1{P_n}\sum_w c_w
+     \prod_{i<n}\prod_{a=1}^n \exp(\mathrm i\theta g_{i,w_i,a}),
+ \qquad \theta=\frac{-2\pi\xi}{n^2 H_n Q_{n+1}}. \tag{3}
+\]
+This identity uses only a finite partition of the product path law.
+
+\lead{The moment estimate.}
+For an integer $m\ge1$ and $0<m|\theta|\le1/2$, average the $2m$-th power of the modulus over all independent uniform grid choices in row $n$. We claim
+\[
+  \E_n|\widehat\mu(\xi)|^{2m}
+   \ \le\ \left(\frac{4}{H_n |\theta|}\right)^n+
+                 \frac{(m!)^n}{P_n^m}. \tag{4}
+\]
+Expand into $m$ ordinary and $m$ conjugate factors. For each $(i,v)$ compare the multiplicities of $v$ in coordinate $i$ in the two lists of words. If some signed difference $q$ is nonzero, $1\le |q|\le m$. Each of its $n$ grid draws contributes a factor bounded by
+\[
+ \abs{\frac{1}{H_n}\sum_{a=0}^{H_n-1}\exp(\mathrm i q\theta a)}
+  \le \frac{2}{H_n |1-\exp(\mathrm i q\theta)|}
+  \le \frac{4}{H_n|\theta|}.
+\]
+The last step uses $|1-\exp(\mathrm i u)|\ge |u|/2$ for $|u|\le1/2$. The other factors are contractions. Normalization by $P_n^{2m}$ absorbs the total number of terms here.
+
+In the remaining terms, the multiplicities agree in every coordinate. Choose the positive list in $P_n^m$ ways. In each coordinate its negative list is a permutation, giving at most $(m!)^n$ possibilities in total. Counting repetitions only overestimates. After normalization this gives the second term of (4).
+
+\rulebox{\blue{Why columnwise permutations work here.} They overcount terms in a moment bound, which is harmless. Treating the same permutations as one consistent matching of whole paths would invalidate the arithmetic proof. The one-bit tests supply that missing information.}
+\newpage
+\hd{03}{One table at every scale}
+
+Fix $0<s<D$. Choose $1/2<\alpha<1$ with $s<\alpha D$ and an integer $m$ with $m(\alpha D-s)>7$. For integer $R$ sufficiently large, take the largest $n$ with $Q_{n+1}\le R^\alpha$. Then $n\to\infty$. The negligible consecutive log increments in (1) give
+\[
+ Q_n=R^{\alpha+o(1)},\quad Q_{n+1}=R^{\alpha+o(1)},\quad
+ P_n=R^{\alpha D+o(1)},\qquad n=o(\log R).
+\]
+Indeed $\alpha\log R$ lies between $\log Q_{n+1}$ and $\log Q_{n+2}$, and dividing both by $\log Q_n$ gives a limit of one.
+
+\lead{Two errors.}
+Uniformly for $R/2\le|\xi|\le3R$, the angle in (3) has magnitude $R^{1-3\alpha+o(1)}$ and $H_n|\theta|=R^{1-\alpha+o(1)}$. Thus (4) applies. Its first term is smaller than any fixed inverse power since $n\to\infty$. Its second is $R^{-m\alpha D+o(1)}$. For all sufficiently large $R$ the mean of
+\[
+    f_{s,R,\xi}=R^{ms}|\widehat\mu(\xi)|^{2m}
+\]
+over the selected row is at most $2R^{-7}$, uniformly in the other rows.
+
+\lead{A single choice.}
+Use $\pm(R+i/R^2)$ for $0\le i\le R^3$, at most $R^4$ points for large $R$. Take $s_1,s_2,\dots$ increasing to $D$ from below. Start testing $s_l$ only once the bounds hold and $R\ge\max(8,l)$. At most $R$ targets are active. The total budget at $R$ is at most $2/R^2\le4/R-4/(R+1)$, so the entire budget is at most $1/2$.
+
+Consider any finite list of these tests. Fix all unused rows and average independently over the finitely many selected rows. For each test we can average its own row first. The other rows may then be averaged without increasing its bound. Linearity gives a mean of the sum of tests below one, so some table meets every threshold $f\le1$ in the list. No independence of tests is required.
+
+For fixed $\xi$ the transform depends continuously on the table. If two tables agree through row $n-1$, each coupled path moves by at most $1/Q_n$, changing the transform by at most $2\pi|\xi|/Q_n$. Hence these tests are closed conditions. Compactness of the product of finite row spaces gives one table satisfying them all.
+
+\lead{Off the mesh.}
+The transform is $2\pi$-Lipschitz in frequency by the support bound. Every $R\le|\xi|\le2R$ is within $R^{-2}$ of a test, so $|\widehat\mu(\xi)|\le R^{-s_l/2}+2\pi R^{-2}$ eventually for each $l$. This proves all the required powers. The standard energy inequality $\FF E\le\HH E$ and the cover on page 2 finish the transfer theorem.\hfill$\square$
+
+The same proof permits a common alphabet for infinitely many systems when their absolute row sums are uniformly bounded. The good table does not depend on a matrix, so no union bound over matrices is needed.
+\newpage
+\hd{04}{When a measurement is too small}
+
+Here is a matching upper bound for a class of systems. Write $W$ for a real matrix with $h$ nonzero columns $v_i$. Suppose admissibility forces all solutions of $Wx=Wy$ to be balanced for $(W,-W)$. This includes a system obtained by identifying variables of the original one. Indeed, identifying variables adds the corresponding columns, and lifting a tuple preserves each value's column sum.
+
+\rulebox{\blue{Rank obstruction.} Put $\rho=\min_{\emptyset\ne J\subseteq\{1,\ldots,h\}}
+\operatorname{rank}(W_J)/|J|$. Then $D,F\le\rho$. If $\rho<1$, any probability with $\widehat\mu\in L^{2/\rho}(\R)$ gives every such admissible Borel set zero mass.}
+
+Restrict to a minimizing $J$ by setting all other pairs equal. Keep independent rows and relabel the remaining size $h$ and rank $r$, so $\rho=r/h$. Balance is unchanged by the row compression. Assume $r<h$, as the dimension bounds are trivial otherwise.
+
+\lead{Averaging over bases.}
+There is a probability $(\lambda_B)$ on column bases giving each index marginal $\rho$. To see this, maximize any real linear functional on the basis indicators. Sort its coefficients in decreasing order and greedily accept independent columns. The count in each prefix of length $j$ is its rank, at least $\rho j$, with equality at $h$. Summation by parts gives value at least the functional evaluated at the constant vector $\rho$. Convex separation puts this vector in the convex hull of the basis indicators.
+
+\lead{Analytic estimate.}
+For fixed shifts $u_i$ put $g_i(\xi,t)=|\widehat\mu(v_i\cdot\xi-u_i-t\mathbf1_{i=1})|^2$. Then
+\[
+ \prod_i g_i=\prod_{B:\lambda_B>0}H_B^{\lambda_B},\qquad
+ H_B=\prod_{i\in B}g_i^{1/\rho},\qquad
+ \int_{\R^r} H_B=\frac{\norm{\widehat\mu}_{2/\rho}^{2r/\rho}}{|\det W_B|}.
+\]
+Hölder bounds the product integral uniformly. It tends to zero as $|t|\to\infty$. On bounded balls $g_1\to0$ uniformly by uniform continuity and integrability of the transform power. On the complement apply Hölder there. At least one positive-weight basis omits column 1, giving the tail of a fixed integrable function. All other integrals stay bounded.
+
+The product is the squared modulus of the Fourier transform of the pushforward under $W$ of
+$\exp(2\pi\mathrm i(u\cdot x+t x_1))\,d\mu^h(x)$.
+Plancherel for finite measures gives an $L^2$ density with norm tending to zero. At $u=t=0$ this also implies $\mu$ has no atoms.
+\newpage
+\hd{05}{Localization and unordered sums}
+
+\lead{Localize without assuming inherited decay.}
+If an admissible Borel set has positive mass, choose pairwise disjoint compact pieces $K_i$ of positive mass inside it by nonatomicity and regularity. On $K=\prod_i K_i$, $W$ is injective. In fact a value at position $i$ can only match the same position on the other side, since the pieces are disjoint and $v_i\ne0$. The inverse on $L=W(K)$ is continuous. The pushforward of
+$\mathbf1_K\exp(2\pi\mathrm i t x_1)\,d\mu^h(x)$ therefore has variation exactly $a=\mu^h(K)>0$ on $L$ for all $t$.
+
+Approximate $\mathbf1_K$ in $L^1(\mu^h)$ within $a/2$ by a finite linear combination of characters of $\R^h$. Their span is dense even in $L^2(\mu^h)$ since a function orthogonal to all of them defines a finite measure with identically zero Fourier transform. Modulation and pushforward cost at most $a/2$ in variation. But the approximating pushforward has vanishing $L^2$ norm by page 5 and linearity. Its variation on $L$ tends to zero by Cauchy--Schwarz, a contradiction. Any Fourier exponent above $\rho$ would imply the forbidden integrability.
+
+For every family on page 1 the unit-gap bound $D\le F$ follows by transfer. There is also a direct count when $W$ is integral. Split an admissible alphabet of size $K'$ into $h$ disjoint parts of size $\lfloor K'/h\rfloor$. The same injectivity on their product gives at most $O_W(N^r)$ outputs, proving the bound.\hfill$\square$
+
+\lead{Unordered sums.}
+Take $W=(1,\ldots,1)$. Balance is equality of multisets, with repeats. For pairs, both the identity and the swap are allowed. Thus a $B_h$ set, one on which an unordered sum of $h$ terms is unique, satisfies $F\le1/h$. Conversely let $p>h$ be prime. For each $u\in\mathbb F_p$, pack the canonical representatives of $u,u^2,\dots,u^h$ into a single nonnegative integer in base $hp$. Sums of $h$ integers have no carry. Equality of sums implies equality of the first $h$ power sums modulo $p$. Newton's identities recover the monic polynomial of the multiset since $1,\dots,h$ are invertible. There are $p$ choices below $(hp)^h$, giving $D\ge1/h$. Hence
+\[
+       F(B_h)=D(B_h)=1/h.
+\]
+In particular the construction gives a compact Salem Sidon set of dimension $1/2$ using no prime cancellation hypothesis. Cruz already states a one-dimensional lower result. We make no priority claim.
+
+\lead{A misleading extra equation.}
+With repetitions allowed, asking that $x_1-x_2=x_3-x_4=x_5-x_6$ have only balanced solutions is exactly the Sidon condition. Any bad first row extends by repeating the second pair. Conversely a Sidon set balances each row. This does not extend to a requirement of six distinct inputs.
+\newpage
+\hd{06}{Every rational threshold}
+
+Choose $1\le r<h$ and a prime $p\ge h$. Let the columns of an $r\times h$ matrix be
+\[
+  v_i=p^i(1,i,i^2,\ldots,i^{r-1})^{\mathsf T},
+  \qquad 0\le i<h .
+\]
+The unscaled columns form a Vandermonde matrix with every $r$ columns independent modulo $p$, hence also over $\R$. Thus the minimum rank ratio is $r/h$. The first row has distinct subset sums, since digits zero and one are valid in base $p$. For $Wx=Wy$ a balanced solution must therefore have identical positions for every value, i.e. $x=y$.
+
+\lead{The code.}
+Fix $r$ residues modulo $h$. Among integers below $N=p^{hb}$, allow arbitrary base-$p$ digits at positions in those residue classes, and zero elsewhere. There are $p^{rb}$ choices. Suppose $Wx=Wy$ for two different words over this alphabet. For each nonzero $d_i=x_i-y_i$, the valuation $\nu_p(d_i)$ is the first differing digit position and is in an allowed class. Let
+\[
+       e=\min_{d_i\ne0}(i+\nu_p(d_i)).
+\]
+At most $r$ columns attain $e$ since their different indices $i$ must satisfy the residue condition on $e-i$. Divide $W(x-y)$ by $p^e$ and reduce modulo $p$. Exactly those columns survive with nonzero multipliers. This contradicts their independence.
+
+At intermediate widths, rounding down to the previous $p^{hb}$ costs only a fixed factor. Together with the rank obstruction and transfer, this proves
+\[
+   r(N)=\Theta_{p,h,r}(N^{r/h}),\qquad D=F=r/h.
+\]
+Here $r(N)$ denotes the alphabet maximum, distinct from the row count $r$.
+
+\rulebox{\blue{Example with three senders.} Take $r=2,h=p=3$. The outputs are
+\[
+ x_0+3x_1+9x_2,\qquad 3x_1+18x_2.
+\]
+Keep ternary positions zero and two in each block of three. With two blocks there are 81 choices per sender below 729. Direct enumeration found all $81^3=531{,}441$ readings distinct. Allowing every position admits the collision $(9,0,1)$ versus $(0,6,0)$.}
+
+\lead{Same rows, different question.}
+For $x+y=z+w$ and $x+z=2w$ acting simultaneously, the tuples $(x,w,z,y)$ are exactly four-term arithmetic progressions. Nonconstant progressions are unbalanced. Behrend's three-term progression-free bound gives $D=1$, so $F=1$. If both equations are forbidden separately, the first is the Sidon test and already rules out nonconstant solutions of the second. Then $D=F=1/2$. The respective finite maxima in $\{0,\ldots,13\}$ are nine and five.
+\newpage
+\hd{07}{How many older choices must a bit inspect?}
+
+Use (2) with integer unit-gap alphabets, the stated padding and one matrix $A$ with $k\ge1$ columns. Require an admissible image. Assume at least two fresh choices per stage, all choices available independently. The arithmetic digit is a fixed injective encoding of the current choice and one Boolean answer. The answer may probe earlier \emph{fresh indices}, even adaptively. The decision tree is fixed for that stage and current choice. It cannot read a stored summary. The additive translations in (2) are unchanged. We count only the number of probes to compute the bit.
+
+\lead{An invariant of the matrix.}
+Let $q(A)$ be the largest $q$ for which the columns partition into $2^q$ nonempty blocks with sums alternating between $v$ and $-v$ for the same nonzero vector $v$, half of each sign. Give the zero matrix order zero. Then $q(A)\le\lfloor\log_2 k\rfloor$.
+
+\rulebox{\blue{Probe threshold.} The minimum possible worst-case number of probes is $q(A)$ when $q(A)\ge2$, and zero otherwise. For unordered $h$-sums, $h\ge2$, it is $\lfloor\log_2(2h)\rfloor$. This concerns the stated coding model only.}
+
+\lead{Sufficiency.}
+If some path tuple is unbalanced, some finite conjunction of coordinate equalities selects positions with nonzero column sum, by isolating a path. Choose a shortest such conjunction of length $q$, with selected sum $v$. All proper subconjunctions have sum zero, including the empty one. Classify positions by the exact set $J$ of true tests. Inclusion-exclusion gives each class sum $(-1)^{q-|J|}v$. Hence $q\le q(A)$. Schedule all conjunctions of lengths 2 through $q(A)$ after their coordinates have appeared. They are countable. Arithmetic recovery forces zero sum for the yes answers, a contradiction. Single-coordinate tests already follow from the fresh index revealed by each symbol.
+
+\lead{Necessity.}
+Write $d=q(A)\ge2$. Suppose every tag probes at most $d-1$ indices. Fix two choices per stage and a default path using the first. At each stage run both current choices on the default past. Their transcripts together inspect at most $2(d-1)$ older indices. Color stages greedily with $2d-1$ colors avoiding the colors of these indices. Choose $d$ stages of one color. Vary their choices freely and fix all others to default.
+
+On these $2^d$ paths each selected stage sees only its own varying bit, since both default transcripts avoid the earlier selected stages. At every other stage each decision tree leaf omits at least one varying bit, so it receives equally many even and odd paths. Every arithmetic digit therefore has equal sums over the two parities. Each translation cancels as a sum of one-variable functions. Assign the blocks of sum $v$ to the even paths and the others to the odd paths. We get a solution. Distinct paths yield distinct numbers by the first differing integer digit, equal shift there and tail difference at most one in those units. Each value has nonzero block sum, a contradiction. For $B_h$, take $2^{d-1}$ blocks of each sign and distribute surplus cancelling pairs.
+\newpage
+\hd{08}{What has been checked}
+
+The formal statements use Lean 4.19.0 with Mathlib at \texttt{c44e0c8e}. The source links below lead to the research branch. The theorem names are in the namespace \texttt{Crease.Transfer}. The numerical experiments can falsify proposed implications on small examples. They cannot certify a limiting exponent.
+
+\lead{Formal results.}
+\src{Systems.lean}{\texttt{integer\_systems}} starts with a finite family of integer matrices with zero row sums. For the same admissibility test on both sides, it constructs a compact set at the limsup exponent of the largest finite alphabets. \src{Systems.lean}{\texttt{real\_systems}} uses a unit residual gap and common margin. \src{Transfer.lean}{\texttt{SalemCarrier}} spells out the precise conclusion. It includes the Hausdorff dimension, a full-support probability and Fourier bounds over all real frequencies at every strictly subcritical power. Its transform is the integral of $\exp(-2\pi\mathrm i \xi x)$.
+
+The proof also obtains the Hausdorff lower bound without invoking the Fourier energy inequality. Paths first differing at $n$ are separated by at least $1/Q_{n+1}$. The address map to the ordinary mixed-radix interval with bases $L_i$ is therefore Hölder at every exponent below $D$. It covers $[0,1)$. In the other direction, pushing Lebesgue measure through the mixed-radix digit map gives the uniform prefix masses for (3).
+
+\begin{tabular}{@{}p{.32\linewidth}p{.64\linewidth}@{}}
+\toprule
+\blue{Source} & \blue{Scope}\\
+\midrule
+\src{SidonTransfer.lean}{SidonTransfer} & A compact unordered Sidon example at dimension $1/2$, using $u+2p(u^2\bmod p)$ at odd primes.\\
+\src{Spectrum.lean}{Spectrum} & For every $1\le r\le h\le p$ with $p$ prime, the integer limit and a compact carrier of dimension $r/h$ with ordered recovery.\\
+\src{SparseOrder.lean}{SparseOrder} & The projection criterion via alternating blocks.\\
+\bottomrule
+\end{tabular}
+
+\lead{Written results.}
+The Fourier upper obstruction on pages 5--6, the general $B_h$ application of Newton's identities, the adaptive coding argument on page 8 and the literature comparisons have separate written arguments. The identification of Fourier dimension with $D$ uses the standard Fourier energy bound. No formal proof of the general reverse inequality is claimed.
+
+\lead{Context.}
+\href{https://arxiv.org/abs/2411.06302}{Cruz, arXiv:2411.06302, Theorem 2 and Question 1}, states a lower result and asks about the maximum for Sidon sets. We specify unordered solutions explicitly. See also
+\href{https://arxiv.org/abs/2006.10941}{Liang--Pramanik, arXiv:2006.10941, Theorem 1.5} for convex equations and
+\href{https://arxiv.org/abs/2110.09592}{Denson, arXiv:2110.09592, Theorem 1.3} for pattern avoidance with distinct points. For the finite moment curve see \href{https://arxiv.org/abs/1302.0071}{Ruiz--Trujillo, arXiv:1302.0071}. The probe argument was motivated by \href{https://arxiv.org/abs/1803.06521}{Chen--Moitra, section 3.1} on mixtures of subcubes. For Fourier energy see Mattila, \emph{Geometry of Sets and Measures in Euclidean Spaces}, Chapter 12.
+
+The \href{https://github.com/mikec-ai/fingerboard-game/blob/board/crease/study-026.md}{study record} links the internal reviews and negative controls. There has been no external expert review or determination of publication priority.
+\end{document}

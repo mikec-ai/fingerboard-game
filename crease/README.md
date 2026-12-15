@@ -12,7 +12,11 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 | Regenerate the method comparison | `node crease/research/compare.mjs` or add `--json` |
 | Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
 
-The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 025 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 026 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+
+## Study 026 · One bit of history
+
+[Proof guide](unified/README.md) · [Nine-page paper](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-026-57ba32f.pdf) · [Interactive example](unified/Tags.html) · [Lean statements](unified/Systems.lean). One bit per digit preserves the balance conditions of finite families of translation-invariant integer systems. Lean verifies a compact set at the finite exponent with subcritical Fourier decay, including an unordered Sidon example of dimension 1/2 and ordered examples of every rational dimension in (0,1]. The general converse remains open.
 
 ## Study 025 · Two inputs, one signal
 
