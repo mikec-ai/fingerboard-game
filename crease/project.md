@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.20
+title: Crease · Research recipe v0.21
 generated:
   by: openai/codex
-  at: '2026-12-14T23:07:43.921Z'
+  at: '2026-12-15T00:52:17.000Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.20
+# Crease · Research recipe v0.21
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -173,3 +173,9 @@ Before generalizing a local test, write down which choices are shared while two 
 Fix the tolerance and the quantifiers before ranking examples. Preserve the full bounded search range alongside the winning witness. When a search appears to plateau, try a recurrence with a proved growth rate. Compute the first crossing in that family, then ask for a matching upper bound that drops the finite restrictions. A crossing in a constructed family does not locate the first crossing overall.
 
 [Study 024](study-024.md) found no improvement through base 256. The construction crossed 1/2 in base 4,073 and its asymptotic value guided a sharp upper bound for all real sets. Keep attainment, approximation of a supremum, and the arithmetic validity of another team's certificates as distinct entries. For interval certificates recheck both the endpoint implications and the numeric inequalities with outward bounds.
+
+## v0.21 · Fix the observation rule before comparing exponents
+
+Record which inputs share an alphabet, which permutations are trivial, whether repeated inputs count, and whether separation is exact, fixed or changes with width. Mark the order of every auxiliary limit. Use a witness where interchanging those choices changes the answer. Test a bad modulus at a second digit level and keep a control with a large jump between useful scales.
+
+[Study 025](study-025.md) separates perfect integer precision from a unit output gap. One fixed irrational set of weights has a true limit at unit precision and oscillating exponents when precision increases. A full-width arithmetic progression witnesses the exact answer while a uniformly spaced alphabet can lose at a fixed width. For a formal release, print the theorem axioms and replay the full local declaration set. A compiler-generated specialization can pass the first check and fail the second. Preserve a recoverable checkpoint of generated files before a long parallel session.

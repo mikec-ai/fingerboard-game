@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-14T23:25:03.950Z'
+  at: '2026-12-15T00:52:17.000Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -230,8 +230,10 @@ For fixed masks with per-parent cyclic shifts, a cubic test decides universal av
 
 The largest Hausdorff dimension of a subset of the line missing at least one of any three equally spaced targets by at least 1/14 of the spacing is log 2 / log (10/3). Lean proves the upper bound, compact attainment and matching suprema for cyclic masks, ordinary cells and full-support measures with subcritical decay. Independent rational arithmetic verified Fable’s nine wider-range case trees. The Lean value is specific to 1/14.
 
-## Proposed Study 025 · Unique decoding and precision
+## Study 025 · Unique decoding and precision
 
-[Goal and Claude handoff](study-025.md) · [Pilot and proposed bound](025/precision.md) · [Independent review](025/review.md) · [Claude’s pre-test question](claude/hypothesis-discrete-fourier.md)
+[Study and evidence](study-025.md) · [Finite receiver](025/receiver.md) · [Rank argument and Claude handoff](025/referee.md) · [Three-input code](025/triple.md) · [Claude’s revised conjecture](claude/hypothesis-discrete-fourier.md)
 
-An irrational coefficient distinguishes every integer pair exactly. The conditional law of summands gives a Fourier dimension cap of 1/2 even when the forbidden collision requires four distinct points. On the written argument this breaks the unrestricted equality and the proposed integer-to-Fourier lower bound. Test a replacement based on minimum output spacing, including an attaining construction and a three-input challenge. The pilot is finite. Study 025 is a proposal.
+The largest alphabet giving unit separation for a weighted sum has an ordinary limiting exponent. A single compact carrier of that dimension decodes uniquely and carries all strictly subcritical Fourier powers on one measure. The sharp Fourier dimension and the code exponent coincide at 1/h for h rationally independent weights, and at 1/2 for every nondegenerate two-input slope. The sharp theorem concerns ordered inputs. The general equality and the precise three-input value for (1,2,5) remain open in this study. A new code reaches 0.322903 against a ceiling of 1/3.
+
+Next audit the prefix-tagged unordered Sidon candidate and try to close the (1,2,5) gap. A columnwise symmetrization alone loses the pairing of prefixes and suffixes.

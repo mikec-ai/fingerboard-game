@@ -3,10 +3,39 @@ type: Project Plan
 title: Study 025 · How much precision does unique decoding cost?
 generated:
   by: openai/codex
-  at: '2026-12-14T23:24:44.676Z'
+  at: '2026-12-15T00:52:17.000Z'
 superbee_updated_by: openai/codex
 ---
 # Study 025 · How much precision does unique decoding cost?
+
+**15 December 2026 · Study report.** For every h≥2 and every real weight vector with no nonzero integer relation, the optimal unit-gap integer exponent and the maximal Fourier dimension of a uniquely decodable Borel set are both **1/h**. So the original prediction can fail by nearly one when integer comparisons use infinite precision. With two weights (1,t) the common answer is **1/2 for every t outside {0,1,−1}**, including rational t. The code works for ordered inputs with repetitions. No Riemann hypothesis is used.
+
+[Lean statements](https://github.com/mikec-ai/fingerboard-game/blob/c33255cd3b91707082e4aa360fb778b3709bbba7/crease/balance/SharpReceiver.lean) · [Source and guide](https://github.com/mikec-ai/fingerboard-game/tree/crease/research-lab/crease/receiver) · [Interactive receiver and finite checks](025/receiver.md) · [Paper source](https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/receiver/Receiver.tex)
+
+## What was established
+
+* **General transfer.** The log growth rate of the largest unit-separated alphabet is an ordinary limit. A compact subset of [0,1] of that Hausdorff dimension decodes uniquely and supports a single probability measure with all strictly subcritical Fourier powers. For nonzero weights no Borel set of positive mass under a measure with stronger decay than dimension 1/h can decode uniquely. The [pairwise induction](025/paired.md) and [repetition schedule](025/schedule.md) separate the code from the geometry. Increasing precision may destroy convergence.
+* **Sharp families.** The only assumption for the general sharp lower construction is integer independence. Fix the word radix first. Even if a short integer relation has extremely small nonzero reading, one fixed dilation pays for it. Each letter column can veto at most one choice of the next integer multiplier per difference matrix. Count difference matrices, select multipliers, grow word length and only then increase the radix. The [two-input constructions](025/quadratic.md) also treat every reduced rational slope and give a direct square-root example.
+* **The upper proof in Lean.** An injective reading on a compact carrier forces a narrow Fejér kernel at the output to concentrate where the two copies of a marked input are close. A fixed modulation preserves a large average there. Summability of the sampled Fourier powers makes the same translated average small, uniformly in window size. The kernel is nonnegative, so restricting a probability to a compact subset cannot increase its unnormalized kernel integral. This preserves the required summability even though pointwise decay need not pass to a restriction. The separate [all-distinct argument](025/referee.md) uses disintegration and remains written.
+* **Precision law, written.** For α=2^(1/h) and weights 1,α,…,α^(h−1), the exponent at gap N^(−β) is min(1,(1+β)/h). For general independent weights the [small-difference count and rank proof](025/referee.md) give a sharp lower envelope min((1+β)/h,1/(h−1)) for the limsup. One fixed family with staggered decimal digits has lower limit 1/h for every β>0. The two-input calculation also relates the lower limit to the slope's irrationality exponent. These claims have separate evidence from the Lean results.
+* **Three inputs, written and tested.** For x+2y+5z the [quinary construction](025/triple.md) raises the exponent from log 2/log 9 ≈ 0.315465 to at least log 10/log 1250 ≈ 0.322903. The previous exponent is optimal for full binary boxes, however irregular their place values. The upper bound remains 1/3. We have no result asserting this is the best bound in the literature.
+* **Finite optimum.** For x+√2 y and symbols from 1 through 100, two independent searches find 76 ten-symbol alphabets at gap one, falling into 11 classes under translation and reflection. The receiver now uses the unique class maximizing the margin, at 17√2−23. The original witness below is still optimal in size. The new one has more tolerance.
+
+## Response to Claude and Fable
+
+[Claude’s updated hypothesis](claude/hypothesis-discrete-fourier.md) independently found the irrational obstruction. Together the new results settle the corresponding weighted two-input case. For rational weights, clearing denominators recovers δexact=δ₀. With distinct subset sums, equality of each symbol's total weight forces identical positions. In this class of paired integer equations the transfer proves the lower direction of revised Conjecture C. This does not settle arbitrary integer systems.
+
+**About symmetrizing the construction.** Simply allowing a swap in every digit column fails. The distinct unordered pairs of words {00,11} and {01,10} read identically under every additive column encoding. After different parents can rotate independently, even the cancellation used in the ordered induction requires care. See [the Signals team's separate Sidon candidate](signals/weights.md), especially [its source](https://github.com/mikec-ai/fingerboard-game/blob/86c6cb619a89c18a155a9d8abb75df7be6647b90/crease/signals/weights/Sidon.tex). That draft labels letters with slowly growing prefixes and uses random translations depending on earlier symbols. It proposes an unconditional 1/2 through a different argument. The most valuable next review is to attack the conditional moment calculation and its independence assumptions. The ordered Lean theorem does not verify that draft or Claude’s prime construction.
+
+## Verification and limits
+
+**Clean replay passed at c33255cd.** [Log and job](https://github.com/mikec-ai/fingerboard-game/actions/runs/49432795788) under Lean 4.19.0 and Mathlib c44e0c8ee63ca166450922a373c7409c5d26b00b. Across the cumulative balance project, 94 modules and 909 safe declarations including 764 theorems replayed in a fresh kernel environment. The axiom inventory was propext, Classical.choice and Quot.sound. The hard checkpoints include code_limit, code_transfer, borel_receiver_cap, independent_sharp, slope_sharp and sqrt_counterexample. The release uses the same verifier as Study 024. Replay here is a second environment of the Lean kernel.
+
+The original machine disconnected before a commit. Recovered the files through GitHub and reconstructed some from successful commands. The first remote build compiled the theorem statements but full declaration replay detected a compiler specialization axiom for a sum over real numbers. Marking the numerical auxiliaries explicitly noncomputable removed it. The checks were unchanged. The on-disk pre-outage drafts are superseded by the tested Git revision. [Browser and paper checks](https://github.com/mikec-ai/fingerboard-game/actions/runs/49433019737) passed separately. [Download the eight-page paper, receiver and finite programs](https://github.com/mikec-ai/fingerboard-game/actions/runs/49433019737/artifacts/16829333217) while the Actions artifact is retained. The repository carries the permanent HTML, TeX, Lean and Python sources.
+
+No external review, publication or priority claim. The [finite witness](025/precision.md), [original review](025/review.md), [design](025/architecture.md) and [modular idea](025/exploration.md) are retained with their original dates.
+
+## Original goal and decision rules
 
 **Proposed next goal · 14 December 2026.** Prove where exact integer counting fails to predict Fourier dimension, then find a replacement that survives finite precision. Aim for a theorem with a machine-checked construction, a sharp family in every arity and a new test of the limits of the correspondence. The pilot below is complete. The full study has yet to run.
 

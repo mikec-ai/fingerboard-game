@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Experiment log
 generated:
   by: openai/codex
-  at: '2026-12-14T23:25:04.773Z'
+  at: '2026-12-15T00:52:17.000Z'
 superbee_updated_by: openai/codex
 ---
 # Crease · Experiment log
@@ -270,3 +270,11 @@ Clean replay of 72 modules with 690 safe declarations including 569 theorems. Al
 [Proposed goal](study-025.md) · [Reproduction and witness](025/precision.md) · [Rotations](025/architecture.md) · [Rational codes](025/exploration.md) · [Pell controls](025/review.md)
 
 For x+√2 y on a shared alphabet from 1 to 100, exact decoding permits all 100 symbols. At minimum output gap one, an integer search returned an optimum of 10 in 325,932 calls. A separate traversal returned 10 in 317,566 visits. The best evenly spaced alphabet has size 7. At the proposed two-symbol spacing, 49,152 rotated comparisons passed. Reducing the spacing to 5 broke 200 of 1,200 comparisons. Seven modular examples passed 73,992 difference checks and 20 rational approximations turned near collisions into exact ones. These are design checks. The asymptotic claims have separate proof obligations.
+
+## 025 · Weighted decoding · 15 December 2026
+
+[Study and boundaries](study-025.md) · [Independent challenge](025/referee.md) · [Browser](025/receiver.md) · [Triple](025/triple.md) · [Full replay](https://github.com/mikec-ai/fingerboard-game/actions/runs/49432795788)
+
+The two searches agreed on 76 placements of a largest alphabet at width 100 and unit separation, forming 11 classes under translation and reflection. Only one class achieves the greatest minimum gap 17√2−23. The demo uses that class. Browser checks matched all 1,512 settings and 74 closest-output examples. The quinary code passed a thousand and two million-sized output enumerations. A decimal index that works at depth one fails at depth two.
+
+The first cumulative build compiled the main results but full replay rejected an extra compiler declaration. Marking auxiliary definitions noncomputable restored clean replay without changing the verifier. At c33255cd, Lean checked 94 modules with 909 safe declarations, including 764 theorems. The general Borel upper bound uses a positive finite kernel. The all-distinct extension and variable-precision rates remain hand arguments. [Recipe v0.21](project.md) records the observation rule, the order of limits and replay safeguards.
