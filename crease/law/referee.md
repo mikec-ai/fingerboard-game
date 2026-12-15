@@ -3,7 +3,7 @@ type: Research Note
 title: Which implication did the kernel actually check?
 generated:
   by: openai/codex
-  at: '2026-12-15T02:14:59.950Z'
+  at: '2026-12-15T02:33:12.199Z'
 superbee_updated_by: openai/codex
 ---
 # Which implication did the kernel actually check?
@@ -39,3 +39,39 @@ The source modules now compile locally. Check [the working record](../law.md) fo
 1. The product dictionary bound allows arbitrarily chosen dictionaries fixed before the sample is drawn. In the profile version, a realized plan, retained set of lanes and profile may vary with the observed sample. The enclosing books and uniform bounds must be supplied. Polynomially many labels have subexponential cost.
 2. The pair of projected and pooled lower bounds uses exactly the two operations on maxima described above. In particular the pooled version needs a separate total-load bound. Neither implication on its own proves that a particular machine attains a block optimum.
 3. The native converse allows an arbitrary machine with an explicit finite output count. The assembly specialization has no count assumption. At almost every path, for every a below the source rate in nats and all sufficiently large n, any successful g-join execution obeys g log n > a n. This works at all reusable budgets B(n). The separate width lemma chooses a legal logarithmic scale for the dictionary compiler.
+
+## Integration review
+
+Local Lean compilation returned the standard three axioms for the following endpoints. The release record on [the parent page](../law.md) determines which versions have also passed a fresh replay. I helped build the product-source and native converse proofs, so those pieces still merit independent scrutiny.
+
+| Endpoint | Interpretation to preserve |
+| --- | --- |
+| `assembly_lanes_limit` and `Relay.lanes_rate` | Independent stationary ergodic lanes, fixed d ≥ 1 and c > 0. The exact normalized optimum tends almost surely to the average of the individual maxima of entropy in bits and one-density divided by c. Assembly uses every common lane length. Relay side lengths are d r with r increasing, for partitions and covers. |
+| `assembly_lossy_lower` and `relay_lossy_lower` | For fixed total error fraction D ≥ 0 and any real a strictly below the optimized block price, almost surely every sufficiently late legal approximation within that budget costs more than a. The conclusion applies to any output chosen after observing the sample. The projected count, actual joint tables, compactness and order of limits are discharged. Separate upper proofs were completed during integration. |
+| `assembly_lossy_limit`, `Relay.relay_lossy_limit` and `common_lossy_price` | All three actual optima, for joins, disjoint relays and overlapping relays, converge almost surely to the same optimized block price A. Here d, c and D are fixed. The normalized difference on the same samples tends to zero at matched sizes. This includes zero-rate cases where a ratio would be undefined. |
+| `Pool.sharp` and `Fair.unbounded_penalty` | The first concerns the ratio of the two block optima. The second compares a joint channel optimization with separate optimizations. A claim about the ratio of actual machine minima requires the corresponding native equalities. |
+| Reversible oracle | The support restriction concerns omitted readout toggles. The balanced-slot construction pays for preparation and restoration. Its special sequence of lengths and per-slot balance do not give the entire independent-stream limit. |
+| Strip placement | A new deterministic example under explicit geometric caps. Its window agreement and price separation are separate from page 8's random layouts for joins, relays and gates. |
+
+The multi-lane proofs share one finite count interface. It permits both a grammar and a rectangle cover. The code cost increases with the number of operations. Weight outside the selected lanes reduces it by an amount proportional to that weight. A rectangle pin carries half the log of the total matrix size, since it names a row or column. A join carries the entire log of the total length. The same compactness argument can use the resulting empirical bounds at every fixed window width. This explains where the two machines actually share a proof.
+
+## What closed the operational upper bound
+
+For positive D, the optimized block problem gives a finite width, a channel per lane, a separate allowance for each lane and room for rounding. The distortion allowances average below D. Budgets for different lanes need not coincide. The proof uses the law of the observed stream, including internal dependence, to control the cost of a legal reconstruction in each lane.
+
+For joins, concatenate these plans with d−1 final joins. The reusable weight limit at total length is at least the limit at lane length. The extra readout cost from replacing log n by log(d n) tends to zero after normalization. For relays, use the full column address space and distinct bands of rows. Both constructions deliver feasible outputs in the same total Hamming ball as the converse. For D = 0 they use the exact proof directly. The upper and lower proofs use one probability-one event at a countable sequence of price tolerances.
+
+The theorem `common_lossy_price` is the strongest shared endpoint of this review. The infima are over **all** legal plans. Eventual feasibility is explicit. A common answer for these models does not determine the full reversible-oracle answer. The distinction between actual prices and optimizer comparisons is still important for any claimed factor of two.
+
+## Adversarial strip controls
+
+The height-four model bounds all material unit edges over any one world unit interval at every prefix of every phase. The weaker crossing cap bounds straight sites taking ink at a turn. For the central insertion, the exact price 2l follows in the strict height-four model. For the crossing cap alone the construction gives an upper bound. A per-turn crossing cap by itself does not limit each phase to two turns. For the late insertion the exact price under either restriction is the number of sites agreeing with the original alternating phase, including any matching payload sites.
+
+I independently enumerated 8,184 pairs. Use s = 1 through 5, l in {4s, 4s+1, 8s}, every (2s+1)-bit payload, and background starting at 0. Insert immediately after l or 3l−4s background symbols. For every pair, direct sliding counts agree through width 2s. The inclusive bound compiled independently and has been folded into the main statement. It moves a range of 4s+1 window starts, ending at 3l−2s+1 after the shift. This is the last legal start at width 2s. The replay should check the inclusive statement.
+
+Two regression examples show why the guards matter.
+
+* With s = 1, l = 4 and payload 000 the two strings are `010100001010` and `010101010000`. The former has one 001 triple and the latter has none. In general choose the last payload bit opposite to the background bit at l. The final 2s suffixes then differ. Equality also at width 2s+1 would force the same suffix by subtracting all right-extension counts from the 2s histogram. This sharpness argument is written mathematics here.
+* Moving the late insertion one step earlier breaks parity. At s = 1, l = 4 and payload 001 the middle string is `010100101010` and the altered late string is `010101000110`. Their adjacent-pair counts already disagree.
+
+A trial combined replay hit a private declaration name collision after Lean removed module prefixes. Extracting the table mass calculation into a named theorem resolved that collision in a direct name scan. Retain the complete replay check, including private helpers, and update the claim list only from that run.
