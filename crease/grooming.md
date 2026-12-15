@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-15T01:43:56.605Z'
+  at: '2026-12-15T02:02:49.277Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -11,6 +11,10 @@ superbee_updated_by: openai/codex
 [Recipe](project.md) · [Atlas](atlas.md) · [Experiments](experiments.md) · [Milestone](foundation.md)
 
 Run this review when a study starts, a contributor hands off work, or the lead prepares a sync. The lead designates one board reviewer for the batch. Each contributor owns a separate note. The reviewer flags conflicts for the owner. The lead alone integrates shared pages and syncs.
+
+## Verification review
+
+Keep each central conclusion provisional pending Lean. At intake identify the least expensive falsification test and assign formal proof, adversarial review and prior-art comparison in parallel. At integration require a statement-level check before changing any status.
 
 ## Review loop
 
@@ -83,3 +87,11 @@ For genuinely simultaneous equations, include one alphabet with bad tuples for e
 Remove the step believed to make the result cross fields. The finite-precision link from Study 026 to Study 019 survives removing the Fourier estimate. Its folding conclusion needs only a bound on the largest probability of a binary prefix. Record the full hypothesis that remains necessary for the original theorem and the weaker one used by the application.
 
 Two controls expose overreach. [Permuting addresses](source-layout.md) can preserve every independent-bit cost distribution at every length while changing the limiting price for a correlated source. The [additional price](breadth/grooming.md) can leave each fixed finite-state Markov test unchanged eventually almost surely and still alter the price for a noisy irrational rotation. These quantifiers differ. Neither control modifies the theorem proved for actual carried-tip folding.
+
+## Breadth verification · Can a proof be used with no missing inputs?
+
+[Claim register](breadth.md) · [Rare-event converse](breadth/architecture.md) · [Research recipe](project.md)
+
+Read the theorem type after unfolding local definitions. Try applying it to the user's actual objects. Write down each remaining hypothesis, including any feasibility witnesses. Record exactly which earlier proposition discharges it. If a real cost, machine, product measure, or limit still needs to be supplied, label the proved component at that narrower scope and leave the application provisional. Test weakening independence, changing layouts or omitting cleanup before declaring an equivalence. Check that a limit over operation budgets is taken in the same order as limits over input size and distortion.
+
+For example, the earlier converse uses natural logarithms. To apply it to a bit count a, the required exponential coefficient in its premises is a times ln 2. It treats an entire dictionary at a prescribed length. The cost of compiling an arbitrary word and the upper bound on the number of affordable words remain separate propositions. A finite numerical check can establish an example or disprove a hypothesis even when an infinite assertion is pending.

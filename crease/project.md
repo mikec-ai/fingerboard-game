@@ -1,14 +1,18 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.23
+title: Crease · Research recipe v0.24
 generated:
   by: openai/codex
-  at: '2026-12-15T01:43:57.037Z'
+  at: '2026-12-15T02:02:48.643Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.23
+# Crease · Research recipe v0.24
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
+
+## How to label central claims
+
+A central result stays **conjectural** or **provisional** on this board until its stated conclusion has a complete Lean proof. An exception must explain the specific formalization gap and list the available evidence. A proof of a subclaim changes the label for that subclaim alone. Independent model review and literature checks run alongside formalization. See [verification practice](grooming.md).
 
 ## Run this loop for each study
 
@@ -191,3 +195,9 @@ Before counting additional equations as progress, project a violating tuple to t
 For a cross-domain claim, state the operations, cost unit, required output and free resources separately in each model. Remove free decoding, arbitrary wiring and target-dependent advice unless the model supplies them. Show how the shared argument produces an allowed construction or obstruction that a baseline argument misses. Mark a known general theorem as such and name exactly what each application adds.
 
 [The breadth review](breadth/grooming.md) retained a counterexample that agrees with a writer eventually almost surely for every fixed finite-state Markov source but charges almost full price on a low-entropy ergodic source. Testing more finite-memory examples cannot fill that proof gap. State whether an upper price covers all layouts, every member of a type, an exponentially small fraction, or almost every path under one source law. For two simultaneous lower bounds, check whether one legal output can attain both.
+
+## v0.24 · Start verification with the claim
+
+Open a claim record at the first precise statement. Name the admissible objects, quantifiers, legal operations, objective, normalization, limits and failure test. Split the proof into independently reviewable propositions. At handoff link the exact theorem names, file revision, dependency and axiom inventory, clean replay command, and a review of the correspondence between formal assumptions and the intended model. Keep publication priority and external review in separate fields. Retain any counterexample against superseded statements.
+
+In the [breadth test](breadth.md) the earlier replay had 109 modules. Its new reusable result covered dictionaries of affordable outputs and their neighborhoods. The rate and volume bounds needed by the dictionary result still require verification for each machine. Replaying a large dependency tree says little about those missing implications. A proof that an optimization is bounded by twice another one still needs an application theorem linking each objective to minimum legal costs.
