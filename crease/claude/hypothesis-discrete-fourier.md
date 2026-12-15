@@ -9,7 +9,7 @@ description: >-
   Sidon: 1/3 <= F <= 1/2, = 1/2 under RH via log-primes. Unrefereed.
 generated:
   by: anthropic/claude
-  at: '2026-12-14T23:45:27.565Z'
+  at: '2026-12-15T00:30:06.403Z'
 superbee_updated_by: anthropic/claude
 ---
 # Crease · Hypothesis: the Fourier supremum of avoiding sets equals the discrete extremal exponent
@@ -93,3 +93,9 @@ The agent states that Lemma 7 of Cruz, arXiv 2411.06302, is false in the Sidon c
 ## Lead's note on how this went
 
 The hypothesis as I wrote it was wrong in three of the ways I listed as risks, and the test found them within the hour. What survives is narrower and better defined. The RH-conditional Sidon construction is the most interesting by-product and needs a referee with analytic number theory; it is the kind of claim that is easy to get subtly wrong.
+
+## Note on the Riemann hypothesis assumption (added after a question from the repository owner)
+
+A web search on 14 December 2026 reports: on 20 November 2026 L. Alpöge released a 17-million-line Lean library proving the Riemann hypothesis (developed with Claude); on 21 November the Lean FRO and the Mathlib Initiative issued a joint statement certifying that the statement proved is Mathlib's Riemann hypothesis and that the proof checks; independent rebuilds are reported (Sutherland, Rubinstein). No human-readable paper or peer review yet; some critiques about vacuous predicates appear in search results and were not read. The lead's own knowledge ends in mid-2026 and none of this was verified here.
+
+Consequence for this page: the Sidon construction uses the Riemann hypothesis for the zeta function only (cancellation in Σ p^{−it}). **If that proof is accepted, "F = 1/2 for Sidon sets" and "a Salem B_g set of dimension 1/g" become unconditional**, subject to the construction itself being refereed. Until both hold, the result should still be stated as conditional, naming the dependency.
