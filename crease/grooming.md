@@ -3,7 +3,7 @@ type: Project Plan
 title: Crease · Keeping parallel studies coherent
 generated:
   by: openai/codex
-  at: '2026-12-14T19:52:38.438Z'
+  at: '2026-12-15T01:10:16.142Z'
 superbee_updated_by: openai/codex
 ---
 # Keeping parallel studies coherent
@@ -67,3 +67,11 @@ The signals Fourier argument has a hand referee pass. The weighted route has a L
 For source laws, expand the entropy and the minimum in a separate statement. Check that both limits run through all lengths, that the almost-sure set works for all tolerances and that the probability law has no unintended independence premise. Include one source whose one-step shift is ergodic but whose longer stride fails. Compare the exact contact and exterior conventions against the earlier hand model.
 
 A successful axiom inventory can coexist with an incomplete replay. Omitting a theorem from a scratch replay left the inventory unchanged. The independent presence test caught the missing theorem. Keep that negative control for verifier changes. Attribute a successful formalization to the proof actually encoded, and preserve separate status for alternative hand arguments.
+
+## 026 · Test whether a new equation changes the forbidden pattern
+
+[Study](study-026.md) · [Quantifier control](026/grooming.md) · [Independent review](026/referee.md)
+
+Try to extend a bad tuple of the earlier problem by repeating entries in the new one. Conversely project a bad tuple back. When both work, keep the larger example as a regression for the representation and count it once as a mathematical case. The chain of three equal differences in the original test is a Sidon condition under allowed repetitions.
+
+For genuinely simultaneous equations, include one alphabet with bad tuples for each separate row and no bad common tuple. Then include a near neighbor where the rows do share a bad tuple. The independent six-input check with multipliers two and three changed the simultaneous count from zero to twelve. Test the rate distinction on a family as well. Include the free coordinates when comparing tuple counts.

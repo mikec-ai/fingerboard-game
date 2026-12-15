@@ -1,12 +1,12 @@
 ---
 type: Project Plan
-title: Crease · Research recipe v0.21
+title: Crease · Research recipe v0.22
 generated:
   by: openai/codex
-  at: '2026-12-15T00:52:17.000Z'
+  at: '2026-12-15T01:10:16.572Z'
 superbee_updated_by: openai/codex
 ---
-# Crease · Research recipe v0.21
+# Crease · Research recipe v0.22
 
 Make the shortest valid folding program legible to a human. Long-term success means a reproducible improvement over the strongest comparable published approach on a meaningful problem. A faster demo alone does not qualify. Keep a [research atlas](atlas.md) and an append-only [experiment record](experiments.md).
 
@@ -179,3 +179,9 @@ Fix the tolerance and the quantifiers before ranking examples. Preserve the full
 Record which inputs share an alphabet, which permutations are trivial, whether repeated inputs count, and whether separation is exact, fixed or changes with width. Mark the order of every auxiliary limit. Use a witness where interchanging those choices changes the answer. Test a bad modulus at a second digit level and keep a control with a large jump between useful scales.
 
 [Study 025](study-025.md) separates perfect integer precision from a unit output gap. One fixed irrational set of weights has a true limit at unit precision and oscillating exponents when precision increases. A full-width arithmetic progression witnesses the exact answer while a uniformly spaced alphabet can lose at a fixed width. For a formal release, print the theorem axioms and replay the full local declaration set. A compiler-generated specialization can pass the first check and fail the second. Preserve a recoverable checkpoint of generated files before a long parallel session.
+
+## v0.22 · Distinguish a new formulation from a new problem
+
+Before counting additional equations as progress, project a violating tuple to the earlier model and try extending it back. Allow repetitions exactly where the model permits them. For simultaneous constraints, find a case where each row separately has a witness yet no common witness exists. Record the change in a growing family when possible.
+
+[Study 026](study-026.md) found that one proposed rank-two challenge reduces to Sidon while [another system](026/grooming.md) beats both individual row exponents. For a randomized proof, list the independently sampled inputs and the quantities computed from them. Freeze everything except the variables whose cancellation is being used and name any later term that can read those variables. A proof about encoded symbols can have different dependencies from one about fresh indices. Check both under the [actual construction](026/referee.md).
