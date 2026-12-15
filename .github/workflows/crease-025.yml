@@ -1,0 +1,35 @@
+name: Check Study 025
+on:
+  push:
+    branches: ['crease/study-025']
+    paths:
+      - 'crease/balance/**'
+      - 'crease/receiver/**'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check receiver search, triple codes and failure controls
+        run: |
+          python3 -B crease/receiver/finite.py
+          python3 -B crease/receiver/triple.py
+          python3 -B crease/receiver/triple_orbits.py
+      - name: Install Lean and pinned Mathlib
+        run: |
+          set -eu
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain leanprover/lean4:v4.19.0
+          export PATH="$HOME/.elan/bin:$PATH"
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          git clone -q --depth 1 --branch v4.19.0 https://github.com/leanprover-community/mathlib4.git "$RUNNER_TEMP/mathlib"
+          modules=$(awk '/^import Mathlib\./ {print $2}' crease/balance/*.lean | sort -u)
+          cd "$RUNNER_TEMP/mathlib"
+          test "$(git rev-parse HEAD)" = c44e0c8ee63ca166450922a373c7409c5d26b00b
+          lake exe cache get $modules
+      - name: Rebuild and replay kernel declarations
+        run: sh crease/receiver/verify.sh --mathlib "$RUNNER_TEMP/mathlib" --jobs 3
