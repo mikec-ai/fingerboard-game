@@ -8,6 +8,7 @@ on:
       - 'crease/receiver/*.py'
       - 'crease/receiver/Receiver.*'
       - 'crease/receiver/check-receiver.mjs'
+      - 'crease/receiver/README.md'
 permissions:
   contents: read
 jobs:
@@ -16,6 +17,7 @@ jobs:
     outputs:
       lean: ${{ steps.files.outputs.lean }}
       paper: ${{ steps.files.outputs.paper }}
+      notes: ${{ steps.files.outputs.notes }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -26,6 +28,36 @@ jobs:
           git diff --name-only HEAD^ HEAD > "$RUNNER_TEMP/paths"
           if grep -Eq '^crease/(balance/|receiver/(verify\.sh|.*\.py))' "$RUNNER_TEMP/paths"; then echo 'lean=1' >> "$GITHUB_OUTPUT"; fi
           if grep -Eq '^crease/receiver/(Receiver\.|check-receiver)' "$RUNNER_TEMP/paths"; then echo 'paper=1' >> "$GITHUB_OUTPUT"; fi
+          if grep -Fqx 'crease/receiver/README.md' "$RUNNER_TEMP/paths"; then echo 'notes=1' >> "$GITHUB_OUTPUT"; fi
+  notes:
+    needs: changes
+    if: needs.changes.outputs.notes == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Check project regression suite
+        run: |
+          npm ci --ignore-scripts
+          npm run test:crease
+          CHROMIUM="$(command -v google-chrome)" npm run test:crease:ui
+      - name: Validate the Superbee board in a temporary checkout
+        run: |
+          git clone -q --single-branch --depth 1 --branch board https://github.com/mikec-ai/fingerboard-game.git .superbee
+          git -C .superbee rev-parse HEAD
+          npm install --prefix "$RUNNER_TEMP/check-board" --ignore-scripts --no-save superbee@0.4.10
+          export PATH="$RUNNER_TEMP/check-board/node_modules/.bin:$PATH"
+          superbee status --json
+          superbee doc read crease/study-025 --body-out "$RUNNER_TEMP/record" --json > /dev/null
+          grep -q '025/receiver.md' "$RUNNER_TEMP/record"
+          superbee index generate --json
+          git -C .superbee diff -- crease/025/index.md crease/index.md
+          git -C .superbee diff --exit-code -- crease/025/index.md crease/index.md
   reader:
     needs: changes
     if: needs.changes.outputs.paper == '1'
