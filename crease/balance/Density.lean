@@ -27,28 +27,29 @@ private theorem find_scale (a : ℕ → Level) (start : a 0 = root)
     exact Nat.lt_succ_self _
 
 private theorem scale_cost {P N K d D : ℝ} (hp : 0 < P) (hn : 0 < N) (hk : 0 < K)
-    (hd : 0 ≤ d) (count : P ^ d = N * K) (small : 1 / P ≤ D) :
+    (hd : 0 ≤ d) (count : P ^ d ≤ N * K) (small : 1 / P ≤ D) :
     3 / N ≤ 3 * K * D ^ d := by
   have pow := Real.rpow_le_rpow (by positivity) small hd
-  rw [Real.div_rpow zero_le_one hp.le, Real.one_rpow, count] at pow
-  refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left pow (by positivity : 0 ≤ 3 * K))
+  rw [Real.div_rpow zero_le_one hp.le, Real.one_rpow] at pow
+  have bound := (div_le_div_of_nonneg_left zero_le_one
+    (Real.rpow_pos_of_pos hp d) count).trans pow
+  refine le_trans (le_of_eq ?_) (mul_le_mul_of_nonneg_left bound (by positivity : 0 ≤ 3 * K))
   field_simp
   ring
 
-theorem fixed_density (m : Mask) (hk : 1 < m.K) (a : ℕ → Level) (start : a 0 = root)
-    (step : ∀ n, ∃ f, a (n+1) = refineLevel (a n) m f) (s : Set ℝ)
-    (hd : EMetric.diam s ≤ (1/2:ℝ≥0∞)) :
-    pathLaw a s ≤ 3 * (m.K:ℝ≥0∞) * EMetric.diam s ^ (Real.log m.K / Real.log m.M) := by
+/-- A common budget for a changing sequence of masks suffices. -/
+theorem tower_density {masks : ℕ → Mask} (a : ℕ → Level) (start : a 0 = root)
+    (step : ∀ n, ∃ f, a (n+1) = refineLevel (a n) (masks n) f)
+    (hN : Tendsto (fun n => (a n).N) atTop atTop) {d K : ℝ}
+    (hdim : 0 ≤ d) (hk : 0 < K) (count : ∀ n, ((a (n+1)).P:ℝ)^d ≤ (a n).N * K)
+    (s : Set ℝ) (hd : EMetric.diam s ≤ (1/2:ℝ≥0∞)) :
+    pathLaw a s ≤ 3 * ENNReal.ofReal K * EMetric.diam s ^ d := by
   rcases s.eq_empty_or_nonempty with h | ⟨x,hx⟩
   · rw [h, measure_empty]
     exact zero_le _
-  have counts := fixed_counts m a start step
   by_cases hz : EMetric.diam s = 0
-  · have hN : Tendsto (fun n => (a n).N) atTop atTop :=
-      (Nat.tendsto_pow_atTop_atTop_of_one_lt hk).congr
-        (fun n => (counts n).2.symm)
-    rw [(EMetric.diam_eq_zero_iff.mp hz).eq_singleton_of_mem hx,
-      path_singleton_null (masks := fun _ => m) step hN x]
+  · rw [(EMetric.diam_eq_zero_iff.mp hz).eq_singleton_of_mem hx,
+      path_singleton_null step hN x]
     exact zero_le _
   have half : (1/2:ℝ≥0∞) < 1 := by
     rw [← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_one,
@@ -57,7 +58,7 @@ theorem fixed_density (m : Mask) (hk : 1 < m.K) (a : ℕ → Level) (start : a 0
   have fin := ((hd.trans_lt half).trans ENNReal.one_lt_top).ne
   have small : (EMetric.diam s).toReal < 1 :=
     ENNReal.toReal_lt_of_lt_ofReal (by rw [ENNReal.ofReal_one]; exact hd.trans_lt half)
-  obtain ⟨n,lo,hi⟩ := find_scale a start (grid_tendsto (masks := fun _ => m) step)
+  obtain ⟨n,lo,hi⟩ := find_scale a start (grid_tendsto step)
     (ENNReal.toReal_pos hz fin) small
   have cover : s ⊆ Metric.ball x (1 / ((a n).P:ℝ)) := by
     intro y hy
@@ -66,18 +67,29 @@ theorem fixed_density (m : Mask) (hk : 1 < m.K) (a : ℕ → Level) (start : a 0
     rw [edist_dist, ENNReal.ofReal_le_iff_le_toReal fin] at le
     exact le.trans_lt hi
   refine ((measure_mono cover).trans
-    (ball_mass (masks := fun _ => m) step n x le_rfl)).trans ?_
+    (ball_mass step n x le_rfl)).trans ?_
+  have cost := scale_cost (Nat.cast_pos.mpr (a (n+1)).positive)
+    (Nat.cast_pos.mpr (a n).nonempty) hk hdim (count n) lo
+  refine (ENNReal.ofReal_le_ofReal cost).trans (le_of_eq ?_)
+  rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity),
+    ENNReal.ofReal_ofNat, ← ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg hdim,
+    ENNReal.ofReal_toReal fin]
+
+theorem fixed_density (m : Mask) (hk : 1 < m.K) (a : ℕ → Level) (start : a 0 = root)
+    (step : ∀ n, ∃ f, a (n+1) = refineLevel (a n) m f) (s : Set ℝ)
+    (hd : EMetric.diam s ≤ (1/2:ℝ≥0∞)) :
+    pathLaw a s ≤ 3 * (m.K:ℝ≥0∞) * EMetric.diam s ^ (Real.log m.K / Real.log m.M) := by
+  have counts := fixed_counts m a start step
+  have hN : Tendsto (fun n => (a n).N) atTop atTop :=
+    (Nat.tendsto_pow_atTop_atTop_of_one_lt hk).congr
+      (fun n => (counts n).2.symm)
   have hlog : 0 ≤ Real.log m.K / Real.log m.M :=
     (div_pos (Real.log_pos (Nat.one_lt_cast.mpr hk))
       (Real.log_pos (Nat.one_lt_cast.mpr m.base))).le
-  have power := fixed_power m a start step (n+1)
-  rw [(counts (n+1)).2, pow_succ, ← (counts n).2, Nat.cast_mul] at power
-  have cost := scale_cost (Nat.cast_pos.mpr (a (n+1)).positive)
-    (Nat.cast_pos.mpr (a n).nonempty) (Nat.cast_pos.mpr m.nonempty) hlog power lo
-  refine (ENNReal.ofReal_le_ofReal cost).trans (le_of_eq ?_)
-  rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_mul (by positivity),
-    ENNReal.ofReal_ofNat, ENNReal.ofReal_natCast,
-    ← ENNReal.ofReal_rpow_of_nonneg ENNReal.toReal_nonneg hlog, ENNReal.ofReal_toReal fin]
+  rw [← ENNReal.ofReal_natCast]
+  refine tower_density (masks := fun _ => m) a start step hN hlog
+    (Nat.cast_pos.mpr m.nonempty) (fun n => ?_) s hd
+  rw [fixed_power m a start step, (counts (n+1)).2, pow_succ, ← (counts n).2, Nat.cast_mul]
 
 theorem four_density (a : ℕ → Level) (start : a 0 = root)
     (step : ∀ n, ∃ f, a (n+1) = refineLevel (a n) fourMask f)
