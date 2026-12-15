@@ -1,0 +1,48 @@
+
+== tagged, 8 levels: L=(2, 2, 6, 6, 6, 6, 6, 6) t=(0, 0, 1, 2, 2, 2, 2, 2) C=5 seed=0 sizes=[2, 2, 12, 24, 24, 24, 24, 24] N=[2, 2, 106, 643, 643, 643, 643, 643]
+   log P_j / log Q_j: [0.301, 0.301, 0.292, 0.262, 0.25, 0.244, 0.24, 0.237]
+   band j=1 margin   n=   3 xi~[4.00e+01,8.00e+01] P_(j-1)^-1/2=1.0000 | doc: median=0.3531 max=0.6729 max/pred= 0.67 | T=0 control: median=0.3716 max=0.6824
+   band j=1 multQ    n=   6 xi~[3.00e+01,8.00e+01] P_(j-1)^-1/2=1.0000 | doc: median=0.0530 max=0.6729 max/pred= 0.67 | T=0 control: median=0.0509 max=0.6824
+   band j=1 rand     n= 120 xi~[3.00e+01,9.80e+01] P_(j-1)^-1/2=1.0000 | doc: median=0.1660 max=0.6729 max/pred= 0.67 | T=0 control: median=0.1541 max=0.6824
+   band j=2 margin   n=   4 xi~[1.06e+04,4.24e+04] P_(j-1)^-1/2=0.7071 | doc: median=0.1703 max=0.6519 max/pred= 0.92 | T=0 control: median=0.4841 max=0.9064
+   band j=2 multQ    n=   6 xi~[6.00e+02,1.10e+03] P_(j-1)^-1/2=0.7071 | doc: median=0.2608 max=0.3446 max/pred= 0.49 | T=0 control: median=0.3405 max=0.3649
+   band j=2 rand     n= 120 xi~[6.08e+02,5.28e+04] P_(j-1)^-1/2=0.7071 | doc: median=0.1008 max=0.6794 max/pred= 0.96 | T=0 control: median=0.1076 max=0.7404
+   band j=3 margin   n=   4 xi~[3.41e+07,1.36e+08] P_(j-1)^-1/2=0.5000 | doc: median=0.2757 max=0.6025 max/pred= 1.20 | T=0 control: median=0.4841 max=0.9064
+   band j=3 multQ    n=   6 xi~[4.77e+05,7.42e+05] P_(j-1)^-1/2=0.5000 | doc: median=0.2181 max=0.2971 max/pred= 0.59 | T=0 control: median=0.2320 max=0.3083
+   band j=3 rand     n= 120 xi~[5.69e+05,1.67e+08] P_(j-1)^-1/2=0.5000 | doc: median=0.0595 max=0.2006 max/pred= 0.40 | T=0 control: median=0.0565 max=0.1708
+   band j=4 margin   n=   4 xi~[1.10e+11,4.38e+11] P_(j-1)^-1/2=0.2041 | doc: median=0.0749 max=0.1783 max/pred= 0.87 | T=0 control: median=0.4840 max=0.9064
+   band j=4 multQ    n=   6 xi~[2.04e+09,2.90e+09] P_(j-1)^-1/2=0.2041 | doc: median=0.0563 max=0.1117 max/pred= 0.55 | T=0 control: median=0.1765 max=0.2886
+   band j=4 rand     n= 120 xi~[2.09e+09,5.43e+11] P_(j-1)^-1/2=0.2041 | doc: median=0.0227 max=0.1165 max/pred= 0.57 | T=0 control: median=0.0240 max=0.0677
+   band j=5 margin   n=   4 xi~[3.52e+14,1.41e+15] P_(j-1)^-1/2=0.0833 | doc: median=0.0284 max=0.0785 max/pred= 0.94 | T=0 control: median=0.4841 max=0.9064
+   band j=5 multQ    n=   6 xi~[8.22e+12,1.10e+13] P_(j-1)^-1/2=0.0833 | doc: median=0.0377 max=0.0880 max/pred= 1.06 | T=0 control: median=0.1711 max=0.2910
+   band j=5 rand     n= 120 xi~[8.80e+12,1.74e+15] P_(j-1)^-1/2=0.0833 | doc: median=0.0060 max=0.0601 max/pred= 0.72 | T=0 control: median=0.0066 max=0.0251
+   band j=6 margin   n=   4 xi~[1.13e+18,4.53e+18] P_(j-1)^-1/2=0.0340 | doc: median=0.0077 max=0.0343 max/pred= 1.01 | T=0 control: median=0.4840 max=0.9064
+   band j=6 multQ    n=   6 xi~[3.17e+16,4.05e+16] P_(j-1)^-1/2=0.0340 | doc: median=0.0209 max=0.0441 max/pred= 1.30 | T=0 control: median=0.2280 max=0.2912
+   band j=6 rand     n= 120 xi~[3.30e+16,5.52e+18] P_(j-1)^-1/2=0.0340 | doc: median=0.0021 max=0.0139 max/pred= 0.41 | T=0 control: median=0.0024 max=0.0173
+   fitted exponent of |mu^| vs xi over bands (doc max): -0.104   (prediction for doc: -(1/2) log P/log Q ~ -0.120)
+   fitted exponent of |mu^| vs xi over bands (doc median): -0.120   (prediction for doc: -(1/2) log P/log Q ~ -0.120)
+   fitted exponent of |mu^| vs xi over bands (T=0 max): -0.112   (prediction for doc: -(1/2) log P/log Q ~ -0.120)
+
+== tagged, 8 levels: L=(2, 2, 6, 6, 6, 6, 6, 6) t=(0, 0, 1, 2, 2, 2, 2, 2) C=5 seed=1 sizes=[2, 2, 12, 24, 24, 24, 24, 24] N=[2, 2, 106, 643, 643, 643, 643, 643]
+   log P_j / log Q_j: [0.301, 0.301, 0.292, 0.262, 0.25, 0.244, 0.24, 0.237]
+   band j=1 margin   n=   3 xi~[4.00e+01,8.00e+01] P_(j-1)^-1/2=1.0000 | doc: median=0.3719 max=0.6719 max/pred= 0.67 | T=0 control: median=0.3717 max=0.6824
+   band j=1 multQ    n=   6 xi~[3.00e+01,8.00e+01] P_(j-1)^-1/2=1.0000 | doc: median=0.0547 max=0.6719 max/pred= 0.67 | T=0 control: median=0.0509 max=0.6824
+   band j=1 rand     n= 120 xi~[3.00e+01,9.80e+01] P_(j-1)^-1/2=1.0000 | doc: median=0.1434 max=0.6719 max/pred= 0.67 | T=0 control: median=0.1330 max=0.6824
+   band j=2 margin   n=   4 xi~[1.06e+04,4.24e+04] P_(j-1)^-1/2=0.7071 | doc: median=0.2007 max=0.6570 max/pred= 0.93 | T=0 control: median=0.4841 max=0.9064
+   band j=2 multQ    n=   6 xi~[6.00e+02,1.10e+03] P_(j-1)^-1/2=0.7071 | doc: median=0.2407 max=0.3970 max/pred= 0.56 | T=0 control: median=0.3402 max=0.3650
+   band j=2 rand     n= 120 xi~[6.05e+02,5.17e+04] P_(j-1)^-1/2=0.7071 | doc: median=0.1493 max=0.5030 max/pred= 0.71 | T=0 control: median=0.1503 max=0.5102
+   band j=3 margin   n=   4 xi~[3.41e+07,1.36e+08] P_(j-1)^-1/2=0.5000 | doc: median=0.2339 max=0.2981 max/pred= 0.60 | T=0 control: median=0.4840 max=0.9064
+   band j=3 multQ    n=   6 xi~[4.77e+05,7.42e+05] P_(j-1)^-1/2=0.5000 | doc: median=0.2005 max=0.2352 max/pred= 0.47 | T=0 control: median=0.2311 max=0.3081
+   band j=3 rand     n= 120 xi~[5.17e+05,1.55e+08] P_(j-1)^-1/2=0.5000 | doc: median=0.0611 max=0.1914 max/pred= 0.38 | T=0 control: median=0.0549 max=0.2180
+   band j=4 margin   n=   4 xi~[1.10e+11,4.38e+11] P_(j-1)^-1/2=0.2041 | doc: median=0.0416 max=0.1131 max/pred= 0.55 | T=0 control: median=0.4840 max=0.9064
+   band j=4 multQ    n=   6 xi~[2.04e+09,2.90e+09] P_(j-1)^-1/2=0.2041 | doc: median=0.0337 max=0.0694 max/pred= 0.34 | T=0 control: median=0.1772 max=0.2906
+   band j=4 rand     n= 120 xi~[2.20e+09,5.17e+11] P_(j-1)^-1/2=0.2041 | doc: median=0.0201 max=0.1113 max/pred= 0.55 | T=0 control: median=0.0260 max=0.0648
+   band j=5 margin   n=   4 xi~[3.52e+14,1.41e+15] P_(j-1)^-1/2=0.0833 | doc: median=0.0109 max=0.2289 max/pred= 2.75 | T=0 control: median=0.4840 max=0.9064
+   band j=5 multQ    n=   6 xi~[8.22e+12,1.10e+13] P_(j-1)^-1/2=0.0833 | doc: median=0.0149 max=0.0354 max/pred= 0.43 | T=0 control: median=0.1709 max=0.2906
+   band j=5 rand     n= 120 xi~[8.26e+12,1.74e+15] P_(j-1)^-1/2=0.0833 | doc: median=0.0077 max=0.0402 max/pred= 0.48 | T=0 control: median=0.0069 max=0.0657
+   band j=6 margin   n=   4 xi~[1.13e+18,4.53e+18] P_(j-1)^-1/2=0.0340 | doc: median=0.0044 max=0.0304 max/pred= 0.89 | T=0 control: median=0.4840 max=0.9064
+   band j=6 multQ    n=   6 xi~[3.17e+16,4.05e+16] P_(j-1)^-1/2=0.0340 | doc: median=0.0042 max=0.0110 max/pred= 0.32 | T=0 control: median=0.2288 max=0.2904
+   band j=6 rand     n= 120 xi~[4.01e+16,5.34e+18] P_(j-1)^-1/2=0.0340 | doc: median=0.0026 max=0.0223 max/pred= 0.66 | T=0 control: median=0.0028 max=0.0212
+   fitted exponent of |mu^| vs xi over bands (doc max): -0.095   (prediction for doc: -(1/2) log P/log Q ~ -0.120)
+   fitted exponent of |mu^| vs xi over bands (doc median): -0.115   (prediction for doc: -(1/2) log P/log Q ~ -0.120)
+   fitted exponent of |mu^| vs xi over bands (T=0 max): -0.094   (prediction for doc: -(1/2) log P/log Q ~ -0.120)

@@ -1,0 +1,5 @@
+E doc 5 levels                     eq=sidon L=(3, 3, 2, 2, 5) t=(0, 0, 1, 2, 4) C=5 mode=doc     seeds=4 paths=180 sizes=[3, 3, 6, 18, 180] N=[4, 4, 18, 262, 31572] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0
+E JOINT control                    eq=sidon L=(3, 3, 2, 2, 5) t=(0, 0, 1, 2, 4) C=5 mode=joint   seeds=4 paths=180 sizes=[3, 3, 6, 18, 180] N=[4, 4, 18, 262, 31572] | path-unbalanced near-zero=8 exact-zero=0 level-unbalanced=8
+F doc partial                      eq=sidon L=(4, 4, 4, 4) t=(0, 0, 1, 1) C=5 mode=doc     seeds=4 paths=256 sizes=[4, 4, 16, 16] N=[7, 7, 237, 237] | path-unbalanced near-zero=516096 exact-zero=516096 level-unbalanced=0
+G doc (3,3,8) joint                eq=sidon L=(3, 3, 1, 10) t=(0, 0, 0, 3) C=5 mode=joint   seeds=4 paths=90 sizes=[3, 3, 1, 90] N=[4, 4, 1, 8477] | path-unbalanced near-zero=136 exact-zero=0 level-unbalanced=136
+G doc (3,3,1,10)                   eq=sidon L=(3, 3, 1, 10) t=(0, 0, 0, 3) C=5 mode=doc     seeds=4 paths=90 sizes=[3, 3, 1, 90] N=[4, 4, 1, 8477] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0

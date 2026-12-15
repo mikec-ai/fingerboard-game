@@ -1,0 +1,9 @@
+six doc full tag C=1               eq=six L=(2, 2, 3) t=(0, 0, 2) C=1 mode=doc     seeds=5 paths=12 sizes=[2, 2, 12] N=[2, 2, 106] | path-unbalanced near-zero=2622 exact-zero=0 level-unbalanced=2622
+six doc full tag C=2               eq=six L=(2, 2, 3) t=(0, 0, 2) C=2 mode=doc     seeds=5 paths=12 sizes=[2, 2, 12] N=[2, 2, 106] | path-unbalanced near-zero=1304 exact-zero=0 level-unbalanced=1304
+six doc full tag C=3               eq=six L=(2, 2, 3) t=(0, 0, 2) C=3 mode=doc     seeds=5 paths=12 sizes=[2, 2, 12] N=[2, 2, 106] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0
+six doc full tag C=5               eq=six L=(2, 2, 3) t=(0, 0, 2) C=5 mode=doc     seeds=5 paths=12 sizes=[2, 2, 12] N=[2, 2, 106] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0
+six notag                          eq=six L=(2, 2, 3) t=(0, 0, 0) C=5 mode=doc     seeds=5 paths=12 sizes=[2, 2, 3] N=[2, 2, 4] | path-unbalanced near-zero=7200 exact-zero=7200 level-unbalanced=0
+six 4 levels                       eq=six L=(2, 2, 2, 2) t=(0, 0, 1, 3) C=5 mode=doc     seeds=5 paths=16 sizes=[2, 2, 4, 16] N=[2, 2, 7, 237] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0
+six current C=5                    eq=six L=(2, 2, 3) t=(0, 0, 2) C=5 mode=current seeds=5 paths=12 sizes=[2, 2, 12] N=[2, 2, 106] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0
+six current C=3                    eq=six L=(2, 2, 3) t=(0, 0, 2) C=3 mode=current seeds=5 paths=12 sizes=[2, 2, 12] N=[2, 2, 106] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0
+six joint                          eq=six L=(2, 2, 2, 2) t=(0, 0, 0, 3) C=5 mode=joint   seeds=5 paths=16 sizes=[2, 2, 2, 16] N=[2, 2, 2, 237] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0

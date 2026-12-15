@@ -1,0 +1,7 @@
+D doc late full tag                eq=sidon L=(2, 2, 2, 16) t=(0, 0, 0, 3) C=5 mode=doc     seeds=8 paths=128 sizes=[2, 2, 2, 128] N=[2, 2, 2, 16493] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0
+D JOINT per-prefix control         eq=sidon L=(2, 2, 2, 16) t=(0, 0, 0, 3) C=5 mode=joint   seeds=8 paths=128 sizes=[2, 2, 2, 128] N=[2, 2, 2, 16493] | path-unbalanced near-zero=528 exact-zero=0 level-unbalanced=528
+D doc C=3                          eq=sidon L=(2, 2, 2, 16) t=(0, 0, 0, 3) C=3 mode=doc     seeds=8 paths=128 sizes=[2, 2, 2, 128] N=[2, 2, 2, 16493] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0
+D doc C=2                          eq=sidon L=(2, 2, 2, 16) t=(0, 0, 0, 3) C=2 mode=doc     seeds=8 paths=128 sizes=[2, 2, 2, 128] N=[2, 2, 2, 16493] | path-unbalanced near-zero=10528 exact-zero=0 level-unbalanced=10528
+D doc C=1                          eq=sidon L=(2, 2, 2, 16) t=(0, 0, 0, 3) C=1 mode=doc     seeds=8 paths=128 sizes=[2, 2, 2, 128] N=[2, 2, 2, 16493] | path-unbalanced near-zero=50714 exact-zero=0 level-unbalanced=50714
+D current C=3                      eq=sidon L=(2, 2, 2, 16) t=(0, 0, 0, 3) C=3 mode=current seeds=8 paths=128 sizes=[2, 2, 2, 128] N=[2, 2, 2, 16493] | path-unbalanced near-zero=308 exact-zero=0 level-unbalanced=308
+D current C=4                      eq=sidon L=(2, 2, 2, 16) t=(0, 0, 0, 3) C=4 mode=current seeds=8 paths=128 sizes=[2, 2, 2, 128] N=[2, 2, 2, 16493] | path-unbalanced near-zero=0 exact-zero=0 level-unbalanced=0
