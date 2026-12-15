@@ -12,7 +12,7 @@ def UnitSeparated (w : Fin h → ℝ) (b : Fin K ↪ Fin N) : Prop :=
   ∀ x y : Fin h → Fin K, x ≠ y →
     1 ≤ |∑ i, w i * (((b (x i)).val : ℝ) - (b (y i)).val)|
 
-private def wrapSum (w : Fin h → ℝ) (u v : Fin h → Fin 2) : ℝ :=
+private noncomputable def wrapSum (w : Fin h → ℝ) (u v : Fin h → Fin 2) : ℝ :=
   ∑ i, w i * (((u i).val : ℝ) - (v i).val)
 
 /-- Only finitely many wrap patterns are possible, even for real weights.

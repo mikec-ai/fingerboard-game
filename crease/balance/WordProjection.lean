@@ -66,7 +66,7 @@ variable {h k n : ℕ}
 def IntegerIndependent (w : Fin h → ℝ) : Prop :=
   ∀ z : Fin h → ℤ, (∑ i, w i * (z i : ℝ)) = 0 → ∀ i, z i = 0
 
-private def signedColumn (w : Fin h → ℝ) (k : ℕ) (b : Fin h → Fin (2*k)) : ℝ :=
+private noncomputable def signedColumn (w : Fin h → ℝ) (k : ℕ) (b : Fin h → Fin (2*k)) : ℝ :=
   ∑ i, w i * (((b i).val : ℝ) - k)
 
 /-- The possibly very expensive scale L is fixed before word length n. -/

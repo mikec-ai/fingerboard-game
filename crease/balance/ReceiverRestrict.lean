@@ -10,7 +10,7 @@ open MeasureTheory Filter
 open scoped ComplexConjugate
 noncomputable section
 
-private def tableSum (N : ℕ) (b : ℝ) (c : ℕ → ℕ → ℂ) (x : ℝ) : ℂ :=
+private noncomputable def tableSum (N : ℕ) (b : ℝ) (c : ℕ → ℕ → ℂ) (x : ℝ) : ℂ :=
   ∑ i ∈ Finset.range N, ∑ j ∈ Finset.range N, tone (b*((i:ℝ)-j)) x * c i j
 
 /-- The unit coefficient table gives a nonnegative kernel at every x. -/
@@ -30,7 +30,7 @@ private theorem table_positive (N : ℕ) (b x : ℝ) :
   rw [eq, Complex.mul_conj, Complex.normSq_eq_norm_sq, Complex.ofReal_re]
   exact sq_nonneg _
 
-private def stepTable (μ : Measure ℝ) (s b : ℝ) (c : ℕ → ℕ → ℂ) (i j : ℕ) :=
+private noncomputable def stepTable (μ : Measure ℝ) (s b : ℝ) (c : ℕ → ℕ → ℂ) (i j : ℕ) :=
   transform μ (s*(b*((i:ℝ)-j))) * c i j
 
 private theorem table_integral (μ : Measure ℝ) [IsFiniteMeasure μ] (N : ℕ)
@@ -89,7 +89,7 @@ private theorem step_compare (sub : ν ≤ μ) (s : ℝ)
     (integral_mono (table_integral μ N s b c x).1 (table_integral μ N s b d x).1
       (fun y => (rel (x+s*y)).2))
 
-private def powerTable (μ : Measure ℝ) (b : ℝ) (h i j : ℕ) : ℂ :=
+private noncomputable def powerTable (μ : Measure ℝ) (b : ℝ) (h i j : ℕ) : ℂ :=
   ((‖transform μ (b*((i:ℝ)-j))‖^(2*h):ℝ):ℂ)
 
 private theorem power_step (μ : Measure ℝ) (b : ℝ) (h : ℕ) :

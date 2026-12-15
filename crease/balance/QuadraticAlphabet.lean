@@ -7,7 +7,7 @@ by 4q makes its separation at least one on a square of side q. -/
 namespace Crease.Balance
 noncomputable section
 
-def sqrtWeights : Fin 2 → ℝ := ![1, Real.sqrt 2]
+noncomputable def sqrtWeights : Fin 2 → ℝ := ![1, Real.sqrt 2]
 
 private theorem descent (a b : ℕ) (h : a^2 = 2*b^2) : a = 0 ∧ b = 0 := by
   induction a using Nat.strong_induction_on generalizing b with

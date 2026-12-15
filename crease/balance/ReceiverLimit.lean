@@ -148,7 +148,7 @@ theorem eventual_codes (freq : FrequentCodes w D) (d : ℝ) (hd : 0 < d) (hd' : 
     ring)
 
 /-- Maximum size of a common unit-separated alphabet in [0,N). -/
-def codeCount (w : Fin h → ℝ) (N : ℕ) : ℕ := by
+noncomputable def codeCount (w : Fin h → ℝ) (N : ℕ) : ℕ := by
   classical
   exact Nat.findGreatest (fun K => ∃ b : Fin K ↪ Fin N, UnitSeparated w b) N
 
@@ -169,8 +169,8 @@ theorem codeCount_attained (w : Fin h → ℝ) {N : ℕ} (pos : 0 < N) :
   have hb : UnitSeparated w b := fun x y ne => (ne (Subsingleton.elim x y)).elim
   exact ⟨codeCount_max b hb, Nat.findGreatest_spec (P := fun K => ∃ b : Fin K ↪ Fin N, UnitSeparated w b) pos ⟨b,hb⟩⟩
 
-def codeRatio (w : Fin h → ℝ) (N : ℕ) := Real.log (codeCount w N) / Real.log N
-def codeExponent (w : Fin h → ℝ) := limsup (codeRatio w) atTop
+noncomputable def codeRatio (w : Fin h → ℝ) (N : ℕ) := Real.log (codeCount w N) / Real.log N
+noncomputable def codeExponent (w : Fin h → ℝ) := limsup (codeRatio w) atTop
 
 private theorem ratio_range (w : Fin h → ℝ) :
     ∀ᶠ N : ℕ in atTop, 0 ≤ codeRatio w N ∧ codeRatio w N ≤ 1 := by

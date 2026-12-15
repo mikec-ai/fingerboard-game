@@ -11,7 +11,7 @@ private theorem mask_base (m : Mask) : 1 < (m.M:ℝ) :=
   Nat.one_lt_cast.mpr m.base
 
 /-- Multiplier of the budget N / P^d when refining by m. -/
-private def gainAt (m : Mask) (d : ℝ) : ℝ := (m.K:ℝ) / (m.M:ℝ)^d
+private noncomputable def gainAt (m : Mask) (d : ℝ) : ℝ := (m.K:ℝ) / (m.M:ℝ)^d
 
 private theorem gainAt_pos (m : Mask) (d : ℝ) : 0 < gainAt m d :=
   div_pos (Nat.cast_pos.mpr m.nonempty)
