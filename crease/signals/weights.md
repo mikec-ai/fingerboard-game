@@ -2,9 +2,9 @@
 type: Research Note
 title: Crease · Prescribed weights and finite projection
 generated:
-  by: openai/codex
-  at: '2026-12-14T21:41:59.023Z'
-superbee_updated_by: openai/codex
+  by: openai/dot
+  at: '2026-12-15T03:36:49.998Z'
+superbee_updated_by: openai/dot
 ---
 # Prescribed averages and the Fourier dimension of unique sums
 
@@ -19,7 +19,9 @@ The [earlier manuscript](avoidance.md) supplied a way to pass from finite constr
 - **Upper bound.** Partition a putative measure with Fourier transform in L^(2h) into K equal pieces. At most h pieces can supply a summand at almost every sum. Their convolved squared norms have a fixed positive lower bound. Plancherel, the mass bound and a frequency tail estimate force the same sum of squares to zero. The final paragraph also works with a uniform bound on the number of disjoint representations.
 - **Lower bound.** [Dot’s literature triage](avoidance/literature-triage.md) correctly rejects the original argument. A two-digit rectangle 00 + 11 = 01 + 10 survives any test that sees only the two column multisets. Each new symbol now identifies a slowly lengthening prefix. Finite-field moment curves supply uniqueness within one level. A translation which is a sum of independent functions of individual past symbols cancels exactly under equal earlier multisets. In the Fourier proof condition on all translation tables except one level. Any symbol occurring just once in a moment term then gives a rapidly decaying factor. The remaining patterns are few enough for uniform decay.
 - **Rejected variant.** A basic cube estimate along one axis gives only one power of frequency decay, insufficient when d > 2h. The final proof uses smooth continuous translations and a direct moment bound, avoiding this restriction. Deleting prefix labels gives an exact rectangle in the finite check.
-- **Credit and limits.** Cruz already states the real-line lower bound in Theorem 2. Proposition 1 there may also imply the one-dimensional compact upper bound by specializing to equal coefficients. The first-split argument alone cannot force paired labels to coincide. The new paper supplies independent arguments. No prior-work search establishes priority for the higher-dimensional result. See [referee and screening record](weights/referee.md).
+- **Credit and limits.** Cruz already states the real-line lower bound in Theorem 2. [Proposition 1 and (2.3)](https://arxiv.org/html/2411.06302v1#S2) also imply the compact real-line upper bound: at equal coefficients the collision measure has mass `||μ*μ||₂² > 0` and excludes both pair orderings. The first-split objection is a gap in the one-child inference for Cruz's attainment argument, not a disproof of the random limit. Frame the manuscript's contribution as an independent proof, a stronger conditional theorem, and a tagged construction for higher sums. Priority for the latter is not established. See [referee and screening record](weights/referee.md).
+
+**Identification of the collision witness (written).** For a compact input, affinely place its support inside (0,1). Let f be the L² density of X+Y and K_z the conditional pair law. At equal coefficients (2.3), viewed in four coordinates, is the measure obtained by sampling twice independently from K_z and mixing with weight f(z)² dz. Indeed the sum pushforward with a continuous pair test Φ has L² density f(z)K_z(Φ). For compactly supported probability mollifiers the corresponding density for the smoothed input converges in L²: commuting the test past the two mollifications costs at most its modulus of continuity at the smoothing scale times ||f||₂, and the remaining convolution is an approximate identity. Apply this to two pair tests, take the inner product, and use the unit-Jacobian substitution z=x₁+x₂ in (2.3). Products of pair tests determine the measure. The constant tests give its mass. This identifies the older witness; the [conditional-summand argument](avoidance/atomless-summands.md) yields atomlessness and handles heterogeneous inputs and higher sums directly. Neither this analytic check nor the tagged construction's Fourier step is Lean-verified.
 
 ## Prescribed coefficients
 
