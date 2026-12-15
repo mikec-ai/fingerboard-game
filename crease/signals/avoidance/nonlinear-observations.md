@@ -6,7 +6,7 @@ description: >-
   measurements.
 generated:
   by: openai/dot
-  at: '2026-12-14T22:33:50.184Z'
+  at: '2026-12-15T13:32:31.032Z'
 superbee_updated_by: openai/dot
 ---
 # Nonlinear shared-offset observations
@@ -62,3 +62,14 @@ Take the same noises and offset as above, but write the second reading as B=λY+
 Thus the retained digits W are known from B, and the full compatible-offset set is W plus the V-coordinates of the solutions to X+V=A−W in their respective carriers. The pair (X,V) is independent of (Y,W). The V carrier and its fair law are (1−p)D-regular. If a+(1−p)D>1, apply the one-noise version of the positive-kernel estimate with X's decay at exponents tending to a and V's energies below (1−p)D. The residual scalar sum has an L² density and its typical V-fiber has dimension at least a+(1−p)D−1. Product box covering and the usual slicing upper bound give equality for that observation law.
 
 **Comparison in numbers.** With a=b=3/4 and a single generic λ in [1,2], keeping every other digit gives an L² reading law and typical offset dimension D−1/2≈0.131. At p=1/(4D), the reading law is singular for generic λ. Keeping every third digit gives singular readings which identify all retained digits but still leave exact offset dimension (2/3)D−1/4≈0.171. These conclusions distinguish output regularity from recoverability; no priority claim for their combination.
+
+
+## Critical rate with a sparse deficit: singular readings and exact partial recovery
+
+**Written extension, not a claim about the bounded-discrepancy mask or about fixed λ=1.** Let R_n count the retained positions among the first n ternary digits, assume R_n/n→p and b+pD=1, and suppose liminf(R_n−pn)=−∞. An explicit example starts with the balanced mask and removes retained digits with square-numbered ranks, so R_n=pn−√(pn)+O(1). Keep the same b-regular carrier for Y.
+
+At r=3^(−n), the product of the Y and retained-digit carriers is covered by O(3^(bn)·2^R_n) squares of side r, with summed diameters O(2^(R_n−pn)). Along a subsequence this tends to zero. The full compact product therefore has zero 1-dimensional Hausdorff measure, although the digit cylinder mass estimates at every exponent below pD and regularity of Y still give Hausdorff dimension one. Every projection B=λY+W has Lebesgue-null support.
+
+Fix a point (y,w) of the product. Its possible collision slopes from points with |y′−y|≥1/k are a Lipschitz image of a subset of the zero-length product and hence null. No other collision is possible for finite λ unless y′≠y. Taking the countable union in k and applying Fubini to the closed separated relations on bounded λ ranges gives singleton full-carrier representation at almost every observation for almost every positive λ. This is the generic projection mechanism of [Barański, Gutman and Śpiewak](https://arxiv.org/abs/1811.05959), not a new projection theorem.
+
+Once B determines W, subtract it from A and use X+V with V independent of (Y,W). The erased carrier has upper box dimension (1−p)D and its fair digit law has finite energy at every exponent below (1−p)D: use the first differing erased digit or the ternary cylinder mass bound. Under the preceding X hypotheses and a+(1−p)D>1, the scalar energy argument and carrier slicing again give exact typical compatible-offset dimension a+(1−p)D−1. With a=b=3/4 this is D−1/2≈0.131. The endpoint projection may thus be singular for every calibration while still recovering the retained digits for almost every calibration. The limiting retention rate alone does not detect this zero-length mechanism. Neither recoverability for the original regular critical mask nor recoverability for λ=1 follows.
