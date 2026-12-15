@@ -40,6 +40,7 @@
 
 # Research Note
 
+* [Crease · Proof Research pilot and the cost of a failed transfer](proof-research.md)
 * [Crease · Which groups of sites preserve a source's entropy rate?](source-layout.md)
 
 # Subdirectories

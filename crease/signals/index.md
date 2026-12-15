@@ -29,6 +29,7 @@
 * [Strict proof challenges, dependent sources, larger networks and practical programs](next.md)
 * [Three follow-ups to the universal draft](frontier.md)
 * [Unequal checkpoint costs on real rating batches](ratings.md)
+* [Unique sums · Fourier review and mathematics handoff](unique.md)
 
 # Subdirectories
 
@@ -43,5 +44,6 @@
 * [next](next/index.md)
 * [synthesis](synthesis/index.md)
 * [thickness](thickness/index.md)
+* [unique](unique/index.md)
 * [validation](validation/index.md)
 * [weights](weights/index.md)

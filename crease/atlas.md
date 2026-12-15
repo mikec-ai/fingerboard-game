@@ -3,7 +3,7 @@ type: Project Plan
 title: Research atlas · Crease
 generated:
   by: openai/codex
-  at: '2026-12-15T03:04:35.026Z'
+  at: '2026-12-15T16:08:08.578Z'
 superbee_updated_by: openai/codex
 ---
 # Research atlas · Crease
@@ -263,3 +263,7 @@ Moving the same nine bits changed the exact height-four folding cost from 64 to 
 The three central claims passed a fresh Lean kernel replay. For independent stationary ergodic binary lanes of equal lengths with a shared error budget, assembly and relay minima converge to A and three-stage reversible gate minima to C in the specified units. For C > 0 the limiting ratios lie in [1,2]. One fair lane and d−1 constant-one lanes at c = d−1/2 and zero error approach the upper endpoint as d grows through powers of two, after the size limit. Separately optimizing information and load can underestimate all three prices by an unbounded factor.
 
 This closes the machine comparison. Priority is unsettled. The packed and spaced layout theorem, full success exponent and any general connection to folding remain separate.
+
+## 15 December 2026 · Unique sums and the dedicated mathematics board
+
+[Fourier review, checks and active handoff](signals/unique.md) · [Proof Research review](signals/unique/methods.md). The written d/h argument survived internal review. Only the finite moment and union estimate have Lean coverage on that route. The parity experiment recovered 153,255 multisets and the separate-column control failed. The finite Erdős 241 study now has a separate public repository and [Superbee question](https://github.com/mikec-ai/math-research/blob/board/research-questions/us-241.md). A verified equivalence and a smaller logarithmic correction leave the leading factor open.
