@@ -12,7 +12,11 @@ A research lab for folding programs, feasibility and repair. Run from the reposi
 | Regenerate the method comparison | `node crease/research/compare.mjs` or add `--json` |
 | Research records | [Superbee atlas](https://github.com/mikec-ai/fingerboard-game/blob/board/crease/atlas.md) |
 
-The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 024 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+The existing games, Pages build and deployment workflow are separate. The standard proof checks use Lean’s standard library. Studies 020 through 025 also use Mathlib. The proofs and heavyweight comparisons stay outside the browser bundle.
+
+## Study 025 · Two inputs, one signal
+
+[Research note and proof map](receiver/README.md) · [Offline receiver](receiver/Receiver.html) · [Sharp statements](balance/SharpReceiver.lean). A shared integer alphabet with a unit output gap yields a compact, uniquely decodable set with the same dimension. Lean verifies the sharp exponent 1/h for rationally independent weights, and 1/2 for all nondegenerate two-input slopes.
 
 ## Study 024 · The one-fourteenth limit
 
