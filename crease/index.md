@@ -32,6 +32,7 @@
 * [Study 023 · Which apparent progressions survive?](study-023.md)
 * [Study 024 · Compare at equal tolerance](study-024.md)
 * [Study 025 · How much precision does unique decoding cost?](study-025.md)
+* [Study 026 · From finite alphabets to linear systems](study-026.md)
 * [Where methods disagree](comparison.md)
 
 # Research Note
