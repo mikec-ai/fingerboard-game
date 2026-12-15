@@ -20,7 +20,7 @@ See pages 4–7 for the conditional-law optimization when errors are allowed. Th
 
 ## Proof status
 
-[The subsequent Lean campaign](law/README.md) verifies a common price for assembly and relays with a shared Hamming budget, the fair-source penalty, and a separate placement effect in constrained folding. It gives partial results for reversible gates and exceptional counts. Try [the folding demonstration](law/Placement.html).
+[The subsequent Lean campaign](law/README.md) verifies a common price for assembly and relays with a shared Hamming budget, the fair-source penalty, and a separate placement effect in constrained folding. [The final three-machine comparison](oracle/README.md) proves the pooled gate limit, sharp factor two and joint penalty on actual machine minima. The full success exponent and the growing-window layout comparison remain outside the audit. Try [the folding demonstration](law/Placement.html).
 
 The original manuscript remains under internal review. Connections with existing local coding and rate-distortion theory are substantial. The paper and the separate track notes identify sources checked and gaps. Priority has not been established.
 

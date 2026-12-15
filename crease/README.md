@@ -16,7 +16,7 @@ The existing games, Pages build and deployment workflow are separate. The standa
 
 ## Breadth test · Where does information stop predicting cost?
 
-[Guide](breadth/README.md) · [Paper](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-breadth.pdf) · [Offline relay solver](breadth/Layout.html). Independent lanes can incur separate resource charges in restricted assembly and distribution models. A three-stage reversible circuit can pool its readout capacity. The new proofs are written arguments, with a shared dictionary lower bound in Lean.
+[Guide](breadth/README.md) · [Paper](https://github.com/mikec-ai/fingerboard-game/blob/board/artifacts/crease-breadth.pdf) · [Offline relay solver](breadth/Layout.html). Independent lanes can incur separate resource charges in restricted assembly and distribution models. A three-stage reversible circuit can pool its readout capacity. [The Lean proof](breadth/oracle/README.md) compares actual minimum costs on the same samples, proves the sharp normalized factor of two and quantifies the cost of optimizing two constraints separately.
 
 ## Study 026 · One bit of history
 

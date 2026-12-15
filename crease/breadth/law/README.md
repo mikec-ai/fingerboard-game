@@ -44,12 +44,12 @@ For D>0, at each positive block length k choose a joint input and reconstruction
 
 [FairConcrete](FairConcrete.lean) constructs examples using a [probability law](SourceFairMeasure.lean) whose [ergodicity](SourcePoolFair.lean) follows from prefix uniformity. These two comparisons use different denominators.
 
-1. **Pooling.** For one fair lane and m all-one lanes at c=m+1/2 and D=0, the native join and relay prices divided by the pooled benchmark converge to 2−1/(2m+1). The comparison with rateC is sharp. A matching native upper bound for arbitrary reversible circuits is still missing.
+1. **Pooling.** For one fair lane and m all-one lanes at c=m+1/2 and D=0, the native join and relay prices divided by the pooled benchmark converge to 2−1/(2m+1). The comparison with rateC is sharp. The [follow-up](../oracle/OracleSharp.lean) makes this a comparison with the actual minimum for the three-stage reversible model.
 2. **Separate optimization.** On fair bits set c=1/ε and D=1/2−ε. Optimizing information and output cost independently, then taking their maximum, can underestimate **both** native prices by any prescribed factor. The first limit sends the input length to infinity at fixed ε. Only then does ε tend to zero. The ratio for the limiting price is asymptotic to √(ln 2/(8ε)). [FairRates](FairRates.lean) accounts for all positive block lengths, including correlated reconstructions. There is no uniform finite-size threshold.
 
-### Open proof obligations
+### Scope of this checkpoint
 
-[Gate.lossy_lower](SourceGate.lean) proves the pooled lower bound for the specified reversible oracle with clean scratch, a fixed address order, and a cap on the effect of omitting a readout toggle. [GateLimit](GateLimit.lean) proves the matching scale for a balanced family of slots. The general stationary upper bound, a full native layout comparison for the three machines, and the limiting machine-specific success exponent are **not** certified here. [CoverSuccess](CoverSuccess.lean) handles finite lists of a fixed input type. The folding experiment above is separate from the manuscript’s random layouts. No novelty, peer-review or universality claim is made.
+[Gate.lossy_lower](SourceGate.lean) proves the pooled lower bound for the specified reversible oracle with clean scratch, a fixed address order, and a cap on the effect of omitting a readout toggle. [GateLimit](GateLimit.lean) proves the matching scale for a balanced family of slots. The [next replay](../oracle/README.md) supplies the stationary upper bound for contiguous lanes in the three-stage model. The growing-window layout comparison and the limiting machine-specific success exponent remain open proof obligations. [CoverSuccess](CoverSuccess.lean) handles finite lists of a fixed input type. The folding experiment above is separate from the manuscript’s random layouts. No novelty, peer-review or universality claim is made.
 
 ## Reproduce
 

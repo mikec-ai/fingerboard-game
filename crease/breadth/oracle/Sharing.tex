@@ -1,0 +1,97 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=.92in,headheight=20pt,headsep=16pt,footskip=26pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[scaled=.92]{helvet}
+\usepackage{amsmath,amssymb,mathpazo,microtype,fancyhdr,booktabs,xcolor}
+\definecolor{ink}{HTML}{143935}
+\definecolor{gr}{HTML}{006951}
+\definecolor{clay}{HTML}{A33D17}
+\definecolor{mist}{HTML}{E9EFE7}
+\usepackage[colorlinks=true,urlcolor=gr,pdftitle={When work can be shared}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{gr} CREASE\enspace / \enspace RESEARCH NOTE}
+\fancyhead[R]{\small\sffamily\color{ink} Constructing a binary table}
+\fancyfoot[L]{\small\sffamily\color{gr} INTERNAL RESULT\enspace / \enspace 15 DECEMBER 2026}
+\fancyfoot[R]{\small\sffamily\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gr}\leaders\hrule height .4pt\hfill}}
+\newcommand{\lead}[1]{\par\textbf{\color{gr}#1}\enspace}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{mist}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\src}[2]{\href{https://github.com/mikec-ai/fingerboard-game/blob/crease/research-lab/crease/breadth/oracle/#1}{#2}}
+\newcommand{\bigtitle}[1]{{\fontsize{28}{32}\selectfont\bfseries #1}\par}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+\setlength{\abovedisplayskip}{6pt}\setlength{\belowdisplayskip}{6pt}
+\setlength{\emergencystretch}{1.8em}\raggedbottom
+\begin{document}\color{ink}
+\bigtitle{When work can be shared}
+Take four equally long strings of bits. Fill the first with fair coin tosses and the rest with ones. Which part costs the most to build? The random string takes the most information to describe. The strings of ones put the heaviest load on an output mechanism with limited capacity.
+
+\panel{\textbf{The same sample, three ways to build it.} The first two normalized costs converge to $13/28$. The cost for a restricted reversible circuit converges to $1/4$. The difference comes from whether one operation can serve both demands across rows.}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.22}
+\begin{tabular}{@{}llccc@{}}
+\toprule
+\textbf{Lane} & \textbf{Example prefix} & \textbf{Information} & \textbf{Load} & \textbf{Larger charge}\\
+\midrule
+Coin & \texttt{011011001010} & \textcolor{clay}{$1$} & $1/7$ & $1$ \\
+Ones & \texttt{111111111111} & $0$ & \textcolor{gr}{$2/7$} & $2/7$ \\
+Ones & \texttt{111111111111} & $0$ & \textcolor{gr}{$2/7$} & $2/7$ \\
+Ones & \texttt{111111111111} & $0$ & \textcolor{gr}{$2/7$} & $2/7$ \\
+\midrule
+Mean & & $1/4$ & $1/4$ & $13/28$\\
+\bottomrule
+\end{tabular}\par
+\small Limiting charges at zero error and cap coefficient $c=7/2$. The prefixes are illustrative.
+\end{center}
+
+\lead{Assembly and distribution.}A string builder joins two parts. Any part with too many ones can only be used once. A relay network covers requested pairs by rectangles, paying for every input and output connection. Each relay can accept only so many inputs. In both models, deleting work on some lanes leaves a bound on the cost of the rest. Take the larger charge in each lane, then average.
+
+\lead{Reversible computation.}A circuit answers one question per address. Each output gate is allowed to affect only a limited number of answers. One readout can serve several lanes. Average the information and load first, then take the larger number. The proof pays for preparing all the masks, reading them out and undoing the preparation.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}llr@{}}
+\small\sffamily Assembly or relays & \textcolor{clay}{\rule{208pt}{8pt}} & $13/28$ \\
+\small\sffamily Reversible gates & \textcolor{gr}{\rule{112pt}{8pt}} & $7/28$
+\end{tabular}
+\end{center}
+\lead{How far apart can the prices get?}For $d$ equal lanes, one fair and $d-1$ filled with ones, set $c=d-1/2$. First hold $d$ fixed and let the table grow. The limiting price ratio is
+\[
+  \frac{\text{assembly or relay price}}{\text{reversible price}}
+   = 2-\frac{1}{2d-1}.
+\]
+At four lanes this is $13/7$. As $d$ grows through powers of two, the ratio approaches two. No smaller uniform factor works. These are normalized costs with model-specific caps. They do not predict hardware speed.
+
+\newpage
+\bigtitle{What Lean checked}
+Fix $d=2^\delta$ independent stationary ergodic binary streams. Compare the same prefixes on a square of side $m=d\,2^j$, with $N=m^2$ sites. Each stream supplies $N/d$ sites in a contiguous band. Allow at most $DN$ changed bits in total, with $D\ge0$. Fix $c>0$.
+
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{@{}lll@{}}
+\toprule
+\textbf{Count} & \textbf{Multiply by} & \textbf{Integer cap, rounded down}\\
+\midrule
+Binary joins & $\log_2 N/N$ & $c\log_2 N$ ones per reusable part\\
+Both kinds of relay pins & $\log_2 m/N$ & $c\log_2 m$ inputs per relay\\
+Reversible gates & $\log_2 N/N$ & $c\log_2 N$ answers per readout\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\lead{The shared optimization.}Choose a block length $k\ge1$ and, in each lane $i$, a joint law of the source block $X_i$ and an output block $Y_i$. The input marginal is prescribed. The mean Hamming distance per bit across lanes must be at most $D$. Write $h_i=I(X_i;Y_i)/k$ in bits and $b_i=\mathbb{E}[\#\text{ ones in }Y_i]/(ck)$. Bars denote lane averages. Take the infima over all admissible choices.
+\[
+ A=\inf\;\overline{\max(h_i,b_i)},\qquad
+ C=\inf\;\max(\bar h,\bar b),\qquad
+ 0\le C\le A\le 2C .
+\]
+The inequality follows from the arithmetic of maxima. The \src{OracleLimit.lean}{operational theorem} proves that the actual minimum normalized costs converge almost surely to $A,A,C$. Either convention for overlapping relays works. The ratio statement requires $C>0$.
+
+\lead{What makes the circuit proof work.}The circuit prepares wires with NOT, controlled NOT and Toffoli gates, toggles a separate output, then runs the preparation backward. The cap tests omission of any one output toggle. External addresses are ordinary binary integers. A \src{AddressOrder.lean}{fixed choice of input wires} places the lane bits together inside a row. The compiler considers all offsets, counts missed windows separately in each lane and pays to copy exceptions. Two independent random phases of a periodic signal can keep a fixed phase difference forever. Assuming their joint shift is ergodic would leave a gap here.
+
+\panel{\textbf{A different error can cost arbitrarily much.} On a single fair stream set $D=1/2-\varepsilon$ and $c=1/\varepsilon$. Suppose we minimize information and load separately, then take the larger estimate. The actual joint price divided by this estimate grows as $\sqrt{\ln 2/(8\varepsilon)}$ in all three models. Take size to infinity first, then $\varepsilon\downarrow0$. This is a different comparison from the factor of two.}
+
+\small
+\textbf{Scope.} This is a result about three specified machines. It gives no bound for unrestricted reversible programs and no new folding theorem. Scientific priority remains open.
+\par\src{OracleSharp.lean}{Sharp examples}\enspace / \enspace\src{README.md}{Proof guide and controls}\enspace / \enspace\src{audit.json}{Replay manifest}
+\end{document}
